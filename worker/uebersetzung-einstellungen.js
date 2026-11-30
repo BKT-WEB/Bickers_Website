@@ -109,6 +109,7 @@ export const EINSTELLUNGEN = {
   medien: {
     "img/pro-tj-de.webp": { alle: "img/pro-tj-en.webp" },
     "pdf/TAPEJET-DE.pdf": { alle: "pdf/TAPEJET-EN.pdf" },
+    "img/logo-bickers.webp": { alle: "img/logo-bickers-en.webp" }, // „Your gluing expert“
   },
 
   // Höchstens so viele Zeichen pro Monat an DeepL schicken (DeepL API Free: 500.000).
