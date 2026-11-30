@@ -279,9 +279,11 @@ async function apiUebersetzung(request, env, url) {
     }
   }
 
+  let hinweis;
   if (fehlend.length && env.UEBERSETZUNG && env.DEEPL_API_KEY) {
     const pruefer = await wortschatz(env, url);
     const gueltig = fehlend.filter((s) => strukturGueltig(s) && pruefer(s));
+    if (gueltig.length < fehlend.length) hinweis = `${fehlend.length - gueltig.length} Text(e) abgelehnt (nicht auf der Website gefunden)`;
     if (gueltig.length) {
       try {
         const neu = await mitDeepL(env, sprache, gueltig);
@@ -291,13 +293,15 @@ async function apiUebersetzung(request, env, url) {
         }
       } catch (e) {
         console.error("DeepL-Übersetzung fehlgeschlagen:", e && e.stack ? e.stack : e);
+        hinweis = "DeepL-Fehler: " + String((e && e.message) || e).replace(/DeepL-Auth-Key\s+\S+/g, "").slice(0, 200);
       }
     }
   } else if (fehlend.length) {
-    console.warn("Übersetzung nicht möglich: " + (!env.UEBERSETZUNG ? "KV-Speicher UEBERSETZUNG fehlt" : "Secret DEEPL_API_KEY fehlt"));
+    hinweis = "Übersetzung nicht möglich: " + (!env.UEBERSETZUNG ? "KV-Speicher UEBERSETZUNG fehlt" : "Secret DEEPL_API_KEY fehlt");
+    console.warn(hinweis);
   }
 
-  return json({ ok: true, uebersetzungen: ergebnis });
+  return json(hinweis ? { ok: true, uebersetzungen: ergebnis, hinweis } : { ok: true, uebersetzungen: ergebnis });
 }
 
 /** Nur die Platzhalter <g0>…</g0>, <v0/> und <n0/> sind erlaubt, sauber verschachtelt. */
@@ -361,8 +365,7 @@ async function mitDeepL(env, sprache, texte) {
   const verbrauchSchluessel = `verbrauch:${monat}`;
   const verbraucht = Number(await env.UEBERSETZUNG.get(verbrauchSchluessel)) || 0;
   if (verbraucht + zeichen > E.monatsLimitZeichen) {
-    console.warn(`Monatslimit erreicht (${verbraucht} von ${E.monatsLimitZeichen} Zeichen). Keine weiteren Übersetzungen in ${monat}.`);
-    return {};
+    throw new Error(`Monatslimit erreicht (${verbraucht} von ${E.monatsLimitZeichen} Zeichen)`);
   }
 
   const glossarId = await glossarSicherstellen(env, sprache).catch((e) => {
