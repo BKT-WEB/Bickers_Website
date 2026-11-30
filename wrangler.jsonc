@@ -30,6 +30,13 @@
   "kv_namespaces": [
     { "binding": "UEBERSETZUNG" }
   ],
+  // Einziger Schreiber für die Übersetzungen (je Sprache ein Durable Object), damit beim
+  // gleichzeitigen Übersetzen nichts verloren geht. Im kostenlosen Tarif enthalten.
+  "durable_objects": {
+    "bindings": [{ "name": "WOERTERBUCH", "class_name": "WoerterbuchSpeicher" }]
+  },
+  "migrations": [{ "tag": "v1", "new_sqlite_classes": ["WoerterbuchSpeicher"] }],
+
   // Zusätzlich nötig (Cloudflare → Workers → bickers-website → Settings → Variables and Secrets):
   //   DEEPL_API_KEY  (Typ "Secret") – Schlüssel von DeepL API Free oder Pro
 

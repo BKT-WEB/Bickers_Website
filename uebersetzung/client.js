@@ -347,7 +347,7 @@ function start(K) {
   function sichtbar() {
     if (fehlend.size) return; // es wird noch etwas geholt
     clearTimeout(durchlauf.notfall);
-    document.documentElement.classList.remove("ue-laedt");
+    document.documentElement.classList.remove("ue-inhalt-laedt");
   }
 
   let beobachter = null;
@@ -364,9 +364,10 @@ function start(K) {
     if (beobachter) beobachter.takeRecords(); // eigene Änderungen nicht erneut verarbeiten
     if (fehlend.size) {
       // Statt kurz Deutsch zu zeigen: Seite ausblenden, bis die Übersetzung da ist (höchstens 2,5 s)
-      document.documentElement.classList.add("ue-laedt");
+      // (beim ersten Laden ist ohnehin die ganze Seite verdeckt, danach nur der Inhaltsbereich)
+      document.documentElement.classList.add("ue-inhalt-laedt");
       clearTimeout(durchlauf.notfall);
-      durchlauf.notfall = setTimeout(() => document.documentElement.classList.remove("ue-laedt"), 2500);
+      durchlauf.notfall = setTimeout(() => document.documentElement.classList.remove("ue-inhalt-laedt"), 2500);
       return fehlendeHolen().then(sichtbar);
     }
     return Promise.resolve();

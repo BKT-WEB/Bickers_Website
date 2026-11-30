@@ -10,6 +10,7 @@
 
 import formular from "./formular.js";
 import { uebersetzungRoute } from "./uebersetzung.js";
+export { WoerterbuchSpeicher } from "./uebersetzung.js";
 
 export default {
   async fetch(request, env, ctx) {

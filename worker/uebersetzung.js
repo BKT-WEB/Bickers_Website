@@ -12,6 +12,7 @@
 //  • KV-Speicher mit dem Binding UEBERSETZUNG (wird beim Deploy automatisch angelegt)
 //  • Secret DEEPL_API_KEY (DeepL API Free oder Pro)
 
+import { DurableObject } from "cloudflare:workers";
 import { EINSTELLUNGEN as E } from "./uebersetzung-einstellungen.js";
 import { schluesselFuerText, textAusUebersetzung, escXml, unescXml, hatBuchstaben } from "../uebersetzung/kern.js";
 
@@ -152,7 +153,7 @@ async function seite(request, env, sprache) {
           nurDeutsch: E.nurDeutschSeiten,
         };
         el.append(
-          `<style>html.ue-laedt body{visibility:hidden}</style>` +
+          `<style>html.ue-laedt body,html.ue-inhalt-laedt #app,html.ue-inhalt-laedt #modal{visibility:hidden}</style>` +
             `<script>window.__UEBERSETZUNG=${jsonImScript(daten)};` +
             `setTimeout(function(){document.documentElement.classList.remove('ue-laedt')},3000)</script>` +
             `<script type="module" src="/uebersetzung/client.js"></script>`,
@@ -229,10 +230,57 @@ async function woerterbuchLaden(env, sprache, frisch = false) {
 }
 
 async function woerterbuchErgaenzen(env, sprache, neu) {
-  // Unmittelbar vor dem Schreiben frisch lesen, damit gleichzeitige Ergänzungen möglichst nicht verloren gehen
-  const daten = { ...(await woerterbuchLaden(env, sprache, true)), ...neu };
-  await env.UEBERSETZUNG.put(`woerterbuch:${sprache}`, JSON.stringify(daten));
+  if (!env.WOERTERBUCH) {
+    const daten = { ...(await woerterbuchLaden(env, sprache, true)), ...neu };
+    await env.UEBERSETZUNG.put(`woerterbuch:${sprache}`, JSON.stringify(daten));
+    ZWISCHENSPEICHER.set(sprache, { daten, zeit: Date.now() });
+    return;
+  }
+  // Alle Schreibvorgänge einer Sprache laufen über ein Durable Object: nacheinander, ohne Verluste.
+  const daten = await speicherFuer(env, sprache).ergaenzen(sprache, neu);
   ZWISCHENSPEICHER.set(sprache, { daten, zeit: Date.now() });
+}
+
+/** Aktueller, vollständiger Stand (direkt aus dem Durable Object, nicht aus dem KV-Zwischenspeicher). */
+async function woerterbuchFrisch(env, sprache) {
+  if (!env.WOERTERBUCH) return woerterbuchLaden(env, sprache, true);
+  return speicherFuer(env, sprache).lesen(sprache);
+}
+
+function speicherFuer(env, sprache) {
+  return env.WOERTERBUCH.get(env.WOERTERBUCH.idFromName(sprache));
+}
+
+/**
+ * Durable Object "Wörterbuch" (eines je Sprache): der einzige Schreiber.
+ * Hält das vollständige Wörterbuch und spiegelt es nach jeder Änderung nach KV ("woerterbuch:<sprache>"),
+ * von wo die Seiten schnell gelesen werden. So geht bei gleichzeitigen Übersetzungen nichts verloren.
+ */
+export class WoerterbuchSpeicher extends DurableObject {
+  async laden(sprache) {
+    if (this.daten) return this.daten;
+    let daten = await this.ctx.storage.get("daten");
+    // Erster Start: bisherigen Stand aus KV übernehmen
+    if (!daten) daten = (await this.env.UEBERSETZUNG.get(`woerterbuch:${sprache}`, { type: "json" })) || {};
+    this.daten = daten;
+    return daten;
+  }
+
+  async lesen(sprache) {
+    return this.laden(sprache);
+  }
+
+  async ergaenzen(sprache, neu) {
+    const daten = await this.laden(sprache);
+    Object.assign(daten, neu);
+    await this.ctx.storage.put("daten", daten);
+    // KV-Schreibvorgänge nacheinander, jeweils mit dem neuesten Stand
+    this.kette = (this.kette || Promise.resolve()).then(() =>
+      this.env.UEBERSETZUNG.put(`woerterbuch:${sprache}`, JSON.stringify(this.daten))
+    );
+    await this.kette;
+    return daten;
+  }
 }
 
 // ---------------------------------------------------------------------------
@@ -282,7 +330,7 @@ async function apiUebersetzung(request, env, url) {
   let hinweis;
   if (fehlend.length && env.UEBERSETZUNG) {
     // Vielleicht hat ein anderer Aufruf sie gerade übersetzt: frisch aus dem Speicher nachsehen
-    const aktuell = await woerterbuchLaden(env, sprache, true);
+    const aktuell = await woerterbuchFrisch(env, sprache);
     for (let i = fehlend.length - 1; i >= 0; i--) {
       if (aktuell[fehlend[i]] !== undefined) {
         ergebnis[fehlend[i]] = aktuell[fehlend[i]];
