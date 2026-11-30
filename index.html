@@ -3029,7 +3029,7 @@ Object.assign(NAV_GROUP,{'klebeplotter-verpackungen':'maschinen','klebeplotter-w
 const VIEWS = {'klebeplotter-verpackungen':()=>viewLanding('klebeplotter-verpackungen'),'klebeplotter-wellpappe':()=>viewLanding('klebeplotter-wellpappe'),'klebeplotter-pos-displays':()=>viewLanding('klebeplotter-pos-displays'),wirtschaftlichkeitsrechner:viewRechner,start:viewStart,klebstoffe:viewKlebstoffe,maschinen:viewMaschinen,unternehmen:viewUnternehmen,kontakt:viewKontakt,service:()=>viewInfo('service'),faq:viewFaq,news:viewNews,pneumatische:viewPneumatische,schmelzklebstoffe:viewSchmelz,kaltklebstoffe:viewKalt,klebstoffentferner:viewEntferner,gluejet:viewGluejet,tapejet:viewTapejet,mechanische:viewMechanische,tank:()=>viewFolgt('tank'),zubehoer:viewZubehoer,vertreter:viewVertreter,'vertreter-nordamerika':()=>viewVertreterRegion('nordamerika'),'vertreter-suedamerika':()=>viewVertreterRegion('suedamerika'),'vertreter-europa':()=>viewVertreterRegion('europa'),'vertreter-asien':()=>viewVertreterRegion('asien'),'vertreter-afrika':()=>viewVertreterRegion('afrika'),'vertreter-australien':()=>viewVertreterRegion('australien')};
 function route(){
   const [v,target,alt] = aktuelleAnsicht();
-  if(alt) history.replaceState(null,'',pfadFuer(v)+(target?'#'+target:''));
+  if(alt&&window.__ADRESSEN) history.replaceState(null,'',pfadFuer(v)+(target?'#'+target:''));
   const fn = VIEWS[v]||viewStart;
   ['#modal','#overlay'].forEach(q=>document.querySelector(q)?.classList.remove('open'));
   $('#app').innerHTML = fn();
@@ -3112,7 +3112,8 @@ document.querySelectorAll('nav.main .dd').forEach((dd,i)=>{ const a=dd.querySele
   b.textContent=L.find(x=>x[0]===cur)[1]; b.setAttribute('aria-label','Sprache / Language'); b.setAttribute('aria-haspopup','true'); b.setAttribute('aria-expanded','false'); b.setAttribute('aria-controls','langMenu');
   const open=o=>{ box.hidden=!o; b.setAttribute('aria-expanded',o); };
   b.onclick=e=>{ e.stopPropagation(); open(box.hidden); if(!box.hidden) box.querySelector('a').focus(); };
-  box.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{ const k=a.getAttribute('lang'); document.cookie='sprache='+k+';path=/;max-age=31536000;SameSite=Lax';
+  box.querySelectorAll('a').forEach(a=>a.addEventListener('click',e=>{ const k=a.getAttribute('lang');
+    if(!window.__ADRESSEN){ e.preventDefault(); open(false); if(k!=='de') toast('Die Sprachversionen werden auf der Live-Website automatisch übersetzt.'); return; } document.cookie='sprache='+k+';path=/;max-age=31536000;SameSite=Lax';
     const adr=window.__ADRESSEN&&window.__ADRESSEN[window.__view||'start']; a.href='/'+k+'/'+(adr&&adr[k]?adr[k]+'/':'')+location.hash; }));
   document.addEventListener('click',e=>{ if(!w.contains(e.target)) open(false); });
   document.addEventListener('keydown',e=>{ if(e.key==='Escape'&&!box.hidden){ open(false); b.focus(); } });
@@ -3841,6 +3842,7 @@ function aktuelleAnsicht(){
   return [ansichtAusPfad()||window.__ANSICHT||'start', h, false];
 }
 document.addEventListener('click',e=>{
+  if(!window.__ADRESSEN) return; /* Vorschau ohne Server (Artefakt): bisherige #-Navigation */
   if(e.defaultPrevented||e.button!==0||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey) return;
   const a=e.target.closest&&e.target.closest('a[href^="#"]'); if(!a) return;
   const h=a.getAttribute('href').slice(1), [hv,ht]=h.split('/');
