@@ -35,8 +35,10 @@ export function passtZuRegeln(quelle, ziel, glossar, geschuetzt) {
   const zw = woerter(z);
   for (const [de, uebersetzt] of Object.entries(glossar || {})) {
     if (!enthaeltBegriff(q, de)) continue;
-    const noetig = woerter(uebersetzt).filter((w) => w.length >= 3);
-    if (!noetig.every((w) => zw.some((t) => t.startsWith(w)))) return false;
+    // Zielbegriff muss zusammenhängend vorkommen (Mehrzahl erlaubt: „glue plotters“ passt zu „glue plotter“)
+    const noetig = woerter(uebersetzt);
+    const gefunden = zw.some((_, i) => noetig.every((w, j) => zw[i + j] && zw[i + j].startsWith(w)));
+    if (!gefunden) return false;
   }
   return true;
 }

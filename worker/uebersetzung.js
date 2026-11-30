@@ -263,7 +263,7 @@ async function regelnSicherstellen(env, sprache) {
   if (!env.WOERTERBUCH || REGELN_GEPRUEFT.has(sprache) || sprache === E.quelle) return;
   REGELN_GEPRUEFT.add(sprache);
   try {
-    const summe = regelnPruefsumme((E.glossar && E.glossar[sprache]) || {}, E.nichtUebersetzen) + "-z2";
+    const summe = regelnPruefsumme((E.glossar && E.glossar[sprache]) || {}, E.nichtUebersetzen) + "-z3";
     const daten = await speicherFuer(env, sprache).regelnAnwenden(sprache, summe);
     if (daten) ZWISCHENSPEICHER.set(sprache, { daten: mitKorrekturen(sprache, daten), zeit: Date.now() });
   } catch (e) {
