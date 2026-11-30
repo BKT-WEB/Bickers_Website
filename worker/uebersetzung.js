@@ -13,6 +13,7 @@
 //  • Secret DEEPL_API_KEY (DeepL API Free oder Pro)
 
 import { DurableObject } from "cloudflare:workers";
+import { ADRESSEN, ansichtZuAdresse } from "../uebersetzung/adressen.js";
 import { EINSTELLUNGEN as E } from "./uebersetzung-einstellungen.js";
 import { KORREKTUREN } from "./uebersetzung-korrekturen.js";
 import { woerterbuchBereinigen, bereinigen } from "./uebersetzung-bereinigen.js";
@@ -52,13 +53,33 @@ export async function uebersetzungRoute(request, env, ctx) {
   const rest = m[2] || "";
 
   if (rest === "") return weiterleiten(`/${sprache}/${url.search}`, 301);
-  if (rest === "/" || rest === "/index.html") return seite(request, env, sprache);
+  if (rest === "/" || rest === "/index.html") return seite(request, env, sprache, "start");
 
-  // Dateien (Bilder, PDFs, Skripte) unter /en/img/… liegen in Wirklichkeit unter /img/…
+  // Dateien (Bilder, PDFs, Skripte) unter /en/…/img/… liegen in Wirklichkeit unter /img/…
   if (/\.[a-z0-9]{2,5}$/i.test(rest)) {
-    return env.ASSETS.fetch(new Request(new URL(rest + url.search, url), request));
+    const datei = rest.match(/\/((?:img|pdf|uebersetzung)\/.+)$/);
+    return env.ASSETS.fetch(new Request(new URL("/" + (datei ? datei[1] : rest.replace(/^\//, "")) + url.search, url), request));
   }
-  return null;
+
+  // Unterseite mit übersetzter Adresse, z. B. /en/glue-plotters/gluejet/
+  const adresse = rest.replace(/^\/+|\/+$/g, "");
+  const ansicht = ansichtZuAdresse(sprache, adresse);
+  if (ansicht) {
+    if (!rest.endsWith("/")) return weiterleiten(`/${sprache}/${adresse}/${url.search}`, 301);
+    return seite(request, env, sprache, ansicht);
+  }
+  // Adresse einer anderen Sprache (z. B. deutsche Adresse unter /en/) → richtige Adresse dieser Sprache
+  for (const andere of SPRACHEN) {
+    const a = ansichtZuAdresse(andere, adresse);
+    if (a) return weiterleiten(`/${sprache}/${ADRESSEN[a][sprache] ? ADRESSEN[a][sprache] + "/" : ""}${url.search}`, 301);
+  }
+  return weiterleiten(`/${sprache}/`, 302);
+}
+
+/** Vollständige Adresse einer Ansicht in einer Sprache */
+function adresseVon(sprache, ansicht) {
+  const a = ADRESSEN[ansicht] ? ADRESSEN[ansicht][sprache] : "";
+  return `${E.site}/${sprache}/${a ? a + "/" : ""}`;
 }
 
 // ---------------------------------------------------------------------------
@@ -73,7 +94,7 @@ async function startseite(request, env, url) {
     antwort.headers.set("Cache-Control", "private, no-store");
     return antwort;
   }
-  const antwort = await seite(request, env, E.quelle);
+  const antwort = await seite(request, env, E.quelle, "start");
   antwort.headers.set("Vary", "Accept-Language, Cookie");
   return antwort;
 }
@@ -115,7 +136,7 @@ function gewuenschteSprache(request) {
 // Seite in einer Sprache ausliefern
 // ---------------------------------------------------------------------------
 
-async function seite(request, env, sprache) {
+async function seite(request, env, sprache, ansicht = "start") {
   const original = await env.ASSETS.fetch(new Request(new URL("/", request.url), { method: "GET" }));
   if (!original.ok) return original;
 
@@ -130,8 +151,8 @@ async function seite(request, env, sprache) {
   };
 
   const hreflang =
-    SPRACHEN.map((s) => `<link rel="alternate" hreflang="${s}" href="${E.site}/${s}/">`).join("") +
-    `<link rel="alternate" hreflang="x-default" href="${E.site}/">`;
+    SPRACHEN.map((s) => `<link rel="alternate" hreflang="${s}" href="${adresseVon(s, ansicht)}">`).join("") +
+    `<link rel="alternate" hreflang="x-default" href="${ansicht === "start" ? E.site + "/" : adresseVon(E.quelle, ansicht)}">`;
 
   let titel = "";
   let headErledigt = false;
@@ -145,8 +166,14 @@ async function seite(request, env, sprache) {
     })
     .on("head", {
       element(el) {
-        if (headErledigt || !fremd) return;
+        if (headErledigt) return;
         headErledigt = true;
+        // Alle Sprachen: Basisadresse (Bilder & Co. relativ zur Wurzel) und die Seitenadressen für die Navigation
+        el.append(
+          `<base href="/"><script>window.__ADRESSEN=${jsonImScript(ADRESSEN)};window.__ANSICHT=${jsonImScript(ansicht)}</script>`,
+          { html: true }
+        );
+        if (!fremd) return;
         const daten = {
           sprache,
           quelle: E.quelle,
@@ -180,7 +207,7 @@ async function seite(request, env, sprache) {
     })
     .on('link[rel="canonical"]', {
       element(el) {
-        el.setAttribute("href", `${E.site}/${sprache}/`);
+        el.setAttribute("href", adresseVon(sprache, ansicht));
         el.after(hreflang, { html: true });
       },
     })
@@ -585,12 +612,18 @@ async function glossarSicherstellen(env, sprache) {
 // ---------------------------------------------------------------------------
 
 function sitemap() {
-  const alternativen = SPRACHEN.map((s) => `    <xhtml:link rel="alternate" hreflang="${s}" href="${E.site}/${s}/"/>`).join("\n") +
-    `\n    <xhtml:link rel="alternate" hreflang="x-default" href="${E.site}/"/>`;
+  const seiten = Object.keys(ADRESSEN);
   const xml =
     `<?xml version="1.0" encoding="UTF-8"?>\n` +
     `<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n` +
-    SPRACHEN.map((s) => `  <url>\n    <loc>${E.site}/${s}/</loc>\n${alternativen}\n  </url>`).join("\n") +
+    seiten
+      .flatMap((ansicht) => {
+        const alternativen =
+          SPRACHEN.map((s) => `    <xhtml:link rel="alternate" hreflang="${s}" href="${adresseVon(s, ansicht)}"/>`).join("\n") +
+          `\n    <xhtml:link rel="alternate" hreflang="x-default" href="${ansicht === "start" ? E.site + "/" : adresseVon(E.quelle, ansicht)}"/>`;
+        return SPRACHEN.map((s) => `  <url>\n    <loc>${adresseVon(s, ansicht)}</loc>\n${alternativen}\n  </url>`);
+      })
+      .join("\n") +
     `\n</urlset>\n`;
   return new Response(xml, { headers: { "Content-Type": "application/xml; charset=utf-8", "Cache-Control": "public, max-age=3600" } });
 }

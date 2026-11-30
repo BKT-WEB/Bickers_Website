@@ -1,0 +1,128 @@
+// Bickers Website – übersetzte Seitenadressen (Slugs)
+//
+// Jede Unterseite hat in jeder Sprache eine eigene Adresse, z. B.
+//   /de/klebeplotter/gluejet/  ·  /en/glue-plotters/gluejet/  ·  /es/plotters-de-encolado/gluejet/
+// Die deutsche Adresse ergibt sich aus den Abschnitten; jeder Abschnitt wird unten übersetzt.
+// Neue Unterseite: deutsche Adresse in DEUTSCH eintragen und neue Abschnitte in ABSCHNITTE übersetzen.
+// Bereits veröffentlichte Adressen möglichst nicht mehr ändern (Suchmaschinen, Lesezeichen).
+
+const DEUTSCH = {
+  start: "",
+  klebstoffe: "klebepistolen-klebstoffe",
+  mechanische: "klebepistolen/mechanisch",
+  pneumatische: "klebepistolen/pneumatisch",
+  tank: "tankschmelzgeraete",
+  zubehoer: "zubehoer",
+  schmelzklebstoffe: "klebstoffe/schmelzklebstoffe",
+  kaltklebstoffe: "klebstoffe/kaltklebstoffe",
+  klebstoffentferner: "klebstoffe/entferner-reiniger",
+  "bio-schmelzklebstoffe": "klebstoffe/biologisch-abbaubar",
+  maschinen: "klebeplotter",
+  gluejet: "klebeplotter/gluejet",
+  tapejet: "klebeplotter/tapejet",
+  "gluejet-oder-tapejet": "klebeplotter/gluejet-oder-tapejet",
+  "klebeplotter-verpackungen": "klebeplotter/verpackungen",
+  "klebeplotter-wellpappe": "klebeplotter/wellpappe",
+  "klebeplotter-pos-displays": "klebeplotter/pos-displays",
+  "klebeplotter-sonderverpackungen": "klebeplotter/sonderverpackungen",
+  "klebeplotter-schwerlastverpackungen": "klebeplotter/schwerlastverpackungen",
+  "klebeplotter-kleinserien": "klebeplotter/kleinserien",
+  "weitere-anwendungen": "klebeplotter/anwendungen",
+  "software-bedienung": "klebeplotter/software-bedienung",
+  wirtschaftlichkeitsrechner: "klebeplotter/wirtschaftlichkeit",
+  lebenszykluskosten: "klebeplotter/lebenszykluskosten",
+  musterverklebung: "klebeplotter/musterverklebung",
+  referenzen: "referenzen",
+  service: "service",
+  faq: "faq",
+  news: "news",
+  ratgeber: "ratgeber",
+  "ratgeber-klebeplotter-lohnt-sich": "ratgeber/klebeplotter-lohnt-sich",
+  "ratgeber-heissleim-oder-kaltleim": "ratgeber/heissleim-oder-kaltleim",
+  "ratgeber-klebeplotter-oder-faltschachtelklebemaschine": "ratgeber/klebeplotter-oder-faltschachtelklebemaschine",
+  "ratgeber-klebeband-oder-leim": "ratgeber/klebeband-oder-leim",
+  unternehmen: "unternehmen",
+  kontakt: "kontakt",
+  vertreter: "kontakt/vertreter",
+  "vertreter-nordamerika": "kontakt/vertreter/nordamerika",
+  "vertreter-suedamerika": "kontakt/vertreter/suedamerika",
+  "vertreter-europa": "kontakt/vertreter/europa",
+  "vertreter-asien": "kontakt/vertreter/asien",
+  "vertreter-afrika": "kontakt/vertreter/afrika",
+  "vertreter-australien": "kontakt/vertreter/australien",
+};
+
+// Abschnitt → [Englisch, Spanisch, Französisch]
+const ABSCHNITTE = {
+  "klebepistolen-klebstoffe": ["glue-guns-adhesives", "pistolas-adhesivos", "pistolets-colles"],
+  klebepistolen: ["glue-guns", "pistolas-de-pegamento", "pistolets-a-colle"],
+  mechanisch: ["mechanical", "mecanicas", "mecaniques"],
+  pneumatisch: ["pneumatic", "neumaticas", "pneumatiques"],
+  tankschmelzgeraete: ["tank-melters", "fusores-de-tanque", "fondoirs-a-cuve"],
+  zubehoer: ["accessories", "accesorios", "accessoires"],
+  klebstoffe: ["adhesives", "adhesivos", "colles"],
+  schmelzklebstoffe: ["hot-melt-adhesives", "adhesivos-termofusibles", "colles-thermofusibles"],
+  kaltklebstoffe: ["cold-glues", "adhesivos-en-frio", "colles-a-froid"],
+  "entferner-reiniger": ["removers-cleaners", "quitapegamentos-limpiadores", "dissolvants-nettoyants"],
+  "biologisch-abbaubar": ["biodegradable", "biodegradables", "biodegradables"],
+  klebeplotter: ["glue-plotters", "plotters-de-encolado", "traceurs-d-encollage"],
+  gluejet: ["gluejet", "gluejet", "gluejet"],
+  tapejet: ["tapejet", "tapejet", "tapejet"],
+  "gluejet-oder-tapejet": ["gluejet-or-tapejet", "gluejet-o-tapejet", "gluejet-ou-tapejet"],
+  verpackungen: ["packaging", "embalajes", "emballages"],
+  wellpappe: ["corrugated-board", "carton-ondulado", "carton-ondule"],
+  "pos-displays": ["pos-displays", "expositores-pos", "presentoirs-plv"],
+  sonderverpackungen: ["special-packaging", "embalajes-especiales", "emballages-speciaux"],
+  schwerlastverpackungen: ["heavy-duty-packaging", "embalajes-pesados", "emballages-lourds"],
+  kleinserien: ["small-batches", "series-pequenas", "petites-series"],
+  anwendungen: ["applications", "aplicaciones", "applications"],
+  "software-bedienung": ["software-operation", "software-manejo", "logiciel-utilisation"],
+  wirtschaftlichkeit: ["profitability-calculator", "calculadora-rentabilidad", "calculateur-rentabilite"],
+  lebenszykluskosten: ["life-cycle-costs", "costes-ciclo-de-vida", "couts-cycle-de-vie"],
+  musterverklebung: ["sample-bonding", "pegado-de-muestras", "collage-d-echantillons"],
+  referenzen: ["references", "referencias", "references"],
+  service: ["service", "servicio", "service"],
+  faq: ["faq", "faq", "faq"],
+  news: ["news", "noticias", "actualites"],
+  ratgeber: ["guides", "guias", "guides"],
+  "klebeplotter-lohnt-sich": ["is-a-glue-plotter-worth-it", "merece-la-pena-un-plotter-de-encolado", "un-traceur-d-encollage-est-il-rentable"],
+  "heissleim-oder-kaltleim": ["hot-glue-or-cold-glue", "cola-caliente-o-cola-fria", "colle-chaude-ou-colle-froide"],
+  "klebeplotter-oder-faltschachtelklebemaschine": ["glue-plotter-or-folder-gluer", "plotter-de-encolado-o-plegadora-engomadora", "traceur-d-encollage-ou-plieuse-colleuse"],
+  "klebeband-oder-leim": ["adhesive-tape-or-glue", "cinta-adhesiva-o-cola", "ruban-adhesif-ou-colle"],
+  unternehmen: ["company", "empresa", "entreprise"],
+  kontakt: ["contact", "contacto", "contact"],
+  vertreter: ["representatives", "representantes", "representants"],
+  nordamerika: ["north-america", "america-del-norte", "amerique-du-nord"],
+  suedamerika: ["south-america", "america-del-sur", "amerique-du-sud"],
+  europa: ["europe", "europa", "europe"],
+  asien: ["asia", "asia", "asie"],
+  afrika: ["africa", "africa", "afrique"],
+  australien: ["australia", "australia", "australie"],
+};
+
+const FREMD = ["en", "es", "fr"];
+
+/** { ansicht: { de: "klebeplotter/gluejet", en: "glue-plotters/gluejet", … } } */
+export const ADRESSEN = Object.fromEntries(
+  Object.entries(DEUTSCH).map(([ansicht, de]) => {
+    const eintrag = { de };
+    FREMD.forEach((sprache, i) => {
+      eintrag[sprache] = de
+        .split("/")
+        .filter(Boolean)
+        .map((teil) => {
+          const u = ABSCHNITTE[teil];
+          if (!u) throw new Error(`Adresse: Abschnitt „${teil}“ hat keine Übersetzung`);
+          return u[i];
+        })
+        .join("/");
+    });
+    return [ansicht, eintrag];
+  })
+);
+
+/** Ansicht zu einer Adresse (ohne Sprache, ohne Schrägstriche am Rand) finden. */
+export function ansichtZuAdresse(sprache, pfad) {
+  for (const [ansicht, e] of Object.entries(ADRESSEN)) if (e[sprache] === pfad) return ansicht;
+  return null;
+}

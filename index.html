@@ -3013,7 +3013,8 @@ function setMeta(v){
 Object.assign(NAV_GROUP,{'klebeplotter-verpackungen':'maschinen','klebeplotter-wellpappe':'maschinen','klebeplotter-pos-displays':'maschinen',wirtschaftlichkeitsrechner:'maschinen'});
 const VIEWS = {'klebeplotter-verpackungen':()=>viewLanding('klebeplotter-verpackungen'),'klebeplotter-wellpappe':()=>viewLanding('klebeplotter-wellpappe'),'klebeplotter-pos-displays':()=>viewLanding('klebeplotter-pos-displays'),wirtschaftlichkeitsrechner:viewRechner,start:viewStart,klebstoffe:viewKlebstoffe,maschinen:viewMaschinen,unternehmen:viewUnternehmen,kontakt:viewKontakt,service:()=>viewInfo('service'),faq:viewFaq,news:viewNews,pneumatische:viewPneumatische,schmelzklebstoffe:viewSchmelz,kaltklebstoffe:viewKalt,klebstoffentferner:viewEntferner,gluejet:viewGluejet,tapejet:viewTapejet,mechanische:viewMechanische,tank:()=>viewFolgt('tank'),zubehoer:viewZubehoer,vertreter:viewVertreter,'vertreter-nordamerika':()=>viewVertreterRegion('nordamerika'),'vertreter-suedamerika':()=>viewVertreterRegion('suedamerika'),'vertreter-europa':()=>viewVertreterRegion('europa'),'vertreter-asien':()=>viewVertreterRegion('asien'),'vertreter-afrika':()=>viewVertreterRegion('afrika'),'vertreter-australien':()=>viewVertreterRegion('australien')};
 function route(){
-  const [v,target] = (location.hash||'#start').slice(1).split('/');
+  const [v,target,alt] = aktuelleAnsicht();
+  if(alt) history.replaceState(null,'',pfadFuer(v)+(target?'#'+target:''));
   const fn = VIEWS[v]||viewStart;
   ['#modal','#overlay'].forEach(q=>document.querySelector(q)?.classList.remove('open'));
   $('#app').innerHTML = fn();
@@ -3096,7 +3097,8 @@ document.querySelectorAll('nav.main .dd').forEach((dd,i)=>{ const a=dd.querySele
   b.textContent=L.find(x=>x[0]===cur)[1]; b.setAttribute('aria-label','Sprache / Language'); b.setAttribute('aria-haspopup','true'); b.setAttribute('aria-expanded','false'); b.setAttribute('aria-controls','langMenu');
   const open=o=>{ box.hidden=!o; b.setAttribute('aria-expanded',o); };
   b.onclick=e=>{ e.stopPropagation(); open(box.hidden); if(!box.hidden) box.querySelector('a').focus(); };
-  box.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{ const k=a.getAttribute('lang'); document.cookie='sprache='+k+';path=/;max-age=31536000;SameSite=Lax'; a.href='/'+k+'/'+location.hash; }));
+  box.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{ const k=a.getAttribute('lang'); document.cookie='sprache='+k+';path=/;max-age=31536000;SameSite=Lax';
+    const adr=window.__ADRESSEN&&window.__ADRESSEN[window.__view||'start']; a.href='/'+k+'/'+(adr&&adr[k]?adr[k]+'/':'')+location.hash; }));
   document.addEventListener('click',e=>{ if(!w.contains(e.target)) open(false); });
   document.addEventListener('keydown',e=>{ if(e.key==='Escape'&&!box.hidden){ open(false); b.focus(); } });
 })();
@@ -3107,7 +3109,7 @@ document.addEventListener('keydown',e=>{ if(e.key!=='Escape') return; closeAll()
   if(dd){ dd.classList.add('dd-closed'); dd.querySelector(':scope > a').focus(); const reopen=()=>dd.classList.remove('dd-closed'); dd.addEventListener('mouseleave',reopen,{once:true}); dd.addEventListener('focusout',ev=>{ if(!dd.contains(ev.relatedTarget)) reopen(); },{once:true}); dd.querySelector(':scope > a').addEventListener('keydown',ev=>{ if(ev.key==='ArrowDown'||ev.key==='Tab'){ reopen(); } },{once:true}); }
 });
 window.addEventListener('resize',()=>{ const hd=document.querySelector('header.site'); if(hd && window.scrollY<10) document.documentElement.style.setProperty('--hdr',hd.getBoundingClientRect().height+'px'); });
-window.addEventListener('hashchange',()=>{ if(!location.hash.includes('/')) window.scrollTo(0,0); route(); });
+window.addEventListener('hashchange',()=>{ const hv=location.hash.slice(1).split('/')[0]; if(!hv||!VIEWS[hv]) return; if(!location.hash.includes('/')) window.scrollTo(0,0); route(); });
 
 /* =====================================================================
    v.3: Umsetzung der Wettbewerbsanalyse vom 25.11.2026
@@ -3810,6 +3812,37 @@ Object.assign(DESCS,{'weitere-anwendungen':'Weitere Anwendungen für den GLUEJET
 Object.assign(VIEWS,{'weitere-anwendungen':viewWeitere,'klebeplotter-sonderverpackungen':()=>viewLanding('klebeplotter-sonderverpackungen'),'klebeplotter-schwerlastverpackungen':()=>viewLanding('klebeplotter-schwerlastverpackungen'),'klebeplotter-kleinserien':()=>viewLanding('klebeplotter-kleinserien'),'livegang-checkliste':viewCheckliste4});
 /* Interne Livegang-Checkliste nicht mehr erreichbar */
 delete VIEWS['livegang-checkliste']; delete PATHS['livegang-checkliste'];
+
+/* ---------- v.5: Echte, übersetzte Seitenadressen ----------
+   Jede Unterseite hat eine eigene Adresse je Sprache (/de/klebeplotter/gluejet/, /en/glue-plotters/gluejet/ …).
+   Die Adressen liefert der Worker (window.__ADRESSEN, Quelle: uebersetzung/adressen.js).
+   Links im Code bleiben "#ansicht" bzw. "#ansicht/ziel" und werden hier in echte Adressen umgesetzt. */
+const SEITE_SPRACHE=(location.pathname.match(/^\/(de|en|es|fr)(?=\/|$)/)||[])[1]||'de';
+if(window.__ADRESSEN){ Object.keys(VIEWS).forEach(k=>{ const a=window.__ADRESSEN[k]; if(a) PATHS[k]='/'+SEITE_SPRACHE+'/'+(a[SEITE_SPRACHE]?a[SEITE_SPRACHE]+'/':''); }); }
+function pfadFuer(v){ return PATHS[v]||('/'+SEITE_SPRACHE+'/'); }
+function ansichtAusPfad(){ const p=location.pathname.replace(/\/?$/,'/'); for(const k in PATHS){ if(PATHS[k]===p&&VIEWS[k]) return k; } return null; }
+/* [Ansicht, Sprungziel, alter #-Link?] */
+function aktuelleAnsicht(){
+  const h=decodeURIComponent(location.hash.slice(1)), [hv,ht]=h.split('/');
+  if(hv&&VIEWS[hv]) return [hv,ht||'',true];
+  return [ansichtAusPfad()||window.__ANSICHT||'start', h, false];
+}
+document.addEventListener('click',e=>{
+  if(e.defaultPrevented||e.button!==0||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey) return;
+  const a=e.target.closest&&e.target.closest('a[href^="#"]'); if(!a) return;
+  const h=a.getAttribute('href').slice(1), [hv,ht]=h.split('/');
+  e.preventDefault();
+  if(hv&&VIEWS[hv]){
+    const ziel=pfadFuer(hv)+(ht?'#'+ht:'');
+    if(ziel!==location.pathname+location.hash) history.pushState(null,'',ziel);
+    if(!ht) window.scrollTo(0,0);
+    route();
+  } else if(h){
+    const el=document.getElementById(h);
+    if(el){ history.replaceState(null,'',location.pathname+'#'+h); el.scrollIntoView({behavior:FX_REDUCED?'auto':'smooth',block:'start'}); }
+  }
+});
+window.addEventListener('popstate',()=>route());
 route();
 </script>
 

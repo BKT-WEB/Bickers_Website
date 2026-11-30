@@ -22,6 +22,10 @@ Die Website erscheint unter `/de/`, `/en/`, `/es/` und `/fr/`. Deutsch ist die A
 - **Formulare:** Die Auswahlwerte bleiben deutsch. Anfragen kommen also wie gewohnt an und werden richtig zugeordnet.
 - **Kosten:** Erst- und Neuübersetzungen zählen gegen das DeepL-Kontingent. `monatsLimitZeichen` stoppt vorher (Standard 480.000 Zeichen, DeepL Free erlaubt 500.000).
 
+## Seitenadressen
+
+Jede Unterseite hat in jeder Sprache eine eigene, übersetzte Adresse, z. B. `/de/klebeplotter/gluejet/`, `/en/glue-plotters/gluejet/`, `/es/plotters-de-encolado/gluejet/`, `/fr/traceurs-d-encollage/gluejet/`. Die Adressen stehen in `uebersetzung/adressen.js`. Alte Links mit `#` (z. B. `/de/#gluejet`) und deutsche Adressen unter einer anderen Sprache werden automatisch auf die richtige Adresse umgeleitet. Sitemap, Canonical und hreflang nutzen diese Adressen.
+
 ## Texte von der Übersetzung ausschließen
 
 - Begriffe: in `nichtUebersetzen` eintragen (z. B. Produktnamen).
