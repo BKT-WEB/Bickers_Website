@@ -26,6 +26,7 @@ export const EINSTELLUNGEN = {
   nichtUebersetzen: [
     "Bickers Klebetechnik GmbH",
     "Bickers Klebetechnik",
+    "Bickers GmbH",
     "Bickers",
     "GLUEJET",
     "TAPEJET",
@@ -76,10 +77,12 @@ export const EINSTELLUNGEN = {
       "Arbeitsplätze": "workstations",
     },
     es: {
+      "Klebeplotter": "plotter de encolado",
+      "Musterverklebung": "pegado de muestras",
       "Schmelzklebstoff": "adhesivo termofusible",
       "Schmelzklebstoffe": "adhesivos termofusibles",
-      "Klebepistole": "pistola de cola",
-      "Klebepistolen": "pistolas de cola",
+      "Klebepistole": "pistola de pegamento",
+      "Klebepistolen": "pistolas de pegamento",
       "Wellpappe": "cartón ondulado",
       "Raupe": "cordón",
       "Raupen": "cordones",
@@ -87,6 +90,8 @@ export const EINSTELLUNGEN = {
       "Klebebilder": "patrones de encolado",
     },
     fr: {
+      "Klebeplotter": "traceur d'encollage",
+      "Musterverklebung": "collage d'échantillons",
       "Schmelzklebstoff": "colle thermofusible",
       "Schmelzklebstoffe": "colles thermofusibles",
       "Klebepistole": "pistolet à colle",

@@ -58,6 +58,8 @@ function start(K) {
     if (UEBERSPRINGEN.has(tag) || ausgeschlossen(el)) return;
     if (el.id === "app" && seiteNurDeutsch()) return;
 
+    if (wortUeberschrift(el)) return;
+
     if (tag === "OPTION" && !el.hasAttribute("value")) {
       // Formular-Werte bleiben deutsch, auch wenn der angezeigte Text übersetzt wird
       el.setAttribute("value", el.textContent);
@@ -188,6 +190,56 @@ function start(K) {
   }
 
   // ---------------- Attribute, Medien ----------------
+
+  // Animierte Überschriften, die die Website in einzelne Wörter zerlegt (<span class="hw">):
+  // als ganzen Satz übersetzen (aus aria-label) und danach wieder in Wörter zerlegen
+  function wortUeberschrift(h) {
+    const woerter = [...h.children].filter((k) => k.tagName === "SPAN" && k.classList.contains("hw"));
+    if (!woerter.length) return false;
+    const deutsch = h.getAttribute("aria-label");
+    if (!deutsch || h.dataset.ueHw === deutsch) return true; // fehlt oder schon übersetzt
+    const { schluessel, zahlen } = schluesselFuerText(deutsch);
+    const u = nachschlagen(schluessel);
+    if (u === undefined) return true; // kommt mit der nächsten Runde
+    const neu = textAusUebersetzung(u, zahlen);
+    const liste = neu.split(/\s+/).filter(Boolean);
+    const vor = woerter[0];
+    liste.forEach((w, i) => {
+      const span = document.createElement("span");
+      span.className = "hw";
+      span.setAttribute("aria-hidden", "true");
+      span.style.setProperty("--i", i);
+      const t = document.createTextNode(w);
+      eigeneTexte.add(t);
+      span.appendChild(t);
+      h.insertBefore(span, vor);
+      if (i < liste.length - 1) {
+        const leer = document.createTextNode(" ");
+        eigeneTexte.add(leer);
+        h.insertBefore(leer, vor);
+      }
+    });
+    // alte Wörter und Leerzeichen dazwischen entfernen
+    let k = vor;
+    while (k) {
+      const naechster = k.nextSibling;
+      if (k.nodeType === 3 && !k.data.trim()) {
+        if (naechster && naechster.nodeType === 1 && !naechster.classList.contains("hw")) {
+          h.removeChild(k);
+          break;
+        }
+        h.removeChild(k);
+      } else if (k.nodeType === 1 && k.classList.contains("hw")) h.removeChild(k);
+      else break;
+      k = naechster;
+    }
+    const tropfen = h.querySelector(":scope > .drip");
+    if (tropfen) tropfen.style.setProperty("--n", liste.length);
+    eigeneAttribute.set(h, { ...(eigeneAttribute.get(h) || {}), "aria-label": neu });
+    h.setAttribute("aria-label", neu);
+    h.dataset.ueHw = neu;
+    return true;
+  }
 
   // Beschriftungen in SVG-Grafiken (<text>, <tspan>)
   function svgTexte(svg) {

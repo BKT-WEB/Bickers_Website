@@ -16,6 +16,7 @@ import { DurableObject } from "cloudflare:workers";
 import { EINSTELLUNGEN as E } from "./uebersetzung-einstellungen.js";
 import { KORREKTUREN } from "./uebersetzung-korrekturen.js";
 import { woerterbuchBereinigen, bereinigen } from "./uebersetzung-bereinigen.js";
+import { passtZuRegeln, regelnPruefsumme } from "./uebersetzung-regeln.js";
 import { schluesselFuerText, textAusUebersetzung, escXml, unescXml, hatBuchstaben } from "../uebersetzung/kern.js";
 
 const SPRACHEN = Object.keys(E.sprachen);
@@ -119,6 +120,7 @@ async function seite(request, env, sprache) {
   if (!original.ok) return original;
 
   const fremd = sprache !== E.quelle;
+  if (fremd) await regelnSicherstellen(env, sprache);
   const woerterbuch = fremd ? await woerterbuchLaden(env, sprache) : {};
   const t = (text) => {
     if (!fremd) return text;
@@ -255,6 +257,21 @@ async function woerterbuchFrisch(env, sprache) {
   return mitKorrekturen(sprache, await speicherFuer(env, sprache).lesen(sprache));
 }
 
+// Einmal je Worker-Instanz und Sprache prüfen, ob die Regeln (Glossar, Schutzliste) neu angewendet werden müssen
+const REGELN_GEPRUEFT = new Set();
+async function regelnSicherstellen(env, sprache) {
+  if (!env.WOERTERBUCH || REGELN_GEPRUEFT.has(sprache) || sprache === E.quelle) return;
+  REGELN_GEPRUEFT.add(sprache);
+  try {
+    const summe = regelnPruefsumme((E.glossar && E.glossar[sprache]) || {}, E.nichtUebersetzen) + "-z1";
+    const daten = await speicherFuer(env, sprache).regelnAnwenden(sprache, summe);
+    if (daten) ZWISCHENSPEICHER.set(sprache, { daten: mitKorrekturen(sprache, daten), zeit: Date.now() });
+  } catch (e) {
+    REGELN_GEPRUEFT.delete(sprache);
+    console.error("Regeln konnten nicht angewendet werden:", e && e.stack ? e.stack : e);
+  }
+}
+
 function speicherFuer(env, sprache) {
   return env.WOERTERBUCH.get(env.WOERTERBUCH.idFromName(sprache));
 }
@@ -276,6 +293,27 @@ export class WoerterbuchSpeicher extends DurableObject {
 
   async lesen(sprache) {
     return this.laden(sprache);
+  }
+
+  // Einmalig nach einer Änderung von Glossar oder Schutzliste: unpassende und veraltete Einträge verwerfen,
+  // damit sie mit den neuen Regeln neu übersetzt werden
+  async regelnAnwenden(sprache, pruefsumme) {
+    const daten = await this.laden(sprache);
+    if ((await this.ctx.storage.get("regeln")) === pruefsumme) return null;
+    const glossar = (E.glossar && E.glossar[sprache]) || {};
+    let entfernt = 0;
+    for (const [q, z] of Object.entries(daten)) {
+      const veraltet = /<n\d+\/>/.test(q); // altes Zahlenformat
+      if (veraltet || !passtZuRegeln(q, bereinigen(q, z, sprache), glossar, E.nichtUebersetzen)) {
+        delete daten[q];
+        entfernt++;
+      }
+    }
+    await this.ctx.storage.put("daten", daten);
+    await this.ctx.storage.put("regeln", pruefsumme);
+    await this.env.UEBERSETZUNG.put(`woerterbuch:${sprache}`, JSON.stringify(daten));
+    console.log(`Regeln angewendet (${sprache}): ${entfernt} Einträge werden neu übersetzt`);
+    return daten;
   }
 
   async ergaenzen(sprache, neu) {
@@ -322,6 +360,7 @@ async function apiUebersetzung(request, env, url) {
   if (!ZIELE.includes(sprache)) return json({ ok: false, fehler: "Unbekannte Sprache." }, 400);
   if (!Array.isArray(daten.texte)) return json({ ok: false, fehler: "Ungültige Anfrage." }, 400);
 
+  await regelnSicherstellen(env, sprache);
   const texte = [...new Set(daten.texte.filter((x) => typeof x === "string" && x.length <= MAX_TEXTLAENGE))].slice(0, MAX_TEXTE);
   const woerterbuch = await woerterbuchLaden(env, sprache);
   const ergebnis = {};

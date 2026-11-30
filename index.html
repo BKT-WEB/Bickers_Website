@@ -2393,14 +2393,14 @@ function vtFindRender(q){ const ul=document.getElementById('vtHits'); if(!ul) re
   ul.innerHTML=q&&!hits.length?'<li class="vt-none">Kein Treffer. Schreiben Sie uns an <span class="sel">sales@gluejet.com</span>.</li>':hits.map(h=>`<li><a href="#vertreter-${h.k}/vt-c-${vtSlug(h.c)}"><b>${esc(h.c)}</b><span>${h.n} · ${esc(h.co)}</span></a></li>`).join(''); }
 function viewVertreterRegion(key){
   const r=VT_R[key], list=Object.keys(r.c).sort((a,b)=>a.localeCompare(b,'de'));
-  const card=k=>{ const [f,p,ph,web]=VT_C[k]; return `<div class="vt-contact"><b>${esc(f)}</b>${p?`<span>${esc(p)}</span>`:''}
-    <dl>${ph.map(([l,v])=>`<dt>${l}</dt><dd><a href="tel:${v.replace(/[^+\d]/g,'')}">${v}</a></dd>`).join('')}<dt>E-Mail</dt><dd><span class="sel">${VT_MAIL}</span></dd>${web?`<dt>Web</dt><dd><a href="https://${web}" target="_blank" rel="noopener">${web}</a></dd>`:''}</dl></div>`; };
+  const card=k=>{ const [f,p,ph,web]=VT_C[k]; return `<div class="vt-contact"><b translate="no">${esc(f)}</b>${p?`<span translate="no">${esc(p)}</span>`:''}
+    <dl>${ph.map(([l,v])=>`<dt>${l}</dt><dd translate="no"><a href="tel:${v.replace(/[^+\d]/g,'')}">${v}</a></dd>`).join('')}<dt>E-Mail</dt><dd translate="no"><span class="sel">${VT_MAIL}</span></dd>${web?`<dt>Web</dt><dd translate="no"><a href="https://${web}" target="_blank" rel="noopener">${web}</a></dd>`:''}</dl></div>`; };
   const others=Object.keys(VT_R).filter(k=>k!==key);
   return `<div class="page-head vt-rhead"><div class="wrap"><a class="vt-back" href="#vertreter">← Alle Regionen</a><span class="eyebrow">Vertreter · ${r.n}</span><h2>${r.t}</h2><p>${list.length} Länder. Wählen Sie Ihr Land, um den zuständigen Ansprechpartner zu sehen.</p></div></div>
   <section class="block vt-rband"><div class="wrap vt-rgrid">
     <aside class="vt-side"><label class="vt-search"><span class="sr">Land suchen</span><input id="vtSearch" type="search" placeholder="Land suchen …" autocomplete="off"></label>
       <nav class="vt-other" aria-label="Andere Regionen"><span>Andere Regionen</span>${others.map(k=>`<a href="#vertreter-${k}">${VT_R[k].n}</a>`).join('')}</nav></aside>
-    <div class="vt-acc" id="vtAcc">${list.map(c=>`<details class="vt-item" id="vt-c-${vtSlug(c)}" data-q="${esc(c.toLowerCase())}"><summary>${esc(c)}<span class="vt-co">${esc(VT_C[r.c[c]][0])}</span></summary>${card(r.c[c])}</details>`).join('')}
+    <div class="vt-acc" id="vtAcc">${list.map(c=>`<details class="vt-item" id="vt-c-${vtSlug(c)}" data-q="${esc(c.toLowerCase())}"><summary>${esc(c)}<span class="vt-co" translate="no">${esc(VT_C[r.c[c]][0])}</span></summary>${card(r.c[c])}</details>`).join('')}
       <p class="vt-empty" hidden>Kein Land gefunden. Schreiben Sie uns an <span class="sel">${VT_MAIL}</span>, wir helfen gern weiter.</p></div>
   </div></section>`;
 }
@@ -2493,7 +2493,7 @@ function viewFaq(){
       <div class="kt-left"><div class="panel">
         <h3>${esc(K.firma)}</h3>
         <div class="kv">
-          <div><span>Adresse</span><span>${esc(K.strasse)}, ${esc(K.ort)}</span></div>
+          <div><span>Adresse</span><span translate="no">${esc(K.strasse)}, ${esc(K.ort)}</span></div>
           <div><span>Telefon</span><span>${esc(K.tel)}</span></div>
           <div><span>Fax</span><span>${esc(K.fax)}</span></div>
           <div><span>E-Mail</span><span>${esc(K.mail)}</span></div>
@@ -3490,7 +3490,7 @@ function viewService3(){
     <span class="dn">Reaktionszeiten, Serviceverträge und Ersatzteilverfügbarkeit ergänzen, sobald sie freigegeben sind. Das ist ein starkes Argument für die Lebenszykluskosten.</span></div></section>
   <section class="block s-sec-dark"><div class="wrap">${secH('Ansprechpartner','Finden Sie Ihren Ansprechpartner')}
     <div class="svc-find">
-      <article><span class="gj-ic">${svgI(pin)}</span><h3>Deutschland und Zentrale</h3><p>${esc(K.firma)} · ${esc(K.strasse)} · ${esc(K.ort)}</p>
+      <article><span class="gj-ic">${svgI(pin)}</span><h3>Deutschland und Zentrale</h3><p translate="no">${esc(K.firma)} · ${esc(K.strasse)} · ${esc(K.ort)}</p>
         <div class="svc-ln"><a href="${telHref}">${esc(K.tel)}</a><a href="mailto:${esc(K.mail)}">${esc(K.mail)}</a></div>
         <a class="btn btn-primary" href="#kontakt">Kontaktformular ${ARR}</a></article>
       <article><span class="gj-ic"><img src="img/ic-globe.png" alt="" style="width:30px;height:30px"></span><h3>International</h3><p>Unsere Vertreter in 68 Ländern und 6 Regionen beraten Sie in Ihrer Sprache und koordinieren Service und Ersatzteile mit uns.</p>

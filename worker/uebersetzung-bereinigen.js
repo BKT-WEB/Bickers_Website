@@ -22,6 +22,14 @@ export function bereinigen(quelle, ziel, sprache) {
   t = zerteilteTagsZusammenfuegen(t);
   t = zahlenLeerzeichen(quelle, t);
   t = anfangsbuchstabe(quelle, t);
+  // fehlende Leerzeichen an geschützten Namen („deBickers“, „JMPsur“)
+  t = t.replace(/(\p{Ll})(Bickers|GLUEJET|TAPEJET|JMP|Nordson|Meler|Lamina)/gu, "$1 $2");
+  t = t.replace(/(Bickers|GLUEJET|TAPEJET|JMP|Nordson|Meler|Lamina)(?=\p{Ll}{2})/gu, "$1 ");
+  if (sprache === "fr") {
+    // Französisch: Markennamen ohne Elision („l'GLUEJET“ → „le GLUEJET“)
+    t = t.replace(/\b([lL])['’](?=(?:<[^>]+>)*(GLUEJET|TAPEJET))/g, (m, l) => (l === "L" ? "Le " : "le "));
+    t = t.replace(/\b([dD])['’](?=(?:<[^>]+>)*(GLUEJET|TAPEJET))/g, (m, d) => (d === "D" ? "De " : "de "));
+  }
   t = t.replace(/(\S) {2,}(?=\S)/g, "$1 "); // doppelte Leerzeichen
   return t;
 }
