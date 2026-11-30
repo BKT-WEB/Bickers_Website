@@ -32,6 +32,8 @@ Die Website erscheint unter `/de/`, `/en/`, `/es/` und `/fr/`. Deutsch ist die A
 
 Unter `glossar` je Sprache: `"Deutscher Begriff": "Übersetzung"`. Das Glossar ist **verbindlich**: Ändert ihr es, prüft der Worker beim nächsten Aufruf alle gespeicherten Übersetzungen. Wenn ein Text den deutschen Begriff enthält, die Übersetzung aber nicht den Zielbegriff, wird er verworfen und automatisch neu übersetzt. Dasselbe gilt für Begriffe aus `nichtUebersetzen`. Das kostet nur die Zeichen dieser Texte.
 
+Alle Sprachen teilen sich **ein** mehrsprachiges DeepL-Glossar, weil DeepL API Free nur wenige Glossare erlaubt. Der Worker legt es automatisch an und löscht alte Bickers-Glossare.
+
 ## Bilder und PDFs je Sprache
 
 Unter `medien`, z. B. `"pdf/TAPEJET-DE.pdf": { alle: "pdf/TAPEJET-EN.pdf" }`. Gilt für alle Fremdsprachen, einzelne Sprachen können abweichen (`{ alle: "…", fr: "…" }`).
@@ -54,6 +56,7 @@ Feste Korrekturen stehen in `worker/uebersetzung-korrekturen.js` und haben immer
 - zerteilte Links und Fettdrucke
 - „Bickers’“ → „Bickers“ und „programme“ → „program“ (Englisch)
 - „l'GLUEJET“ → „le GLUEJET“ (Französisch)
+- Zahlenformat je Sprache: Englisch „3,000 mm / 2.0 m/s“, Französisch „3 000 mm / 2,0 m/s“, Spanisch wie Deutsch
 
 ## Wichtig für Änderungen an der Website
 
