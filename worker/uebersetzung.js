@@ -407,6 +407,7 @@ async function apiUebersetzung(request, env, url) {
   }
 
   if (GLOSSAR_FEHLER) hinweis = (hinweis ? hinweis + " | " : "") + "Glossar-Fehler: " + GLOSSAR_FEHLER;
+  if (LETZTES_GLOSSAR && Object.keys(ergebnis).length) hinweis = (hinweis ? hinweis + " | " : "") + "Glossar: " + LETZTES_GLOSSAR;
   return json(hinweis ? { ok: true, uebersetzungen: ergebnis, hinweis } : { ok: true, uebersetzungen: ergebnis });
 }
 
@@ -480,6 +481,7 @@ async function mitDeepL(env, sprache, texte) {
     return null;
   });
   if (glossarId) GLOSSAR_FEHLER = null;
+  LETZTES_GLOSSAR = glossarId ? String(glossarId).slice(0, 8) : "keins";
 
   const neu = {};
   for (let i = 0; i < texte.length; i += DEEPL_STAPEL) {
@@ -531,6 +533,7 @@ function zahlenZurueck(u, quelle) {
 }
 
 let GLOSSAR_FEHLER = null;
+let LETZTES_GLOSSAR = null;
 
 // Begriffe aus "nichtUebersetzen" in <k>…</k> einpacken; DeepL lässt sie dann unverändert.
 const BEGRIFFE = [...E.nichtUebersetzen].sort((a, b) => b.length - a.length);
