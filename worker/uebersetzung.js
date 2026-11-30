@@ -14,6 +14,8 @@
 
 import { DurableObject } from "cloudflare:workers";
 import { EINSTELLUNGEN as E } from "./uebersetzung-einstellungen.js";
+import { KORREKTUREN } from "./uebersetzung-korrekturen.js";
+import { woerterbuchBereinigen, bereinigen } from "./uebersetzung-bereinigen.js";
 import { schluesselFuerText, textAusUebersetzung, escXml, unescXml, hatBuchstaben } from "../uebersetzung/kern.js";
 
 const SPRACHEN = Object.keys(E.sprachen);
@@ -24,7 +26,7 @@ const COOKIE = "sprache";
 const MAX_TEXTE = 150;
 const MAX_TEXTLAENGE = 5000;
 const MAX_GESAMT = 60000;
-const MAX_ANFRAGEN_PRO_MINUTE = 40;
+const MAX_ANFRAGEN_PRO_MINUTE = 120;
 const DEEPL_STAPEL = 40; // Texte pro DeepL-Anfrage (DeepL erlaubt 50)
 
 // ---------------------------------------------------------------------------
@@ -224,27 +226,33 @@ async function woerterbuchLaden(env, sprache, frisch = false) {
   if (!env.UEBERSETZUNG) return {};
   const z = ZWISCHENSPEICHER.get(sprache);
   if (!frisch && z && Date.now() - z.zeit < ZWISCHENSPEICHER_MS) return z.daten;
-  const daten = (await env.UEBERSETZUNG.get(`woerterbuch:${sprache}`, { type: "json" })) || {};
+  const daten = mitKorrekturen(sprache, (await env.UEBERSETZUNG.get(`woerterbuch:${sprache}`, { type: "json" })) || {});
   ZWISCHENSPEICHER.set(sprache, { daten, zeit: Date.now() });
   return daten;
 }
 
+// Feste Korrekturen (worker/uebersetzung-korrekturen.js) haben immer Vorrang
+// und vorher wird jede DeepL-Übersetzung automatisch nachbearbeitet (worker/uebersetzung-bereinigen.js)
+function mitKorrekturen(sprache, daten) {
+  return { ...woerterbuchBereinigen(daten, sprache), ...(KORREKTUREN[sprache] || {}) };
+}
+
 async function woerterbuchErgaenzen(env, sprache, neu) {
   if (!env.WOERTERBUCH) {
-    const daten = { ...(await woerterbuchLaden(env, sprache, true)), ...neu };
+    const daten = { ...(await woerterbuchLaden(env, sprache, true)), ...neu, ...(KORREKTUREN[sprache] || {}) };
     await env.UEBERSETZUNG.put(`woerterbuch:${sprache}`, JSON.stringify(daten));
     ZWISCHENSPEICHER.set(sprache, { daten, zeit: Date.now() });
     return;
   }
   // Alle Schreibvorgänge einer Sprache laufen über ein Durable Object: nacheinander, ohne Verluste.
-  const daten = await speicherFuer(env, sprache).ergaenzen(sprache, neu);
+  const daten = mitKorrekturen(sprache, await speicherFuer(env, sprache).ergaenzen(sprache, neu));
   ZWISCHENSPEICHER.set(sprache, { daten, zeit: Date.now() });
 }
 
 /** Aktueller, vollständiger Stand (direkt aus dem Durable Object, nicht aus dem KV-Zwischenspeicher). */
 async function woerterbuchFrisch(env, sprache) {
   if (!env.WOERTERBUCH) return woerterbuchLaden(env, sprache, true);
-  return speicherFuer(env, sprache).lesen(sprache);
+  return mitKorrekturen(sprache, await speicherFuer(env, sprache).lesen(sprache));
 }
 
 function speicherFuer(env, sprache) {
@@ -373,7 +381,7 @@ function strukturGueltig(s) {
       if (zu) {
         if (offen.pop() !== nr) return false;
       } else offen.push(nr);
-    } else if (!((art === "v" || art === "n") && leer && !zu)) return false;
+    } else if (!((art === "v" || art === "n" || art === "z") && leer && !zu)) return false;
   }
   return offen.length === 0;
 }
@@ -435,7 +443,8 @@ async function mitDeepL(env, sprache, texte) {
   for (let i = 0; i < texte.length; i += DEEPL_STAPEL) {
     const stapel = texte.slice(i, i + DEEPL_STAPEL);
     const koerper = {
-      text: stapel.map(begriffeSchuetzen),
+      text: stapel.map((s) => zahlenAlsZiffern(begriffeSchuetzen(s))),
+      context: KONTEXT,
       source_lang: E.quelle.toUpperCase(),
       target_lang: ziel.deepl,
       tag_handling: "xml",
@@ -447,12 +456,34 @@ async function mitDeepL(env, sprache, texte) {
     const { translations } = await deepl(env, "/v2/translate", koerper);
     stapel.forEach((s, j) => {
       const u = translations && translations[j] && translations[j].text;
-      if (typeof u === "string" && u.trim()) neu[s] = u.replace(/<\/?k>/g, "");
+      if (typeof u === "string" && u.trim()) neu[s] = zahlenZurueck(u.replace(/<\/?k>/g, ""), s);
     });
   }
 
   await env.UEBERSETZUNG.put(verbrauchSchluessel, String(verbraucht + zeichen), { expirationTtl: 60 * 60 * 24 * 70 });
   return neu;
+}
+
+// Hinweis für DeepL (wird nicht übersetzt und nicht berechnet): verbessert die Wortwahl bei kurzen Texten
+const KONTEXT =
+  "Website eines deutschen Herstellers von Klebetechnik aus Essen: XY-Klebeplotter (GLUEJET, TAPEJET) für " +
+  "Verpackungen, Wellpappe und Displays, Heißklebepistolen, Schmelzklebstoffe und Kaltleim. Kurze Texte sind " +
+  "Menüpunkte, Überschriften, Schaltflächen, Tabellen oder Formularfelder. Raupe = Klebstoffraupe, " +
+  "Klebebild = Muster des Klebstoffauftrags, Auftrag = Klebstoffauftrag, Anlage = Maschine, Arbeitsplatz = Maschinenstation.";
+
+// Zahlen-Platzhalter <z0/> … für DeepL durch echte, eindeutige Zahlen ersetzen (11, 12, …) und danach zurück.
+// Mit echten Zahlen bildet DeepL die Sätze richtig; Platzhalter-Tags landen sonst oft an der falschen Stelle.
+function zahlenAlsZiffern(s) {
+  return s.replace(/<z(\d+)\/>/g, (m, nr) => (Number(nr) < 80 ? String(11 + Number(nr)) : m));
+}
+function zahlenZurueck(u, quelle) {
+  const anzahl = (quelle.match(/<z\d+\/>/g) || []).length;
+  for (let i = 0; i < anzahl && i < 80; i++) {
+    const muster = new RegExp(`(?<![\\d.,])${11 + i}(?![\\d]|[.,]\\d)`);
+    if (muster.test(u)) u = u.replace(muster, `<z${i}/>`);
+    else u = u + ` <z${i}/>`; // Zahl nicht wiedergefunden: wenigstens nicht verlieren
+  }
+  return u;
 }
 
 // Begriffe aus "nichtUebersetzen" in <k>…</k> einpacken; DeepL lässt sie dann unverändert.

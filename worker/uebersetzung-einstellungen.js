@@ -38,6 +38,7 @@ export const EINSTELLUNGEN = {
     "Meler",
     "Lamina",
     "JMP",
+    "Essen", // die Stadt (sonst „Food“ / „comida“)
   ],
 
   // Bereiche der Seite, die nicht übersetzt werden (CSS-Selektoren).
@@ -68,6 +69,11 @@ export const EINSTELLUNGEN = {
       "Tankschmelzgerät": "tank melter",
       "Musterverklebung": "sample bonding",
       "Wellpappe": "corrugated board",
+      "Raupe": "bead",
+      "Raupen": "beads",
+      "Klebebild": "glue pattern",
+      "Klebebilder": "glue patterns",
+      "Arbeitsplätze": "workstations",
     },
     es: {
       "Schmelzklebstoff": "adhesivo termofusible",
@@ -75,6 +81,10 @@ export const EINSTELLUNGEN = {
       "Klebepistole": "pistola de cola",
       "Klebepistolen": "pistolas de cola",
       "Wellpappe": "cartón ondulado",
+      "Raupe": "cordón",
+      "Raupen": "cordones",
+      "Klebebild": "patrón de encolado",
+      "Klebebilder": "patrones de encolado",
     },
     fr: {
       "Schmelzklebstoff": "colle thermofusible",
@@ -82,6 +92,10 @@ export const EINSTELLUNGEN = {
       "Klebepistole": "pistolet à colle",
       "Klebepistolen": "pistolets à colle",
       "Wellpappe": "carton ondulé",
+      "Raupe": "cordon",
+      "Raupen": "cordons",
+      "Klebebild": "motif d'encollage",
+      "Klebebilder": "motifs d'encollage",
     },
   },
 
