@@ -263,7 +263,7 @@ async function regelnSicherstellen(env, sprache) {
   if (!env.WOERTERBUCH || REGELN_GEPRUEFT.has(sprache) || sprache === E.quelle) return;
   REGELN_GEPRUEFT.add(sprache);
   try {
-    const summe = regelnPruefsumme((E.glossar && E.glossar[sprache]) || {}, E.nichtUebersetzen) + "-z1";
+    const summe = regelnPruefsumme((E.glossar && E.glossar[sprache]) || {}, E.nichtUebersetzen) + "-z2";
     const daten = await speicherFuer(env, sprache).regelnAnwenden(sprache, summe);
     if (daten) ZWISCHENSPEICHER.set(sprache, { daten: mitKorrekturen(sprache, daten), zeit: Date.now() });
   } catch (e) {
@@ -453,14 +453,14 @@ function deeplBasis(env) {
   return env.DEEPL_API_KEY.trim().endsWith(":fx") ? "https://api-free.deepl.com" : "https://api.deepl.com";
 }
 
-async function deepl(env, pfad, koerper) {
+async function deepl(env, pfad, koerper, methode = "POST") {
   const antwort = await fetch(deeplBasis(env) + pfad, {
-    method: "POST",
+    method: methode,
     headers: { Authorization: `DeepL-Auth-Key ${env.DEEPL_API_KEY.trim()}`, "Content-Type": "application/json" },
-    body: JSON.stringify(koerper),
+    body: koerper ? JSON.stringify(koerper) : undefined,
   });
   if (!antwort.ok) throw new Error(`DeepL ${pfad}: HTTP ${antwort.status} ${await antwort.text()}`);
-  return antwort.json();
+  return antwort.status === 204 ? null : antwort.json().catch(() => null);
 }
 
 async function mitDeepL(env, sprache, texte) {
@@ -546,35 +546,37 @@ function begriffeSchuetzen(s) {
   return s.split(/(<[^>]*>)/).map((teil) => (teil.startsWith("<") ? teil : teil.replace(BEGRIFF_MUSTER, "<k>$&</k>"))).join("");
 }
 
-// Glossar je Sprache bei DeepL anlegen; neu anlegen, wenn sich die Einträge geändert haben.
+// Ein gemeinsames, mehrsprachiges DeepL-Glossar für alle Zielsprachen (DeepL Free erlaubt nur wenige Glossare).
+// Ändern sich die Einträge, werden alte Bickers-Glossare gelöscht und ein neues angelegt.
 async function glossarSicherstellen(env, sprache) {
-  const eintraege = Object.entries((E.glossar && E.glossar[sprache]) || {}).filter(([a, b]) => a.trim() && b.trim());
-  if (!eintraege.length) return null;
-  const tsv = eintraege.map(([a, b]) => `${a.trim()}\t${b.trim()}`).join("\n");
-  const pruefsumme = [...new Uint8Array(await crypto.subtle.digest("SHA-256", new TextEncoder().encode(tsv)))]
+  if (!Object.keys((E.glossar && E.glossar[sprache]) || {}).length) return null;
+  const woerterbuecher = ZIELE.map((ziel) => {
+    const eintraege = Object.entries((E.glossar && E.glossar[ziel]) || {}).filter(([a, b]) => a.trim() && b.trim());
+    return { source_lang: E.quelle, target_lang: ziel, entries: eintraege.map(([a, b]) => `${a.trim()}\t${b.trim()}`).join("\n"), entries_format: "tsv" };
+  }).filter((w) => w.entries);
+  const pruefsumme = [...new Uint8Array(await crypto.subtle.digest("SHA-256", new TextEncoder().encode(JSON.stringify(woerterbuecher))))]
     .slice(0, 8)
     .map((b) => b.toString(16).padStart(2, "0"))
     .join("");
 
-  const schluessel = `glossar:${sprache}`;
+  const schluessel = "glossar:alle";
   const gespeichert = await env.UEBERSETZUNG.get(schluessel, { type: "json" });
   if (gespeichert && gespeichert.pruefsumme === pruefsumme) return gespeichert.id;
 
-  const glossar = await deepl(env, "/v2/glossaries", {
-    name: `bickers-website-${sprache}-${pruefsumme}`,
-    source_lang: E.quelle,
-    target_lang: sprache,
-    entries: tsv,
-    entries_format: "tsv",
-  });
-  await env.UEBERSETZUNG.put(schluessel, JSON.stringify({ id: glossar.glossary_id, pruefsumme }));
-  if (gespeichert && gespeichert.id) {
-    // altes Glossar bei DeepL entfernen (Fehler sind hier egal)
-    await fetch(`${deeplBasis(env)}/v2/glossaries/${gespeichert.id}`, {
-      method: "DELETE",
-      headers: { Authorization: `DeepL-Auth-Key ${env.DEEPL_API_KEY.trim()}` },
-    }).catch(() => {});
+  // alte Bickers-Glossare entfernen (v2 und v3), um Platz zu schaffen
+  for (const pfad of ["/v3/glossaries", "/v2/glossaries"]) {
+    try {
+      const liste = await deepl(env, pfad, null, "GET");
+      for (const g of (liste && liste.glossaries) || []) {
+        if (String(g.name || "").startsWith("bickers-website")) await deepl(env, `${pfad}/${g.glossary_id}`, null, "DELETE").catch(() => {});
+      }
+    } catch (e) {
+      console.warn("Glossare konnten nicht aufgelistet werden:", e && e.message ? e.message : e);
+    }
   }
+
+  const glossar = await deepl(env, "/v3/glossaries", { name: `bickers-website-${pruefsumme}`, dictionaries: woerterbuecher });
+  await env.UEBERSETZUNG.put(schluessel, JSON.stringify({ id: glossar.glossary_id, pruefsumme }));
   return glossar.glossary_id;
 }
 
