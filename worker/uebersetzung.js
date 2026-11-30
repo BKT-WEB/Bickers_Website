@@ -19,6 +19,7 @@ import { KORREKTUREN } from "./uebersetzung-korrekturen.js";
 import { woerterbuchBereinigen, bereinigen } from "./uebersetzung-bereinigen.js";
 import { passtZuRegeln, regelnPruefsumme } from "./uebersetzung-regeln.js";
 import { schluesselFuerText, textAusUebersetzung, escXml, unescXml, hatBuchstaben } from "../uebersetzung/kern.js";
+import { adminSitzung, anpassungenEntwurf } from "./admin.js";
 
 const SPRACHEN = Object.keys(E.sprachen);
 const ZIELE = SPRACHEN.filter((s) => s !== E.quelle);
@@ -140,9 +141,14 @@ async function seite(request, env, sprache, ansicht = "start") {
   const original = await env.ASSETS.fetch(new Request(new URL("/", request.url), { method: "GET" }));
   if (!original.ok) return original;
 
+  // Baukasten: Mit ?bearbeiten=1 und gültiger Anmeldung kommt der Entwurf samt Editor-Brücke, sonst der veröffentlichte Stand
+  const bearbeiten = new URL(request.url).searchParams.has("bearbeiten") && !!(await adminSitzung(request, env));
+  const anpassungen = bearbeiten ? await anpassungenEntwurf(env) : await anpassungenLive(env);
+
   const fremd = sprache !== E.quelle;
   if (fremd) await regelnSicherstellen(env, sprache);
-  const woerterbuch = fremd ? await woerterbuchLaden(env, sprache) : {};
+  const korrigiert = (anpassungen && anpassungen.korrekturen && anpassungen.korrekturen[sprache]) || {};
+  const woerterbuch = fremd ? { ...(await woerterbuchLaden(env, sprache)), ...korrigiert } : {};
   const t = (text) => {
     if (!fremd) return text;
     const { schluessel, zahlen } = schluesselFuerText(text);
@@ -173,6 +179,16 @@ async function seite(request, env, sprache, ansicht = "start") {
           `<base href="/"><script>window.__ADRESSEN=${jsonImScript(ADRESSEN)};window.__ANSICHT=${jsonImScript(ansicht)}</script>`,
           { html: true }
         );
+        // Änderungen aus dem Baukasten (vor dem Übersetzer, damit geänderte Texte gleich mit übersetzt werden)
+        if (anpassungen || bearbeiten) {
+          el.append(
+            `<script>window.__ANPASSUNGEN=${jsonImScript({ seiten: (anpassungen && anpassungen.seiten) || {} })}` +
+              (bearbeiten ? `;window.__BEARBEITEN=true` : "") +
+              `</script><link rel="stylesheet" href="/uebersetzung/bausteine.css"><script src="/uebersetzung/anpassungen.js"></script>` +
+              (bearbeiten ? `<script src="/admin/bruecke.js" defer></script>` : ""),
+            { html: true }
+          );
+        }
         if (!fremd) return;
         const daten = {
           sprache,
@@ -224,7 +240,8 @@ async function seite(request, env, sprache, ansicht = "start") {
   kopf.delete("Content-Length");
   kopf.set("Content-Type", "text/html; charset=utf-8");
   kopf.set("Content-Language", sprache);
-  kopf.set("Cache-Control", "public, max-age=0, must-revalidate");
+  kopf.set("Cache-Control", bearbeiten ? "private, no-store" : "public, max-age=0, must-revalidate");
+  if (bearbeiten) kopf.set("X-Robots-Tag", "noindex");
   return rewriter.transform(new Response(original.body, { status: 200, headers: kopf }));
 }
 
@@ -240,6 +257,31 @@ function medienFuer(sprache) {
 // JSON sicher in ein <script> schreiben (kein vorzeitiges </script>)
 function jsonImScript(wert) {
   return JSON.stringify(wert).replace(/</g, "\\u003c").replace(/\u2028/g, "\\u2028").replace(/\u2029/g, "\\u2029");
+}
+
+// ---------------------------------------------------------------------------
+// Veröffentlichte Änderungen aus dem Baukasten (KV „anpassungen:live“, geschrieben von admin.js)
+// ---------------------------------------------------------------------------
+
+let ANPASSUNGEN = { daten: null, zeit: 0 };
+async function anpassungenLive(env) {
+  if (!env.UEBERSETZUNG) return null;
+  if (Date.now() - ANPASSUNGEN.zeit < ZWISCHENSPEICHER_MS) return ANPASSUNGEN.daten;
+  const daten = await env.UEBERSETZUNG.get("anpassungen:live", { type: "json" });
+  ANPASSUNGEN = { daten, zeit: Date.now() };
+  return daten;
+}
+export function anpassungenZwischenspeicherLeeren() { ANPASSUNGEN = { daten: null, zeit: 0 }; }
+
+/** Alle deutschen Wörter aus Baukasten-Änderungen (für die Missbrauchsprüfung der Übersetzungs-API) */
+function anpassungenWoerter(daten) {
+  const aus = [];
+  for (const seite of Object.values((daten && daten.seiten) || {})) {
+    for (const v of Object.values(seite.texte || {})) aus.push(String(v));
+    for (const b of seite.bloecke || []) aus.push(String(b.html || ""));
+    for (const a of Object.values(seite.attr || {})) aus.push(String(a.alt || ""), String(a.title || ""));
+  }
+  return woerter(aus.join(" ").replace(/<[^>]*>/g, " "));
 }
 
 // ---------------------------------------------------------------------------
@@ -413,7 +455,9 @@ async function apiUebersetzung(request, env, url) {
     }
   }
   if (fehlend.length && env.UEBERSETZUNG && env.DEEPL_API_KEY) {
-    const pruefer = await wortschatz(env, url);
+    const extra = new Set(anpassungenWoerter(await anpassungenLive(env)));
+    if (await adminSitzung(request, env)) for (const w of anpassungenWoerter(await anpassungenEntwurf(env))) extra.add(w);
+    const pruefer = await wortschatz(env, url, extra);
     const gueltig = fehlend.filter((s) => strukturGueltig(s) && pruefer(s));
     if (gueltig.length < fehlend.length) hinweis = `${fehlend.length - gueltig.length} Text(e) abgelehnt (nicht auf der Website gefunden)`;
     if (gueltig.length) {
@@ -456,14 +500,14 @@ function strukturGueltig(s) {
 
 // Schutz vor Missbrauch: Es werden nur Texte übersetzt, deren Wörter auf der Website vorkommen.
 let WORTSCHATZ = null;
-async function wortschatz(env, url) {
+async function wortschatz(env, url, extra = new Set()) {
   if (!WORTSCHATZ) {
     const quelltext = await (await env.ASSETS.fetch(new Request(new URL("/", url), { method: "GET" }))).text();
     WORTSCHATZ = new Set(woerter(quelltext));
   }
   return (s) => {
     const liste = woerter(unescXml(s.replace(/<[^>]*>/g, " ")));
-    const unbekannt = liste.filter((w) => !WORTSCHATZ.has(w)).length;
+    const unbekannt = liste.filter((w) => !WORTSCHATZ.has(w) && !extra.has(w)).length;
     return unbekannt <= Math.max(2, Math.floor(liste.length * 0.15));
   };
 }
@@ -629,7 +673,7 @@ function sitemap() {
 }
 
 function robots() {
-  return new Response(`User-agent: *\nDisallow: /api/\n\nSitemap: ${E.site}/sitemap.xml\n`, {
+  return new Response(`User-agent: *\nDisallow: /api/\nDisallow: /admin/\n\nSitemap: ${E.site}/sitemap.xml\n`, {
     headers: { "Content-Type": "text/plain; charset=utf-8", "Cache-Control": "public, max-age=3600" },
   });
 }

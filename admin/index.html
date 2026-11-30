@@ -1,0 +1,247 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
+<title>Bickers Baukasten</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="/admin/admin.css">
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+  <symbol id="i-seiten" viewBox="0 0 24 24"><path d="M7 3h7l5 5v13H7z"/><path d="M14 3v5h5M10 13h6M10 17h6"/></symbol>
+  <symbol id="i-design" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="8.5" cy="10" r="1.2"/><circle cx="12" cy="7.5" r="1.2"/><circle cx="15.5" cy="10" r="1.2"/><path d="M12 21a2.5 2.5 0 0 1 0-5h2a3 3 0 0 0 3-3"/></symbol>
+  <symbol id="i-sprache" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></symbol>
+  <symbol id="i-verlauf" viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5M12 7v5l3 2"/></symbol>
+  <symbol id="i-person" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></symbol>
+  <symbol id="i-hoch" viewBox="0 0 24 24"><path d="M12 19V5M6 11l6-6 6 6"/></symbol>
+  <symbol id="i-runter" viewBox="0 0 24 24"><path d="M12 5v14M6 13l6 6 6-6"/></symbol>
+  <symbol id="i-kopie" viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></symbol>
+  <symbol id="i-auge" viewBox="0 0 24 24"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></symbol>
+  <symbol id="i-weg" viewBox="0 0 24 24"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13"/></symbol>
+  <symbol id="i-farbe" viewBox="0 0 24 24"><path d="M12 3s6 6.5 6 11a6 6 0 0 1-12 0c0-4.5 6-11 6-11z"/></symbol>
+  <symbol id="i-griff" viewBox="0 0 24 24"><path d="M12 3v18M3 12h18M12 3l-3 3m3-3 3 3M12 21l-3-3m3 3 3-3M3 12l3-3m-3 3 3 3M21 12l-3-3m3 3-3 3"/></symbol>
+  <symbol id="i-stift" viewBox="0 0 24 24"><path d="M4 20h4L19 9l-4-4L4 16z"/><path d="M13 7l4 4"/></symbol>
+  <symbol id="i-reset" viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 3-6.7L3 8M3 3v5h5"/></symbol>
+  <symbol id="i-link" viewBox="0 0 24 24"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></symbol>
+  <symbol id="i-desktop" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></symbol>
+  <symbol id="i-tablet" viewBox="0 0 24 24"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M11 18h2"/></symbol>
+  <symbol id="i-handy" viewBox="0 0 24 24"><rect x="7" y="3" width="10" height="18" rx="2"/><path d="M11 18h2"/></symbol>
+  <symbol id="i-undo" viewBox="0 0 24 24"><path d="M9 14 4 9l5-5"/><path d="M4 9h11a5 5 0 0 1 0 10h-3"/></symbol>
+  <symbol id="i-redo" viewBox="0 0 24 24"><path d="m15 14 5-5-5-5"/><path d="M20 9H9a5 5 0 0 0 0 10h3"/></symbol>
+  <symbol id="i-zu" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></symbol>
+  <symbol id="i-ab" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+  <symbol id="i-suche" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></symbol>
+  <symbol id="i-bild" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="10" r="1.6"/><path d="m21 16-5-5-9 8"/></symbol>
+</svg>
+
+<!-- ========== Laden ========== -->
+<div id="v-laden" class="zentriert">Einen Moment …</div>
+
+<!-- ========== Ersteinrichtung anfordern ========== -->
+<div id="v-start" class="auth" hidden>
+  <div class="card">
+    <div class="marke"><i>B</i>Bickers Website</div>
+    <h1>Verwaltung einrichten</h1>
+    <p>Es gibt noch keinen Zugang. Fordern Sie einen einmaligen Einrichtungslink an. Er geht an die hinterlegte Firmenadresse und ist 1 Stunde gültig.</p>
+    <button class="btn primary voll" type="button" id="startKnopf">Einrichtungslink anfordern</button>
+    <p class="fehler" id="startFehler"></p>
+  </div>
+</div>
+
+<!-- ========== Konto anlegen (Ersteinrichtung oder Einladung) ========== -->
+<div id="v-konto" class="auth" hidden>
+  <form class="card" id="kontoForm" novalidate>
+    <div class="marke"><i>B</i>Bickers Website</div>
+    <div class="schrittbalken" aria-hidden="true"><span class="on"></span><span></span><span></span></div>
+    <h1 id="kontoTitel">Zugang anlegen</h1>
+    <p id="kontoText">Legen Sie Ihr Administratorkonto an. Danach richten Sie die Zwei-Faktor-Anmeldung ein.</p>
+    <div class="field"><label for="kName">Name</label><input class="inp" id="kName" autocomplete="name" required></div>
+    <div class="field"><label for="kMail">E-Mail</label><input class="inp" id="kMail" type="email" autocomplete="username" required></div>
+    <div class="field"><label for="kPw">Passwort (mindestens 12 Zeichen)</label><input class="inp" id="kPw" type="password" autocomplete="new-password" minlength="12" required></div>
+    <div class="field"><label for="kPw2">Passwort wiederholen</label><input class="inp" id="kPw2" type="password" autocomplete="new-password" required></div>
+    <button class="btn primary voll" type="submit">Weiter</button>
+    <p class="fehler" id="kontoFehler"></p>
+  </form>
+</div>
+
+<!-- ========== Anmeldung ========== -->
+<div id="v-anmeldung" class="auth" hidden>
+  <form class="card" id="loginForm" novalidate>
+    <div class="marke"><i>B</i>Bickers Website</div>
+    <div class="schrittbalken" aria-hidden="true"><span class="on"></span><span></span></div>
+    <h1>Anmelden</h1>
+    <p>Nur für freigegebene Mitarbeitende. Nach dem Passwort folgt der Code aus Ihrer Authenticator-App.</p>
+    <div class="field"><label for="lMail">E-Mail</label><input class="inp" id="lMail" type="email" autocomplete="username" required></div>
+    <div class="field"><label for="lPw">Passwort</label><input class="inp" id="lPw" type="password" autocomplete="current-password" required></div>
+    <button class="btn primary voll" type="submit">Weiter</button>
+    <p class="fehler" id="loginFehler"></p>
+    <p style="font-size:12px">Nach 5 falschen Versuchen wird die Anmeldung für 15 Minuten gesperrt.</p>
+  </form>
+</div>
+
+<!-- ========== Code ========== -->
+<div id="v-code" class="auth" hidden>
+  <form class="card" id="codeForm" novalidate>
+    <div class="marke"><i>B</i>Bickers Website</div>
+    <div class="schrittbalken" aria-hidden="true"><span class="on"></span><span class="on"></span></div>
+    <h1>Bestätigungscode</h1>
+    <p>Geben Sie den 6-stelligen Code aus Ihrer Authenticator-App für <b>Bickers Website</b> ein.</p>
+    <input class="inp codeeingabe" id="codeFeld" inputmode="numeric" autocomplete="one-time-code" maxlength="9" aria-label="Bestätigungscode">
+    <button class="btn primary voll" type="submit">Anmelden</button>
+    <p class="fehler" id="codeFehler"></p>
+    <p style="font-size:13px">Handy nicht zur Hand? Geben Sie stattdessen einen Ihrer Notfall-Codes ein (z. B. ABCD-EFGH).</p>
+  </form>
+</div>
+
+<!-- ========== 2FA einrichten ========== -->
+<div id="v-2fa" class="auth" hidden>
+  <form class="card" id="zweiForm" novalidate>
+    <div class="marke"><i>B</i>Zwei-Faktor-Anmeldung</div>
+    <div class="schrittbalken" aria-hidden="true"><span class="on"></span><span class="on"></span><span></span></div>
+    <h1>Authenticator-App verbinden</h1>
+    <p>Scannen Sie den QR-Code mit einer Authenticator-App, z. B. Microsoft Authenticator, Google Authenticator oder 1Password.</p>
+    <div class="qr"><div id="qr" aria-label="QR-Code für die Authenticator-App"></div>
+      <div class="grp"><span style="font-size:12px;color:var(--ui-muted)">Kein Scan möglich? Schlüssel eingeben:</span><div class="secret" id="geheim"></div></div></div>
+    <div class="field"><label for="zweiCode">Code aus der App zur Bestätigung</label><input class="inp codeeingabe" id="zweiCode" inputmode="numeric" autocomplete="one-time-code" maxlength="7"></div>
+    <button class="btn primary voll" type="submit">Bestätigen</button>
+    <p class="fehler" id="zweiFehler"></p>
+  </form>
+</div>
+
+<!-- ========== Notfall-Codes ========== -->
+<div id="v-notfall" class="auth" hidden>
+  <div class="card">
+    <div class="marke"><i>B</i>Fertig eingerichtet</div>
+    <div class="schrittbalken" aria-hidden="true"><span class="on"></span><span class="on"></span><span class="on"></span></div>
+    <h1>Notfall-Codes sichern</h1>
+    <p>Jeder Code funktioniert genau einmal, falls Ihr Handy verloren geht. Bitte ausdrucken oder im Passwort-Manager speichern. Sie werden nur jetzt angezeigt.</p>
+    <div class="recovery" id="notfallCodes"></div>
+    <div class="knoepfe"><button class="btn" type="button" id="codesKopieren">Kopieren</button><button class="btn" type="button" id="codesDrucken">Drucken</button></div>
+    <button class="btn primary voll" type="button" id="zumBaukasten">Weiter zum Baukasten</button>
+  </div>
+</div>
+
+<!-- ========== Baukasten ========== -->
+<div id="v-baukasten" hidden style="height:100%">
+  <header class="top">
+    <div class="links">
+      <span class="marke"><i>B</i></span>
+      <div class="rel"><button class="wahl" type="button" id="seiteKnopf" title="Seite wählen"><span id="seiteName">Startseite</span><small id="seiteUrl" class="weg">/de/</small><svg class="i pfeil"><use href="#i-ab"/></svg></button></div>
+    </div>
+    <div class="mitte seg" role="group" aria-label="Bildschirmgröße" id="geraete">
+      <button type="button" data-g="desktop" aria-pressed="true" title="Desktop"><svg class="i"><use href="#i-desktop"/></svg></button>
+      <button type="button" data-g="tablet" aria-pressed="false" title="Tablet"><svg class="i"><use href="#i-tablet"/></svg></button>
+      <button type="button" data-g="mobil" aria-pressed="false" title="Handy"><svg class="i"><use href="#i-handy"/></svg></button>
+    </div>
+    <div class="rechts">
+      <span class="status weg" id="speicherStatus">Gespeichert</span>
+      <button class="btn ghost" type="button" id="undo" title="Rückgängig (Strg+Z)" disabled><svg class="i"><use href="#i-undo"/></svg></button>
+      <button class="btn ghost" type="button" id="redo" title="Wiederholen (Strg+Y)" disabled><svg class="i"><use href="#i-redo"/></svg></button>
+      <div class="rel"><button class="wahl" type="button" id="spracheKnopf" aria-haspopup="true" aria-expanded="false"><svg class="i"><use href="#i-sprache"/></svg><span id="spracheName">Deutsch</span><svg class="i pfeil"><use href="#i-ab"/></svg></button>
+        <div class="menue" id="sprachMenue" style="right:0" hidden></div></div>
+      <button class="btn weg" type="button" id="vorschau" aria-pressed="false"><svg class="i"><use href="#i-auge"/></svg><span>Vorschau</span></button>
+      <button class="btn primary" type="button" id="publish" disabled><span class="punkt" style="background:#fff;opacity:.8"></span><span id="publishText">Veröffentlicht</span></button>
+    </div>
+  </header>
+
+  <div class="app">
+    <nav class="rail" aria-label="Werkzeuge">
+      <button type="button" class="plus" id="railPlus" title="Abschnitt hinzufügen"><svg class="i"><use href="#i-plus"/></svg>Abschnitt</button>
+      <button type="button" data-d="seiten" aria-pressed="false"><svg class="i"><use href="#i-seiten"/></svg>Seiten</button>
+      <button type="button" data-d="design" aria-pressed="false"><svg class="i"><use href="#i-design"/></svg>Raster</button>
+      <button type="button" data-d="sprachen" aria-pressed="false"><svg class="i"><use href="#i-sprache"/></svg>Sprachen</button>
+      <button type="button" data-d="verlauf" aria-pressed="false"><svg class="i"><use href="#i-verlauf"/></svg>Verlauf</button>
+      <button type="button" class="unten" data-d="konto" aria-pressed="false"><svg class="i"><use href="#i-person"/></svg>Konto</button>
+    </nav>
+
+    <aside class="drawer" id="drawer" data-zu="true">
+      <header><h2 id="drawerTitel">Seiten</h2><button class="btn ghost" type="button" id="drawerZu" title="Schließen"><svg class="i"><use href="#i-zu"/></svg></button></header>
+
+      <div class="inhalt" data-d="seiten">
+        <input class="inp" id="seitenSuche" type="search" placeholder="Seite suchen" aria-label="Seite suchen">
+        <ul class="seiten" id="seitenListe"></ul>
+        <p class="hinweis">Neue Unterseiten mit eigener Adresse legen wir bei Bedarf im Code an (Adresse in allen Sprachen). Inhalte, Abschnitte und Texte bearbeiten Sie hier.</p>
+      </div>
+
+      <div class="inhalt" data-d="design" hidden>
+        <div class="grp"><h3>Raster</h3>
+          <label class="zeile" for="rasterAn"><span><b>Raster einblenden und einrasten</b><br><span class="hinweis">Aus: pixelgenau frei verschieben. Alt-Taste beim Ziehen: Raster kurz ignorieren.</span></span><input type="checkbox" id="rasterAn"></label>
+          <div class="wahlen" role="radiogroup" aria-label="Raster-Richtung">
+            <label><input type="radio" name="richtung" value="beide" checked><svg class="i"><path d="M4 8h16M4 16h16M8 4v16M16 4v16"/></svg>Beide<br>Richtungen</label>
+            <label><input type="radio" name="richtung" value="senkrecht"><svg class="i"><path d="M4 6h16M4 12h16M4 18h16"/></svg>Nur<br>hoch/runter</label>
+            <label><input type="radio" name="richtung" value="waagerecht"><svg class="i"><path d="M6 4v16M12 4v16M18 4v16"/></svg>Nur<br>seitlich</label>
+          </div>
+          <div class="field"><label for="rasterGr">Rasterabstand <b class="mono" id="rasterWert">16 px</b></label><input id="rasterGr" type="range" min="4" max="48" step="4" value="16" style="accent-color:var(--ui-sel)"></div>
+        </div>
+        <div class="grp"><h3>Verschieben</h3>
+          <div class="wahlen" role="radiogroup" aria-label="Bewegungsrichtung">
+            <label><input type="radio" name="achse" value="frei" checked><svg class="i"><use href="#i-griff"/></svg>Frei</label>
+            <label><input type="radio" name="achse" value="y"><svg class="i"><use href="#i-runter"/></svg>Nur<br>hoch/runter</label>
+            <label><input type="radio" name="achse" value="x"><svg class="i"><path d="M3 12h18M3 12l4-4m-4 4 4 4M21 12l-4-4m4 4-4 4"/></svg>Nur<br>seitlich</label>
+          </div>
+          <p class="hinweis">Element anklicken, dann ziehen. Shift beim Ziehen sperrt die Richtung. Pfeiltasten: 1 px, mit Shift 10 px. Verschiebungen gelten nur für die gewählte Bildschirmgröße (Desktop, Tablet, Handy).</p>
+        </div>
+      </div>
+
+      <div class="inhalt" data-d="sprachen" hidden>
+        <div class="grp" id="sprachListe"></div>
+        <p class="hinweis">Deutsch ist die Quelle: Texte ändern Sie auf Deutsch, die anderen Sprachen übersetzt DeepL automatisch. Um eine Übersetzung zu korrigieren, wechseln Sie oben die Sprache und klicken den Text doppelt an. Korrigierte Texte werden nicht mehr überschrieben.</p>
+        <div class="grp"><h3>Korrigierte Übersetzungen</h3><ul class="verlauf" id="korrekturListe"></ul></div>
+      </div>
+
+      <div class="inhalt" data-d="verlauf" hidden>
+        <div class="grp"><h3>Entwurf</h3><p class="hinweis" id="entwurfInfo"></p>
+          <button class="btn" type="button" id="verwerfen"><svg class="i"><use href="#i-reset"/></svg>Entwurf verwerfen (zurück zur Live-Version)</button></div>
+        <div class="grp"><h3>Veröffentlichte Versionen</h3><ul class="verlauf" id="versionListe"></ul></div>
+      </div>
+
+      <div class="inhalt" data-d="konto" hidden>
+        <div class="grp"><h3>Angemeldet</h3><p style="margin:0"><b id="kontoName"></b><br><span class="hinweis" id="kontoMail"></span></p><button class="btn" type="button" id="abmelden">Abmelden</button></div>
+        <div class="grp"><h3>Passwort ändern</h3>
+          <input class="inp" type="password" id="pwAlt" placeholder="Bisheriges Passwort" autocomplete="current-password" aria-label="Bisheriges Passwort">
+          <input class="inp" type="password" id="pwNeu" placeholder="Neues Passwort (mind. 12 Zeichen)" autocomplete="new-password" aria-label="Neues Passwort">
+          <button class="btn" type="button" id="pwAendern">Passwort ändern</button></div>
+        <div class="grp" id="zugaengeGrp"><h3>Zugänge</h3><ul class="verlauf liste-zugaenge" id="zugangListe"></ul>
+          <div id="einladenBox" class="grp">
+            <input class="inp" id="eName" placeholder="Name" aria-label="Name">
+            <input class="inp" id="eMail" type="email" placeholder="E-Mail" aria-label="E-Mail">
+            <select class="inp" id="eRolle" aria-label="Rolle"><option value="redaktion">Redaktion (bearbeiten und veröffentlichen)</option><option value="admin">Admin (zusätzlich Zugänge verwalten)</option></select>
+            <button class="btn" type="button" id="einladen"><svg class="i"><use href="#i-plus"/></svg>Einladungslink erstellen</button>
+            <div class="secret" id="einladungLink" hidden></div>
+            <p class="hinweis">Den Link geben Sie selbst weiter (7 Tage gültig). Die Person legt damit ihr Passwort und ihre Zwei-Faktor-Anmeldung an.</p>
+          </div></div>
+      </div>
+    </aside>
+
+    <main class="stage" id="stage">
+      <div class="frame" id="frame"><iframe id="seite" title="Website-Vorschau zum Bearbeiten"></iframe><div class="laedt" id="laedt">Seite wird geladen …</div></div>
+    </main>
+
+    <aside class="inspektor" id="inspektor" hidden aria-label="Eigenschaften">
+      <header><h2 id="iTitel">Element</h2><button class="btn ghost" type="button" id="iZu" title="Auswahl aufheben"><svg class="i"><use href="#i-zu"/></svg></button></header>
+      <div class="inhalt" id="iInhalt"></div>
+    </aside>
+  </div>
+
+  <!-- Bibliothek -->
+  <div class="dlg" id="bibliothek" hidden role="dialog" aria-modal="true" aria-labelledby="bibTitel">
+    <div class="dlg-box">
+      <div class="dlg-kopf"><h2 id="bibTitel">Abschnitt hinzufügen</h2><input class="inp" id="bibSuche" type="search" placeholder="Bausteine suchen, z. B. Tabelle" aria-label="Bausteine suchen"><button class="btn ghost" type="button" id="bibZu" title="Schließen"><svg class="i"><use href="#i-zu"/></svg></button></div>
+      <nav class="kats" id="bibKats" aria-label="Kategorien"></nav>
+      <div class="bib" id="bibListe"></div>
+    </div>
+  </div>
+  <div class="menue" id="seitenMenue" hidden style="position:fixed;max-height:70vh;overflow:auto;left:60px;top:52px"></div>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script src="/admin/qrcode.js"></script>
+<script type="module" src="/admin/admin.js"></script>
+</body>
+</html>

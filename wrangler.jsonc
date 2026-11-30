@@ -20,6 +20,7 @@
       "/es", "/es/*",
       "/fr", "/fr/*",
       "/api/*",
+      "/admin", "/admin/*",
       "/sitemap.xml",
       "/robots.txt"
     ]
@@ -33,9 +34,16 @@
   // Einziger Schreiber für die Übersetzungen (je Sprache ein Durable Object), damit beim
   // gleichzeitigen Übersetzen nichts verloren geht. Im kostenlosen Tarif enthalten.
   "durable_objects": {
-    "bindings": [{ "name": "WOERTERBUCH", "class_name": "WoerterbuchSpeicher" }]
+    "bindings": [
+      { "name": "WOERTERBUCH", "class_name": "WoerterbuchSpeicher" },
+      // Verwaltung unter /admin: Zugänge, Anmeldungen, Entwurf und veröffentlichte Baukasten-Änderungen
+      { "name": "ADMIN", "class_name": "AdminSpeicher" }
+    ]
   },
-  "migrations": [{ "tag": "v1", "new_sqlite_classes": ["WoerterbuchSpeicher"] }],
+  "migrations": [
+    { "tag": "v1", "new_sqlite_classes": ["WoerterbuchSpeicher"] },
+    { "tag": "v2", "new_sqlite_classes": ["AdminSpeicher"] }
+  ],
 
   // Zusätzlich nötig (Cloudflare → Workers → bickers-website → Settings → Variables and Secrets):
   //   DEEPL_API_KEY  (Typ "Secret") – Schlüssel von DeepL API Free oder Pro

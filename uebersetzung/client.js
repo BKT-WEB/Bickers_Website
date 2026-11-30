@@ -34,6 +34,14 @@ function start(K) {
   const eigeneAttribute = new WeakMap(); // Element → { attribut: übersetzter Wert }
   const fehlend = new Set();
   const angefragt = new Set();
+  // Nur im Baukasten (/admin): welche Wörterbuch-Einträge zu welchem Element gehören
+  const EDITOR = !!window.__BEARBEITEN;
+  const schluesselVon = new WeakMap();
+  const vermerken = (el, s) => {
+    if (!EDITOR || !el) return;
+    if (!schluesselVon.has(el)) schluesselVon.set(el, new Set());
+    schluesselVon.get(el).add(s);
+  };
 
   // ---------------- Hilfen ----------------
 
@@ -122,6 +130,7 @@ function start(K) {
     roh = normLeer(roh);
     const schluessel = roh.trim();
     if (!hatBuchstaben(schluessel)) return;
+    vermerken(eltern, schluessel);
 
     const u = nachschlagen(schluessel);
     if (u === undefined) return;
@@ -199,6 +208,7 @@ function start(K) {
     const deutsch = h.getAttribute("aria-label");
     if (!deutsch || h.dataset.ueHw === deutsch) return true; // fehlt oder schon übersetzt
     const { schluessel, zahlen } = schluesselFuerText(deutsch);
+    vermerken(h, schluessel);
     const u = nachschlagen(schluessel);
     if (u === undefined) return true; // kommt mit der nächsten Runde
     const neu = textAusUebersetzung(u, zahlen, SPRACHE);
@@ -453,6 +463,20 @@ function start(K) {
     geplant = new Set();
     durchlauf(wurzeln);
   });
+
+  if (EDITOR) {
+    window.__ueEditor = {
+      sprache: SPRACHE,
+      // Einträge eines Elements (und seiner Kinder), höchstens 30
+      eintraege(el) {
+        const aus = new Map();
+        const alle = [el, ...el.querySelectorAll("*")];
+        for (const e of alle) for (const s of schluesselVon.get(e) || []) if (aus.size < 30) aus.set(s, woerterbuch.get(s));
+        return [...aus].map(([schluessel, wert]) => ({ schluessel, wert }));
+      },
+      setzen(schluessel, wert) { woerterbuch.set(schluessel, wert); },
+    };
+  }
 
   // Sprachumschalter & Co. sollen die Sprache kennen
   document.documentElement.lang = SPRACHE;
