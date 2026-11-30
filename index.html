@@ -1729,6 +1729,21 @@ section.block.bio-intro,body.grp-kleb section.block.bio-intro{background:var(--e
 .bio-intro .mech-intro .mech-claim{color:var(--eco-deep);border-left-color:var(--eco)}
 .bio-intro .mech-claim.claim-fx::before{background:var(--eco)}
 .bio-intro a:not(.btn){color:var(--eco-deep);font-weight:600}
+/* Lebenszykluskosten: Felder in einem gemeinsamen Raster, Beschriftung / Eingabe / Hinweis je auf gleicher Höhe */
+.lzk .tco-shared{row-gap:6px}
+.lzk .tco{align-items:start}
+.lzk .tco-col{grid-row:span 16;grid-template-rows:subgrid;row-gap:6px;align-content:start}
+.lzk .tco-shared .field,.lzk .tco-col .field{display:grid;grid-row:span 3;grid-template-rows:subgrid;row-gap:6px}
+.lzk .tco-shared .field>label,.lzk .tco-col .field>label{grid-row:1;align-self:end;margin-top:12px}
+.lzk .tco-shared .field>input,.lzk .tco-col .field>input{grid-row:2;height:46px;box-sizing:border-box}
+.lzk .tco-shared .field>.hint,.lzk .tco-shared .field>.err,.lzk .tco-col .field>.hint,.lzk .tco-col .field>.err{grid-row:3;align-self:start}
+.lzk .field.invalid .hint{display:none}
+.lzk .tco-shared .lzk-h,.lzk .tco-col h3{align-self:end}
+@media (max-width:760px){.lzk .tco-col{grid-row:auto;grid-template-rows:none;display:grid}.lzk .tco-col .field{grid-row:auto;grid-template-rows:none;display:flex}.lzk .tco-col .field>label{margin-top:8px;align-self:auto}.lzk .tco-col .field>*{align-self:stretch}}
+/* Warum Bickers: Einleitung als Lead direkt unter der Überschrift */
+.why-head{grid-template-columns:minmax(0,1fr);gap:0;align-items:start;max-width:52em}
+.why-head p{margin-top:18px;font-size:clamp(17px,1.5vw,19px);line-height:1.6;color:var(--ink);max-width:46em}
+.s-sec-dark .why-head p{color:rgba(255,255,255,.88)}
 /* Entwurfsleiste, Entwurfshinweise und interne Checkliste entfernt */
 .dn,.demo-bar{display:none!important}
 </style>
@@ -3284,13 +3299,11 @@ function viewTCO(){
       <div class="tco" style="margin-top:18px">
         <div class="tco-col a">
           <h3>GLUEJET®</h3>
+          <div class="field"><label for="lzk-a-p">Anschaffungspreis laut Angebot <span class="opt">€, optional</span></label><input id="lzk-a-p" type="number" min="0" step="1000" value="" placeholder="leer lassen oder Angebot eintragen" inputmode="numeric"><span class="hint">Mit Angebot vergleicht der Rechner zusätzlich die Kosten je 1.000 Teile.</span><span class="err">Bitte einen Wert größer 0 eintragen oder das Feld leeren.</span></div>
           <div class="field"><label for="lzk-a-l">Nutzungsdauer <span class="opt">Jahre</span></label><input id="lzk-a-l" type="number" min="1" max="40" step="1" value="20" inputmode="numeric"><span class="err">Bitte 1 bis 40 Jahre eintragen.</span></div>
           <div class="field"><label for="lzk-a-t">Teile pro Stunde <span class="opt">Stück, ganzer Takt</span></label><input id="lzk-a-t" type="number" min="1" step="10" value="200" inputmode="numeric"><span class="hint">Vorbelegt wie die Vergleichsanlage. Ihren Wert messen wir bei der Musterverklebung.</span><span class="err">Bitte einen Wert größer 0 eintragen.</span></div>
           <div class="field"><label for="lzk-a-w">Wartung und Ersatzteile pro Jahr <span class="opt">€</span></label><input id="lzk-a-w" type="number" min="0" step="100" value="2500" inputmode="numeric"><span class="err">Bitte einen Wert ab 0 eintragen.</span></div>
           <div class="field"><label for="lzk-a-s">Stillstandstage pro Jahr <span class="opt">Tage</span></label><input id="lzk-a-s" type="number" min="0" step="0.5" value="2" inputmode="decimal"><span class="err">Bitte einen Wert ab 0 eintragen.</span></div>
-          <div class="lzk-opt-box">
-            <div class="field"><label for="lzk-a-p">Optional: Ihr GLUEJET®-Angebot <span class="opt">€</span></label><input id="lzk-a-p" type="number" min="0" step="1000" value="" placeholder="leer lassen oder Angebotspreis eintragen" inputmode="numeric"><span class="hint">Dann vergleicht der Rechner zusätzlich die Kosten je 1.000 Teile.</span><span class="err">Bitte einen Wert größer 0 eintragen oder das Feld leeren.</span></div>
-          </div>
         </div>
         <div class="tco-col b">
           <h3>Vergleichsanlage</h3>
