@@ -1691,15 +1691,38 @@ body.grp-kleb section.block.eco-band,section.block.eco-band{padding:clamp(48px,6
 .ref-next p{flex:1 1 320px;min-width:0;color:var(--ink)}
 .ck-pre{margin:10px 0 0;background:var(--bg);border-radius:4px;padding:12px 14px;font-family:ui-monospace,Consolas,monospace;font-size:12.5px;line-height:1.5;color:var(--blue-ink);overflow:auto;max-height:280px;white-space:pre}
 #ckList .ck-list+.ck-group{margin-top:22px}
+/* Lebenszykluskosten: Mehrpreis-Rechner (30.11.2026) */
+.lzk .opt{font-weight:400;color:var(--muted);font-size:13px}
+.lzk .hint{font-size:12.5px;color:var(--muted);line-height:1.4}
+.lzk-h{grid-column:1/-1;color:var(--blue-ink);font-size:18px}
+.lzk-sub{font-size:14px;color:var(--muted);margin-top:-6px}
+.lzk-opt-box{border-top:1.5px dashed var(--line);padding-top:14px;display:grid;gap:14px}
+.lzk-main{font-size:clamp(18px,1.9vw,23px);line-height:1.4;margin:4px 0 18px;max-width:46em}
+.lzk-main b{color:#fff}
+.lzk-out-h{font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:rgba(255,255,255,.75);font-weight:700;margin:26px 0 4px}
+.lzk-tip{margin-top:14px;padding:10px 14px;border-left:3px solid var(--orange);background:rgba(255,255,255,.08);font-size:15px}
+.lzk [hidden]{display:none!important}
+.lzk .tco-tbl td.neg{color:#FFD2B3}
+.lzk-steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:16px;counter-reset:lzk}
+@media (max-width:600px){.lzk .tco-tbl{font-size:14px}.lzk .tco-tbl th,.lzk .tco-tbl td{padding:8px 4px}.lzk .tco-tbl thead th{font-size:10.5px;letter-spacing:.06em}}
+.lzk .tco-tbl td+td{white-space:nowrap}
+.lzk-steps .lp-app h3::before{counter-increment:lzk;content:counter(lzk) ". ";color:var(--orange)}
+/* Formulare Showroom und Musterverklebung: Frage (Legende) als normaler Text, nicht in Button-Optik */
+.sr-pick legend span,.sm-form .sr-pick legend span{display:inline;padding:0;border:0;border-radius:0;background:none;font-size:14px;font-weight:600;color:var(--blue-ink);cursor:default}
+.sr-pick legend{width:100%}
+/* Biologisch abbaubare Schmelzklebstoffe: Einstieg im Grün der Übersicht */
+section.block.bio-intro,body.grp-kleb section.block.bio-intro{background:var(--eco-bg);border-top:1px solid var(--eco-line);border-bottom:1px solid var(--eco-line)}
+.bio-intro .mech-intro p{color:var(--ink)}
+.bio-intro .mech-intro strong{color:var(--eco-deep)}
+.bio-intro .mech-intro .mech-claim{color:var(--eco-deep);border-left-color:var(--eco)}
+.bio-intro .mech-claim.claim-fx::before{background:var(--eco)}
+.bio-intro a:not(.btn){color:var(--eco-deep);font-weight:600}
+/* Entwurfsleiste, Entwurfshinweise und interne Checkliste entfernt */
+.dn,.demo-bar{display:none!important}
 </style>
 
 
 
-<div class="demo-bar" id="demoBar"><div class="wrap">
-  <span><b>Entwurf v.5</b> <span class="sep">·</span> Umsetzung der Analyse „Entwurf V3 im Wettbewerbsvergleich“ vom 25.11.2026</span>
-  <span class="db-url">Geplante URL: <code id="dbUrl">bickers.de/de/</code></span>
-  <span><a href="#livegang-checkliste">Livegang-Checkliste</a> <span class="sep">·</span> <button type="button" id="dnToggle">Entwurfshinweise ausblenden</button></span>
-</div></div>
 <div id="announce"></div>
 
 <header class="site">
@@ -1951,16 +1974,16 @@ Object.assign(FACTS,{
  "Bickers Exakt VE-212":["Klebepistole mit Temperaturregler von 120 bis 220 °C.",["Temperaturregler von 120–220 °C, mit Überhitzungsschutz","220 W Heizleistung","Schlagfestes Gehäuse","Lange Düse mit Silikonschutz","Dosiermengenbegrenzer","Klemmständer","Ein- und Ausschalter mit Kontrollleuchte","Stickdurchmesser 11,3 mm"]],
  "Bickers Exakt VE-230":["Leistungsstarke Klebepistole mit Temperaturregler von 130 bis 230 °C.",["Temperaturregler von 130–230 °C, mit Überhitzungsschutz","300 W Heizleistung","Schlagfestes Gehäuse","Lange Düse mit Silikonschutz","Dosiermengenbegrenzer","Großer abnehmbarer Ständer und Klemmständer","Ein- und Ausschalter mit Kontrollleuchte","Stickdurchmesser 11,3 mm"]],
  "Bickers Super-306":["Industrieklebepistole mit 600 W für 18,3-mm-Sticks.",["Temperaturregler von 140–230 °C, mit Überhitzungsschutz","600 W Heizleistung","Schlagfestes Gehäuse","Lange Düse mit Silikonschutz","Dosiermengenbegrenzer","Integrierter Ständer","Ein- und Ausschalter mit Kontrollleuchte","Stickdurchmesser 18,3 mm"]],
- "Bickers MS-250":["Granulatgerät mit mechanisch betätigter Handpumpe.",["Mechanisch betätigte Handpumpe","Temperatureinstellung von 20–200 °C","600 W Heizleistung","250 g Tankinhalt"]]
+ "Bickers MS-250":["Granulatgerät mit mechanisch betätigter Handpumpe.",["Mechanisch betätigte Handpumpe","Temperatureinstellung von 20–200 °C","600 W Heizleistung","250 g Tankinhalt","Zusätzlich auch mit LCD-Display verfügbar"]]
 });
 const SPECS={
- "Bickers Exakt K1-LCD":["Zum Dosieren und Vergießen von Haft- und Schmelzklebstoffen","Druckklebegerät K1-L LCD mit 330-ml-Tank"],
- "Bickers Exakt HMS-LCD":["Zum Versprühen und Dosieren von Schmelzklebstoffen","Druckluftregelung und Manometeranzeige im Ablagestativ integriert","Druck-Sprühgerät HMS-LCD mit 250-ml-Tank"],
+ "Bickers Exakt K1-LCD":["Zum Dosieren und Vergießen von Haft- und Schmelzklebstoffen"],
+ "Bickers Exakt HMS-LCD":["Zum Versprühen und Dosieren von Schmelzklebstoffen","Druckluftregelung und Manometeranzeige im Ablagestativ integriert"],
  "Bickers Mikrodosiergerät":["Analog mit Timer, bis 7 bar","Mit Vakuumrückhaltung, inkl. Zubehör","Spannung 85–264 V","Dosierzeit 0,01 bis 31 Sekunden","Kartuschenadapter mit 2 m Schlauch"]
 };
-const TANK_BODY=`<p>Das <strong>Bickers DuraBlue™ 4L</strong> ist eine <strong>vollelektrische Schmelzklebstoffanlage</strong> für Montage- und Verpackungsklebstoffe in unterschiedlichsten Gebindeformen. Sie braucht <strong>keine Druckluft</strong>: Für den normalen Betrieb reicht eine Schuko-Steckdose.</p>
+const TANK_BODY=`<p>Die <strong>Bickers DuraBlue™ 4L</strong> ist eine <strong>vollelektrische Schmelzklebstoffanlage</strong> für Montage- und Verpackungsklebstoffe in unterschiedlichsten Gebindeformen. Sie braucht <strong>keine Druckluft</strong>: Für den normalen Betrieb reicht eine Schuko-Steckdose.</p>
 <p>Die <strong>Folientastatur</strong> zeigt Tank, Schlauch und Auftragskopf grafisch an und vereinfacht die Programmierung der <strong>fünf Heizzonen</strong>. Die präzise <strong>PID-Temperaturregelung</strong> hält die eingestellten Werte exakt ein; im Standby schont eine <strong>Temperaturabsenkung</strong> den Klebstoff.</p>
-<p>Der <strong>teflonbeschichtete, zylindrische Tank</strong> hat keine „toten Ecken“ und minimiert Vercrackungen und Fremdkörperablagerungen. Für Punkt-, Raupen- oder Spinnsprühauftrag lassen sich <strong>bis zu zwei Hochleistungshandpistolen</strong> oder Auftragsköpfe anschließen, mit großer Auswahl an Standard- und Spezialdüsen.</p>
+<p>Der <strong>teflonbeschichtete, zylindrische Tank</strong> hat keine „toten Ecken“ und minimiert Klebstoff-Vercrackungen und Fremdkörperablagerungen. Für Punkt-, Raupen- oder Spinnsprühauftrag lassen sich <strong>bis zu zwei Hochleistungshandpistolen</strong> oder Auftragsköpfe anschließen, mit großer Auswahl an Standard- und Spezialdüsen.</p>
 <ul class="pinfo-facts" style="margin-top:14px">${["System: Tankgerät mit Gerotor-Pumpe","Tankvolumen: 4 Liter / 3,9 kg (auch 10 und 16 l erhältlich)","Schmelzleistung: 4,7 kg/Std.","Max. Pumpenleistung: 18 kg/Std.","Schlauch-/Kopfanschlüsse: 2 Standard","Max. Betriebsdruck: 40 bar","Temperaturbereich: 40–230 °C","Umgebungstemperatur: 0 bis 50 °C","Regelgenauigkeit: ±0,5 °C","Stromversorgung: 200 bis 240 V AC, 1-phasig, 50/60 Hz","Max. Leistungsaufnahme bei 240 V AC: 3355 W","Gewicht: 42 kg (leer, ohne Schläuche)","Abmessungen (B × H × T): 334 × 478 × 552 mm"].map(x=>`<li>${x}</li>`).join('')}</ul>
 <p class="note">Die technischen Daten basieren auf Standard-Verpackungsschmelzklebstoffen und hängen von Viskosität, Gebindeform, Verarbeitungstemperatur und Stromversorgung ab.</p>`;
 const PROSPEKTE={'Bickers Exakt VE-212':'Prospekt-Exakt-VE-212.pdf','Bickers Super-306':'Prospekt-Exakt-Super-306.pdf','Bickers Exakt K1-LCD':'Prospekt-K1-Druckluft-Dosiergeraete.pdf','Bickers Exakt HMS-LCD':'Prospekt-HMS-Spruehgeraete.pdf','Bickers Magnolit':'Prospekt-Kaltklebe-Set.pdf','Elcoleit 342':'Prospekt-Kaltklebe-Set.pdf','RK 1300':'Prospekt-Kaltklebe-Set.pdf','Tankschmelzgerät':'Prospekt-DuraBlue-4L.pdf'};
@@ -2029,7 +2052,7 @@ function viewPneumatische(){
   return `${subHead('pneumatische','Pneumatische Klebepistolen','')}
   <section class="block s-sec-dark intro-band"><div class="wrap">
     <div class="prose lead mech-intro">
-      <p>Wo Klebstoffe präzise, reproduzierbar und prozesssicher verarbeitet werden müssen, bietet Bickers die passende Lösung. Unsere pneumatischen Klebepistolen und Dosiersysteme vereinen <strong>exakte Regelung, robuste Konstruktion und eine zuverlässige Prozessführung</strong>.</p>
+      <p>Wo Klebstoffe präzise, reproduzierbar und prozesssicher verarbeitet werden müssen, bietet Bickers die passende Lösung. Unsere pneumatischen Klebepistolen und Dosiersysteme vereinen <strong>exakte Dosierung, robuste Konstruktion und eine zuverlässige Prozessführung</strong>.</p>
       <p class="mech-claim">Präzision unter Druck. Zuverlässigkeit im industriellen Einsatz.</p>
       <p>Konzipiert für professionelle Anwendungen und gefertigt nach dem Qualitätsanspruch aus <strong>45 Jahren Bickers Klebetechnik</strong>.</p>
       <p class="mech-claim">Präzise dosieren. Prozesssicher verarbeiten. Reproduzierbare Ergebnisse erzielen.</p>
@@ -2090,7 +2113,7 @@ function viewKalt(){
     <div class="prose lead mech-intro">
       <p>Schmelzklebstoffe decken viele Anwendungen zuverlässig ab. Wo jedoch <strong>besondere Anforderungen</strong> an Werkstoff, Festigkeit oder Verarbeitung bestehen, sind <strong>spezialisierte Kaltklebstoffe</strong> die richtige Wahl. Bickers bietet hierfür ein umfassendes Sortiment.</p>
       <p class="mech-claim">Für Anwendungen jenseits des Standards.</p>
-      <p>Jedes Produkt ist auf seinen professionellen Einsatzbereich abgestimmt, ob in der Industrie, im Handwerk oder im Heimgebrauch. Zahlreiche Kaltklebstoffe sind zudem als <strong>praxisgerechte Sets</strong> erhältlich.</p>
+      <p>Jedes Produkt ist auf seinen professionellen Einsatzbereich abgestimmt, ob in der Industrie, im Handwerk oder im Heimgebrauch.</p>
       <p class="mech-claim">Der passende Klebstoff, jederzeit griffbereit.</p>
     </div>
     <div class="k-sort-wrap">
@@ -2173,8 +2196,8 @@ function viewZubehoer(){
   </div></section>
   <section class="block plist-band"><div class="wrap">
     <div class="zb-two">
-      ${ph('Weiteres Zubehör für pneumatische Klebepistolen','Düsen, Kartuschen und Ersatzteile für die Exakt K1-LCD, HMS-LCD und das Mikrodosiergerät. Die Übersicht folgt in Kürze.')}
-      ${ph('Zubehör für Tankschmelzgeräte','Schläuche, Auftragspistolen und Ersatzteile für Bickers Tankschmelzgeräte. Die Übersicht folgt in Kürze.')}
+      ${ph('Weiteres Zubehör für pneumatische Klebepistolen','Düsen, Kartuschen und Ersatzteile für die Exakt K1-LCD, HMS-LCD und das Mikrodosiergerät.')}
+      ${ph('Zubehör für Tankschmelzgeräte','Schläuche, Auftragspistolen und Ersatzteile für Bickers Tankschmelzgeräte.')}
     </div>
   </div></section>`;
 }
@@ -2225,7 +2248,7 @@ IMG.proPI='img/pro-pi.webp';
 IMG.proTriple='img/pro-triple.webp';
 function viewGluejet(){
   const ic={speed:'<path d="M12 14l4-4"/><path d="M3.3 17a9 9 0 1 1 17.4 0"/>',prec:'<circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/>',mod:'<rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/>',safe:'<path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M8.5 12l2.5 2.5 4.5-5"/>'};
-  const feat=[['speed','Hohe Geschwindigkeit, präziser Klebstoffauftrag','Mit einer Verfahrgeschwindigkeit von bis zu <strong>2,0 m/s</strong> sorgt der GLUEJET® für kurze Taktzeiten und eine konstant hohe Fertigungsqualität. Der optionale <strong>TRIPLE-Smart-Head</strong> trägt mit drei Köpfen parallel auf. So entstehen bei 2,0 m/s Verfahrgeschwindigkeit drei Klebelinien gleichzeitig, eine <strong>Auftragsleistung von bis zu 6,0 m/s</strong> (<a href="#gluejet/triple">was das bedeutet</a>). Diese Leistung kann der neue <strong>GLUEJET G²</strong> mit zwei TRIPLE-Smart-Heads noch einmal verdoppeln kann. <strong>Raupen- oder Sprühauftrag</strong> ermöglichen es, unterschiedlichste Klebstoffe optimal zu applizieren und nahezu jede geometrische Form exakt nachzubilden.'],
+  const feat=[['speed','Hohe Geschwindigkeit, präziser Klebstoffauftrag','Mit einer Verfahrgeschwindigkeit von bis zu <strong>2,0 m/s</strong> sorgt der GLUEJET® für kurze Taktzeiten und eine konstant hohe Fertigungsqualität. Der optionale <strong>TRIPLE-Smart-Head</strong> trägt mit drei Köpfen parallel auf. So entstehen bei 2,0 m/s Verfahrgeschwindigkeit drei Klebelinien gleichzeitig, eine <strong>Auftragsleistung von bis zu 6,0 m/s</strong>. Diese Leistung kann der neue <strong>GLUEJET G²</strong> mit zwei TRIPLE-Smart-Heads noch einmal verdoppeln. <strong>Raupen- oder Sprühauftrag</strong> ermöglichen es, unterschiedlichste Klebstoffe optimal zu applizieren und nahezu jede geometrische Form exakt nachzubilden.'],
     ['prec','Präzise. Reproduzierbar. Einfach zu bedienen.','Die komfortable Programmierung über <strong>Joystick, Laser und Kamerasystem</strong> ermöglicht eine schnelle und präzise Einrichtung. Es lassen sich <strong>unbegrenzt viele Programme</strong> speichern, für reproduzierbare Abläufe und gleichbleibende Qualität bei wiederkehrenden Aufträgen. Optional lassen sich <strong>CAD- und DXF-Dateien</strong> direkt übernehmen.'],
     ['mod','Modular und flexibel','Je nach Einsatzbereich sind die Hubtische <strong>hydraulisch oder elektromechanisch</strong> verfügbar. Die automatische Höhenverstellung sowie <strong>Stapelhöhen von 350 mm oder 800 mm</strong> ermöglichen eine ergonomische Materialhandhabung. Mit <strong>vier unabhängig programmierbaren Arbeitsplätzen</strong> lassen sich unterschiedliche Aufträge parallel verwalten.'],
     ['safe','Weniger Stillstand. Weniger Wartung. Mehr Produktionssicherheit.','Der GLUEJET® ist für den zuverlässigen <strong>Dauerbetrieb</strong> in anspruchsvollen industriellen Produktionsumgebungen entwickelt. Die integrierte <strong>Fernwartung</strong> ermöglicht eine schnelle Diagnose und effiziente Unterstützung und hält Ausfallzeiten auf einem Minimum.']];
@@ -2823,7 +2846,7 @@ function drawGlueWord(h){
 const svgI=p=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${p}</svg>`;
 const ARR='<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>';
 const APP_IC={box:'<path d="M3 7.5 12 3l9 4.5v9L12 21l-9-4.5z"/><path d="M3 7.5 12 12l9-4.5M12 12v9"/>',flute:'<path d="M3 6h18M3 18h18"/><path d="M3 12c1.5-4 3-4 4.5 0s3 4 4.5 0 3-4 4.5 0 3 4 4.5 0"/>',display:'<path d="M6 3h12v14H6z"/><path d="M6 8h12M6 13h12M9 17l-2 4M15 17l2 4"/>',calc:'<rect x="5" y="3" width="14" height="18" rx="2"/><path d="M8 7h8M8 11h2M12 11h2M8 15h2M12 15h2M16 11v7"/>',more:'<rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><path d="M17.5 14v7M14 17.5h7"/>',heavy:'<path d="M3 9l9-5 9 5v10l-9 4-9-4z"/><path d="M3 9l9 5 9-5M12 14v9M7.5 6.5l9 5"/>',series:'<rect x="3" y="14" width="5" height="7" rx="1"/><rect x="10" y="9" width="5" height="12" rx="1"/><path d="M17 4h4v4M21 4l-6 6"/>',special:'<path d="M12 3l8 4.5v9L12 21l-8-4.5v-9z"/><path d="M12 8v8M8 12h8"/>',honey:'<path d="M7 3l4 2.3v4.6L7 12.2 3 9.9V5.3zM17 3l4 2.3v4.6l-4 2.3-4-2.3V5.3zM12 11.8l4 2.3v4.6L12 21l-4-2.3v-4.6z"/>',foam:'<rect x="3" y="6" width="18" height="12" rx="3"/><circle cx="8" cy="11" r="1.2"/><circle cx="13" cy="13.5" r="1.6"/><circle cx="17" cy="10" r="1"/>',grid:'<rect x="3" y="3" width="18" height="18" rx="1"/><path d="M9 3v18M15 3v18M3 9h18M3 15h18"/>',proto:'<path d="M4 20l4-1 11-11-3-3L5 16z"/><path d="M14 6l3 3"/>',truck:'<path d="M3 6h11v10H3zM14 10h4l3 3v3h-7z"/><circle cx="7" cy="17.5" r="1.8"/><circle cx="17" cy="17.5" r="1.8"/>'};
-const APPS=[['klebeplotter-verpackungen','box','Klebeplotter für Verpackungen','Faltschachteln, Versandverpackungen und Zuschnitte automatisch verkleben.'],['klebeplotter-wellpappe','flute','Klebeplotter für Wellpappe','Kalt- und Heißleim auf Wellpappe, auch im Großformat bis 2.000 × 3.000 mm.'],['klebeplotter-pos-displays','display','Klebeplotter für POS-Displays','Displays und Aufsteller in Kleinserie, Serie und Musterbau.'],['weitere-anwendungen','more','Weitere Anwendungen','Sonderverpackungen, Schwerlastverpackungen, Kleinserien, Wabenplatten und mehr.'],['wirtschaftlichkeitsrechner','calc','Wirtschaftlichkeitsrechner','Einsparpotenzial und Amortisation Ihres Klebeprozesses berechnen.']];
+const APPS=[['klebeplotter-verpackungen','box','Klebeplotter für Verpackungen','Automatisierter Klebstoffauftrag für Faltschachteln, Versandverpackungen und Zuschnitte.'],['klebeplotter-wellpappe','flute','Klebeplotter für Wellpappe','Präziser Kalt- und Heißleimauftrag auf Wellpappe, auch im Großformat bis 2.000 × 3.000 mm.'],['klebeplotter-pos-displays','display','Klebeplotter für POS-Displays','Reproduzierbare Verklebung von Displays und Aufstellern, vom Musterbau bis zur Serie.'],['weitere-anwendungen','more','Weitere Anwendungen','Sonder- und Schwerlastverpackungen, Kleinserien, Wabenplatten und weitere Einsatzbereiche.'],['wirtschaftlichkeitsrechner','calc','Wirtschaftlichkeitsrechner','Einsparpotenzial und Amortisation Ihres Klebeprozesses berechnen.']];
 /* v.5: Rechner nicht mehr als eigene Karte, sondern als länglicher Button unter den Anwendungen (überall gleich) */
 const CALC_BAR=`<a class="calc-bar" href="#wirtschaftlichkeitsrechner"><span class="ai">${svgI(APP_IC.calc)}</span><span class="cb-txt"><b>Wirtschaftlichkeitsrechner</b><span>Einsparpotenzial und Amortisation Ihres Klebeprozesses berechnen</span></span><em>Jetzt berechnen ${ARR}</em></a>`;
 function appCards(skip){ return `<div class="app-cards">${APPS.filter(a=>a[0]!==skip && a[0]!=='wirtschaftlichkeitsrechner').map(([id,ic,t,x])=>`<a class="app-card" href="#${id}"><span class="ai">${svgI(APP_IC[ic])}</span><b>${t}</b><span>${x}</span><em>Mehr erfahren →</em></a>`).join('')}</div>${CALC_BAR}`; }
@@ -3075,9 +3098,9 @@ Object.assign(NAV_GROUP,{'gluejet-oder-tapejet':'maschinen','software-bedienung'
 const WHY=[['500+ Anlagen','GLUEJET® weltweit installiert, in Verpackung, Display und Industrie.'],['Gebaut für Jahrzehnte','Robuste Mechanik für den Dauerbetrieb. Referenzanlagen mit Baujahr nennen wir Ihnen gern.'],['Geringer Ersatzteilbedarf','Wartungsarme Konstruktion und integrierte Fernwartung halten Stillstände kurz.'],['Klebstoff und Anlage aus einer Hand','Bickers liefert Schmelz- und Kaltklebstoffe selbst und stimmt sie auf Ihr Material und die Anlage ab.'],['Leim und Klebeband','GLUEJET® für Heiß- und Kaltleim<br>TAPEJET® für Klebebänder<br>Mit denselben Konstruktionsdaten'],['Weltweit betreut','Vertreter in 68 Ländern und 6 Regionen, Service und Ersatzteile aus Essen.']];
 function whyHTML(cls){ return `<section class="block why-band ${cls}"><div class="wrap">
   <div class="why-head"><div><span class="s-eyebrow">Warum Bickers</span><h2>Prozesssicherheit und Wirtschaftlichkeit über die gesamte Lebensdauer</h2></div>
-    <p>Ein Klebeplotter ist eine Investition für viele Jahre. Deshalb zählt, dass er zuverlässig läuft, dass Klebstoff und Auftragstechnik zusammenpassen und dass sich die Anlage über ihre gesamte Nutzungsdauer rechnet.</p></div>
+    <p>Ein Klebeplotter ist eine langfristige Investition. Entscheidend sind ein zuverlässiger Dauerbetrieb, die exakte Abstimmung von Klebstoff und Auftragstechnik sowie ein wirtschaftlicher Betrieb über die gesamte Nutzungsdauer.</p></div>
   <ul class="why-grid">${WHY.map(([a,b])=>`<li><b>${a}</b><span>${b}</span></li>`).join('')}</ul>
-  <div class="why-foot"><p>Vergleichen Sie Anschaffung, Wartung, Ersatzteile und Stillstand über die Nutzungsdauer.</p><div class="pact"><a class="btn btn-primary" href="#lebenszykluskosten">Lebenszykluskosten berechnen ${ARR}</a><a class="btn s-btn-out" href="#referenzen">Referenzen ansehen</a></div></div>
+  <div class="why-foot"><div class="pact"><a class="btn btn-primary" href="#lebenszykluskosten">Lebenszykluskosten berechnen ${ARR}</a><a class="btn s-btn-out" href="#referenzen">Referenzen ansehen</a></div></div>
   <span class="dn">Jede Aussage braucht vor Livegang einen Nachweis: aktuelle Installationszahl, Referenzmaschinen mit Baujahr, Ersatzteildaten. Übersicht in der <a href="#livegang-checkliste">Livegang-Checkliste</a>.</span>
 </div></section>`; }
 /* v.4: drei konkrete Referenzprojekte als Vorlage (Empfehlung der Analyse), statt allgemeiner Platzhalter */
@@ -3156,8 +3179,7 @@ function viewVergleich(){
   <section class="block lp-white"><div class="wrap">${secH('Direkter Vergleich','Die Unterschiede im Überblick')}
     <div class="lp-cmp-wrap"><table class="lp-cmp two"><thead><tr><th scope="col"></th><th scope="col">GLUEJET®</th><th scope="col">TAPEJET®</th></tr></thead><tbody>${rows.map(([a,b,c])=>`<tr><th scope="row">${a}</th><td>${b}</td><td>${c}</td></tr>`).join('')}</tbody></table></div></div></section>
   <section class="block s-sec-dark"><div class="wrap ab-two"><div class="prose">${secH('Kombination','Leim und Klebeband mit denselben Daten')}
-      <p>Viele Displays brauchen beides: Leim für die Konstruktion, doppelseitiges Klebeband für die Montage beim Kunden. GLUEJET® und TAPEJET® arbeiten mit denselben Konstruktionsdaten. So bleibt das Klebebild in beiden Schritten deckungsgleich.</p>
-      <p>Unsicher, welche Anlage passt? Wir testen Ihre Teile auf beiden Maschinen.</p></div>
+      <p>Viele Displays brauchen beides: Leim für die Konstruktion, doppelseitiges Klebeband für die Montage beim Kunden. GLUEJET® und TAPEJET® arbeiten mit denselben Konstruktionsdaten. So bleibt das Klebebild in beiden Schritten deckungsgleich.</p></div>
     <ul class="ab-pills"><li>Ein Ansprechpartner für Leim und Klebeband</li><li>Klebstoffe aus dem eigenen Sortiment</li><li>Gleiche Bedienlogik auf beiden Anlagen</li></ul></div>
     <div class="wrap pact" style="margin-top:26px"><a class="btn s-btn-out-light" href="#klebeplotter-pos-displays">Klebeplotter für POS-Displays</a></div></section>`;
 }
@@ -3177,39 +3199,246 @@ function viewSoftware(){
   <section class="s-cta"><div class="wrap s-cta-in"><div><h2>Die Anlagen im Detail</h2><p>Technische Daten, Videos und Prospekte finden Sie auf den Seiten zu GLUEJET® und TAPEJET®.</p></div><div class="pact" style="margin:0"><a class="btn btn-primary" href="#gluejet">Zum GLUEJET®</a><a class="btn s-btn-out-light" href="#tapejet">Zum TAPEJET®</a></div></div></section>`;
 }
 
-/* ---------- Seite: Lebenszykluskosten ---------- */
-const TCO_F=[['inv','Anschaffung','€'],['jahre','Nutzungsdauer','Jahre'],['wart','Wartung pro Jahr','€'],['ers','Ersatzteile pro Jahr','€'],['energ','Energie pro Jahr','€'],['ausf','Stillstandstage pro Jahr','Tage']];
-const TCO_D={a:[125000,20,2000,1000,1500,1],b:[95000,12,3000,2500,1500,3]};
-const TCO_S=[['tag','Kosten je Stillstandstag','€',2500],['stk','Stück pro Jahr','Stück',220000],['hor','Betrachtungszeitraum','Jahre',20]];
+/* ---------- Seite: Lebenszykluskosten (neu 30.11.2026: Mehrpreis-Rechner, ersetzt den Vergleichsrechner) ---------- */
+function tcoUpdate(){ if(window.lzkCalc) window.lzkCalc(); }
 function viewTCO(){
-  const col=(k,name)=>`<div class="tco-col ${k}"><h3><label class="sr" for="tco-${k}-name">Bezeichnung</label><input id="tco-${k}-name" value="${name}" data-tco></h3>
-    ${TCO_F.map(([f,l,u],i)=>`<div class="field"><label for="tco-${k}-${f}">${l} <span class="opt">${u}</span></label><input id="tco-${k}-${f}" type="number" min="0" value="${TCO_D[k][i]}" data-tco inputmode="numeric"></div>`).join('')}</div>`;
-  return `${headDark('Klebeplotter · Wirtschaftlichkeit','Lebenszykluskosten eines Klebeplotters','Der Anschaffungspreis ist nur ein Teil der Rechnung. Über 10 bis 20 Jahre entscheiden Wartung, Ersatzteile, Energie und Stillstände darüber, was eine Anlage wirklich kostet.')}
-  <section class="block lp-band"><div class="wrap">${secH('Vergleichsrechner','Zwei Anlagen über die gesamte Nutzungsdauer','Tragen Sie Ihre Angebote oder Erfahrungswerte ein. Das Ergebnis aktualisiert sich sofort.')}
-    ${CALC_INFO('Der Vergleich der Lebenszykluskosten')}<div class="tco">${col('a','Anlage A (Beispiel)')}${col('b','Anlage B (Beispiel)')}</div>
-    <div class="tco-shared">${TCO_S.map(([f,l,u,v])=>`<div class="field"><label for="tco-${f}">${l} <span class="opt">${u}</span></label><input id="tco-${f}" type="number" min="1" value="${v}" data-tco inputmode="numeric"></div>`).join('')}</div>
-    <div class="tco-out" id="tcoOut" aria-live="polite"><span class="eyebrow" style="color:#E1F4FF">Ergebnis</span><div class="tco-wrap"><table class="tco-tbl"><thead><tr><th scope="col">Kosten im Betrachtungszeitraum</th><th scope="col" id="tcoHa">A</th><th scope="col" id="tcoHb">B</th></tr></thead><tbody id="tcoBody"></tbody></table></div><p class="tco-diff" id="tcoDiff"></p>
-      <p class="rc-note" style="margin-top:12px">Vereinfachte Modellrechnung ohne Finanzierung, Zinsen, Restwerte und Preissteigerungen. Endet die Nutzungsdauer vor dem Betrachtungszeitraum, wird eine Ersatzbeschaffung zum gleichen Preis angenommen.</p></div>
-    <span class="dn">Die Beispielwerte sind keine Herstellerangaben. Vor Livegang mit realen Wartungs- und Ersatzteildaten und Referenzmaschinen mit Baujahr hinterlegen.</span>
-  </div></section>
-  <section class="block lp-white"><div class="wrap">${secH('Einflussgrößen','Was in die Lebenszykluskosten einfließt')}
-    <div class="lp-apps"><article class="lp-app"><h3>Anschaffung und Ersatz</h3><p>Eine Anlage mit kurzer Lebensdauer muss im gleichen Zeitraum häufiger ersetzt werden.</p></article><article class="lp-app"><h3>Wartung und Ersatzteile</h3><p>Wartungsarme Konstruktion und wenige Verschleißteile senken die laufenden Kosten Jahr für Jahr.</p></article><article class="lp-app"><h3>Stillstand</h3><p>Jeder Ausfalltag kostet Produktion. Fernwartung verkürzt die Diagnose und damit die Ausfallzeit.</p></article><article class="lp-app"><h3>Was Bickers beiträgt</h3><p>Robuste Mechanik für den Dauerbetrieb, integrierte Fernwartung, Ersatzteile aus Essen und Klebstoffe, die zur Anlage passen.</p></article></div>
-    <div class="pact" style="margin-top:26px"><a class="btn btn-primary" href="#wirtschaftlichkeitsrechner">Einsparpotenzial berechnen ${ARR}</a>${SAMPLE_BTN('Lebenszykluskosten','Musterverklebung anfragen','s-btn-out')}</div></div></section>`;
+  return `<div class="lzk">
+  <div class="page-head">
+    <div class="wrap">
+      <span class="eyebrow">Klebeplotter · Wirtschaftlichkeit</span>
+      <h1>Was kostet ein Klebeplotter pro geklebtem Teil?</h1>
+      <p>Der Anschaffungspreis steht im Angebot. Was eine Anlage wirklich kostet, zeigt sich erst über die Jahre: wie lange sie läuft, wie viele Teile sie pro Stunde schafft und wie oft sie steht. Rechnen Sie selbst, wie viel Mehrpreis sich für Ihre Produktion lohnt.</p>
+    </div>
+  </div>
+
+  <section class="block lp-white">
+    <div class="wrap">
+      <div class="k-sec-head">
+        <span class="eyebrow">Drei Hebel</span>
+        <h2>Wovon die Kosten pro Teil abhängen</h2>
+      </div>
+      <div class="lp-apps">
+        <article class="lp-app">
+          <h3>Taktleistung</h3>
+          <p>Mehr Teile pro Stunde bedeuten weniger Maschinen- und Personalstunden pro Auftrag, ab dem ersten Monat. Mit dem TRIPLE-Smart-Head trägt der GLUEJET® drei Linien gleichzeitig auf. Wie viel das bei Ihren Teilen ausmacht, messen wir bei der Musterverklebung.</p>
+        </article>
+        <article class="lp-app">
+          <h3>Nutzungsdauer</h3>
+          <p>Eine Anlage, die länger läuft, verteilt ihren Preis auf mehr Jahre. GLUEJET®-Anlagen laufen bei unseren Kunden seit Jahrzehnten.</p>
+          <span class="dn">Hier eine freigegebene Referenz mit Baujahr ergänzen (Testimonial, ein Satz mit Kundenname und Baujahr).</span>
+        </article>
+        <article class="lp-app">
+          <h3>Verfügbarkeit</h3>
+          <p>Jeder Ausfalltag kostet Produktion. Fernwartung verkürzt die Diagnose, Ersatzteile kommen aus Essen. Auch ältere Anlagen bringen wir wieder zum Laufen.</p>
+          <span class="dn">Aussage „Auch ältere Anlagen bringen wir wieder zum Laufen“ vor Livegang intern freigeben.</span>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="block lp-band" id="lzk">
+    <div class="wrap">
+      <div class="k-sec-head">
+        <span class="eyebrow">Mehrpreis-Rechner</span>
+        <h2>Wie viel Mehrpreis ist für Sie wirtschaftlich?</h2>
+        <p>Tragen Sie Ihr Vergleichsangebot und Ihre Produktionswerte ein. Der Rechner zeigt, bis zu welchem Preis eine langlebigere und schnellere Anlage günstiger ist. Das Ergebnis aktualisiert sich sofort.</p>
+      </div>
+
+      <p class="calc-info" role="note"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 7.5v.01"/></svg><span><b>Hinweis:</b> Der Rechner dient als grobe Übersicht. Die Teile pro Stunde hängen von Ihrem Produkt und der Konfiguration ab. Wir messen sie gern bei einer Musterverklebung mit Ihren eigenen Teilen.</span></p>
+
+      <div class="tco-shared" style="margin-top:0">
+        <h3 class="lzk-h">Ihre Produktion</h3>
+        <div class="field"><label for="lzk-n">Benötigte Teile pro Jahr <span class="opt">Stück</span></label><input id="lzk-n" type="number" min="1" step="1000" value="300000" inputmode="numeric"><span class="err">Bitte eine Stückzahl größer 0 eintragen.</span></div>
+        <div class="field"><label for="lzk-h">Verfügbare Maschinenstunden pro Jahr <span class="opt">Stunden je Anlage</span></label><input id="lzk-h" type="number" min="1" step="100" value="1800" inputmode="numeric"><span class="hint">etwa eine Schicht</span><span class="err">Bitte Stunden größer 0 eintragen.</span></div>
+        <div class="field"><label for="lzk-kh">Kosten pro Maschinenstunde <span class="opt">€, Bediener und Energie</span></label><input id="lzk-kh" type="number" min="0" step="1" value="40" inputmode="decimal"><span class="err">Bitte einen Wert ab 0 eintragen.</span></div>
+        <div class="field"><label for="lzk-ks">Kosten je Stillstandstag <span class="opt">€</span></label><input id="lzk-ks" type="number" min="0" step="100" value="2000" inputmode="numeric"><span class="hint">entgangene Produktion, Nacharbeit</span><span class="err">Bitte einen Wert ab 0 eintragen.</span></div>
+        <div class="field"><label for="lzk-i">Kalkulationszins <span class="opt">% pro Jahr</span></label><input id="lzk-i" type="number" min="0" max="15" step="0.5" value="5" inputmode="decimal"><span class="err">Bitte einen Wert von 0 bis 15 eintragen.</span></div>
+        <div class="field"><label for="lzk-z">Betrachtungszeitraum <span class="opt">Jahre</span></label><input id="lzk-z" type="number" min="1" max="40" step="1" value="20" inputmode="numeric"><span class="err">Bitte 1 bis 40 Jahre eintragen.</span></div>
+      </div>
+
+      <div class="tco" style="margin-top:18px">
+        <div class="tco-col a">
+          <h3>GLUEJET®</h3>
+          <div class="field"><label for="lzk-a-l">Nutzungsdauer <span class="opt">Jahre</span></label><input id="lzk-a-l" type="number" min="1" max="40" step="1" value="20" inputmode="numeric"><span class="err">Bitte 1 bis 40 Jahre eintragen.</span></div>
+          <div class="field"><label for="lzk-a-t">Teile pro Stunde <span class="opt">Stück, ganzer Takt</span></label><input id="lzk-a-t" type="number" min="1" step="10" value="200" inputmode="numeric"><span class="hint">Vorbelegt wie die Vergleichsanlage. Ihren Wert messen wir bei der Musterverklebung.</span><span class="err">Bitte einen Wert größer 0 eintragen.</span></div>
+          <div class="field"><label for="lzk-a-w">Wartung und Ersatzteile pro Jahr <span class="opt">€</span></label><input id="lzk-a-w" type="number" min="0" step="100" value="2500" inputmode="numeric"><span class="err">Bitte einen Wert ab 0 eintragen.</span></div>
+          <div class="field"><label for="lzk-a-s">Stillstandstage pro Jahr <span class="opt">Tage</span></label><input id="lzk-a-s" type="number" min="0" step="0.5" value="2" inputmode="decimal"><span class="err">Bitte einen Wert ab 0 eintragen.</span></div>
+          <div class="lzk-opt-box">
+            <div class="field"><label for="lzk-a-p">Optional: Ihr GLUEJET®-Angebot <span class="opt">€</span></label><input id="lzk-a-p" type="number" min="0" step="1000" value="" placeholder="leer lassen oder Angebotspreis eintragen" inputmode="numeric"><span class="hint">Dann vergleicht der Rechner zusätzlich die Kosten je 1.000 Teile.</span><span class="err">Bitte einen Wert größer 0 eintragen oder das Feld leeren.</span></div>
+          </div>
+        </div>
+        <div class="tco-col b">
+          <h3>Vergleichsanlage</h3>
+          <div class="field"><label for="lzk-b-p">Anschaffungspreis laut Angebot <span class="opt">€</span></label><input id="lzk-b-p" type="number" min="1" step="1000" value="100000" inputmode="numeric"><span class="hint">Runder Beispielwert. Tragen Sie Ihr Angebot ein.</span><span class="err">Bitte einen Preis größer 0 eintragen.</span></div>
+          <div class="field"><label for="lzk-b-l">Nutzungsdauer <span class="opt">Jahre</span></label><input id="lzk-b-l" type="number" min="1" max="40" step="1" value="12" inputmode="numeric"><span class="err">Bitte 1 bis 40 Jahre eintragen.</span></div>
+          <div class="field"><label for="lzk-b-t">Teile pro Stunde <span class="opt">Stück, ganzer Takt</span></label><input id="lzk-b-t" type="number" min="1" step="10" value="200" inputmode="numeric"><span class="hint">inklusive Be- und Entladen</span><span class="err">Bitte einen Wert größer 0 eintragen.</span></div>
+          <div class="field"><label for="lzk-b-w">Wartung und Ersatzteile pro Jahr <span class="opt">€</span></label><input id="lzk-b-w" type="number" min="0" step="100" value="2500" inputmode="numeric"><span class="err">Bitte einen Wert ab 0 eintragen.</span></div>
+          <div class="field"><label for="lzk-b-s">Stillstandstage pro Jahr <span class="opt">Tage</span></label><input id="lzk-b-s" type="number" min="0" step="0.5" value="2" inputmode="decimal"><span class="err">Bitte einen Wert ab 0 eintragen.</span></div>
+        </div>
+      </div>
+
+      <div class="tco-out" id="lzk-out" aria-live="polite">
+        <span class="eyebrow" style="color:#E1F4FF">Ergebnis</span>
+        <p class="lzk-main" id="lzk-main">Bitte Werte eintragen.</p>
+        <div class="tco-wrap" id="lzk-be-wrap">
+          <table class="tco-tbl">
+            <thead><tr><th scope="col">Break-even</th><th scope="col">Betrag</th></tr></thead>
+            <tbody id="lzk-be"></tbody>
+          </table>
+        </div>
+        <p class="tco-diff" id="lzk-lever"></p>
+        <p class="lzk-tip" id="lzk-tip" hidden></p>
+        <div id="lzk-cmp-wrap" hidden>
+          <p class="lzk-out-h">Vergleich mit Ihrem GLUEJET®-Angebot</p>
+          <div class="tco-wrap">
+            <table class="tco-tbl">
+              <thead><tr><th scope="col">Kosten</th><th scope="col">GLUEJET®</th><th scope="col">Vergleich</th></tr></thead>
+              <tbody id="lzk-cmp"></tbody>
+            </table>
+          </div>
+          <p class="tco-diff" id="lzk-cmp-text"></p>
+        </div>
+        <p class="rc-note" style="margin-top:14px">Modellrechnung: Die Anschaffung wird mit dem Kalkulationszins als jährliche Kapitalkosten (Annuität) über die Nutzungsdauer verteilt. Eine kürzere Nutzungsdauer wird so ohne Ersatzkauf zum vollen Preis berücksichtigt. Personalkosten fallen pro Maschinenstunde an. Reicht eine Anlage für die Menge nicht aus, rechnet der Rechner mit mehreren Anlagen. Ohne Preissteigerungen und Steuereffekte. Alle Werte sind Beispiele und ersetzen kein Angebot.</p>
+      </div>
+      <span class="dn">Vorbelegungen (40 €/Maschinenstunde, 200 Teile/h, 2.500 € Wartung, 2 Stillstandstage) vom Vertrieb freigeben lassen. GLUEJET-Takt bewusst neutral vorbelegt; einen Faktor nur mit Messreihen aus Musterverklebungen eintragen.</span>
+    </div>
+  </section>
+
+  <section class="block lp-white">
+    <div class="wrap">
+      <div class="k-sec-head">
+        <span class="eyebrow">Nächster Schritt</span>
+        <h2>Rechnen Sie mit gemessenen Werten statt mit Annahmen</h2>
+        <p>Bei einer Musterverklebung kleben wir Ihre Teile auf dem GLUEJET® und messen die Taktzeit. Mit diesem Wert wird der Vergleich belastbar, für Sie und für Ihre Geschäftsführung oder Ihren Einkauf.</p>
+      </div>
+      <div class="lzk-steps">
+        <article class="lp-app"><h3>Teile schicken</h3><p>Sie senden uns Zuschnitte oder Muster Ihres Produkts.</p></article>
+        <article class="lp-app"><h3>Kleben und messen</h3><p>Wir kleben mit passendem Klebstoff und messen Takt und Verbrauch.</p></article>
+        <article class="lp-app"><h3>Gemeinsam rechnen</h3><p>Mit den Messwerten rechnen wir die Kosten pro Teil für Ihre Produktion.</p></article>
+      </div>
+      <div class="pact" style="margin-top:26px">
+        <button class="btn btn-primary" type="button" data-sample="Lebenszykluskosten">Musterverklebung mit Taktmessung anfragen ${ARR}</button>
+        <button class="btn s-btn-out" type="button" data-dl="Vergleichscheckliste">Vergleichscheckliste herunterladen (PDF)</button>
+        <a class="btn s-btn-out" href="#kontakt">Finanzierung über Leasingpartner anfragen</a>
+      </div>
+      <span class="dn">PDF der Checkliste „Klebeplotter richtig vergleichen“ hochladen und verlinken. Leasing-Hinweis mit den Partnern abstimmen. Zum Vergleich Hand gegen GLUEJET verweist der Wirtschaftlichkeitsrechner: <a href="#wirtschaftlichkeitsrechner">#wirtschaftlichkeitsrechner</a></span>
+    </div>
+  </section>
+</div>`;
 }
-function tcoUpdate(){
-  if(!document.getElementById('tcoBody')) return;
-  const g=id=>Math.max(0,+(document.getElementById(id)||{}).value||0);
-  const H=Math.max(1,g('tco-hor')), tag=g('tco-tag'), stk=Math.max(1,g('tco-stk'));
-  const f=v=>Math.round(v).toLocaleString('de-DE')+' €';
-  const calc=k=>{ const j=Math.max(1,g(`tco-${k}-jahre`)), n=Math.ceil(H/j), cap=g(`tco-${k}-inv`)*n, run=(g(`tco-${k}-wart`)+g(`tco-${k}-ers`)+g(`tco-${k}-energ`))*H, st=g(`tco-${k}-ausf`)*tag*H, tot=cap+run+st; return {n,cap,run,st,tot,py:tot/H,pk:tot/(stk*H)*1000}; };
-  const A=calc('a'), B=calc('b'), na=$('#tco-a-name').value||'A', nb=$('#tco-b-name').value||'B';
-  $('#tcoHa').textContent=na; $('#tcoHb').textContent=nb;
-  const rows=[['Anschaffungen im Zeitraum',A.n+'×',B.n+'×'],['Investitionen',f(A.cap),f(B.cap)],['Wartung, Ersatzteile, Energie',f(A.run),f(B.run)],['Stillstandskosten',f(A.st),f(B.st)],['Kosten pro Jahr',f(A.py),f(B.py)],['Kosten je 1.000 Stück',A.pk.toLocaleString('de-DE',{minimumFractionDigits:2,maximumFractionDigits:2})+' €',B.pk.toLocaleString('de-DE',{minimumFractionDigits:2,maximumFractionDigits:2})+' €']];
-  $('#tcoBody').innerHTML=rows.map(r=>`<tr><td>${r[0]}</td><td>${r[1]}</td><td>${r[2]}</td></tr>`).join('')+`<tr class="tco-sum"><td>Gesamtkosten über ${H} Jahre</td><td>${f(A.tot)}</td><td>${f(B.tot)}</td></tr>`;
-  const d=B.tot-A.tot;
-  $('#tcoDiff').innerHTML=Math.abs(d)<1?'Beide Anlagen kosten im Betrachtungszeitraum gleich viel.':`Über ${H} Jahre ist <b>${esc(d>0?na:nb)}</b> um <b>${f(Math.abs(d))}</b> günstiger, obwohl die Anschaffung ${(d>0?g('tco-a-inv')>g('tco-b-inv'):g('tco-b-inv')>g('tco-a-inv'))?'teurer':'nicht teurer'} ist.`;
-}
-document.addEventListener('input',e=>{ if(e.target.dataset && 'tco' in e.target.dataset) tcoUpdate(); });
+/* Mehrpreis-Rechner: rechnet, sobald #lzk im DOM erscheint */
+(function () {
+  "use strict";
+  var $ = function (id) { return document.getElementById(id); };
+  var fmt0 = new Intl.NumberFormat("de-DE", { maximumFractionDigits: 0 });
+  var fmt2 = new Intl.NumberFormat("de-DE", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+  var eur = function (v) { return fmt0.format(v) + " €"; };
+  var eur2 = function (v) { return fmt2.format(v) + " €"; };
+  var down = function (v, s) { return Math.floor(v / s) * s; };
+  var round = function (v, s) { return Math.round(v / s) * s; };
+  var signed = function (v) { return (v < 0 ? "− " : "+ ") + eur(Math.abs(v)); };
+  function val(id) {
+    var el = $(id);
+    if (!el || String(el.value).trim() === "") return NaN;
+    var v = parseFloat(String(el.value).replace(",", "."));
+    return isFinite(v) ? v : NaN;
+  }
+  function check(id, ok) {
+    var f = $(id) && $(id).closest(".field");
+    if (f) f.classList.toggle("invalid", !ok);
+    return ok;
+  }
+  /* Annuitätenfaktor: Anteil des Preises pro Jahr als Kapitalkosten */
+  function af(i, L) { return i === 0 ? 1 / L : i / (1 - Math.pow(1 + i, -L)); }
+  function calc() {
+    if (!$("lzk")) return;
+    var N = val("lzk-n"), H = val("lzk-h"), Kh = val("lzk-kh"), KS = val("lzk-ks"),
+        iP = val("lzk-i"), Z = val("lzk-z");
+    var A = { P: val("lzk-a-p"), L: val("lzk-a-l"), T: val("lzk-a-t"), W: val("lzk-a-w"), S: val("lzk-a-s") };
+    var B = { P: val("lzk-b-p"), L: val("lzk-b-l"), T: val("lzk-b-t"), W: val("lzk-b-w"), S: val("lzk-b-s") };
+    var ok = [
+      check("lzk-n", N > 0), check("lzk-h", H > 0), check("lzk-kh", Kh >= 0), check("lzk-ks", KS >= 0),
+      check("lzk-i", iP >= 0 && iP <= 15), check("lzk-z", Z >= 1 && Z <= 40),
+      check("lzk-a-l", A.L >= 1 && A.L <= 40), check("lzk-a-t", A.T > 0), check("lzk-a-w", A.W >= 0), check("lzk-a-s", A.S >= 0),
+      check("lzk-a-p", isNaN(A.P) || A.P > 0),
+      check("lzk-b-p", B.P > 0), check("lzk-b-l", B.L >= 1 && B.L <= 40), check("lzk-b-t", B.T > 0), check("lzk-b-w", B.W >= 0), check("lzk-b-s", B.S >= 0)
+    ].every(Boolean);
+    var main = $("lzk-main");
+    if (!ok) {
+      main.textContent = "Bitte prüfen Sie die markierten Felder.";
+      $("lzk-be-wrap").hidden = true; $("lzk-lever").textContent = "";
+      $("lzk-tip").hidden = true; $("lzk-cmp-wrap").hidden = true;
+      return;
+    }
+    $("lzk-be-wrap").hidden = false;
+    var i = iP / 100;
+    [A, B].forEach(function (X) {
+      X.h = N / X.T;
+      X.n = Math.max(1, Math.ceil(X.h / H - 1e-9));
+      X.af = af(i, X.L);
+      X.R = X.n * X.W + X.n * X.S * KS + X.h * Kh;
+    });
+    B.C = B.n * B.P * B.af + B.R;
+    var Pmax = (B.C - A.R) / (A.n * A.af);
+    var extra = Pmax - B.P;
+    var partL = B.n * B.P * B.af / (A.n * A.af) - B.P;
+    var partO = (B.R - A.R) / (A.n * A.af);
+    var v10 = A.h * (1 - 1 / 1.1) * Kh / (A.n * A.af);
+    var extraR = down(extra, 1000);
+    var partOR = round(partO, 1000);
+    var partLR = extraR - partOR;
+    if (extra > 0) Pmax = B.P + extraR;
+    var pct = (Pmax / B.P - 1) * 100;
+    var pctTxt = pct >= 5 ? fmt0.format(down(pct, 5)) : fmt0.format(Math.floor(pct));
+    if (extra > 0) {
+      main.innerHTML = "Bei Ihren Werten ist der GLUEJET® bis zu einem Preis von <b>" + eur(Pmax) +
+        "</b> wirtschaftlicher als die Vergleichsanlage. Das sind <b>" + pctTxt + " %</b> mehr als Ihr Vergleichsangebot.";
+    } else {
+      main.textContent = "Bei diesen Werten rechtfertigen Nutzungsdauer und Taktleistung keinen Mehrpreis. Das ändert sich meist mit gemessenen Taktzeiten. Gern rechnen wir gemeinsam mit Ihnen.";
+    }
+    var lblL = A.n !== B.n ? "davon Nutzungsdauer und Anzahl Anlagen" : "davon längere Nutzungsdauer";
+    var rows = [
+      ["Ihr Vergleichsangebot", eur(B.P), ""],
+      ["Gerechtfertigter Preis GLUEJET®", extra > 0 ? eur(Pmax) : "kein Mehrpreis", ""],
+      ["Gerechtfertigter Mehrpreis", extra > 0 ? signed(down(extra, 1000)) : "–", ""],
+      [lblL, signed(extra > 0 ? partLR : round(partL, 1000)), partL < 0 ? "neg" : ""],
+      ["davon Takt, Wartung und Stillstand", signed(partOR), partO < 0 ? "neg" : ""]
+    ];
+    if (A.n !== B.n) rows.push(["Benötigte Anlagen (GLUEJET® / Vergleich)", A.n + " / " + B.n, ""]);
+    $("lzk-be").innerHTML = rows.map(function (r) {
+      return "<tr><td>" + r[0] + "</td><td" + (r[2] ? ' class="' + r[2] + '"' : "") + ">" + r[1] + "</td></tr>";
+    }).join("");
+    $("lzk-lever").innerHTML = Kh > 0
+      ? "Jede 10 % mehr Teile pro Stunde sind bei Ihren Werten rund <b>" + eur(round(v10, 1000)) +
+        "</b> zusätzlichen Mehrpreis wert. Wie viele Teile der GLUEJET® bei Ihnen schafft, messen wir mit Ihren Teilen."
+      : "";
+    var tip = $("lzk-tip");
+    if (extra > 0 && pct > 200) {
+      tip.hidden = false;
+      tip.textContent = "Der hohe Wert entsteht vor allem durch die Taktleistung. Lassen Sie ihn mit Ihren Teilen messen, damit die Rechnung belastbar ist.";
+    } else { tip.hidden = true; }
+    var cw = $("lzk-cmp-wrap");
+    if (A.P > 0) {
+      A.C = A.n * A.P * A.af + A.R;
+      var line = function (l, a, b, cls) { return '<tr' + (cls ? ' class="' + cls + '"' : "") + "><td>" + l + "</td><td>" + a + "</td><td>" + b + "</td></tr>"; };
+      $("lzk-cmp").innerHTML =
+        line("Kapitalkosten pro Jahr", eur(A.n * A.P * A.af), eur(B.n * B.P * B.af)) +
+        line("Betrieb pro Jahr", eur(A.R), eur(B.R)) +
+        line("Kosten pro Jahr", eur(A.C), eur(B.C)) +
+        line("Kosten je 1.000 Teile", eur2(A.C / N * 1000), eur2(B.C / N * 1000)) +
+        line("Kosten über " + fmt0.format(Z) + " Jahre", eur(A.C * Z), eur(B.C * Z), "tco-sum");
+      var diff = (B.C - A.C) * Z;
+      $("lzk-cmp-text").innerHTML = diff > 0
+        ? "Über " + fmt0.format(Z) + " Jahre sparen Sie mit dem GLUEJET® rund <b>" + eur(down(diff, 1000)) + "</b>."
+        : "Bei diesen Werten ist die Vergleichsanlage günstiger. Prüfen Sie die Teile pro Stunde: Schon kleine Unterschiede in der Taktleistung verändern das Ergebnis deutlich. Gern rechnen wir gemeinsam mit Ihnen.";
+      cw.hidden = false;
+    } else { cw.hidden = true; }
+  }
+  document.addEventListener("input", function (e) {
+    if (e.target && e.target.closest && e.target.closest("#lzk")) calc();
+  });
+  window.lzkCalc = calc;
+})();
 
 /* ---------- Seite: Referenzen ---------- */
 function viewReferenzen(){
@@ -3253,7 +3482,7 @@ function viewService3(){
 function viewBio(){
   const spec=[['Rohstoffbasis','nach Freigabe'],['Verarbeitungstemperatur','nach Freigabe'],['Lieferformen','nach Freigabe, z. B. Sticks oder Granulat'],['Nachweis der Abbaubarkeit','nach Freigabe'],['Geeignete Auftragstechnik','Klebepistole, Tankschmelzgerät, GLUEJET®']];
   return `${subHead('bio-schmelzklebstoffe','Biologisch abbaubare Schmelzklebstoffe','')}
-  <section class="block s-sec-dark intro-band"><div class="wrap"><div class="prose lead mech-intro">
+  <section class="block intro-band bio-intro"><div class="wrap"><div class="prose lead mech-intro">
     <p>Verpackungen sollen recyclingfähig sein und möglichst wenig Rückstände hinterlassen. Dazu gehört auch der Klebstoff. Bickers bietet <strong>biologisch abbaubare Schmelzklebstoffe</strong> für Anwendungen, bei denen Nachhaltigkeit eine Rolle spielt.</p>
     <p class="mech-claim">Nachhaltig verbinden. Mit bewährter Auftragstechnik.</p>
     <p>Die Klebstoffe lassen sich mit <a href="#mechanische">Bickers Klebepistolen</a>, <a href="#tank">Tankschmelzgeräten</a> und dem <a href="#gluejet">GLUEJET®</a> verarbeiten. Welche Variante zu Ihrem Material passt, klären wir in einer Musterverklebung.</p>
@@ -3348,6 +3577,7 @@ function ckInit(){
 /* ---------- Nach jedem Seitenaufbau: H1 sicherstellen, schwebender Button ---------- */
 function postRender(v){
   const app=$('#app');
+  app.querySelectorAll('.dn').forEach(n=>n.remove()); /* Entwurfshinweise entfernt */
   if(!app.querySelector('h1')){ const h=app.querySelector('.page-head h2, .vt-intro h2'); if(h){ const n=document.createElement('h1'); [...h.attributes].forEach(a=>n.setAttribute(a.name,a.value)); n.innerHTML=h.innerHTML; h.replaceWith(n); } }
   const fab=document.getElementById('fabSample'); if(fab) fab.hidden=!(v==='maschinen'||NAV_GROUP[v]==='maschinen'||v.startsWith('ratgeber-'))||v==='musterverklebung';
 }
@@ -3377,9 +3607,6 @@ document.addEventListener('click',e=>{ const s=e.target.closest('[data-sample]')
   const fab=document.createElement('button'); fab.type='button'; fab.id='fabSample'; fab.className='fab-sample'; fab.hidden=true; fab.dataset.sample='Musterverklebung (schwebender Button)';
   fab.innerHTML='<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3c3.5 4.4 6 7.8 6 11a6 6 0 0 1-12 0c0-3.2 2.5-6.6 6-11z"/></svg>Musterverklebung anfragen';
   document.body.appendChild(fab);
-  const t=$('#dnToggle'); let off=false; try{ off=localStorage.getItem('bickers-dn')==='off'; }catch(_){}
-  const apply=()=>{ document.body.classList.toggle('no-dn',off); t.textContent=off?'Entwurfshinweise einblenden':'Entwurfshinweise ausblenden'; };
-  t.onclick=()=>{ off=!off; try{ localStorage.setItem('bickers-dn',off?'off':'on'); }catch(_){} apply(); }; apply();
 })();
 
 /* =====================================================================
@@ -3556,6 +3783,8 @@ Object.assign(TITLES,{'weitere-anwendungen':'Weitere Anwendungen für Klebeplott
 Object.assign(DESCS,{'weitere-anwendungen':'Weitere Anwendungen für den GLUEJET®: Sonder- und Schwerlastverpackungen, Kleinserien, Wabenplatten, Schaumstoffeinlagen und Prototypen.'});
 ['weitere-anwendungen','klebeplotter-sonderverpackungen','klebeplotter-schwerlastverpackungen','klebeplotter-kleinserien'].forEach(k=>{ NAV_GROUP[k]='maschinen'; });
 Object.assign(VIEWS,{'weitere-anwendungen':viewWeitere,'klebeplotter-sonderverpackungen':()=>viewLanding('klebeplotter-sonderverpackungen'),'klebeplotter-schwerlastverpackungen':()=>viewLanding('klebeplotter-schwerlastverpackungen'),'klebeplotter-kleinserien':()=>viewLanding('klebeplotter-kleinserien'),'livegang-checkliste':viewCheckliste4});
+/* Interne Livegang-Checkliste nicht mehr erreichbar */
+delete VIEWS['livegang-checkliste']; delete PATHS['livegang-checkliste'];
 route();
 </script>
 
