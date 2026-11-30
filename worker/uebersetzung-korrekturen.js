@@ -6,6 +6,7 @@
 
 export const KORREKTUREN = {
   "en": {
+    "BICKERS KLEBETECHNIK": "BICKERS KLEBETECHNIK",
     "Bickers – Ihr Klebespezialist": "Bickers – Your gluing expert",
     "Die Messetermine <z0/> werden in Kürze veröffentlicht.": "The trade fair dates for <z0/> will be published shortly.",
     "Schematische Darstellung. Mit dem GLUEJET G² und zwei TRIPLE-Smart-Heads verdoppelt sich die Auftragsleistung.": "Schematic diagram. With the GLUEJET G² and two TRIPLE-Smart-Heads, the application rate doubles.",
@@ -215,6 +216,7 @@ export const KORREKTUREN = {
     "Anschaffungspreis laut Angebot <g0>€</g0>": "Purchase price as quoted <g0>€</g0>"
   },
   "es": {
+    "BICKERS KLEBETECHNIK": "BICKERS KLEBETECHNIK",
     "Bickers – Ihr Klebespezialist": "Bickers – Your gluing expert",
     "Die Messetermine <z0/> werden in Kürze veröffentlicht.": "Las fechas de las ferias de <z0/> se publicarán en breve.",
     "Schematische Darstellung. Mit dem GLUEJET G² und zwei TRIPLE-Smart-Heads verdoppelt sich die Auftragsleistung.": "Representación esquemática. Con el GLUEJET G² y dos TRIPLE-Smart-Heads se duplica el rendimiento de aplicación.",
@@ -298,6 +300,7 @@ export const KORREKTUREN = {
     "Verfügbare Maschinenstunden pro Jahr <g0>Stunden je Anlage</g0>": "Horas de máquina disponibles al año <g0>horas por máquina</g0>"
   },
   "fr": {
+    "BICKERS KLEBETECHNIK": "BICKERS KLEBETECHNIK",
     "Bickers – Ihr Klebespezialist": "Bickers – Your gluing expert",
     "Die Messetermine <z0/> werden in Kürze veröffentlicht.": "Les dates des salons <z0/> seront publiées prochainement.",
     "Schematische Darstellung. Mit dem GLUEJET G² und zwei TRIPLE-Smart-Heads verdoppelt sich die Auftragsleistung.": "Représentation schématique. Avec le GLUEJET G² et deux TRIPLE-Smart-Heads, le débit d'application double.",
