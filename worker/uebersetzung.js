@@ -1,0 +1,480 @@
+// Bickers Website – automatische Übersetzung mit DeepL (Worker-Teil)
+//
+// Aufgaben:
+//  • /en/, /es/, /fr/ (und /de/) ausliefern: index.html mit Sprache, übersetztem Titel, Beschreibung,
+//    Canonical, hreflang und dem Wörterbuch der Sprache. Die eigentliche Übersetzung der Seite macht
+//    danach /uebersetzung/client.js im Browser.
+//  • Startadresse "/": Besucher beim ersten Besuch anhand der Browsersprache weiterleiten.
+//  • /api/uebersetzung: fehlende Texte einmal mit DeepL übersetzen und in Cloudflare KV speichern.
+//  • /sitemap.xml und /robots.txt mit allen Sprachversionen.
+//
+// Benötigt in Cloudflare:
+//  • KV-Speicher mit dem Binding UEBERSETZUNG (wird beim Deploy automatisch angelegt)
+//  • Secret DEEPL_API_KEY (DeepL API Free oder Pro)
+
+import { EINSTELLUNGEN as E } from "./uebersetzung-einstellungen.js";
+import { schluesselFuerText, textAusUebersetzung, escXml, unescXml, hatBuchstaben } from "../uebersetzung/kern.js";
+
+const SPRACHEN = Object.keys(E.sprachen);
+const ZIELE = SPRACHEN.filter((s) => s !== E.quelle);
+const COOKIE = "sprache";
+
+// Grenzen für /api/uebersetzung (Schutz des DeepL-Kontingents)
+const MAX_TEXTE = 150;
+const MAX_TEXTLAENGE = 5000;
+const MAX_GESAMT = 60000;
+const MAX_ANFRAGEN_PRO_MINUTE = 40;
+const DEEPL_STAPEL = 40; // Texte pro DeepL-Anfrage (DeepL erlaubt 50)
+
+// ---------------------------------------------------------------------------
+// Einstieg: gibt eine Antwort zurück oder null, wenn die Anfrage nicht hierher gehört
+// ---------------------------------------------------------------------------
+
+export async function uebersetzungRoute(request, env, ctx) {
+  const url = new URL(request.url);
+  const pfad = url.pathname;
+
+  if (pfad === "/api/uebersetzung") return apiUebersetzung(request, env, url);
+  if (pfad === "/sitemap.xml") return sitemap();
+  if (pfad === "/robots.txt") return robots();
+
+  if (request.method !== "GET" && request.method !== "HEAD") return null;
+
+  if (pfad === "/" || pfad === "/index.html") return startseite(request, env, url);
+
+  const m = pfad.match(/^\/([a-z]{2})(\/.*)?$/);
+  if (!m || !SPRACHEN.includes(m[1])) return null;
+  const sprache = m[1];
+  const rest = m[2] || "";
+
+  if (rest === "") return weiterleiten(`/${sprache}/${url.search}`, 301);
+  if (rest === "/" || rest === "/index.html") return seite(request, env, sprache);
+
+  // Dateien (Bilder, PDFs, Skripte) unter /en/img/… liegen in Wirklichkeit unter /img/…
+  if (/\.[a-z0-9]{2,5}$/i.test(rest)) {
+    return env.ASSETS.fetch(new Request(new URL(rest + url.search, url), request));
+  }
+  return null;
+}
+
+// ---------------------------------------------------------------------------
+// Startadresse "/" mit automatischer Weiterleitung
+// ---------------------------------------------------------------------------
+
+async function startseite(request, env, url) {
+  const ziel = gewuenschteSprache(request);
+  if (ziel && ziel !== E.quelle) {
+    const antwort = weiterleiten(`/${ziel}/${url.search}`, 302);
+    antwort.headers.set("Vary", "Accept-Language, Cookie");
+    antwort.headers.set("Cache-Control", "private, no-store");
+    return antwort;
+  }
+  const antwort = await seite(request, env, E.quelle);
+  antwort.headers.set("Vary", "Accept-Language, Cookie");
+  return antwort;
+}
+
+/** Sprache für die Weiterleitung: gespeicherte Wahl, sonst Browsersprache. null = keine Weiterleitung. */
+function gewuenschteSprache(request) {
+  const gewaehlt = cookie(request, COOKIE);
+  if (gewaehlt && SPRACHEN.includes(gewaehlt)) return gewaehlt;
+
+  // Suchmaschinen und andere Bots nie umleiten, sonst fehlen Sprachversionen im Index
+  const ua = request.headers.get("User-Agent") || "";
+  if (!ua || /bot|crawl|spider|slurp|google|bing|yandex|baidu|duckduck|facebookexternalhit|preview|lighthouse|headless|curl|wget|python|httpclient|monitor/i.test(ua)) {
+    return null;
+  }
+  const kopf = request.headers.get("Accept-Language");
+  if (!kopf) return null;
+
+  const wuensche = kopf
+    .split(",")
+    .map((teil) => {
+      const [code, ...param] = teil.trim().split(";");
+      const q = param.map((p) => p.trim()).find((p) => p.startsWith("q="));
+      return { code: code.toLowerCase().slice(0, 2), q: q ? Number(q.slice(2)) || 0 : 1 };
+    })
+    .filter((w) => w.code && w.code !== "*" && w.q > 0)
+    .sort((a, b) => b.q - a.q);
+
+  if (!wuensche.length) return null;
+  const treffer = wuensche.find((w) => SPRACHEN.includes(w.code));
+  // Bevorzugte Sprache wird nicht angeboten (z. B. Italienisch): Standard-Fremdsprache,
+  // außer Deutsch steht als Alternative in der Liste.
+  if (!SPRACHEN.includes(wuensche[0].code) && !(treffer && treffer.code === E.quelle)) {
+    return E.standardFremdsprache;
+  }
+  return treffer ? treffer.code : null;
+}
+
+// ---------------------------------------------------------------------------
+// Seite in einer Sprache ausliefern
+// ---------------------------------------------------------------------------
+
+async function seite(request, env, sprache) {
+  const original = await env.ASSETS.fetch(new Request(new URL("/", request.url), { method: "GET" }));
+  if (!original.ok) return original;
+
+  const fremd = sprache !== E.quelle;
+  const woerterbuch = fremd ? await woerterbuchLaden(env, sprache) : {};
+  const t = (text) => {
+    if (!fremd) return text;
+    const { schluessel, zahlen } = schluesselFuerText(text);
+    const u = woerterbuch[schluessel];
+    return u ? textAusUebersetzung(u, zahlen) : text;
+  };
+
+  const hreflang =
+    SPRACHEN.map((s) => `<link rel="alternate" hreflang="${s}" href="${E.site}/${s}/">`).join("") +
+    `<link rel="alternate" hreflang="x-default" href="${E.site}/">`;
+
+  let titel = "";
+  let headErledigt = false;
+
+  const rewriter = new HTMLRewriter()
+    .on("html", {
+      element(el) {
+        el.setAttribute("lang", sprache);
+        if (fremd) el.setAttribute("class", "ue-laedt");
+      },
+    })
+    .on("head", {
+      element(el) {
+        if (headErledigt || !fremd) return;
+        headErledigt = true;
+        const daten = {
+          sprache,
+          quelle: E.quelle,
+          site: E.site,
+          woerterbuch,
+          medien: medienFuer(sprache),
+          bereiche: ["[translate=no]", ".notranslate", ...E.nichtUebersetzenBereiche].join(","),
+          nurDeutsch: E.nurDeutschSeiten,
+        };
+        el.append(
+          `<style>html.ue-laedt body{visibility:hidden}</style>` +
+            `<script>window.__UEBERSETZUNG=${jsonImScript(daten)};` +
+            `setTimeout(function(){document.documentElement.classList.remove('ue-laedt')},3000)</script>` +
+            `<script type="module" src="/uebersetzung/client.js"></script>`,
+          { html: true }
+        );
+      },
+    })
+    .on("title", {
+      text(stueck) {
+        titel += stueck.text;
+        stueck.remove();
+        if (stueck.lastInTextNode) stueck.after(escXml(t(titel)), { html: true });
+      },
+    })
+    .on('meta[name="description"]', {
+      element(el) {
+        const inhalt = el.getAttribute("content");
+        if (inhalt) el.setAttribute("content", t(inhalt));
+      },
+    })
+    .on('link[rel="canonical"]', {
+      element(el) {
+        el.setAttribute("href", `${E.site}/${sprache}/`);
+        el.after(hreflang, { html: true });
+      },
+    })
+    .on("script", {
+      text(stueck) {
+        if (fremd && stueck.text.includes("documentElement.lang='de'")) {
+          stueck.replace(stueck.text.replace("documentElement.lang='de'", `documentElement.lang='${sprache}'`), { html: true });
+        }
+      },
+    });
+
+  const kopf = new Headers(original.headers);
+  kopf.delete("ETag");
+  kopf.delete("Content-Length");
+  kopf.set("Content-Type", "text/html; charset=utf-8");
+  kopf.set("Content-Language", sprache);
+  kopf.set("Cache-Control", "public, max-age=0, must-revalidate");
+  return rewriter.transform(new Response(original.body, { status: 200, headers: kopf }));
+}
+
+function medienFuer(sprache) {
+  const liste = {};
+  for (const [von, ziel] of Object.entries(E.medien || {})) {
+    const nach = typeof ziel === "string" ? ziel : ziel[sprache] || ziel.alle;
+    if (nach) liste[von.replace(/^\.?\//, "")] = nach.replace(/^\.?\//, "");
+  }
+  return liste;
+}
+
+// JSON sicher in ein <script> schreiben (kein vorzeitiges </script>)
+function jsonImScript(wert) {
+  return JSON.stringify(wert).replace(/</g, "\\u003c").replace(/\u2028/g, "\\u2028").replace(/\u2029/g, "\\u2029");
+}
+
+// ---------------------------------------------------------------------------
+// Wörterbuch in Cloudflare KV
+// ---------------------------------------------------------------------------
+// Pro Sprache ein Eintrag "woerterbuch:en" = { Schlüssel: Übersetzung }.
+// Kurzzeitig im Speicher des Workers zwischengespeichert, um KV-Lesezugriffe zu sparen.
+
+const ZWISCHENSPEICHER = new Map();
+const ZWISCHENSPEICHER_MS = 60 * 1000;
+
+async function woerterbuchLaden(env, sprache, frisch = false) {
+  if (!env.UEBERSETZUNG) return {};
+  const z = ZWISCHENSPEICHER.get(sprache);
+  if (!frisch && z && Date.now() - z.zeit < ZWISCHENSPEICHER_MS) return z.daten;
+  const daten = (await env.UEBERSETZUNG.get(`woerterbuch:${sprache}`, { type: "json" })) || {};
+  ZWISCHENSPEICHER.set(sprache, { daten, zeit: Date.now() });
+  return daten;
+}
+
+async function woerterbuchErgaenzen(env, sprache, neu) {
+  // Unmittelbar vor dem Schreiben frisch lesen, damit gleichzeitige Ergänzungen möglichst nicht verloren gehen
+  const daten = { ...(await woerterbuchLaden(env, sprache, true)), ...neu };
+  await env.UEBERSETZUNG.put(`woerterbuch:${sprache}`, JSON.stringify(daten));
+  ZWISCHENSPEICHER.set(sprache, { daten, zeit: Date.now() });
+}
+
+// ---------------------------------------------------------------------------
+// /api/uebersetzung: fehlende Texte übersetzen
+// ---------------------------------------------------------------------------
+
+const ANFRAGEN = new Map(); // IP → { minute, anzahl }
+
+async function apiUebersetzung(request, env, url) {
+  if (request.method !== "POST") return json({ ok: false, fehler: "Nur POST erlaubt." }, 405);
+  const origin = request.headers.get("Origin");
+  if (origin && origin !== url.origin) return json({ ok: false, fehler: "Nicht erlaubt." }, 403);
+
+  const ip = request.headers.get("CF-Connecting-IP") || "?";
+  const minute = Math.floor(Date.now() / 60000);
+  const zaehler = ANFRAGEN.get(ip);
+  if (zaehler && zaehler.minute === minute) {
+    if (++zaehler.anzahl > MAX_ANFRAGEN_PRO_MINUTE) return json({ ok: false, fehler: "Zu viele Anfragen." }, 429);
+  } else {
+    if (ANFRAGEN.size > 5000) ANFRAGEN.clear();
+    ANFRAGEN.set(ip, { minute, anzahl: 1 });
+  }
+
+  let daten;
+  try {
+    daten = await request.json();
+  } catch {
+    return json({ ok: false, fehler: "Ungültige Anfrage." }, 400);
+  }
+  const sprache = daten && daten.sprache;
+  if (!ZIELE.includes(sprache)) return json({ ok: false, fehler: "Unbekannte Sprache." }, 400);
+  if (!Array.isArray(daten.texte)) return json({ ok: false, fehler: "Ungültige Anfrage." }, 400);
+
+  const texte = [...new Set(daten.texte.filter((x) => typeof x === "string" && x.length <= MAX_TEXTLAENGE))].slice(0, MAX_TEXTE);
+  const woerterbuch = await woerterbuchLaden(env, sprache);
+  const ergebnis = {};
+  const fehlend = [];
+  let zeichen = 0;
+  for (const s of texte) {
+    if (woerterbuch[s] !== undefined) ergebnis[s] = woerterbuch[s];
+    else if (zeichen + s.length <= MAX_GESAMT) {
+      fehlend.push(s);
+      zeichen += s.length;
+    }
+  }
+
+  if (fehlend.length && env.UEBERSETZUNG && env.DEEPL_API_KEY) {
+    const pruefer = await wortschatz(env, url);
+    const gueltig = fehlend.filter((s) => strukturGueltig(s) && pruefer(s));
+    if (gueltig.length) {
+      try {
+        const neu = await mitDeepL(env, sprache, gueltig);
+        if (Object.keys(neu).length) {
+          await woerterbuchErgaenzen(env, sprache, neu);
+          Object.assign(ergebnis, neu);
+        }
+      } catch (e) {
+        console.error("DeepL-Übersetzung fehlgeschlagen:", e && e.stack ? e.stack : e);
+      }
+    }
+  } else if (fehlend.length) {
+    console.warn("Übersetzung nicht möglich: " + (!env.UEBERSETZUNG ? "KV-Speicher UEBERSETZUNG fehlt" : "Secret DEEPL_API_KEY fehlt"));
+  }
+
+  return json({ ok: true, uebersetzungen: ergebnis });
+}
+
+/** Nur die Platzhalter <g0>…</g0>, <v0/> und <n0/> sind erlaubt, sauber verschachtelt. */
+function strukturGueltig(s) {
+  if (!hatBuchstaben(s)) return false;
+  const offen = [];
+  for (const m of s.matchAll(/<(\/?)([a-z]+)(\d+)(\/?)>|<|>/g)) {
+    if (m[0] === "<" || m[0] === ">") return false;
+    const [, zu, art, nr, leer] = m;
+    if (art === "g" && !leer) {
+      if (zu) {
+        if (offen.pop() !== nr) return false;
+      } else offen.push(nr);
+    } else if (!((art === "v" || art === "n") && leer && !zu)) return false;
+  }
+  return offen.length === 0;
+}
+
+// Schutz vor Missbrauch: Es werden nur Texte übersetzt, deren Wörter auf der Website vorkommen.
+let WORTSCHATZ = null;
+async function wortschatz(env, url) {
+  if (!WORTSCHATZ) {
+    const quelltext = await (await env.ASSETS.fetch(new Request(new URL("/", url), { method: "GET" }))).text();
+    WORTSCHATZ = new Set(woerter(quelltext));
+  }
+  return (s) => {
+    const liste = woerter(unescXml(s.replace(/<[^>]*>/g, " ")));
+    const unbekannt = liste.filter((w) => !WORTSCHATZ.has(w)).length;
+    return unbekannt <= Math.max(2, Math.floor(liste.length * 0.15));
+  };
+}
+function woerter(text) {
+  return (text.toLowerCase().match(/\p{L}[\p{L}\p{M}]*/gu) || []).filter((w) => w.length > 1);
+}
+
+// ---------------------------------------------------------------------------
+// DeepL
+// ---------------------------------------------------------------------------
+
+function deeplBasis(env) {
+  if (env.DEEPL_API_URL) return env.DEEPL_API_URL.replace(/\/$/, "");
+  return env.DEEPL_API_KEY.trim().endsWith(":fx") ? "https://api-free.deepl.com" : "https://api.deepl.com";
+}
+
+async function deepl(env, pfad, koerper) {
+  const antwort = await fetch(deeplBasis(env) + pfad, {
+    method: "POST",
+    headers: { Authorization: `DeepL-Auth-Key ${env.DEEPL_API_KEY.trim()}`, "Content-Type": "application/json" },
+    body: JSON.stringify(koerper),
+  });
+  if (!antwort.ok) throw new Error(`DeepL ${pfad}: HTTP ${antwort.status} ${await antwort.text()}`);
+  return antwort.json();
+}
+
+async function mitDeepL(env, sprache, texte) {
+  const ziel = E.sprachen[sprache];
+  const zeichen = texte.reduce((n, s) => n + s.length, 0);
+
+  // Monatslimit
+  const monat = new Date().toISOString().slice(0, 7);
+  const verbrauchSchluessel = `verbrauch:${monat}`;
+  const verbraucht = Number(await env.UEBERSETZUNG.get(verbrauchSchluessel)) || 0;
+  if (verbraucht + zeichen > E.monatsLimitZeichen) {
+    console.warn(`Monatslimit erreicht (${verbraucht} von ${E.monatsLimitZeichen} Zeichen). Keine weiteren Übersetzungen in ${monat}.`);
+    return {};
+  }
+
+  const glossarId = await glossarSicherstellen(env, sprache).catch((e) => {
+    console.error("Glossar konnte nicht angelegt werden:", e && e.message ? e.message : e);
+    return null;
+  });
+
+  const neu = {};
+  for (let i = 0; i < texte.length; i += DEEPL_STAPEL) {
+    const stapel = texte.slice(i, i + DEEPL_STAPEL);
+    const koerper = {
+      text: stapel.map(begriffeSchuetzen),
+      source_lang: E.quelle.toUpperCase(),
+      target_lang: ziel.deepl,
+      tag_handling: "xml",
+      ignore_tags: ["k"],
+      split_sentences: "nonewlines",
+    };
+    if (ziel.foermlich) koerper.formality = "prefer_more";
+    if (glossarId) koerper.glossary_id = glossarId;
+    const { translations } = await deepl(env, "/v2/translate", koerper);
+    stapel.forEach((s, j) => {
+      const u = translations && translations[j] && translations[j].text;
+      if (typeof u === "string" && u.trim()) neu[s] = u.replace(/<\/?k>/g, "");
+    });
+  }
+
+  await env.UEBERSETZUNG.put(verbrauchSchluessel, String(verbraucht + zeichen), { expirationTtl: 60 * 60 * 24 * 70 });
+  return neu;
+}
+
+// Begriffe aus "nichtUebersetzen" in <k>…</k> einpacken; DeepL lässt sie dann unverändert.
+const BEGRIFFE = [...E.nichtUebersetzen].sort((a, b) => b.length - a.length);
+const BEGRIFF_MUSTER = BEGRIFFE.length
+  ? new RegExp(`(?<![\\p{L}\\d])(?:${BEGRIFFE.map((b) => escXml(b).replace(/[.*+?^${}()|[\]\\]/g, "\\$&")).join("|")})(?![\\p{L}\\d])`, "gu")
+  : null;
+function begriffeSchuetzen(s) {
+  if (!BEGRIFF_MUSTER) return s;
+  // Nur Textteile bearbeiten, nicht die Platzhalter-Tags
+  return s.split(/(<[^>]*>)/).map((teil) => (teil.startsWith("<") ? teil : teil.replace(BEGRIFF_MUSTER, "<k>$&</k>"))).join("");
+}
+
+// Glossar je Sprache bei DeepL anlegen; neu anlegen, wenn sich die Einträge geändert haben.
+async function glossarSicherstellen(env, sprache) {
+  const eintraege = Object.entries((E.glossar && E.glossar[sprache]) || {}).filter(([a, b]) => a.trim() && b.trim());
+  if (!eintraege.length) return null;
+  const tsv = eintraege.map(([a, b]) => `${a.trim()}\t${b.trim()}`).join("\n");
+  const pruefsumme = [...new Uint8Array(await crypto.subtle.digest("SHA-256", new TextEncoder().encode(tsv)))]
+    .slice(0, 8)
+    .map((b) => b.toString(16).padStart(2, "0"))
+    .join("");
+
+  const schluessel = `glossar:${sprache}`;
+  const gespeichert = await env.UEBERSETZUNG.get(schluessel, { type: "json" });
+  if (gespeichert && gespeichert.pruefsumme === pruefsumme) return gespeichert.id;
+
+  const glossar = await deepl(env, "/v2/glossaries", {
+    name: `bickers-website-${sprache}-${pruefsumme}`,
+    source_lang: E.quelle,
+    target_lang: sprache,
+    entries: tsv,
+    entries_format: "tsv",
+  });
+  await env.UEBERSETZUNG.put(schluessel, JSON.stringify({ id: glossar.glossary_id, pruefsumme }));
+  if (gespeichert && gespeichert.id) {
+    // altes Glossar bei DeepL entfernen (Fehler sind hier egal)
+    await fetch(`${deeplBasis(env)}/v2/glossaries/${gespeichert.id}`, {
+      method: "DELETE",
+      headers: { Authorization: `DeepL-Auth-Key ${env.DEEPL_API_KEY.trim()}` },
+    }).catch(() => {});
+  }
+  return glossar.glossary_id;
+}
+
+// ---------------------------------------------------------------------------
+// Sitemap und robots.txt
+// ---------------------------------------------------------------------------
+
+function sitemap() {
+  const alternativen = SPRACHEN.map((s) => `    <xhtml:link rel="alternate" hreflang="${s}" href="${E.site}/${s}/"/>`).join("\n") +
+    `\n    <xhtml:link rel="alternate" hreflang="x-default" href="${E.site}/"/>`;
+  const xml =
+    `<?xml version="1.0" encoding="UTF-8"?>\n` +
+    `<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n` +
+    SPRACHEN.map((s) => `  <url>\n    <loc>${E.site}/${s}/</loc>\n${alternativen}\n  </url>`).join("\n") +
+    `\n</urlset>\n`;
+  return new Response(xml, { headers: { "Content-Type": "application/xml; charset=utf-8", "Cache-Control": "public, max-age=3600" } });
+}
+
+function robots() {
+  return new Response(`User-agent: *\nDisallow: /api/\n\nSitemap: ${E.site}/sitemap.xml\n`, {
+    headers: { "Content-Type": "text/plain; charset=utf-8", "Cache-Control": "public, max-age=3600" },
+  });
+}
+
+// ---------------------------------------------------------------------------
+// Hilfsfunktionen
+// ---------------------------------------------------------------------------
+
+function cookie(request, name) {
+  const kopf = request.headers.get("Cookie") || "";
+  const m = kopf.match(new RegExp(`(?:^|;\\s*)${name}=([^;]*)`));
+  return m ? decodeURIComponent(m[1]) : null;
+}
+
+function weiterleiten(ziel, status) {
+  return new Response(null, { status, headers: { Location: ziel } });
+}
+
+function json(objekt, status = 200) {
+  return new Response(JSON.stringify(objekt), {
+    status,
+    headers: { "Content-Type": "application/json; charset=utf-8", "Cache-Control": "no-store" },
+  });
+}

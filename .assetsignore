@@ -1,1 +1,10 @@
 .git
+# Nicht öffentlich: Worker-Code, Einstellungen, Hilfsskripte
+worker
+scripts
+wrangler.jsonc
+package.json
+package-lock.json
+node_modules
+README.md
+UEBERSETZUNG.md

@@ -67,6 +67,13 @@ nav.main a.active{color:var(--blue);font-weight:600}
 .dd-menu a:hover{background:var(--bg);color:var(--blue)}
 .icon-btn{display:flex;align-items:center;gap:8px;border:0;background:#E5ECF0;color:var(--ink);padding:10px 16px;border-radius:4px;cursor:pointer;font-weight:600;font-size:15px;white-space:nowrap}
 .icon-btn:hover{background:#D9E2E8}
+/* Sprachumschalter */
+.lang-wrap{position:relative;display:inline-flex}
+.lang-menu{position:absolute;top:calc(100% + 6px);left:0;z-index:60;background:#fff;border:1px solid var(--line);border-radius:6px;box-shadow:var(--shadow);min-width:150px;padding:6px;display:flex;flex-direction:column}
+.lang-menu a{padding:8px 12px;border-radius:4px;color:var(--ink);text-decoration:none;font-weight:600;font-size:15px}
+.lang-menu a:hover,.lang-menu a:focus-visible{background:var(--surface)}
+.lang-menu a[aria-current]{color:var(--blue-ink)}
+.lang-menu a[aria-current]::after{content:" ✓";color:var(--orange)}
 .icon-btn.round{border-radius:50%;width:44px;height:44px;padding:0;justify-content:center;position:relative}
 .icon-btn .badge{background:var(--orange);color:#fff;border-radius:999px;min-width:20px;height:20px;display:grid;place-items:center;font-size:12px;padding:0 5px}
 .icon-btn.round .badge{position:absolute;top:-4px;right:-6px}
@@ -1730,7 +1737,7 @@ section.block.bio-intro,body.grp-kleb section.block.bio-intro{background:var(--e
     <div class="head-top">
       <a class="logo" href="#start" aria-label="Bickers Startseite"><span class="lg-part lg-g"><img src="img/logo-gluejet.webp" alt="GLUEJET" width="161" height="160"></span><span class="lg-part lg-b"><img src="img/logo-bickers.webp" alt="Bickers – Ihr Klebespezialist" width="438" height="160"></span></a>
       <div class="head-actions">
-        <button class="icon-btn" type="button" id="langBtn" aria-label="Sprache">Deutsch</button>
+        <button class="icon-btn" type="button" id="langBtn" aria-label="Sprache / Language" translate="no">Deutsch</button>
         <button class="icon-btn menu-toggle" id="menuBtn" type="button" aria-label="Menü">
           <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
         </button>
@@ -3074,7 +3081,20 @@ document.querySelectorAll('nav.main .dd').forEach((dd,i)=>{ const a=dd.querySele
   dd.addEventListener('mouseenter',()=>{ if(!NARROW.matches||!FINE.matches||dd.classList.contains('open')) return; clearTimeout(ht); ht=setTimeout(()=>setOpen(true),120); });
   dd.addEventListener('mouseleave',()=>clearTimeout(ht));
   a.after(b); });
-$('#langBtn').onclick=()=>toast('Englische Version folgt (Demo).');
+/* Sprachumschalter DE/EN/ES/FR. Die Übersetzung liefert der Cloudflare Worker (DeepL), siehe worker/uebersetzung.js */
+(()=>{ const L=[['de','Deutsch'],['en','English'],['es','Español'],['fr','Français']];
+  const m=location.pathname.match(/^\/(de|en|es|fr)\//), cur=m?m[1]:'de', b=$('#langBtn');
+  const w=document.createElement('span'); w.className='lang-wrap'; w.setAttribute('translate','no'); b.before(w);
+  const box=document.createElement('div'); box.className='lang-menu'; box.id='langMenu'; box.hidden=true;
+  box.innerHTML=L.map(([k,n])=>`<a href="/${k}/" lang="${k}" hreflang="${k}"${k===cur?' aria-current="true"':''}>${n}</a>`).join('');
+  w.append(b,box);
+  b.textContent=L.find(x=>x[0]===cur)[1]; b.setAttribute('aria-label','Sprache / Language'); b.setAttribute('aria-haspopup','true'); b.setAttribute('aria-expanded','false'); b.setAttribute('aria-controls','langMenu');
+  const open=o=>{ box.hidden=!o; b.setAttribute('aria-expanded',o); };
+  b.onclick=e=>{ e.stopPropagation(); open(box.hidden); if(!box.hidden) box.querySelector('a').focus(); };
+  box.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{ const k=a.getAttribute('lang'); document.cookie='sprache='+k+';path=/;max-age=31536000;SameSite=Lax'; a.href='/'+k+'/'+location.hash; }));
+  document.addEventListener('click',e=>{ if(!w.contains(e.target)) open(false); });
+  document.addEventListener('keydown',e=>{ if(e.key==='Escape'&&!box.hidden){ open(false); b.focus(); } });
+})();
 $('#overlay').onclick=closeAll; $('#modalClose').onclick=closeAll;
 document.addEventListener('keydown',e=>{ if(e.key!=='Escape') return; closeAll();
   /* Escape schließt auch ein offenes Dropdown: Fokus zurück auf den Menüpunkt, Menü zu, bis Maus oder Fokus es wieder verlassen */
