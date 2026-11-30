@@ -74,6 +74,9 @@ nav.main a.active{color:var(--blue);font-weight:600}
 .lang-menu a:hover,.lang-menu a:focus-visible{background:var(--surface)}
 .lang-menu a[aria-current]{color:var(--blue-ink)}
 .lang-menu a[aria-current]::after{content:" ✓";color:var(--orange)}
+/* Übersetzte Fassungen: längere Texte dürfen das Layout nicht sprengen */
+html:not([lang="de"]) .s-stats b{font-size:clamp(24px,2vw,36px);hyphens:auto}
+@media (min-width:961px){nav.main > .dd:last-child > .dd-menu{left:auto;right:0}}
 .icon-btn.round{border-radius:50%;width:44px;height:44px;padding:0;justify-content:center;position:relative}
 .icon-btn .badge{background:var(--orange);color:#fff;border-radius:999px;min-width:20px;height:20px;display:grid;place-items:center;font-size:12px;padding:0 5px}
 .icon-btn.round .badge{position:absolute;top:-4px;right:-6px}

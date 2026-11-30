@@ -30,7 +30,7 @@ Die Website erscheint unter `/de/`, `/en/`, `/es/` und `/fr/`. Deutsch ist die A
 
 ## Glossar
 
-Unter `glossar` je Sprache: `"Deutscher Begriff": "Übersetzung"`. Bei einer Änderung legt der Worker automatisch ein neues DeepL-Glossar an. Schon gespeicherte Übersetzungen bleiben unverändert. Wer sie neu übersetzen lassen möchte, löscht in Cloudflare KV den Eintrag `woerterbuch:<sprache>`. Das kostet erneut DeepL-Zeichen.
+Unter `glossar` je Sprache: `"Deutscher Begriff": "Übersetzung"`. Das Glossar ist **verbindlich**: Ändert ihr es, prüft der Worker beim nächsten Aufruf alle gespeicherten Übersetzungen. Wenn ein Text den deutschen Begriff enthält, die Übersetzung aber nicht den Zielbegriff, wird er verworfen und automatisch neu übersetzt. Dasselbe gilt für Begriffe aus `nichtUebersetzen`. Das kostet nur die Zeichen dieser Texte.
 
 ## Bilder und PDFs je Sprache
 
@@ -38,4 +38,24 @@ Unter `medien`, z. B. `"pdf/TAPEJET-DE.pdf": { alle: "pdf/TAPEJET-EN.pdf" }`. Gi
 
 ## Übersetzungen korrigieren
 
-Bis der Editor kommt: In Cloudflare → Storage & Databases → KV → `UEBERSETZUNG` den Eintrag `woerterbuch:en` (bzw. `es`, `fr`) öffnen und die Übersetzung beim deutschen Text ändern. Platzhalter wie `<g0>…</g0>` (Link oder Fettdruck), `<v0/>` (Bild oder Icon) und `<n0/>` (Zahl) müssen erhalten bleiben.
+Feste Korrekturen stehen in `worker/uebersetzung-korrekturen.js` und haben immer Vorrang vor DeepL. Links steht der deutsche Text so, wie er gespeichert ist, rechts die Übersetzung. Platzhalter müssen erhalten bleiben:
+
+- `<g0>…</g0>`: Link, Fettdruck oder Einheit (z. B. „€“ neben einem Eingabefeld)
+- `<v0/>`: Bild oder Icon
+- `<z0/>`: Zahl
+- `&amp;`: das Zeichen &
+
+## Automatische Nachbearbeitung
+
+`worker/uebersetzung-bereinigen.js` korrigiert typische DeepL-Eigenheiten bei jeder Auslieferung:
+
+- Leerzeichen neben Zahlen und Markennamen
+- Groß- und Kleinschreibung am Satzanfang wie im Original
+- zerteilte Links und Fettdrucke
+- „Bickers’“ → „Bickers“ und „programme“ → „program“ (Englisch)
+- „l'GLUEJET“ → „le GLUEJET“ (Französisch)
+
+## Wichtig für Änderungen an der Website
+
+- Inhalte, die nie übersetzt werden sollen (Namen, Adressen, Telefonnummern), im HTML mit `translate="no"` markieren.
+- Zahlen werden beim Übersetzen gesondert behandelt, damit z. B. der Rechner bei jeder Eingabe dieselbe Übersetzung nutzt.
