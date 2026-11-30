@@ -6,6 +6,8 @@
 
 export const KORREKTUREN = {
   "en": {
+    "Dann vergleicht der Rechner zusätzlich die Kosten je <z0/> Teile.": "The calculator then also compares the costs per <z0/> parts.",
+    "Elcoleit <z0/>": "Elcoleit <z0/>",
     "Bickers Startseite": "Bickers home page",
     "Pistolen und Klebstoffe: Untermenü öffnen": "Glue guns and adhesives: open submenu",
     "Klebeplotter: Untermenü öffnen": "Glue plotters: open submenu",
@@ -210,6 +212,8 @@ export const KORREKTUREN = {
     "Anschaffungspreis laut Angebot <g0>€</g0>": "Purchase price as quoted <g0>€</g0>"
   },
   "es": {
+    "Elcoleit <z0/>": "Elcoleit <z0/>",
+    "FAQ": "FAQ",
     "Displays": "Expositores",
     "Entferner &amp; Reiniger": "Quitapegamentos y limpiadores",
     "Geräte": "Equipos",
@@ -288,6 +292,8 @@ export const KORREKTUREN = {
     "Verfügbare Maschinenstunden pro Jahr <g0>Stunden je Anlage</g0>": "Horas de máquina disponibles al año <g0>horas por máquina</g0>"
   },
   "fr": {
+    "Elcoleit <z0/>": "Elcoleit <z0/>",
+    "FAQ": "FAQ",
     "Ihre passende Verbindung beginnt hier.": "Votre assemblage idéal commence ici.",
     "Ratgeber": "Guides",
     "Vertreter": "Représentants",

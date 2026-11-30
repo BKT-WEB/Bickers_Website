@@ -406,6 +406,7 @@ async function apiUebersetzung(request, env, url) {
     console.warn(hinweis);
   }
 
+  if (GLOSSAR_FEHLER) hinweis = (hinweis ? hinweis + " | " : "") + "Glossar-Fehler: " + GLOSSAR_FEHLER;
   return json(hinweis ? { ok: true, uebersetzungen: ergebnis, hinweis } : { ok: true, uebersetzungen: ergebnis });
 }
 
@@ -474,9 +475,11 @@ async function mitDeepL(env, sprache, texte) {
   }
 
   const glossarId = await glossarSicherstellen(env, sprache).catch((e) => {
-    console.error("Glossar konnte nicht angelegt werden:", e && e.message ? e.message : e);
+    GLOSSAR_FEHLER = String((e && e.message) || e).slice(0, 300);
+    console.error("Glossar konnte nicht angelegt werden:", GLOSSAR_FEHLER);
     return null;
   });
+  if (glossarId) GLOSSAR_FEHLER = null;
 
   const neu = {};
   for (let i = 0; i < texte.length; i += DEEPL_STAPEL) {
@@ -519,11 +522,15 @@ function zahlenZurueck(u, quelle) {
   const anzahl = (quelle.match(/<z\d+\/>/g) || []).length;
   for (let i = 0; i < anzahl && i < 80; i++) {
     const muster = new RegExp(`(?<![\\d.,])${11 + i}(?![\\d]|[.,]\\d)`);
+    const alsJahr = new RegExp(`(?<![\\d.,])(?:19|20)${11 + i}(?![\\d]|[.,]\\d)`); // DeepL macht manchmal ein Jahr daraus
     if (muster.test(u)) u = u.replace(muster, `<z${i}/>`);
+    else if (alsJahr.test(u)) u = u.replace(alsJahr, `<z${i}/>`);
     else u = u + ` <z${i}/>`; // Zahl nicht wiedergefunden: wenigstens nicht verlieren
   }
   return u;
 }
+
+let GLOSSAR_FEHLER = null;
 
 // Begriffe aus "nichtUebersetzen" in <k>…</k> einpacken; DeepL lässt sie dann unverändert.
 const BEGRIFFE = [...E.nichtUebersetzen].sort((a, b) => b.length - a.length);

@@ -66,6 +66,8 @@ function zahlenLeerzeichen(quelle, t) {
 
 function anfangsbuchstabe(quelle, t) {
   const erster = (s) => s.replace(/^(?:<[^>]+>|\s|[„“"'(«¿¡‚‘])*/u, "");
+  // Beginnt der Text mit einer Zahl („12 Monate“), Schreibweise nicht anfassen
+  if (/^(?:\s|<[gv]\d+>)*<[nz]\d+\/>/.test(quelle)) return t;
   const q = erster(quelle), z = erster(t);
   if (!q || !z) return t;
   const qb = q[0], zb = z[0];
