@@ -285,7 +285,7 @@ function start(K) {
       if (ziel) el.setAttribute(a, m[1] + ziel);
     }
     // Interne Links auf die deutsche Startseite in der Sprache halten
-    if (el.tagName === "A") {
+    if (el.tagName === "A" && !el.hasAttribute("hreflang") && !(el.closest && el.closest(BEREICHE))) {
       const href = el.getAttribute("href");
       if (href === "/" || href === "/de/") el.setAttribute("href", `/${SPRACHE}/`);
     }
@@ -442,6 +442,8 @@ function start(K) {
       } else if (e.type === "childList") {
         geplant.add(blockVon(e.target));
       } else if (e.type === "attributes") {
+        // Sprachumschalter und „nicht übersetzen“-Bereiche nie anfassen
+        if (e.target.closest && e.target.closest(BEREICHE)) continue;
         attribute(e.target);
         geplant.add(null); // Durchlauf anstoßen, damit fehlende Texte geholt werden
       }
