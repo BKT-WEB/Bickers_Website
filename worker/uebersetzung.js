@@ -217,7 +217,7 @@ function jsonImScript(wert) {
 // Kurzzeitig im Speicher des Workers zwischengespeichert, um KV-Lesezugriffe zu sparen.
 
 const ZWISCHENSPEICHER = new Map();
-const ZWISCHENSPEICHER_MS = 60 * 1000;
+const ZWISCHENSPEICHER_MS = 20 * 1000;
 
 async function woerterbuchLaden(env, sprache, frisch = false) {
   if (!env.UEBERSETZUNG) return {};
@@ -280,6 +280,16 @@ async function apiUebersetzung(request, env, url) {
   }
 
   let hinweis;
+  if (fehlend.length && env.UEBERSETZUNG) {
+    // Vielleicht hat ein anderer Aufruf sie gerade übersetzt: frisch aus dem Speicher nachsehen
+    const aktuell = await woerterbuchLaden(env, sprache, true);
+    for (let i = fehlend.length - 1; i >= 0; i--) {
+      if (aktuell[fehlend[i]] !== undefined) {
+        ergebnis[fehlend[i]] = aktuell[fehlend[i]];
+        fehlend.splice(i, 1);
+      }
+    }
+  }
   if (fehlend.length && env.UEBERSETZUNG && env.DEEPL_API_KEY) {
     const pruefer = await wortschatz(env, url);
     const gueltig = fehlend.filter((s) => strukturGueltig(s) && pruefer(s));

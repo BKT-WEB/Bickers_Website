@@ -344,6 +344,12 @@ function start(K) {
 
   // ---------------- Durchlauf und Beobachtung ----------------
 
+  function sichtbar() {
+    if (fehlend.size) return; // es wird noch etwas geholt
+    clearTimeout(durchlauf.notfall);
+    document.documentElement.classList.remove("ue-laedt");
+  }
+
   let beobachter = null;
   function durchlauf(wurzeln) {
     // Nur äußerste Wurzeln bearbeiten
@@ -356,7 +362,13 @@ function start(K) {
     }
     kopfdaten();
     if (beobachter) beobachter.takeRecords(); // eigene Änderungen nicht erneut verarbeiten
-    if (fehlend.size) return fehlendeHolen();
+    if (fehlend.size) {
+      // Statt kurz Deutsch zu zeigen: Seite ausblenden, bis die Übersetzung da ist (höchstens 2,5 s)
+      document.documentElement.classList.add("ue-laedt");
+      clearTimeout(durchlauf.notfall);
+      durchlauf.notfall = setTimeout(() => document.documentElement.classList.remove("ue-laedt"), 2500);
+      return fehlendeHolen().then(sichtbar);
+    }
     return Promise.resolve();
   }
 
@@ -369,7 +381,6 @@ function start(K) {
   }
 
   let geplant = new Set();
-  let planTimer = null;
   beobachter = new MutationObserver((eintraege) => {
     for (const e of eintraege) {
       if (e.type === "characterData") {
@@ -382,20 +393,15 @@ function start(K) {
         geplant.add(null); // Durchlauf anstoßen, damit fehlende Texte geholt werden
       }
     }
-    if (!planTimer) {
-      planTimer = requestAnimationFrame(() => {
-        planTimer = null;
-        const wurzeln = [...geplant].filter(Boolean);
-        geplant = new Set();
-        durchlauf(wurzeln);
-      });
-    }
+    // Sofort übersetzen (noch bevor der Browser zeichnet), damit nie Deutsch aufblitzt
+    const wurzeln = [...geplant].filter(Boolean);
+    geplant = new Set();
+    durchlauf(wurzeln);
   });
 
   // Sprachumschalter & Co. sollen die Sprache kennen
   document.documentElement.lang = SPRACHE;
 
-  const sichtbar = () => document.documentElement.classList.remove("ue-laedt");
   const erster = durchlauf([document.body]);
   beobachter.observe(document.documentElement, {
     childList: true,
@@ -405,5 +411,8 @@ function start(K) {
     attributeFilter: [...ATTRIBUTE, "value", "content", "src", "href", "poster"],
   });
   // Seite zeigen, sobald übersetzt (spätestens nach 2,5 Sekunden)
-  Promise.race([erster, new Promise((r) => setTimeout(r, 2500))]).then(sichtbar);
+  Promise.race([erster, new Promise((r) => setTimeout(r, 2500))]).then(() => {
+    clearTimeout(durchlauf.notfall);
+    document.documentElement.classList.remove("ue-laedt");
+  });
 }
