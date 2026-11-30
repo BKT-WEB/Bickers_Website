@@ -135,7 +135,7 @@ function start(K) {
   }
 
   function einsetzen(eltern, knoten, uebersetzung, bezuege, zahlen, vorne, hinten) {
-    const xml = new DOMParser().parseFromString(`<r>${zahlenEinsetzen(uebersetzung, zahlen)}</r>`, "application/xml");
+    const xml = new DOMParser().parseFromString(`<r>${zahlenEinsetzen(uebersetzung, zahlen, SPRACHE)}</r>`, "application/xml");
     if (xml.getElementsByTagName("parsererror").length) return;
 
     // Marke setzen, bevor Elemente in das neue Fragment wandern
@@ -201,7 +201,7 @@ function start(K) {
     const { schluessel, zahlen } = schluesselFuerText(deutsch);
     const u = nachschlagen(schluessel);
     if (u === undefined) return true; // kommt mit der nächsten Runde
-    const neu = textAusUebersetzung(u, zahlen);
+    const neu = textAusUebersetzung(u, zahlen, SPRACHE);
     const liste = neu.split(/\s+/).filter(Boolean);
     const vor = woerter[0];
     liste.forEach((w, i) => {
@@ -250,7 +250,7 @@ function start(K) {
       const { schluessel, zahlen } = schluesselFuerText(knoten.data);
       const u = nachschlagen(schluessel);
       if (u === undefined) return;
-      const neu = document.createTextNode(textAusUebersetzung(u, zahlen));
+      const neu = document.createTextNode(textAusUebersetzung(u, zahlen, SPRACHE));
       eigeneTexte.add(neu);
       t.replaceChild(neu, knoten);
     });
@@ -268,7 +268,7 @@ function start(K) {
       const { schluessel, zahlen } = schluesselFuerText(wert);
       const u = nachschlagen(schluessel);
       if (u === undefined) continue;
-      const neu = textAusUebersetzung(u, zahlen);
+      const neu = textAusUebersetzung(u, zahlen, SPRACHE);
       eigen[a] = neu;
       if (neu !== wert) el.setAttribute(a, neu);
     }
@@ -300,7 +300,7 @@ function start(K) {
       const { schluessel, zahlen } = schluesselFuerText(titel);
       const u = nachschlagen(schluessel);
       if (u !== undefined) {
-        letzterTitel = textAusUebersetzung(u, zahlen);
+        letzterTitel = textAusUebersetzung(u, zahlen, SPRACHE);
         if (letzterTitel !== titel) document.title = letzterTitel;
       }
     }
@@ -348,7 +348,7 @@ function start(K) {
             vollstaendig = false;
             return wert;
           }
-          return textAusUebersetzung(u, zahlen);
+          return textAusUebersetzung(u, zahlen, SPRACHE);
         }
         return wert;
       };

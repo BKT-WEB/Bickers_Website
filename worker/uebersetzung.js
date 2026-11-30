@@ -126,7 +126,7 @@ async function seite(request, env, sprache) {
     if (!fremd) return text;
     const { schluessel, zahlen } = schluesselFuerText(text);
     const u = woerterbuch[schluessel];
-    return u ? textAusUebersetzung(u, zahlen) : text;
+    return u ? textAusUebersetzung(u, zahlen, sprache) : text;
   };
 
   const hreflang =

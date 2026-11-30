@@ -41,17 +41,27 @@ export function schluesselFuerText(text) {
   return { schluessel: maskiere(normLeer(text).trim(), zahlen), zahlen };
 }
 
+/**
+ * Deutsche Zahl im Format der Zielsprache: Englisch 3,000 / 2.0, Französisch 3 000 / 2,0,
+ * Spanisch wie Deutsch (3.000 / 2,0).
+ */
+export function zahlFormat(z, sprache) {
+  if (sprache === "en") return z.replace(/[.,]/g, (c) => (c === "." ? "," : "."));
+  if (sprache === "fr") return z.replace(/\.(?=\d{3}(?!\d))/g, "\u202f");
+  return z;
+}
+
 /** Zahlen-Platzhalter wieder durch die (maskierten) Zahlen ersetzen. */
-export function zahlenEinsetzen(uebersetzung, zahlen) {
+export function zahlenEinsetzen(uebersetzung, zahlen, sprache) {
   return uebersetzung.replace(/<[nz](\d+)\s*\/>|<[nz](\d+)>\s*<\/[nz]\d+>/g, (m, a, b) => {
     const z = zahlen[Number(a ?? b)];
-    return z === undefined ? "" : escXml(z);
+    return z === undefined ? "" : escXml(zahlFormat(z, sprache));
   });
 }
 
 /** Übersetzung eines einfachen Textes als Klartext (ohne Platzhalter). */
-export function textAusUebersetzung(uebersetzung, zahlen) {
-  return unescXml(zahlenEinsetzen(uebersetzung, zahlen).replace(/<\/?[a-z][^>]*>/gi, ""));
+export function textAusUebersetzung(uebersetzung, zahlen, sprache) {
+  return unescXml(zahlenEinsetzen(uebersetzung, zahlen, sprache).replace(/<\/?[a-z][^>]*>/gi, ""));
 }
 
 /** Enthält der Text Buchstaben (also etwas zu übersetzen)? */
