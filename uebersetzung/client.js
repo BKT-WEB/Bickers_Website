@@ -46,6 +46,8 @@ function start(K) {
   // ---------------- Hilfen ----------------
 
   const istLeer = (el) => LEER.has(el.tagName.toUpperCase());
+  // Die Website stellt ® hoch, indem sie Textknoten in <span class="reg-t"> mit <sup class="reg"> verpackt
+  const istReg = (el) => (el.tagName === "SPAN" && el.classList.contains("reg-t")) || (el.tagName === "SUP" && el.classList.contains("reg"));
   const istInline = (el) =>
     istLeer(el) || (INLINE.has(el.tagName.toUpperCase()) && !el.querySelector(BLOCK_SELEKTOR));
   const ausgeschlossen = (el) => el.matches(BEREICHE);
@@ -113,7 +115,11 @@ function start(K) {
     let roh = "";
     const serialisieren = (k) => {
       if (k.nodeType === 3) roh += maskiere(normLeer(k.data), zahlen);
-      else if (k.nodeType === 1) {
+      else if (k.nodeType === 1 && istReg(k)) {
+        // Hochgestelltes ® der Website (<span class="reg-t">…<sup class="reg">®</sup>) wie normalen Text behandeln
+        if (k.tagName === "SUP") roh += "®";
+        else k.childNodes.forEach(serialisieren);
+      } else if (k.nodeType === 1) {
         if (istLeer(k) || ausgeschlossen(k) || UEBERSPRINGEN.has(k.tagName.toUpperCase())) {
           attribute(k);
           roh += `<v${bezuege.push(k) - 1}/>`;
@@ -450,6 +456,14 @@ function start(K) {
         eigeneTexte.delete(e.target);
         geplant.add(blockVon(e.target));
       } else if (e.type === "childList") {
+        // Hat die Website einen unserer übersetzten Texte nur für das ® neu verpackt? Dann bleibt er übersetzt.
+        if ([...e.removedNodes].some((n) => eigeneTexte.has(n))) {
+          for (const n of e.addedNodes) {
+            if (n.nodeType !== 1 || !istReg(n)) continue;
+            const w = document.createTreeWalker(n, NodeFilter.SHOW_TEXT);
+            while (w.nextNode()) eigeneTexte.add(w.currentNode);
+          }
+        }
         geplant.add(blockVon(e.target));
       } else if (e.type === "attributes") {
         // Sprachumschalter und „nicht übersetzen“-Bereiche nie anfassen
