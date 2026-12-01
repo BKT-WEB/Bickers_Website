@@ -9,9 +9,109 @@
 <link rel="icon" type="image/png" href="img/favicon-de-512.png" sizes="512x512">
 <link rel="apple-touch-icon" href="img/apple-touch-icon-de.png">
 <script>document.documentElement.lang='de'</script>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="preload" href="fonts/open-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
+<style>/* Open Sans, lokal eingebunden (keine Verbindung zu Google) */
+/* latin-ext */
+@font-face {
+  font-family: 'Open Sans';
+  font-style: normal;
+  font-weight: 400;
+  font-stretch: 100%;
+  font-display: swap;
+  src: url(fonts/open-sans-latin-ext.woff2) format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+/* latin */
+@font-face {
+  font-family: 'Open Sans';
+  font-style: normal;
+  font-weight: 400;
+  font-stretch: 100%;
+  font-display: swap;
+  src: url(fonts/open-sans-latin.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+/* latin-ext */
+@font-face {
+  font-family: 'Open Sans';
+  font-style: normal;
+  font-weight: 500;
+  font-stretch: 100%;
+  font-display: swap;
+  src: url(fonts/open-sans-latin-ext.woff2) format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+/* latin */
+@font-face {
+  font-family: 'Open Sans';
+  font-style: normal;
+  font-weight: 500;
+  font-stretch: 100%;
+  font-display: swap;
+  src: url(fonts/open-sans-latin.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+/* latin-ext */
+@font-face {
+  font-family: 'Open Sans';
+  font-style: normal;
+  font-weight: 600;
+  font-stretch: 100%;
+  font-display: swap;
+  src: url(fonts/open-sans-latin-ext.woff2) format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+/* latin */
+@font-face {
+  font-family: 'Open Sans';
+  font-style: normal;
+  font-weight: 600;
+  font-stretch: 100%;
+  font-display: swap;
+  src: url(fonts/open-sans-latin.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+/* latin-ext */
+@font-face {
+  font-family: 'Open Sans';
+  font-style: normal;
+  font-weight: 700;
+  font-stretch: 100%;
+  font-display: swap;
+  src: url(fonts/open-sans-latin-ext.woff2) format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+/* latin */
+@font-face {
+  font-family: 'Open Sans';
+  font-style: normal;
+  font-weight: 700;
+  font-stretch: 100%;
+  font-display: swap;
+  src: url(fonts/open-sans-latin.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+/* latin-ext */
+@font-face {
+  font-family: 'Open Sans';
+  font-style: normal;
+  font-weight: 800;
+  font-stretch: 100%;
+  font-display: swap;
+  src: url(fonts/open-sans-latin-ext.woff2) format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+/* latin */
+@font-face {
+  font-family: 'Open Sans';
+  font-style: normal;
+  font-weight: 800;
+  font-stretch: 100%;
+  font-display: swap;
+  src: url(fonts/open-sans-latin.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+</style>
 <style>
 /* Layout: helles Pastellblau als Grund, weiße Karten, Bickers-Hellblau für Marke und Akzente, Bickers-Orange für Aktionen. Farben aus bickers.de übernommen. */
 :root{
@@ -19,8 +119,8 @@
   --orange-deep:#C85600;
   --blue:#00A6EB;
   --blue-ink:#005A88;
-  --bg:#F3F7FA;
-  --surface:#E1F1FA;
+  --bg:#F2F4F6;
+  --surface:#E9ECEF;
   --line:#CFE3EF;
   --ink:#212529;
   --muted:#59636B;
@@ -191,7 +291,7 @@ section.block[id]{scroll-margin-top:170px}
 .s-hero{position:relative;overflow:hidden;background:var(--bg);border-bottom:1px solid var(--line)}
 .s-hero-bg{position:absolute;top:-10px;bottom:-30px;left:max(30%,calc(50% - 300px));right:-16%;display:flex;align-items:center;justify-content:flex-start;pointer-events:none}
 .s-hero-bg img{display:block;width:100%;height:100%;object-fit:contain;object-position:left center}
-.s-hero::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,var(--bg) 0%,rgba(243,247,250,.7) 26%,rgba(243,247,250,0) 46%);pointer-events:none}
+.s-hero::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,var(--bg) 0%,rgba(242,244,246,.7) 26%,rgba(242,244,246,0) 46%);pointer-events:none}
 .s-hero-grid{position:relative;z-index:1;display:grid;grid-template-columns:minmax(0,1fr);align-items:center;min-height:700px;padding-top:40px;padding-bottom:60px}
 .s-hero-copy h1,.s-hero-copy .s-lead{text-shadow:0 0 18px var(--bg),0 0 6px var(--bg)}
 .s-hero-copy{max-width:540px}
@@ -1022,7 +1122,7 @@ section.block.gj-intro{background:var(--bg);padding-top:8px}
 .pl-video{padding:0;min-height:0;display:block;position:relative;background:var(--sec)}
 .pl-video .pl-vid{display:block;width:100%;height:100vh;min-height:320px;object-fit:cover;background:var(--sec)}
 /* Übersicht Klebeplotter: Video reicht bis ganz oben, Kopfleiste erscheint erst beim Scrollen */
-body.hdr-auto header.site{position:fixed;left:0;right:0;top:0;background:rgba(243,247,250,var(--hb,0));box-shadow:0 4px 14px rgba(0,90,136,calc(var(--hb,0)*.12))}
+body.hdr-auto header.site{position:fixed;left:0;right:0;top:0;background:rgba(242,244,246,var(--hb,0));box-shadow:0 4px 14px rgba(0,90,136,calc(var(--hb,0)*.12))}
 body.hdr-auto header.site::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:linear-gradient(180deg,rgba(0,90,136,.55),rgba(0,90,136,0));opacity:calc(1 - var(--hb,0))}
 body.hdr-auto:not(.hdr-show) header.site nav.main > a,body.hdr-auto:not(.hdr-show) header.site nav.main > .dd > a{color:#fff;text-shadow:0 1px 3px rgba(0,0,0,.45)}
 body.hdr-auto header.site nav.main > a,body.hdr-auto header.site nav.main > .dd > a{transition:color .25s ease}
@@ -1316,7 +1416,7 @@ section.pl-range{background:linear-gradient(180deg,#fff 0,var(--bg) 100%)}
 .kt-map-card b{color:var(--blue-ink)}.kt-map-card > span{color:var(--muted);font-size:14px}
 .kt-map-act{display:flex;flex-wrap:wrap;gap:10px;margin-top:10px}
 .kt-note{font-size:12px;color:var(--muted);margin-top:6px}
-.kt-map.preview .kt-load,.kt-map.preview .kt-note{display:none}
+
 .kt-map iframe{position:absolute;inset:0;width:100%;height:100%;border:0}/* Seitenköpfe mit hellblauem Grund jetzt im dunklen Bickers-Blau */
 body:not(.grp-kleb) .page-head:not(.gj-head){background:var(--sec);border-bottom:0}
 body:not(.grp-kleb) .page-head:not(.gj-head) h1,body:not(.grp-kleb) .page-head:not(.gj-head) h2{color:#fff}
@@ -2001,6 +2101,47 @@ html body header.site .lang-menu{left:0;right:auto}
 .gx-hint{display:inline-block;margin-bottom:18px;color:#E1F4FF;font-weight:600;font-size:15px;text-decoration:none;border-bottom:1px solid rgba(255,255,255,.35)}
 .gx-hint:hover{color:#fff;border-bottom-color:#fff}
 @media (max-width:600px){.gx-thumbs{grid-template-columns:repeat(5,1fr);gap:6px}.gx-cap{font-size:12px;padding:6px 10px}}
+
+/* Datenschutz: Gliederung */
+.ds > p{margin-bottom:12px}
+.ds h3{color:var(--blue-ink);font-size:18px;margin:26px 0 10px}
+.ds h4{color:var(--ink);font-size:16px;margin:18px 0 8px}
+.ds ol,.ds ul{padding-left:22px;margin:0}
+.ds li + li{margin-top:8px}
+.ds ul{margin-top:8px}
+.ds ul li + li{margin-top:2px}
+.ds a{word-break:break-all}
+
+/* Cookie-Richtlinien: Tabelle */
+.ck-wrap{overflow-x:auto;margin:18px 0 22px;border:1px solid var(--line);border-radius:var(--r-l)}
+.ck-tbl{width:100%;border-collapse:collapse;font-size:15px;min-width:640px}
+.ck-tbl th,.ck-tbl td{padding:14px 16px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+.ck-tbl thead th{background:var(--surface);color:var(--blue-ink);font-size:13px;letter-spacing:.06em;text-transform:uppercase}
+.ck-tbl tbody tr:last-child th,.ck-tbl tbody tr:last-child td{border-bottom:0}
+.ck-tbl tbody th{color:var(--blue-ink);width:22%}
+.ck-tbl td:last-child{width:26%}
+.ck-tbl td p + p{margin-top:8px}
+.ck-tbl code{font-size:13px;background:var(--bg);padding:1px 6px;border-radius:var(--r-s);color:var(--ink)}
+.ck-art{display:inline-block;margin-top:6px;font-size:12px;font-weight:700;padding:2px 8px;border-radius:var(--r-s)}
+.ck-art.ck-essenziell{background:var(--surface);color:var(--blue-ink)}
+.ck-art.ck-optional{background:#FFF4E5;color:var(--orange-deep)}
+.ck-tbl tbody th .ck-art{display:block;width:max-content}
+
+/* Schmale Handys: Kopfleiste kompakter, damit Logo, Sprache, Anfrage und Menü nebeneinander passen */
+@media (max-width:480px){html body header.site .logo{--lh:31px}html body header.site #langBtn{padding:6px 8px;gap:4px}html body header.site #langBtn .lang-chev{display:none}html body header.site > .wrap .head-actions{gap:6px}html body header.site .hdr-cta{padding:7px 10px;font-size:13px}html body header.site #menuBtn{padding:8px 10px}}
+
+@media (max-width:600px){.pl-spec{table-layout:fixed}.pl-spec th{width:44%;padding-right:10px}.pl-spec td{font-size:15px;overflow-wrap:anywhere}}
+
+/* Einheitliche Flächen: alle hellen Bereiche im selben gebrochenen Weiß, dunkle Bereiche im Bickers-Cyan */
+html body #app > section:not(.s-sec-dark):not(.s-plotter):not(.s-cta):not(.vt-hero),html body #app > .k-hero,html body #app > .pl-stage,html body #app > .s-hero{background:var(--bg)}
+html body #app > section.s-sec-tint,html body #app > section.block.alt,html body #app > section.block.eco-band:not(.s-sec-dark),html body #app > section.block.intro-band:not(.s-sec-dark),html body #app > section.lp-white,html body #app > section.lp-band{background:var(--bg)}
+html body #app > section:not(.s-sec-dark){border-top:0;border-bottom:0}
+
+/* YouTube-Vorschau: Original-Vorschaubild, ohne Text */
+.vcard-yt .vcard-pic{background:#000;border-bottom:0}
+.vcard-yt .vcard-pic img{max-width:none;max-height:none;width:100%;height:100%;object-fit:cover}
+.vcard-yt .vcard-play{left:50%;top:50%;right:auto;bottom:auto;width:60px;height:60px;margin:-30px 0 0 -30px}
+.vcard-yt .vcard-play svg{width:26px;height:26px}
 </style>
 
 
@@ -2070,7 +2211,7 @@ html body header.site .lang-menu{left:0;right:auto}
     </div>
     <div class="bottom">
       <span>© 2026 Bickers Klebetechnik GmbH</span>
-      <span class="foot-legal"><a href="#impressum">Impressum</a> · <a href="#datenschutz">Datenschutz</a> · <a href="#agb">AGB</a></span>
+      <span class="foot-legal"><a href="#impressum">Impressum</a> · <a href="#datenschutz">Datenschutz</a> · <a href="#cookies">Cookie-Richtlinien</a> · <a href="#agb">AGB</a></span>
     </div>
   </div>
 </footer>
@@ -2079,7 +2220,7 @@ html body header.site .lang-menu{left:0;right:auto}
 <div class="modal" id="modal" role="dialog" aria-modal="true"><button class="modal-close" id="modalClose" type="button" aria-label="Schließen">×</button><div id="modalBody"></div></div>
 <div class="toast" id="toast" role="status"></div>
 
-<script type="application/json" id="siteContent">{"rev":32,"colors":{"orange":"#EC6500","orangeDeep":"#C85600","blue":"#00A6EB","blueInk":"#005A88","bg":"#F3F7FA"},"announce":{"on":false,"text":"Unsere neue Website ist online."},"intro":{"title":"BICKERS KLEBETECHNIK","sub":"Prozesssicher kleben. Wirtschaftlich produzieren. Gebaut für Jahrzehnte."},"gj":{"t":"Klebeplotter GLUEJET / TAPEJET","x":"Seit Jahrzehnten steht Bickers für Qualität, Erfahrung und konstante Entwicklung. Der führende Anbieter von XY-Klebeplottern. Bewährte Technik. Für anspruchsvolle Prozesse.","btn":"Mehr erfahren"},"kp":{"t":"Klebepistolen & Klebstoffe","x":"Leistung. Präzision. Verlässlichkeit. Heißklebepistolen und Zubehör sind aufeinander abgestimmt. Für sauberes, effizientes und dauerhaftes Verkleben.","btn":"Mehr erfahren"},"order":["materialien","partner","cta"],"hidden":[],"materialien":{"title":"Für viele Materialien","text":"Holz. Papier. Kunststoff. Schaumstoff. Styropor. Displays. Wellpappe. Auch individuelle Substrate. Unsere Klebstoffe verbinden sicher. Auf vielen Oberflächen.","hintTitle":"Sie sind sich nicht sicher, welcher Klebstoff der richtige ist? Kein Problem!","hint":"Einfach das Kontaktformular nutzen. Nennen Sie die Materialien, die Sie verbinden möchten. Auf Wunsch erhalten Sie sofort eine persönliche Produktempfehlung. Passend zum Material. Passend zur Anwendung.","items":["Wellpappe","Papier","Holz","Schaumstoffe","Kunststoffe","Styropor","Displays","Andere"]},"partner":{"title":"Unsere geschätzten Partner","items":[{"n":"JMP","u":"https://www.linkedin.com/company/jmp-gluejet/posts/?feedView=all"},{"n":"Lamina","u":"https://www.linkedin.com/company/lamina-system/"},{"n":"Nordson","u":"https://www.linkedin.com/company/nordson-corporation/"},{"n":"Meler","u":"https://www.linkedin.com/company/fockemeler/"}]},"cta":{"text":"Ihre passende Verbindung beginnt hier.","btn":"Kontakt aufnehmen"},"maschinen":{"eyebrow":"Klebeplotter","title":"Automatisiert kleben mit GLUEJET und TAPEJET","gj":{"t":"XY-Klebeplotter GLUEJET","x":"Automatisierter, reproduzierbarer Klebstoffauftrag, abgestimmt auf Ihr Bauteil und Ihren Klebstoff."},"tj":{"t":"Klebebandapplikator TAPEJET","x":"Klebeband exakt, schnell und ohne Handarbeit aufbringen. Als Einzelgerät oder in der Linie."}},"unternehmen":{"title":"Über uns","intro":"Seit Jahrzehnten steht Bickers für Qualität, Erfahrung und konstante Entwicklung. Wir liefern Klebstoffe, Auftragsgeräte und automatisierte Anlagen für Industrie und Handwerk, mit Produktanpassungen und Sonderlösungen, wenn der Standard nicht passt.","what":"Heißklebepistolen, Schmelz- und Kaltklebstoffe, Dichtstoffe sowie XY-Klebeplotter und Auftragssysteme unter den Namen GLUEJET und TAPEJET. Alles aus einer Hand, vom Klebstoff bis zur Anlage.","jobs":[{"t":"Beispielstelle: Kaufmann/-frau im Vertriebsinnendienst (m/w/d)","ort":"Essen · Vollzeit"},{"t":"Beispielstelle: Servicetechniker Klebeanlagen (m/w/d)","ort":"Essen · Außendienst"}]},"kontakt":{"intro":"Fragen zu Produkten, Ihrem Kundenkonto oder einer Anlage? Wir melden uns in der Regel am selben Werktag.","firma":"Bickers Klebetechnik GmbH","strasse":"Leopoldstraße 15","ort":"45139 Essen","tel":"+49 201 27 25 53","fax":"+49 201 27 49 12","mail":"sales@bickers.de"},"footer":{"claim":"Your gluing expert. Klebepistolen, Klebstoffe und XY-Klebeplotter aus Essen."}}</script>
+<script type="application/json" id="siteContent">{"rev":32,"colors":{"orange":"#EC6500","orangeDeep":"#C85600","blue":"#00A6EB","blueInk":"#005A88","bg":"#F2F4F6"},"announce":{"on":false,"text":"Unsere neue Website ist online."},"intro":{"title":"BICKERS KLEBETECHNIK","sub":"Prozesssicher kleben. Wirtschaftlich produzieren. Gebaut für Jahrzehnte."},"gj":{"t":"Klebeplotter GLUEJET / TAPEJET","x":"Seit Jahrzehnten steht Bickers für Qualität, Erfahrung und konstante Entwicklung. Der führende Anbieter von XY-Klebeplottern. Bewährte Technik. Für anspruchsvolle Prozesse.","btn":"Mehr erfahren"},"kp":{"t":"Klebepistolen & Klebstoffe","x":"Leistung. Präzision. Verlässlichkeit. Heißklebepistolen und Zubehör sind aufeinander abgestimmt. Für sauberes, effizientes und dauerhaftes Verkleben.","btn":"Mehr erfahren"},"order":["materialien","partner","cta"],"hidden":[],"materialien":{"title":"Für viele Materialien","text":"Holz. Papier. Kunststoff. Schaumstoff. Styropor. Displays. Wellpappe. Auch individuelle Substrate. Unsere Klebstoffe verbinden sicher. Auf vielen Oberflächen.","hintTitle":"Sie sind sich nicht sicher, welcher Klebstoff der richtige ist? Kein Problem!","hint":"Einfach das Kontaktformular nutzen. Nennen Sie die Materialien, die Sie verbinden möchten. Auf Wunsch erhalten Sie sofort eine persönliche Produktempfehlung. Passend zum Material. Passend zur Anwendung.","items":["Wellpappe","Papier","Holz","Schaumstoffe","Kunststoffe","Styropor","Displays","Andere"]},"partner":{"title":"Unsere geschätzten Partner","items":[{"n":"JMP","u":"https://www.linkedin.com/company/jmp-gluejet/posts/?feedView=all"},{"n":"Lamina","u":"https://www.linkedin.com/company/lamina-system/"},{"n":"Nordson","u":"https://www.linkedin.com/company/nordson-corporation/"},{"n":"Meler","u":"https://www.linkedin.com/company/fockemeler/"}]},"cta":{"text":"Ihre passende Verbindung beginnt hier.","btn":"Kontakt aufnehmen"},"maschinen":{"eyebrow":"Klebeplotter","title":"Automatisiert kleben mit GLUEJET und TAPEJET","gj":{"t":"XY-Klebeplotter GLUEJET","x":"Automatisierter, reproduzierbarer Klebstoffauftrag, abgestimmt auf Ihr Bauteil und Ihren Klebstoff."},"tj":{"t":"Klebebandapplikator TAPEJET","x":"Klebeband exakt, schnell und ohne Handarbeit aufbringen. Als Einzelgerät oder in der Linie."}},"unternehmen":{"title":"Über uns","intro":"Seit Jahrzehnten steht Bickers für Qualität, Erfahrung und konstante Entwicklung. Wir liefern Klebstoffe, Auftragsgeräte und automatisierte Anlagen für Industrie und Handwerk, mit Produktanpassungen und Sonderlösungen, wenn der Standard nicht passt.","what":"Heißklebepistolen, Schmelz- und Kaltklebstoffe, Dichtstoffe sowie XY-Klebeplotter und Auftragssysteme unter den Namen GLUEJET und TAPEJET. Alles aus einer Hand, vom Klebstoff bis zur Anlage.","jobs":[{"t":"Beispielstelle: Kaufmann/-frau im Vertriebsinnendienst (m/w/d)","ort":"Essen · Vollzeit"},{"t":"Beispielstelle: Servicetechniker Klebeanlagen (m/w/d)","ort":"Essen · Außendienst"}]},"kontakt":{"intro":"Fragen zu Produkten, Ihrem Kundenkonto oder einer Anlage? Wir melden uns in der Regel am selben Werktag.","firma":"Bickers Klebetechnik GmbH","strasse":"Leopoldstraße 15","ort":"45139 Essen","tel":"+49 201 27 25 53","fax":"+49 201 27 49 12","mail":"sales@bickers.de"},"footer":{"claim":"Your gluing expert. Klebepistolen, Klebstoffe und XY-Klebeplotter aus Essen."}}</script>
 <script>
 const CONTENT = JSON.parse(document.getElementById('siteContent').textContent);
 
@@ -3163,8 +3304,8 @@ function appCards(skip){ return `<div class="app-cards">${APPS.filter(a=>a[0]!==
 const GJ_VIDS=['s7QX7q-W_Z8','ZKirTVMN6Do','wIqLA1dPIUw'];
 /* Video-Vorschau im Bickers-Stil: Logo, oranger Play-Knopf, kurzer Titel und Text. Texte je Video in VID_INFO eintragen. */
 const VID_INFO={'s7QX7q-W_Z8':['GLUEJET® im Einsatz','Kurzbeschreibung folgt'],'ZKirTVMN6Do':['GLUEJET® im Einsatz','Kurzbeschreibung folgt'],'wIqLA1dPIUw':['GLUEJET® im Einsatz','Kurzbeschreibung folgt'],'f3afXgblL6w':['TAPEJET® im Einsatz','Kurzbeschreibung folgt'],'jdLRzi-fvcI':['TAPEJET® im Einsatz','Kurzbeschreibung folgt'],'4KSiTW3oD4E':['TAPEJET® im Einsatz','Kurzbeschreibung folgt']};
-const vcard=(v,i,name)=>{ const [t,x]=VID_INFO[v]||[name+' Video '+(i+1),'']; const tj=/TAPEJET/i.test(name+t);
-  return `<a class="vcard" href="https://www.youtube.com/watch?v=${v}" target="_blank" rel="noopener" aria-label="${esc(t)}: Video auf YouTube ansehen"><span class="vcard-pic"><img src="${tj?(TJ_LOGO||(LOGO_EN?'img/logo-bickers-en.webp':'img/logo-bickers.webp')):'img/logo-gluejet.webp'}" alt="" loading="lazy" class="${tj?(TJ_LOGO?'vc-gj':'vc-bk'):'vc-gj'}"><span class="vcard-play"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z" fill="currentColor"/></svg></span><span class="vcard-n">Video ${i+1}</span></span><span class="vcard-txt"><b>${t}</b>${x?`<span>${x}</span>`:''}</span></a>`; };
+const vcard=(v,i,name)=>{ const t=(VID_INFO[v]||[name+' Video'])[0];
+  return `<a class="vcard vcard-yt" href="https://www.youtube.com/watch?v=${v}" target="_blank" rel="noopener" aria-label="${esc(t)} ${i+1}: Video auf YouTube ansehen"><span class="vcard-pic"><img src="https://i.ytimg.com/vi/${v}/hqdefault.jpg" alt="" loading="lazy" onerror="this.style.visibility='hidden'"><span class="vcard-play"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z" fill="currentColor"/></svg></span></span></a>`; };
 const vidsHTML=(vids,name)=>`<div class="gj-vids">${vids.map((v,i)=>vcard(v,i,name)).join('')}</div>`;
 
 /* Wirtschaftlichkeitsrechner: [Schlüssel, Beschriftung, Einheit, Startwert, min, max, Schritt] */
@@ -3350,7 +3491,7 @@ function route(){
   { const hd=document.querySelector('header.site'); if(hd) document.documentElement.style.setProperty('--hdr',hd.getBoundingClientRect().height+'px'); }
   if(v==='start' && !FX_REDUCED) document.querySelectorAll('#app .s-hero [data-count]').forEach(el=>{ el.textContent='0'; setTimeout(()=>countUp(el),800); });
   window.__fxReq && window.__fxReq();
-  if(v==='kontakt'){ const m=$('#ktMap'), inPreview=(()=>{ try{ return window.self!==window.top; }catch(_){ return true; } })(); if(m){ m.classList.toggle('preview',inPreview); const load=()=>{ if(!m.querySelector('.kt-map-ph')) return; const f=document.createElement('iframe'); f.title='Karte: Bickers GmbH, Leopoldstraße 15, Essen'; f.loading='lazy'; f.referrerPolicy='no-referrer-when-downgrade'; f.src='https://www.google.com/maps?q=Leopoldstra%C3%9Fe+15,+45139+Essen&output=embed'; m.querySelector('.kt-map-ph').replaceWith(f); m.querySelector('.kt-map-card').remove(); }; if(!inPreview) load(); else { const b=$('#ktLoad'); if(b) b.onclick=load; } } }
+  if(v==='kontakt'){ const m=$('#ktMap'), inPreview=(()=>{ try{ return window.self!==window.top; }catch(_){ return true; } })(); if(m){ m.classList.toggle('preview',inPreview); const load=()=>{ if(!m.querySelector('.kt-map-ph')) return; const f=document.createElement('iframe'); f.title='Karte: Bickers GmbH, Leopoldstraße 15, Essen'; f.loading='lazy'; f.referrerPolicy='no-referrer-when-downgrade'; f.src='https://www.google.com/maps?q=Leopoldstra%C3%9Fe+15,+45139+Essen&output=embed'; m.querySelector('.kt-map-ph').replaceWith(f); m.querySelector('.kt-map-card').remove(); }; { const b=$('#ktLoad'); if(b) b.onclick=load; } } }
   if(v==='kontakt') $('#contactForm').onsubmit=e=>{e.preventDefault(); if(validate('#contactForm')&&filesOk('#cf-files')){ const s=$('#cf-subject').value, to=KONTAKT_TO[$('#cf-topic').value]||FORM_TO.kontakt; e.target.reset(); toast('Gesendet an '+to+' (Demo). Betreff: '+s);}}; if(v==='kontakt'){ const tp=$('#cf-topic'), sj=$('#cf-subject'); let auto=true; sj.oninput=()=>{ auto=!sj.value; }; tp.onchange=()=>{ if(auto||!sj.value){ sj.value='Kontaktanfrage: '+tp.value; auto=true; } }; }
 }
 document.addEventListener('click',e=>{
@@ -4193,30 +4334,101 @@ Object.assign(DESCS,{'klebeplotter-pos-displays':'Bodendisplays, Aufsteller mit 
 /* ---------- Rechtliche Seiten: Impressum, Datenschutz, AGB ----------
    Gliederung steht; Inhalte mit [folgt] werden ergänzt, sobald die Angaben vorliegen. */
 const RECHT_FOLGT='<span class="rt-folgt">[folgt]</span>';
-function rechtSeite(eye,h,intro,teile){ return `${headDark(eye,h,intro)}
+function rechtSeite(eye,h,intro,teile,stand=true){ return `${headDark(eye,h,intro)}
   <section class="block lp-white"><div class="wrap rt-wrap">${teile.map(([t,x])=>`<section class="rt-sec"><h2>${t}</h2>${x}</section>`).join('')}
-  <p class="rt-stand">Stand: ${RECHT_FOLGT}</p></div></section>`; }
-function viewImpressum(){ const K=CONTENT.kontakt; return rechtSeite('Rechtliches','Impressum','Angaben gemäß § 5 Digitale-Dienste-Gesetz (DDG).',[
-  ['Anbieter',`<p translate="no">${esc(K.firma)}<br>${esc(K.strasse)}<br>${esc(K.ort)}</p>`],
-  ['Vertreten durch',`<p>Geschäftsführung: ${RECHT_FOLGT}</p>`],
-  ['Kontakt',`<p>Telefon: <a href="tel:${K.tel.replace(/[^\d+]/g,'')}" translate="no">${esc(K.tel)}</a><br>E-Mail: <a href="mailto:${esc(K.mail)}" translate="no">${esc(K.mail)}</a></p>`],
-  ['Registereintrag',`<p>Registergericht: ${RECHT_FOLGT}<br>Registernummer: ${RECHT_FOLGT}</p>`],
-  ['Umsatzsteuer-ID',`<p>Umsatzsteuer-Identifikationsnummer gemäß § 27a Umsatzsteuergesetz: ${RECHT_FOLGT}</p>`],
-  ['Verantwortlich für den Inhalt',`<p>${RECHT_FOLGT}</p>`],
-  ['EU-Streitschlichtung und Verbraucherstreitbeilegung',`<p>${RECHT_FOLGT}</p>`],
-  ['Haftung für Inhalte und Links',`<p>${RECHT_FOLGT}</p>`],
-  ['Bildnachweise',`<p>${RECHT_FOLGT}</p>`]]); }
-function viewDatenschutz(){ const K=CONTENT.kontakt; return rechtSeite('Rechtliches','Datenschutzerklärung','Informationen zur Verarbeitung personenbezogener Daten auf dieser Website.',[
-  ['1. Verantwortlicher',`<p translate="no">${esc(K.firma)}<br>${esc(K.strasse)}<br>${esc(K.ort)}</p><p>Telefon: <span translate="no">${esc(K.tel)}</span> · E-Mail: <a href="mailto:${esc(K.mail)}" translate="no">${esc(K.mail)}</a></p>`],
-  ['2. Datenschutzbeauftragter',`<p>${RECHT_FOLGT}</p>`],
-  ['3. Hosting und Server-Logfiles',`<p>${RECHT_FOLGT}</p>`],
-  ['4. Kontaktformulare, Anfragen und Datei-Uploads',`<p>${RECHT_FOLGT}</p>`],
-  ['5. Musterverklebung, Showroom und Bewerbungen',`<p>${RECHT_FOLGT}</p>`],
-  ['6. Cookies und lokale Speicherung',`<p>${RECHT_FOLGT}</p>`],
-  ['7. Eingebundene Dienste (Schriften, Videos von YouTube, Übersetzung)',`<p>${RECHT_FOLGT}</p>`],
-  ['8. Speicherdauer',`<p>${RECHT_FOLGT}</p>`],
-  ['9. Ihre Rechte',`<p>${RECHT_FOLGT}</p>`],
-  ['10. Beschwerderecht bei der Aufsichtsbehörde',`<p>${RECHT_FOLGT}</p>`]]); }
+  ${stand?`<p class="rt-stand">Stand: ${RECHT_FOLGT}</p>`:''}</div></section>`; }
+function viewImpressum(){ const K=CONTENT.kontakt, nt=x=>`<span translate="no">${x}</span>`; return rechtSeite('Rechtliches','Impressum','Angaben gemäß § 5 Digitale-Dienste-Gesetz (DDG).',[
+  ['Anbieter',`<p translate="no">Bickers Klebetechnik GmbH<br>Leopoldstraße 15<br>45139 Essen<br>Deutschland</p>`],
+  ['Kontakt',`<p>Telefon: <a href="tel:+49201272553" translate="no">+49 201 27 25 53</a><br>Fax: ${nt('+49 201 27 49 12')}<br>E-Mail: <a href="mailto:sales@bickers.de" translate="no">sales@bickers.de</a></p>`],
+  ['Rechtsform',`<p>Gesellschaft mit beschränkter Haftung (GmbH)</p>`],
+  ['Vertretungsberechtigt',`<p>${nt('Andreas Bickers')}</p>`],
+  ['Registereintrag',`<p>Amtsgericht Essen<br>${nt('HRB 4770')}</p>`],
+  ['Umsatzsteuer-Identifikationsnummer',`<p>gemäß § 27a Umsatzsteuergesetz: ${nt('DE 119823427')}</p>`],
+  ['Wirtschafts-Identifikationsnummer',`<p>gemäß § 139c Abgabenordnung: ${nt('DE 119823427-00001')}</p>`],
+  ['Haftungshinweis',`<p>Trotz sorgfältiger inhaltlicher Kontrolle übernehmen wir keine Haftung für die Inhalte externer Links. Für den Inhalt der verlinkten Seiten sind ausschließlich deren Betreiber verantwortlich.</p>`],
+  ['Streitbeilegung',`<p>Wir sind nicht bereit oder verpflichtet, an einem Streitbeilegungsverfahren vor einer Verbraucherschlichtungsstelle teilzunehmen.</p>`]],false); }
+function viewDatenschutz(){ const nt=x=>`<span translate="no">${x}</span>`, ml='<a href="mailto:sales@bickers.de" translate="no">sales@bickers.de</a>', ext=u=>`<a href="${u}" target="_blank" rel="noopener" translate="no">${u}</a>`;
+  return `${headDark('Rechtliches','Datenschutzerklärung und Cookies','')}
+  <section class="block lp-white"><div class="wrap rt-wrap ds">
+  <p>Wir freuen uns über Ihren Besuch und das damit verbundene Interesse an unserem Internetauftritt. Der Schutz Ihrer personenbezogenen Daten ist uns ein sehr wichtiges Anliegen und daher von größter Bedeutung. Im Folgenden möchten wir Sie daher über die Erhebung, Verarbeitung und Nutzung Ihrer personenbezogenen Daten als auch unserer Cookie-Nutzung bei dem Besuch unserer Website informieren.</p>
+  <p>Bitte achten Sie darauf, dass diese Datenschutzrichtlinie von Zeit zu Zeit durch die Implementierung neuer Techniken und/oder durch Gesetzesänderungen aktualisiert werden kann. Hierauf machen wir Sie in geeigneter Weise aufmerksam. Selbstverständlich werden wir bei allen Änderungen stets Ihre angemessenen Interessen berücksichtigen.</p>
+
+  <p class="rt-stand" style="margin:0 0 8px">Stand: Dezember 2026</p>
+  <section class="rt-sec"><h2>A. Datenschutz</h2>
+   <h3>I. Verantwortlicher</h3>
+   <ol>
+    <li>Verantwortlicher gemäß Art. 4 Nr. 7 EU-Datenschutz-Grundverordnung („DSGVO“) ist<br>${nt('Bickers Klebetechnik GmbH<br>Andreas Bickers<br>Leopoldstraße 15<br>45139 Essen')}<br>${ml}.</li>
+    <li>Bei Fragen oder Anmerkungen zu dieser Datenschutzerklärung oder allgemein zum Datenschutz wenden Sie sich bitte an ${nt('Andreas Bickers')} unter ${ml}.</li>
+   </ol>
+   <h3>II. Allgemeine Informationen zur Speicherfrist</h3>
+   <p>Wir löschen personenbezogene Daten, nachdem und soweit die Speicherung zur Vertragsabwicklung bzw. Durchführung nicht mehr erforderlich ist und keine berechtigten Interessen oder gesetzlichen Pflichten unsererseits, wie etwa die gesetzliche Aufbewahrungspflichten (§ 147 AO, § 257 HGB, § 14b UStG) einer Löschung entgegenstehen. Daten, die auf Grundlage eines Vertragsverhältnisses verarbeitet werden, werden grundsätzlich fünf bis zehn Jahre nach dessen Ende gelöscht.</p>
+   <h3>III. Erhebung von personenbezogenen Daten bei Besuch unserer Website</h3>
+   <h4>1. Server-Logfiles</h4>
+   <ol>
+    <li>Bei der ausschließlich informatorischen Nutzung unserer Website, also dann, wenn Sie unsere Website nur zum Abruf von Informationen besuchen, ist es grundsätzlich nicht erforderlich, dass Sie personenbezogene Daten angeben. In einem solchen Fall erheben und verwenden wir vielmehr nur diejenigen Daten, die uns Ihr Internetbrowser an unseren Server übermittelt. Die nachfolgenden Daten werden bei Ihrem Besuch auf unserer Website erhoben und verwendet:
+     <ul><li>IP-Adresse</li><li>Datum und Uhrzeit des Abrufs unserer Website</li><li>Zeitzonendifferenz zur Greenwich Mean Time (GMT)</li><li>Inhalt der Anforderung (konkrete Seite)</li><li>Zugriffsstatus / HTTP-Statuscode</li><li>jeweils übertragene Datenmenge</li><li>Webseite, von der die Anforderung kommt</li><li>Browser</li><li>Verwendetes Betriebssystem und dessen Oberfläche</li><li>Sprache und Version der Browsersoftware</li></ul></li>
+    <li>Die vorübergehende Speicherung der IP-Adresse durch das System ist notwendig, um eine Auslieferung der Webseiten an das Endgerät des Nutzers zu ermöglichen. Hierfür muss die IP-Adresse des Nutzers für die Dauer der Sitzung gespeichert bleiben.<br>Die Speicherung in Logfiles erfolgt, um die Funktionsfähigkeit der Webseiten sicherzustellen. Zudem dienen uns die Daten zur Optimierung der Website und zur Sicherstellung der Sicherheit unserer informationstechnischen Systeme. Hierfür werden die Server Logfiles (auch die IP-Adresse) zum Schutz des Systems und der Cloud-Umgebung unseres Hosting-Dienstleisters / dessen Unterauftragsverarbeiters für 1 Jahr aufbewahrt. Dies dient dazu, potenzielle Angriffe und sicherheitsrelevante Ereignisse auf diese Infrastruktur anhand von Zugriffsprotokollen zu detektieren und abzuwehren (Stichwort „Advanced Persistance Threads“). Eine Auswertung der Daten zu Marketingzwecken findet in diesem Zusammenhang nicht statt. In diesen Zwecken liegt auch unser berechtigtes Interesse an der Datenverarbeitung nach Art. 6 Abs. 1 S. 1 lit. f) DSGVO.</li>
+   </ol>
+   <h4>2. Website-Pflege, Hosting und Auslieferung</h4>
+   <ol>
+    <li>Zur Pflege und zum Hosten unserer Website setzen wir einen externen Dienstleister, die ${nt('Websmart GmbH &amp; Co. KG, Fürst-Leopold-Platz 1, 46284 Dorsten')}, ein, welche Zugriff auf Ihre Daten nehmen kann. Dieser Dienstleister wird als sogenannter Auftragsverarbeiter eingesetzt und gewährleistet damit einen sicheren Umgang mit Ihren Daten, auch für den Fall der Weitergabe an Unterauftragsverarbeiter.<br>Das Hosting / der Betrieb der Website erfolgt auf Servern innerhalb der EU (z. B. Server von Amazon Webservices „AWS“).</li>
+    <li>Darüber hinaus verwenden wir über unseren Dienstleister ein sog. Content Delivery Network (CDN), das u.a. aus Gründen der Datensicherheit / des Datenschutzes vor Datenverlust, aber auch, um Inhalte schnell bereitstellen zu können, Inhalte in über 275 global verteilten „Points of Presence“ speichert. Derzeit verwenden wir dabei das CDN „AWS CloudFront“, einen Dienst von ${nt('Amazon Web Services EMEA SARL, mit Sitz in 38 Avenue John F. Kennedy, L-1855, Luxemburg')}. AWS CloudFront ermöglicht Verwendern hierbei DSGVO-konforme CDN-Einstellungen, vgl. hierzu ${ext('https://aws.amazon.com/de/compliance/gdpr-center/')}, ${ext('https://aws.amazon.com/de/managed-services/')} sowie ${ext('https://docs.aws.amazon.com/de_de/AmazonCloudFront/latest/DeveloperGuide/data-protection-summary.html')}.</li>
+    <li>Rechtsgrundlage der Datenerhebung und Nutzung des CDN ist unser berechtigtes Interesse nach Art. 6 Abs. 1 S. 1 lit. f) DSGVO an professioneller Website-Pflege, -Hosting und -Verfügbarkeit.</li>
+   </ol>
+   <h4>3. Sprachfassungen und automatische Übersetzung</h4>
+   <ol>
+    <li>Unsere Website steht auf Deutsch, Englisch, Spanisch und Französisch zur Verfügung. Die fremdsprachigen Fassungen werden auf dem Server automatisch aus den deutschen Seiteninhalten übersetzt. Dafür nutzen wir den Übersetzungsdienst ${nt('DeepL SE, Maarweg 165, 50825 Köln')}, der über einen Server-Dienst von ${nt('Cloudflare, Inc., 101 Townsend St., San Francisco, CA 94107, USA')} angesprochen wird.</li>
+    <li>Übersetzt werden ausschließlich die Texte unserer Website. Ihre personenbezogenen Daten, etwa Eingaben in Formularen, werden nicht an DeepL übermittelt. Beim Abruf einer Seite verarbeitet Cloudflare technisch bedingt Ihre IP-Adresse und die übrigen unter „Server-Logfiles“ genannten Daten, um die Seite auszuliefern. Cloudflare ist unter dem EU-US Data Privacy Framework zertifiziert; damit besteht ein Angemessenheitsbeschluss der EU-Kommission nach Art. 45 DSGVO.</li>
+    <li>Wählen Sie eine Sprache aus, speichern wir Ihre Auswahl in einem Cookie (siehe B. Einsatz von Cookies).</li>
+    <li>Rechtsgrundlage ist unser berechtigtes Interesse nach Art. 6 Abs. 1 S. 1 lit. f) DSGVO, unsere Website Interessenten im In- und Ausland in ihrer Sprache bereitzustellen.</li>
+   </ol>
+   <h3>IV. Schriftarten und eingebundene Dienste</h3>
+   <h4>1. Schriftarten (lokal eingebunden)</h4>
+   <ol>
+    <li>Für die Darstellung unserer Website verwenden wir die Schriftart „Open Sans“. Die Schriftdateien liegen auf unserem eigenen Server und werden von dort geladen (lokale Einbindung). Es besteht keine Verbindung zu Servern von Google oder anderen Anbietern; insbesondere wird Ihre IP-Adresse nicht an Dritte übertragen.</li>
+    <li>Rechtsgrundlage ist unser berechtigtes Interesse nach Art. 6 Abs. 1 S. 1 lit. f) DSGVO an einer einheitlichen und ansprechenden Darstellung unserer Website.</li>
+   </ol>
+   <h4>2. Videos (YouTube)</h4>
+   <ol>
+    <li>Auf unserer Website verweisen wir auf Videos, die auf der Plattform YouTube der ${nt('Google Ireland Limited, Gordon House, Barrow Street, Dublin 4, Irland')} („Google“) veröffentlicht sind. Die Vorschaubilder der Videos werden beim Aufruf der jeweiligen Seite von Servern von YouTube (${nt('i.ytimg.com')}) geladen. Dabei werden Ihre IP-Adresse sowie Datum und Uhrzeit des Abrufs an Google übertragen; Cookies werden dabei nicht gesetzt.</li>
+    <li>Erst wenn Sie ein Video anklicken, wird es auf YouTube geöffnet bzw. – soweit ein Video direkt auf unserer Seite abgespielt wird – im erweiterten Datenschutzmodus über ${nt('www.youtube-nocookie.com')} geladen. Dabei werden Daten wie Ihre IP-Adresse, Datum und Uhrzeit sowie die aufgerufene Seite an Google übertragen; Google kann dabei Cookies setzen. Sind Sie bei einem Google-Konto angemeldet, kann Google den Abruf Ihrem Konto zuordnen. Google ist unter dem EU-US Data Privacy Framework zertifiziert.</li>
+    <li>Rechtsgrundlage für die Anzeige der Vorschaubilder ist unser berechtigtes Interesse nach Art. 6 Abs. 1 S. 1 lit. f) DSGVO an einer ansprechenden Darstellung unserer Produktvideos; Rechtsgrundlage für das Abspielen eines Videos ist Ihre Einwilligung nach Art. 6 Abs. 1 S. 1 lit. a) DSGVO und § 25 Abs. 1 TDDDG, die Sie durch den Klick auf das Video erteilen. Weitere Informationen finden Sie in der Datenschutzerklärung von Google unter ${ext('https://policies.google.com/privacy')}.</li>
+   </ol>
+   <h4>3. Karte (Google Maps)</h4>
+   <ol>
+    <li>Auf unserer Kontaktseite bieten wir eine Karte von Google Maps (${nt('Google Ireland Limited, Gordon House, Barrow Street, Dublin 4, Irland')}) an. Die Karte wird erst geladen, wenn Sie auf „Karte laden“ klicken; vorher werden keine Daten an Google übertragen. Der Link „Route in Google Maps planen“ öffnet Google Maps in einem neuen Fenster.</li>
+    <li>Nach dem Klick werden Daten wie Ihre IP-Adresse, Datum und Uhrzeit sowie die aufgerufene Seite an Google übertragen; Google kann dabei Cookies setzen. Google ist unter dem EU-US Data Privacy Framework zertifiziert.</li>
+    <li>Rechtsgrundlage ist Ihre Einwilligung nach Art. 6 Abs. 1 S. 1 lit. a) DSGVO und § 25 Abs. 1 TDDDG, die Sie durch den Klick auf „Karte laden“ erteilen.</li>
+   </ol>
+   <h4>4. Links zu sozialen Netzwerken</h4>
+   <p>Auf unserer Website verlinken wir auf Profile bei LinkedIn, zum Beispiel unserer Partner. Es handelt sich um einfache Links, keine eingebundenen Plug-ins: Daten werden erst übertragen, wenn Sie einem Link folgen und die Seite des jeweiligen Anbieters aufrufen. Dort gilt die Datenschutzerklärung des Anbieters.</p>
+   <h3>V. Eingabeformulare und Kontaktmöglichkeiten</h3>
+   <h4>1. E-Mail</h4>
+   <p>Es besteht für Sie die Möglichkeit, mit uns per E-Mail Kontakt aufzunehmen. In einem solchen Fall werden von uns Ihre E-Mail Adresse und die anderen von Ihnen freiwillig übermittelten Daten je nach Anfrageinhalt für die unter II. genannten Zeiträume gespeichert. Die Verarbeitung der per E-Mail eingegebenen Daten erfolgt je nach Anfrageinhalt auf Grundlage Ihrer Einwilligung gemäß Art. 6 Abs. 1 S. 1 lit. a) DSGVO oder gemäß Art. 6 Abs. 1 S. 1 lit. b) DSGVO soweit vertragliche Erfüllungspflichten oder die Durchführung vorvertraglicher Maßnahmen bestehen.</p>
+   <h4>2. Kontakt- und Anfrageformulare</h4>
+   <p>Unsere Formulare (Kontakt, Angebotsanfrage, Musterverklebung, Showroom-Termin und Produktempfehlung) sollen Ihnen die Möglichkeit geben, sich mit uns in Verbindung zu setzen. Wir benötigen zur Bearbeitung Ihrer Anfrage die folgenden Daten: Name, E-Mail sowie je nach Formular Firma, Telefonnummer, Land und Ihre Nachricht. Optional können Sie Dateien anhängen, etwa Zeichnungen, Fotos oder DXF-Dateien Ihrer Teile; diese verwenden wir ausschließlich zur Bearbeitung Ihrer Anfrage. Die Formulardaten werden per E-Mail an die für Ihr Anliegen zuständige Stelle in unserem Haus übermittelt (${nt('sales@bickers.de')} bzw. für Klebeplotter ${nt('sales@gluejet.com')}). Die von Ihnen angegebenen Daten werden je nach Anfrageinhalt für die unter II. genannten Zeiträume gespeichert. Die Verarbeitung der in das Kontaktformular eingegebenen Daten erfolgt je nach Anfrageinhalt auf Grundlage Ihrer Einwilligung gemäß Art. 6 Abs. 1 S. 1 lit. a) DSGVO oder gemäß Art. 6 Abs. 1 S. 1 lit. b) DSGVO, soweit vertragliche Erfüllungspflichten oder die Durchführung vorvertraglicher Maßnahmen bestehen. Zudem erfolgt die Verarbeitung Ihrer Kontaktformulardaten auch auf Grundlage von Art. 6 Abs. 1 S. 1 lit. f) DSGVO aufgrund unseres berechtigten wirtschaftlichen, ideellen und technischen Interesses an der Bereitstellung und Nutzung eines zeitgemäßen Informationsmediums.</p>
+   <h4>3. Sonstige Formulare / Aktionen</h4>
+   <p>Es ist möglich, dass wir auf unserer Website oder über sog. Pop-up-Fenster Leistungen anbieten oder Sonderaktionen durchführen. Je nach Angebot können hierbei über eingebundene Formulare personenbezogene Daten abgefragt und verarbeitet werden. Wir fragen hierbei die jeweils zur Bearbeitung und Abwicklung erforderlichen Daten ab. Die von Ihnen angegebenen Daten werden je nach Anfrageinhalt für die unter II. genannten Zeiträume gespeichert. Die Verarbeitung der in das Formular eingegebenen Daten erfolgt je nach Angebot / Aktion auf Grundlage Ihrer Einwilligung gemäß Art. 6 Abs. 1 S. 1 lit. a) DSGVO, zur Vertragsanbahnung / -durchführung gemäß Art. 6 Abs. 1 S. 1 lit. b) DSGVO und auch auf Grundlage von Art. 6 Abs. 1 S. 1 lit. f) DSGVO aufgrund unseres berechtigten wirtschaftlichen, ideellen und technischen Interesses an der Bereitstellung und Nutzung eines zeitgemäßen Angebotsformats.</p>
+   <h4>4. Bewerbungen</h4>
+   <p>Bewerben Sie sich über unser Bewerbungsformular, verarbeiten wir Ihre Angaben und die von Ihnen angehängten Unterlagen ausschließlich zur Durchführung des Bewerbungsverfahrens. Rechtsgrundlage ist Art. 6 Abs. 1 S. 1 lit. b) DSGVO (Anbahnung eines Beschäftigungsverhältnisses) sowie Ihre Einwilligung nach Art. 6 Abs. 1 S. 1 lit. a) DSGVO, die Sie im Formular erteilen. Kommt kein Beschäftigungsverhältnis zustande, löschen wir Ihre Unterlagen spätestens sechs Monate nach Abschluss des Verfahrens, sofern Sie nicht in eine längere Speicherung eingewilligt haben.</p>
+   <h3>VI. Ihre Rechte</h3>
+   <ol>
+    <li>Sie haben gegenüber uns folgende unentgeltliche Rechte hinsichtlich der Sie betreffenden personenbezogenen Daten:
+     <ul><li>Recht auf Auskunft (Art. 15 DSGVO),</li><li>Recht auf Berichtigung oder Löschung (Art. 16 und Art. 17 DSGVO),</li><li>Recht auf Einschränkung der Verarbeitung (Art. 18 DSGVO),</li><li>Recht auf Datenübertragbarkeit (Art. 20 DSGVO),</li><li>Recht auf Widerruf Ihrer Einwilligung (Art. 7 Abs. 3 DSGVO). Durch den Widerruf wird die Rechtmäßigkeit der aufgrund der Einwilligung bis zum Widerruf erfolgten Datenverarbeitung nicht berührt.</li><li>Recht auf Widerspruch gegen die Verarbeitung (Art. 21 DSGVO). Sofern wir Datenverarbeitungen auf Art. 6 Abs. 1 S. 1 lit. f) DSGVO stützen, haben Sie das Recht, aus Gründen, die sich aus Ihrer persönlichen Situation ergeben, Widerspruch gegen die Verarbeitung Sie betreffender personenbezogener Daten einzulegen. Im Falle eines Widerspruchs, werden wir Ihre personenbezogenen Daten nicht mehr verarbeiten, es sei denn, wir können zwingende schutzwürdige Gründe für die Verarbeitung nachweisen, die Ihre Interessen, Rechte und Freiheiten überwiegen, oder die Verarbeitung dient der Geltendmachung, Ausübung oder Verteidigung von Rechtsansprüchen. Widersprechen Sie der Verarbeitung Ihrer personenbezogenen Daten für Zwecke der Direktwerbung, werden wir diese Daten nicht mehr für diese Zwecke verarbeiten. Den Widerspruch richten Sie bitte an die unter A. I. 2. genannte Stelle.</li></ul></li>
+    <li>Sie haben zudem das Recht, sich bei einer Datenschutz-Aufsichtsbehörde über die Verarbeitung Ihrer personenbezogenen Daten durch uns zu beschweren. Für uns zuständig ist die ${nt('Landesbeauftragte für Datenschutz und Informationsfreiheit Nordrhein-Westfalen, Kavalleriestraße 2–4, 40213 Düsseldorf')}.</li>
+   </ol>
+  </section>
+
+  <section class="rt-sec"><h2>B. Einsatz von Cookies</h2>
+   <p>Cookies sind kleine Textdateien, die Ihr Browser beim Besuch einer Website speichert. Unsere Website kommt weitgehend ohne Cookies aus. Wir setzen ausschließlich technisch notwendige Cookies bzw. Browser-Speicher ein, und zwar nur, wenn Sie die jeweilige Funktion nutzen:</p>
+   <ul>
+    <li><b>Sprachauswahl:</b> Wählen Sie oben eine andere Sprache, speichern wir diese Auswahl im Cookie ${nt('„sprache“')} (Speicherdauer ein Jahr), damit Ihnen die Website beim nächsten Besuch in Ihrer Sprache angezeigt wird.</li>
+    <li><b>Browser-Speicher:</b> Auf einzelnen Arbeitsseiten speichern wir Einstellungen ausschließlich lokal in Ihrem Browser (Local Storage). Diese Daten werden nicht an uns übertragen.</li>
+   </ul>
+   <p>Rechtsgrundlage ist § 25 Abs. 2 Nr. 2 TDDDG, da die Speicherung für die von Ihnen ausdrücklich gewünschte Funktion unbedingt erforderlich ist, sowie unser berechtigtes Interesse nach Art. 6 Abs. 1 S. 1 lit. f) DSGVO. Wir verwenden keine Cookies zu Analyse-, Marketing- oder Werbezwecken und setzen keine Tracking-Dienste ein. Deshalb ist auch kein Cookie-Banner erforderlich.</p>
+   <p>Erst wenn Sie ein Video oder die Karte aktiv laden (siehe A. IV.), kann der jeweilige Anbieter eigene Cookies setzen. Eine Übersicht finden Sie in unseren <a href="#cookies">Cookie-Richtlinien</a>. Sie können Cookies in den Einstellungen Ihres Browsers jederzeit einsehen und löschen.</p>
+  </section>
+  </div></section>`; }
 function viewAgb(){ return rechtSeite('Rechtliches','Allgemeine Geschäftsbedingungen','Allgemeine Liefer- und Zahlungsbedingungen.',[
   ['1. Geltungsbereich',`<p>${RECHT_FOLGT}</p>`],
   ['2. Angebot und Vertragsschluss',`<p>${RECHT_FOLGT}</p>`],
@@ -4227,10 +4439,27 @@ function viewAgb(){ return rechtSeite('Rechtliches','Allgemeine Geschäftsbeding
   ['7. Haftung',`<p>${RECHT_FOLGT}</p>`],
   ['8. Gerichtsstand und anwendbares Recht',`<p>${RECHT_FOLGT}</p>`],
   ['Download',`<p>AGB als PDF: ${RECHT_FOLGT}</p>`]]); }
-Object.assign(VIEWS,{impressum:viewImpressum,datenschutz:viewDatenschutz,agb:viewAgb});
-Object.assign(PATHS,{impressum:'/de/impressum/',datenschutz:'/de/datenschutz/',agb:'/de/agb/'});
-Object.assign(TITLES,{impressum:'Impressum | Bickers Klebetechnik',datenschutz:'Datenschutzerklärung | Bickers Klebetechnik',agb:'Allgemeine Geschäftsbedingungen | Bickers Klebetechnik'});
-Object.assign(DESCS,{impressum:'Impressum der Bickers Klebetechnik GmbH, Essen.',datenschutz:'Datenschutzerklärung der Bickers Klebetechnik GmbH.',agb:'Allgemeine Geschäftsbedingungen der Bickers Klebetechnik GmbH.'});
+function viewCookies(){ const ck=x=>`<code translate="no">${x}</code>`;
+  const rows=[
+   ['Präferenzen','essenziell',['Speichert die von Ihnen gewählte Sprache der Website, damit sie Ihnen beim nächsten Besuch wieder in dieser Sprache angezeigt wird. Wird nur gesetzt, wenn Sie die Sprache aktiv wechseln.','Speicherdauer: ein Jahr.'],['sprache']],
+   ['Lokaler Speicher','essenziell',['Speichert Einstellungen einzelner Arbeitsseiten ausschließlich in Ihrem Browser (Local Storage), zum Beispiel abgehakte Punkte einer Checkliste. Die Daten verlassen Ihr Gerät nicht.','Bleibt gespeichert, bis Sie die Website-Daten in Ihrem Browser löschen.'],['bickers-ck-v4']],
+   ['Videos (YouTube)','optional, erst nach Klick',['Wenn Sie ein Video anklicken, wird es von YouTube (Google Ireland Limited) geladen. Dabei kann YouTube eigene Cookies setzen. Vorher werden keine Daten an YouTube übertragen.','Mehr dazu in der <a href="#datenschutz">Datenschutzerklärung</a> und unter <a href="https://policies.google.com/technologies/cookies" target="_blank" rel="noopener">Cookies bei Google</a>.'],['von YouTube festgelegt']],
+   ['Karte (Google Maps)','optional, erst nach Klick',['Wenn Sie auf der Kontaktseite „Karte laden“ wählen, wird die Karte von Google Maps (Google Ireland Limited) geladen. Dabei kann Google eigene Cookies setzen. Vorher werden keine Daten an Google übertragen.'],['von Google festgelegt']]];
+  return `${headDark('Rechtliches','Cookie-Richtlinien','')}
+  <section class="block lp-white"><div class="wrap rt-wrap ds ck">
+   <p class="rt-stand" style="margin:0 0 8px">Stand: Dezember 2026</p>
+   <p>Cookies sind kleine Textbausteine, die beim Besuch einer Website in Ihrem Browser gespeichert und später wieder an den Server geschickt werden. Ähnlich funktioniert der lokale Speicher Ihres Browsers (Local Storage).</p>
+   <p>Unsere Website kommt weitgehend ohne Cookies aus. Wir verwenden keine Cookies zu Analyse-, Marketing- oder Werbezwecken und setzen keine Tracking-Dienste ein. Technisch notwendige Cookies setzen wir nur, wenn Sie eine Funktion nutzen, die sie benötigt. Inhalte von Drittanbietern laden erst, wenn Sie sie aktiv anklicken.</p>
+   <p>Hier finden Sie eine Übersicht über die Cookies und Speicherungen, die auf Ihrem Gerät vorkommen können, wenn Sie unsere Website besuchen:</p>
+   <div class="ck-wrap"><table class="ck-tbl"><thead><tr><th scope="col">Kategorie</th><th scope="col">Zweck</th><th scope="col">Name</th></tr></thead>
+   <tbody>${rows.map(([k,art,zw,bsp])=>`<tr><th scope="row">${k}<span class="ck-art ck-${art.startsWith('optional')?'optional':'essenziell'}">${art}</span></th><td>${zw.map(t=>`<p>${t}</p>`).join('')}</td><td>${bsp.map(x=>x.startsWith('von ')?x:ck(x)).join('<br>')}</td></tr>`).join('')}</tbody></table></div>
+   <p>Sie können wählen, ob Ihr Computer Sie jedes Mal warnen soll, wenn ein Cookie gesendet wird, oder ob Sie alle Cookies deaktivieren möchten. Jeder Browser ist ein wenig anders. Schauen Sie daher in das Hilfemenü Ihres Browsers, um zu erfahren, wie Sie Ihre Cookies korrekt ändern können.</p>
+   <p>Weitere Informationen zur Verarbeitung Ihrer Daten finden Sie in unserer <a href="#datenschutz">Datenschutzerklärung</a>.</p>
+  </div></section>`; }
+Object.assign(VIEWS,{impressum:viewImpressum,datenschutz:viewDatenschutz,agb:viewAgb,cookies:viewCookies});
+Object.assign(PATHS,{impressum:'/de/impressum/',datenschutz:'/de/datenschutz/',agb:'/de/agb/',cookies:'/de/cookie-richtlinien/'});
+Object.assign(TITLES,{impressum:'Impressum | Bickers Klebetechnik',datenschutz:'Datenschutzerklärung | Bickers Klebetechnik',agb:'Allgemeine Geschäftsbedingungen | Bickers Klebetechnik',cookies:'Cookie-Richtlinien | Bickers Klebetechnik'});
+Object.assign(DESCS,{impressum:'Impressum der Bickers Klebetechnik GmbH, Essen.',datenschutz:'Datenschutzerklärung der Bickers Klebetechnik GmbH.',agb:'Allgemeine Geschäftsbedingungen der Bickers Klebetechnik GmbH.',cookies:'Cookie-Richtlinien der Bickers Klebetechnik GmbH: welche Cookies wir verwenden und wofür.'});
 /* GLUEJET/TAPEJET: „im Einsatz“ direkt unter dem Einstieg – großes Hauptbild, Vorschauleiste, darunter die Videos */
 function einsatzHTML(key,name,vids,intro){
   const L=GAL[key]||[]; if(!L.length&&!vids.length) return '';
