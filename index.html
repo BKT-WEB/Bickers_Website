@@ -1283,6 +1283,16 @@ body:not(.grp-kleb) .page-head:not(.gj-head) strong{color:#fff}/* Getauscht: Vid
 :root{--sec:#0B6E9F}
 .field .hint{font-size:12px;color:var(--muted);margin-top:4px;display:block}
 .field input[type=file]{padding:10px;background:#fff;border:1.5px dashed var(--line);border-radius:6px;width:100%;font:inherit;font-size:14px}
+/* Dateiauswahl mit eigener Beschriftung, damit sie mitübersetzt wird (die Browser-Beschriftung bleibt sonst deutsch) */
+.file-pick{position:relative;display:flex;align-items:center;gap:12px;padding:10px;background:#fff;border:1.5px dashed var(--line);border-radius:6px;font-size:14px;min-width:0}
+.file-pick:hover,.file-pick:focus-within{border-color:var(--blue)}
+.file-pick:focus-within{outline:3px solid var(--orange);outline-offset:2px}
+.field .file-pick input[type=file]{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer;padding:0;border:0}
+.file-btn{flex:none;background:var(--bg);border:1px solid var(--line);border-radius:4px;padding:7px 14px;font-weight:600;color:var(--blue-ink)}
+.file-pick:hover .file-btn{border-color:var(--blue)}
+.file-name{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:var(--muted)}
+.file-pick.has .file-name{color:var(--ink);font-weight:600}
+.field.invalid .file-pick{border-color:#B42318}
 .job-btns{display:flex;flex-wrap:wrap;gap:8px}
 .ab-dark .prose p{color:rgba(255,255,255,.85)}.ab-dark .prose strong,.ab-dark .prose .mech-claim{color:#fff}
 /* v.2 Handy-Korrekturen (bewusst ganz am Ende, damit sie spätere Desktop-Regeln überstimmen) */
@@ -1827,7 +1837,7 @@ a.kfab-row:hover span{color:var(--orange)}
         <div class="dd-menu">
           <div class="mm-col"><span class="mm-h">Maschinen</span><a href="#gluejet">GLUEJET®</a><a href="#tapejet">TAPEJET®</a><a href="#gluejet-oder-tapejet">Maschinenvergleich</a><a href="#software-bedienung">Software und Bedienung</a></div>
           <div class="mm-col"><span class="mm-h">Anwendungen</span><a href="#klebeplotter-pos-displays">POS-Displays</a><a href="#klebeplotter-verpackungen">Verpackungen</a><a href="#klebeplotter-wellpappe">Wellpappe</a><a href="#weitere-anwendungen">Weitere Anwendungen</a></div>
-          <div class="mm-col"><span class="mm-h">Investitionsplanung</span><a href="#wirtschaftlichkeitsrechner">Wirtschaftlichkeitsrechner</a><a href="#lebenszykluskosten">Lebenszykluskosten</a><a href="#referenzen">Kundenreferenzen</a></div>
+          <div class="mm-col"><span class="mm-h">Investitionsplanung</span><a href="#wirtschaftlichkeitsrechner">Wirtschaftlichkeitsrechner</a><a href="#lebenszykluskosten">Lebenszykluskosten</a><a href="#referenzen" data-erf>Erfahrungsberichte</a></div>
           <div class="mm-col"><span class="mm-h">Service und Beratung</span><a href="#service">Service und Ersatzteile</a><a href="#musterverklebung" data-sample="Individuelle Anwendung prüfen lassen (Menü)">Individuelle Anwendung prüfen lassen</a><a href="#musterverklebung" class="mm-cta">Musterverklebung anfragen</a></div>
         </div></div>
       <a href="#service" data-nav="service">Service</a>
@@ -1879,7 +1889,7 @@ a.kfab-row:hover span{color:var(--orange)}
 <script>
 const CONTENT = JSON.parse(document.getElementById('siteContent').textContent);
 
-const IMG = {guns:'img/guns.webp', gunsHd:'img/guns-hd.webp',cardMech:'img/card-mech.webp',cardPneu:'img/card-pneu.webp',cardTank:'img/card-tank.webp',indKleb:'img/ind-kleb-cut.webp',entfMagnolit:'img/entf-magnolit.webp',entfKanister:'img/entf-kanister.webp',entfGranulat:'img/entf-granulat.webp',cardSchmelz:'img/card-schmelz.webp',cardKalt:'img/card-kalt.webp',cardEntf:'img/entf-granulat.webp',schGranulat:'img/sch-granulat.webp',kaltElco:'img/kalt-elcoleit.webp',mech192:'img/mech192.webp',mech212:'img/mech212.webp',mech230:'img/mech230.webp',mech306:'img/mech306.webp',pnMs250:'img/pn-ms250.webp',pnK1:'img/pn-k1.webp',pnHms:'img/pn-hms.webp',pnMikro:'img/pn-mikro.webp',duesen:'img/duesen.webp',logoLamina:'img/logo-lamina.webp',plotterCut:'img/plotter-cut.webp',plotter:'img/plotter.webp'};
+const IMG = {guns:'img/guns.webp', gunsHd:'img/guns-hd.webp',cardMech:'img/card-mech.webp',cardPneu:'img/card-pneu.webp',cardTank:'img/card-tank.webp',indKleb:'img/ind-kleb-cut.webp',entfMagnolit:'img/entf-magnolit.webp',entfKanister:'img/entf-kanister.webp',entfHm48:'img/entf-hm48.webp',entfMec:'img/entf-mec.webp',entfGranulat:'img/entf-granulat.webp',cardSchmelz:'img/card-schmelz.webp',cardKalt:'img/card-kalt.webp',cardEntf:'img/entf-granulat.webp',schGranulat:'img/sch-granulat.webp',kaltElco:'img/kalt-elcoleit.webp',mech192:'img/mech192.webp',mech212:'img/mech212.webp',mech230:'img/mech230.webp',mech306:'img/mech306.webp',pnMs250:'img/pn-ms250.webp',pnK1:'img/pn-k1.webp',pnHms:'img/pn-hms.webp',pnMikro:'img/pn-mikro.webp',duesen:'img/duesen.webp',logoLamina:'img/logo-lamina.webp',plotterCut:'img/plotter-cut.webp',plotter:'img/plotter.webp'};
 /* ---------- Grafiken je Kategorie ---------- */
 const ICONS = {
   pistolen:`<svg viewBox="0 0 120 90" fill="none"><path d="M18 30h58l14 8v10H58l-6 30H34l6-30H18z" fill="var(--blue)"/><rect x="76" y="36" width="26" height="6" rx="3" fill="var(--orange)"/><rect x="10" y="33" width="10" height="12" rx="2" fill="#9FB3C8"/><path d="M104 39h8" stroke="var(--orange)" stroke-width="4" stroke-linecap="round"/><circle cx="50" cy="56" r="4" fill="#fff"/></svg>`,
@@ -1944,7 +1954,7 @@ function viewStart(){
       <span class="s-eyebrow">Klebeplotter GLUEJET &amp; TAPEJET</span>
       <h1>${esc(I.title)}</h1>
       <p class="s-lead s-lead-cube"><span class="sr">${esc(I.sub)}</span><span class="s-cube-wrap" aria-hidden="true"><span class="s-cube"><span class="s-face"></span><span class="s-face"></span><span class="s-face"></span><span class="s-face"></span></span></span><span class="s-lead-static" aria-hidden="true">${esc(I.sub)}</span></p>
-      <div class="s-ctas"><a class="btn btn-primary" href="#maschinen">Klebeplotter entdecken ${arrow}</a><a class="btn s-btn-out" href="#musterverklebung" data-sample="Musterverklebung (Startseite)">Musterverklebung anfragen</a></div>
+      <div class="s-ctas"><a class="btn btn-primary" href="#maschinen">Klebeplotter entdecken ${arrow}</a><a class="btn s-btn-out" href="#referenzen">${PDF_SPRACHE==='en'?'<span translate="no">View Customer Testimonials</span>':'Erfahrungsberichte ansehen'}</a></div>
     </div>
   </div>
 </section>
@@ -2068,6 +2078,9 @@ const TANK_BODY=`<p>Die <strong>Bickers DuraBlue™ 4L</strong> ist eine <strong
 /* Englische Prospekte: nur bei EN, ES und FR (Adresse /en/, /es/, /fr/). Vorschau ohne Live-Adresse: ?sprache=en */
 const PDF_SPRACHE=(location.pathname.match(/^\/(de|en|es|fr)(?=\/|$)/)||[])[1]||(new URLSearchParams(location.search).get('sprache'))||'de';
 const PDF_ENGLISCH=PDF_SPRACHE!=='de';
+/* Seite Erfahrungsberichte: auf Englisch fest „Customer Testimonials“ (nicht maschinell übersetzt) */
+const ERF_T=PDF_SPRACHE==='en'?'Customer Testimonials':'Erfahrungsberichte';
+if(PDF_SPRACHE==='en') document.querySelectorAll('[data-erf]').forEach(e=>{ e.textContent=ERF_T; e.setAttribute('translate','no'); });
 const PDF_EN={'Prospekt-Exakt-VE-212.pdf':'EN-Exakt-VE-212.pdf','Prospekt-Exakt-Super-306.pdf':'EN-Exakt-Super-306.pdf','Prospekt-K1-Druckluft-Dosiergeraete.pdf':'EN-K1-Pneumatic-Glue-Gun.pdf','Prospekt-HMS-Spruehgeraete.pdf':'EN-HMS-Hot-Melt-Spray-Gun.pdf','Prospekt-Kaltklebe-Set.pdf':'EN-Cold-Glue-Set.pdf','Prospekt-DuraBlue-4L.pdf':'EN-DuraBlue-4L.pdf'};
 const pdfDatei=f=>(PDF_ENGLISCH&&PDF_EN[f])||f;
 const PROSPEKTE={'Bickers Exakt VE-212':'Prospekt-Exakt-VE-212.pdf','Bickers Super-306':'Prospekt-Exakt-Super-306.pdf','Bickers Exakt K1-LCD':'Prospekt-K1-Druckluft-Dosiergeraete.pdf','Bickers Exakt HMS-LCD':'Prospekt-HMS-Spruehgeraete.pdf','Bickers Magnolit':'Prospekt-Kaltklebe-Set.pdf','Elcoleit 342':'Prospekt-Kaltklebe-Set.pdf','RK 1300':'Prospekt-Kaltklebe-Set.pdf','Tankschmelzgerät':'Prospekt-DuraBlue-4L.pdf'};
@@ -2236,12 +2249,12 @@ function viewEntferner(){
     <div class="plist">
     ${prowx('entfMagnolit','Bickers Magnolit Klebstoffentferner',`<p>Bickers Magnolit Klebstoffentferner entfernt Klebstoffreste von den Händen, aus Polstern, von Kunststoffen und vielen anderen Materialien. Die häufigsten Einsatzgebiete sind Elektro- und Elektronikindustrie, Leuchtenindustrie, Metallverarbeitung, Automobilbau, Modellbau und Möbelindustrie.</p>
       <p>Magnolit Klebstoffentferner zeichnet sich durch seine Funktionssicherheit aus, ohne die Oberflächen anzugreifen. Selbst das Entfernen des Klebstoffs von den Händen ist völlig unproblematisch.</p>`,sheet('Magnolit Klebstoffentferner'))}
-    ${prowx('entfKanister','HM 48',`<p>Das Reinigungsmittel Bickers HM 48 ist ein Kaltreiniger auf Basis natürlich nachwachsender Rohstoffe.</p>
+    ${prowx('entfHm48','HM 48',`<p>Das Reinigungsmittel Bickers HM 48 ist ein Kaltreiniger auf Basis natürlich nachwachsender Rohstoffe.</p>
       <p>Er eignet sich ideal zur Kaltreinigung von Maschinenoberflächen, Auftragsgeräten und Anlagen und insbesondere für die Entfernung hartnäckiger Verunreinigungen wie unvernetzter oder haftklebriger Klebstoffreste.</p>`,sheet('HM 48'))}
     ${prowx('entfGranulat','HM BLUE',`<p>Bickers Exakt HM BLUE ist ein Reinigungsmittel in Granulatform, das zur besseren Erkennung blau eingefärbt ist.</p>
       <p>Exakt HM BLUE zeichnet sich besonders durch seine sehr gute Reinigungswirkung sowie sehr gute Benetzungseigenschaften aus. Das Reinigungsgranulat wird in der Regel bei gleicher Temperatur wie der zuvor eingesetzte Schmelzklebstoff verarbeitet und durch die Anlage gespült.</p>
       <p>Seine Einsatzgebiete sind speziell Tankschmelzanlagen, Schläuche und Auftragsköpfe.</p>`,sheet('HM BLUE'))}
-    ${prowx('reiniger','HM MEC',`<p>Der Bickers HM MEC Heißreiniger eignet sich ideal zur Entfernung von gecrackten oder angekokelten Klebstoffresten.</p>`,sheet('HM MEC'))}
+    ${prowx('entfMec','HM MEC',`<p>Der Bickers HM MEC Heißreiniger eignet sich ideal zur Entfernung von gecrackten oder angekokelten Klebstoffresten.</p>`,sheet('HM MEC'))}
   </div></div></section>`;
 }
 
@@ -2380,7 +2393,7 @@ function viewGluejet(){
   <section class="block lp-band"><div class="wrap">
     <div class="k-sec-head"><span class="eyebrow">Praxis und Service</span><h2>Referenzen, Service und Ihr nächster Schritt</h2></div>
     <div class="opt-cards" style="grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr))">
-      <article class="opt-card"><h3>Kundenreferenzen</h3><p>Reale Anwendungen mit messbaren Ergebnissen: Zeitersparnis je Stück, Klebstoffverbrauch, Amortisation.</p><a class="btn s-btn-out" href="#referenzen">Zu den Referenzen</a></article>
+      <article class="opt-card"><h3${PDF_SPRACHE==='en'?' translate="no"':''}>${ERF_T}</h3><p>Reale Anwendungen mit messbaren Ergebnissen: Zeitersparnis je Stück, Klebstoffverbrauch, Amortisation.</p><a class="btn s-btn-out" href="#referenzen">Zu den Erfahrungsberichten</a></article>
       <article class="opt-card"><h3>Service und Ersatzteile</h3><p>Installation, Einweisung, Fernwartung und Ersatzteile, international betreut durch unsere Vertreter.</p><a class="btn s-btn-out" href="#service">Zum Service</a></article>
     </div>
   </div></section>
@@ -2655,7 +2668,7 @@ function bindModeSwitch(form,modeName,howName,msgSel,ph){
   const f=$(form), msg=$(msgSel);
   const upd=()=>{ const demo=/Vorführung/.test((f.querySelector(`input[name="${modeName}"]:checked`)||{}).value||'');
     f.classList.toggle('mode-demo',demo); if(msg) msg.placeholder=ph[demo?1:0];
-    if(demo){ f.querySelectorAll('[data-muster] input[type=file]').forEach(i=>i.value='');
+    if(demo){ f.querySelectorAll('[data-muster] input[type=file]').forEach(i=>{ i.value=''; fileNames(i); });
       if(howName){ const c=f.querySelector(`input[name="${howName}"]:checked`); if(!c||c.closest('[data-muster]')) f.querySelectorAll(`input[name="${howName}"]`)[1].checked=true; } } };
   f.querySelectorAll(`input[name="${modeName}"]`).forEach(r=>r.addEventListener('change',upd)); upd();
 }
@@ -2663,7 +2676,10 @@ function bindModeSwitch(form,modeName,howName,msgSel,ph){
 const FORM_TO={kontakt:'sales@bickers.de',angebot:'sales@bickers.de',angebotPlotter:'sales@gluejet.com',showroom:'sales@gluejet.com',bewerbung:'info@bickers.de'};
 const KONTAKT_TO={'Klebstoffberatung':'sales@bickers.de','Klebepistolen und Zubehör':'sales@bickers.de','Industriemaschinen (GLUEJET / TAPEJET)':'sales@gluejet.com','Ersatzteile und Reparaturen':'sales@bickers.de','Bestellung und Lieferung':'sales@bickers.de','Allgemeine Anfrage':'sales@bickers.de'};
 const angebotTo=name=>/GLUEJET|TAPEJET/i.test(name)?FORM_TO.angebotPlotter:FORM_TO.angebot;
-function fileField(id,label,req){ return `<div class="field full"><label for="${id}">${label} ${req?'*':'<span class="opt">optional</span>'}</label><input id="${id}" type="file" multiple ${req?'required':''} accept=".pdf,.jpg,.jpeg,.png,.webp,.dxf,.dwg,.doc,.docx,.xls,.xlsx,.zip"><span class="hint">PDF, Bilder, DXF/DWG, Word, Excel oder ZIP · max. 10 MB je Datei</span>${req?'<span class="err">Bitte Unterlagen anhängen.</span>':''}</div>`; }
+function fileField(id,label,req){ return `<div class="field full"><label for="${id}">${label} ${req?'*':'<span class="opt">optional</span>'}</label><div class="file-pick"><input id="${id}" type="file" multiple ${req?'required':''} accept=".pdf,.jpg,.jpeg,.png,.webp,.dxf,.dwg,.doc,.docx,.xls,.xlsx,.zip"><span class="file-btn" aria-hidden="true">Dateien auswählen</span><span class="file-name" aria-hidden="true"><span class="file-none">Keine Datei ausgewählt</span><span class="file-list" translate="no"></span></span></div><span class="hint">PDF, Bilder, DXF/DWG, Word, Excel oder ZIP · max. 10 MB je Datei</span>${req?'<span class="err">Bitte Unterlagen anhängen.</span>':''}</div>`; }
+/* Gewählte Dateinamen anzeigen (Namen werden nicht übersetzt) */
+const fileNames=i=>{ const w=i.closest('.file-pick'); if(!w) return; const n=[...(i.files||[])].map(f=>f.name); w.classList.toggle('has',n.length>0); w.querySelector('.file-none').hidden=n.length>0; w.querySelector('.file-list').textContent=n.join(', '); };
+document.addEventListener('change',e=>{ if(e.target.matches&&e.target.matches('.file-pick input[type=file]')) fileNames(e.target); });
 function filesOk(sel){ const f=$(sel); if(!f||!f.files) return true; const big=[...f.files].find(x=>x.size>10*1024*1024); if(big){ toast('„'+big.name+'“ ist größer als 10 MB.'); return false; } return true; }
 function openJob(stelle){
   const init=stelle==='Initiativbewerbung', name=stelle.replace(/^Beispielstelle:\s*/,'');
@@ -3079,7 +3095,7 @@ function viewRechner(){
 const TITLES={start:'Bickers Klebetechnik | Klebeplotter, Klebepistolen und Klebstoffe',maschinen:'XY-Klebeplotter GLUEJET® und TAPEJET® | Bickers',gluejet:'GLUEJET® XY-Klebeplotter für Heiß- und Kaltleim | Bickers',tapejet:'TAPEJET® Klebebandplotter | Bickers',klebstoffe:'Klebepistolen und Industrieklebstoffe | Bickers',wirtschaftlichkeitsrechner:'Wirtschaftlichkeitsrechner Klebeplotter: Amortisation berechnen | Bickers',faq:'FAQ Klebstoffe und Klebeplotter | Bickers',news:'Messen und News | Bickers',kontakt:'Kontakt | Bickers Klebetechnik Essen',unternehmen:'Über uns | Bickers Klebetechnik',vertreter:'Vertreter weltweit | Bickers'};
 const DESCS={start:'Bickers Klebetechnik aus Essen: XY-Klebeplotter GLUEJET® und TAPEJET®, Klebepistolen, Schmelz- und Kaltklebstoffe. Über 500 installierte Maschinen weltweit.',maschinen:'XY-Klebeplotter für Verpackungen, Wellpappe und POS-Displays: GLUEJET® für Heiß- und Kaltleim, TAPEJET® für Klebeband.',gluejet:'GLUEJET® XY-Klebeplotter: bis 2,0 m/s, mit TRIPLE-Smart-Head bis 6,0 m/s Auftragsleistung, Formate bis 2.000 × 3.000 mm, Heiß- und Kaltleim.',wirtschaftlichkeitsrechner:'Berechnen Sie Arbeitszeitersparnis, Personalkostenpotenzial und Amortisation eines automatisierten Klebstoffauftrags.'};
 /* v.3: eigener Titel und eigene Description für jede Seite (keine Dubletten) */
-Object.assign(TITLES,{tapejet:'TAPEJET® XY-Klebebandplotter für Klebeband | Bickers',mechanische:'Mechanische Klebepistolen Exakt® | Bickers',pneumatische:'Pneumatische Klebepistolen und Dosiergeräte | Bickers',tank:'Tankschmelzgerät DuraBlue™ 4L | Bickers',zubehoer:'Wechseldüsen und Zubehör für Klebepistolen | Bickers',schmelzklebstoffe:'Schmelzklebstoffe: Sticks, Granulat, Spezialkleber | Bickers',kaltklebstoffe:'Kaltklebstoffe und 2K-Klebstoffe | Bickers',klebstoffentferner:'Klebstoffentferner und Reinigungsmittel | Bickers','bio-schmelzklebstoffe':'Biologisch abbaubare Schmelzklebstoffe | Bickers','gluejet-oder-tapejet':'GLUEJET® oder TAPEJET®? Leim oder Klebeband | Bickers','software-bedienung':'Klebeplotter Software und Bedienung | GLUEJET® Bickers',lebenszykluskosten:'Lebenszykluskosten Klebeplotter berechnen | Bickers',musterverklebung:'Musterverklebung und Produktvorführung | GLUEJET® Bickers',referenzen:'Referenzen und Kundenanwendungen | Bickers',service:'Service, Ersatzteile und Fernwartung | Bickers',ratgeber:'Ratgeber Klebetechnik und Klebeplotter | Bickers','livegang-checkliste':'Livegang-Checkliste (intern) | Bickers'});
+Object.assign(TITLES,{tapejet:'TAPEJET® XY-Klebebandplotter für Klebeband | Bickers',mechanische:'Mechanische Klebepistolen Exakt® | Bickers',pneumatische:'Pneumatische Klebepistolen und Dosiergeräte | Bickers',tank:'Tankschmelzgerät DuraBlue™ 4L | Bickers',zubehoer:'Wechseldüsen und Zubehör für Klebepistolen | Bickers',schmelzklebstoffe:'Schmelzklebstoffe: Sticks, Granulat, Spezialkleber | Bickers',kaltklebstoffe:'Kaltklebstoffe und 2K-Klebstoffe | Bickers',klebstoffentferner:'Klebstoffentferner und Reinigungsmittel | Bickers','bio-schmelzklebstoffe':'Biologisch abbaubare Schmelzklebstoffe | Bickers','gluejet-oder-tapejet':'GLUEJET® oder TAPEJET®? Leim oder Klebeband | Bickers','software-bedienung':'Klebeplotter Software und Bedienung | GLUEJET® Bickers',lebenszykluskosten:'Lebenszykluskosten Klebeplotter berechnen | Bickers',musterverklebung:'Musterverklebung und Produktvorführung | GLUEJET® Bickers',referenzen:ERF_T+' | Bickers',service:'Service, Ersatzteile und Fernwartung | Bickers',ratgeber:'Ratgeber Klebetechnik und Klebeplotter | Bickers','livegang-checkliste':'Livegang-Checkliste (intern) | Bickers'});
 Object.assign(DESCS,{tapejet:'TAPEJET® XY-Klebebandplotter: Klebebänder 8–29 mm automatisch aufbringen, bis 1,0 m/s, ±0,5 mm, Kamerakorrektur und Pick & Place.',klebstoffe:'Mechanische und pneumatische Klebepistolen, Tankschmelzgeräte sowie Schmelz- und Kaltklebstoffe von Bickers aus Essen.',mechanische:'Bickers Exakt® Klebepistolen für 11,3- und 18,3-mm-Sticks: von der handlichen VE-192 bis zur 600-W-Industriepistole Super-306.',pneumatische:'Druckluft-Dosiergeräte, Heißsprühsysteme und Mikrodosiertechnik für reproduzierbaren Klebstoffauftrag von 50 bis 210 °C.',tank:'Vollelektrisches Tankschmelzgerät DuraBlue™ 4L: 4,7 kg/h Schmelzleistung, fünf Heizzonen, ohne Druckluft betreibbar.',zubehoer:'Kegel-, Fein-, Lang- und Winkeldüsen sowie Zubehör für Bickers Klebepistolen und Tankschmelzgeräte.',schmelzklebstoffe:'Klebesticks, Klebegranulate, Haft- und Spezialschmelzklebstoffe für Handwerk und Industrie, abgestimmt auf Ihre Anwendung.',kaltklebstoffe:'Cyanacrylat, MS-Polymer, leitfähige Kleber und 2K-Klebstoffe von Bickers für Anwendungen jenseits des Standards.',klebstoffentferner:'Klebstoffentferner, Kaltreiniger und Reinigungsgranulat für Hände, Oberflächen, Tankschmelzanlagen und Auftragsköpfe.','bio-schmelzklebstoffe':'Biologisch abbaubare Schmelzklebstoffe für Verpackungen: verarbeitbar mit Klebepistole, Tankschmelzgerät und GLUEJET® Klebeplotter.','gluejet-oder-tapejet':'Leimauftrag oder Klebebandauftrag? GLUEJET® und TAPEJET® im direkten Vergleich: Geschwindigkeit, Formate, Präzision und Anwendungen.','software-bedienung':'So programmieren Sie den GLUEJET®: CAD- und DXF-Import, Joystick, Laser und Kamera, unbegrenzte Programme und Fernwartung.',lebenszykluskosten:'Was kostet ein Klebeplotter über 10 bis 20 Jahre? Vergleichen Sie Anschaffung, Wartung, Ersatzteile, Energie und Stillstand.',musterverklebung:'Testen Sie den GLUEJET® mit Ihrem Material: Musterverklebung per Einsendung, live im Showroom oder als Online-Vorführung.',referenzen:'Kundenanwendungen mit GLUEJET® und TAPEJET®: Branchen, Materialien und messbare Ergebnisse aus der Praxis.',service:'Installation, Einweisung, Fernwartung, Wartung und Ersatzteile für Klebepistolen, Tankschmelzgeräte und Klebeplotter.',faq:'Antworten zu Klebstoffen, Klebepistolen, Klebeplottern, Musterverklebung, Lebenszykluskosten und Service von Bickers.',news:'Messetermine und Neuigkeiten von Bickers: GLUEJET® und TAPEJET® live erleben, auf Messen und im Showroom.',ratgeber:'Fachartikel zu Klebeplottern und Klebstoffen: Wirtschaftlichkeit, Heiß- oder Kaltleim, Klebeband oder Leim.',unternehmen:'Bickers Klebetechnik aus Essen: seit 45+ Jahren Klebstoffe, Klebepistolen und Klebeplotter. Werte, Sortiment und Stellenangebote.',kontakt:'Kontakt zu Bickers Klebetechnik in Essen: Telefon, E-Mail, Anfahrt und Kontaktformular für Klebstoffe und Klebeplotter.',vertreter:'Bickers Vertreter in 68 Ländern und 6 Regionen: Ansprechpartner für Klebepistolen, Klebstoffe und Klebeplotter weltweit.'});
 function setMeta(v){
   const L=LP[v], sub=SUBS.find(s=>s[0]===v), R=(typeof RG!=='undefined')&&RG.find(a=>'ratgeber-'+a.id===v), reg=v.startsWith('vertreter-')&&VT_R[v.slice(10)];
@@ -3213,7 +3229,7 @@ function whyHTML(cls){ return `<section class="block why-band ${cls}"><div class
   <div class="why-head"><div><span class="s-eyebrow">Warum Bickers</span><h2>Prozesssicherheit und Wirtschaftlichkeit über die gesamte Lebensdauer</h2></div>
     <p>Ein Klebeplotter ist eine langfristige Investition. Entscheidend sind ein zuverlässiger Dauerbetrieb, die exakte Abstimmung von Klebstoff und Auftragstechnik sowie ein wirtschaftlicher Betrieb über die gesamte Nutzungsdauer.</p></div>
   <ul class="why-grid">${WHY.map(([a,b])=>`<li><b>${a}</b><span>${b}</span></li>`).join('')}</ul>
-  <div class="why-foot"><div class="pact"><a class="btn btn-primary" href="#lebenszykluskosten">Lebenszykluskosten berechnen ${ARR}</a><a class="btn s-btn-out" href="#referenzen">Referenzen ansehen</a></div></div>
+  <div class="why-foot"><div class="pact"><a class="btn btn-primary" href="#lebenszykluskosten">Lebenszykluskosten berechnen ${ARR}</a><a class="btn s-btn-out" href="#referenzen">Erfahrungsberichte ansehen</a></div></div>
   <span class="dn">Jede Aussage braucht vor Livegang einen Nachweis: aktuelle Installationszahl, Referenzmaschinen mit Baujahr, Ersatzteildaten. Übersicht in der <a href="#livegang-checkliste">Livegang-Checkliste</a>.</span>
 </div></section>`; }
 /* v.4: drei konkrete Referenzprojekte als Vorlage (Empfehlung der Analyse), statt allgemeiner Platzhalter */
@@ -3553,9 +3569,9 @@ function viewTCO(){
 
 /* ---------- Seite: Referenzen ---------- */
 function viewReferenzen(){
-  return `${headDark('Praxis','Referenzen und Kundenanwendungen','Wie GLUEJET® und TAPEJET® in der Produktion unserer Kunden arbeiten: mit Branche, Aufgabe und messbarem Ergebnis.')}
+  return `${headDark('Praxis',ERF_T,'Wie GLUEJET® und TAPEJET® in der Produktion unserer Kunden arbeiten: mit Branche, Aufgabe und messbarem Ergebnis.')}
   <section class="block lp-band"><div class="wrap">
-    <div class="ref-soon"><span class="eyebrow">Kundenreferenzen</span><h2>Kundenreferenzen bald verfügbar.</h2><p>Hier stellen wir in Kürze ausgewählte Projekte unserer Kunden mit GLUEJET® und TAPEJET® vor.</p>
+    <div class="ref-soon"><span class="eyebrow"${PDF_SPRACHE==='en'?' translate="no"':''}>${ERF_T}</span><h2>Erfahrungsberichte bald verfügbar.</h2><p>Hier stellen wir in Kürze ausgewählte Projekte unserer Kunden mit GLUEJET® und TAPEJET® vor.</p>
       <div class="ref-next"><p>Bis dahin finden Sie alle Informationen zu unseren XY-Klebeplottern, ihren Einsatzbereichen und technischen Daten in der Übersicht.</p><a class="btn btn-primary" href="#maschinen">Zu GLUEJET® und TAPEJET® ${ARR}</a></div></div>
     <span class="dn">Vorgesehen sind drei freigegebene Projekte mit Foto und Kennzahlen: eine Anlage mit mehr als zehn Jahren Laufzeit, ein Verpackungshersteller mit Zahlen vorher und nachher, ein Displayhersteller mit mehreren GLUEJET®. Dazu eine Liste der ältesten noch laufenden Anlagen mit Baujahr. Die rund 500 installierten Maschinen sind keine Zahl von Kundenunternehmen.</span></div></section>
   ${sectionHTML('partner')}
@@ -3584,7 +3600,7 @@ function viewService3(){
       <article><span class="gj-ic">${svgI(pin)}</span><h3>Deutschland und Zentrale</h3><p translate="no">${esc(K.firma)} · ${esc(K.strasse)} · ${esc(K.ort)}</p>
         <div class="svc-ln"><a href="${telHref}">${esc(K.tel)}</a><a href="mailto:${esc(K.mail)}">${esc(K.mail)}</a></div>
         <a class="btn btn-primary" href="#kontakt">Kontaktformular ${ARR}</a></article>
-      <article><span class="gj-ic"><img src="img/ic-globe.png" alt="" style="width:30px;height:30px"></span><h3>International</h3><p>Unsere Vertreter in 68 Ländern und 6 Regionen beraten Sie in Ihrer Sprache und koordinieren Service und Ersatzteile mit uns.</p>
+      <article><span class="gj-ic"><img src="img/ic-globe-orange.png" alt="" style="width:30px;height:30px"></span><h3>International</h3><p>Unsere Vertreter in 68 Ländern und 6 Regionen beraten Sie in Ihrer Sprache und koordinieren Service und Ersatzteile mit uns.</p>
         <a class="btn btn-primary" href="#vertreter">Vertreter in Ihrer Region finden ${ARR}</a></article>
     </div></div></section>`;
 }
