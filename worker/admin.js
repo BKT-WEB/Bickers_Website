@@ -91,6 +91,13 @@ export class AdminSpeicher extends DurableObject {
     await this.p("einrichtung", { hash: await sha256(token), bis: Date.now() + EINRICHTUNG_MS, gesendet: Date.now() });
     return { token };
   }
+  // Ersteinrichtung ohne E-Mail: Einrichtungscode aus Cloudflare (Secret ADMIN_EINRICHTUNGSCODE)
+  async einrichtungToken() {
+    if (await this.eingerichtet()) return { fehler: "Die Verwaltung ist bereits eingerichtet." };
+    const token = b64url(zufall(24));
+    await this.p("einrichtung", { hash: await sha256(token), bis: Date.now() + EINRICHTUNG_MS, gesendet: 0 });
+    return { token };
+  }
   async einrichtungZuruecksetzen() { await this.ctx.storage.delete("einrichtung"); }
   async einrichtungKonto(token, name, email, passwort) {
     if (await this.eingerichtet()) return { fehler: "Die Verwaltung ist bereits eingerichtet." };
@@ -272,6 +279,14 @@ export async function adminRoute(request, env, ctx) {
         return json({ fehler: "Die E-Mail konnte nicht gesendet werden. Bitte in Cloudflare Email Routing prüfen, ob die Firmenadresse als Zieladresse bestätigt ist. (" + String((e && e.message) || e).slice(0, 120) + ")" }, 502);
       }
       return json({ ok: true });
+    }
+    if (pfad === "einrichtung/code") {
+      const min = await ds.gesperrt("ip:" + ip); if (min) return json({ fehler: `Zu viele Fehlversuche. Bitte in ${min} Minuten erneut versuchen.` }, 429);
+      const soll = String(env.ADMIN_EINRICHTUNGSCODE || "").trim();
+      if (soll.length < 12) return json({ fehler: "In Cloudflare ist noch kein Einrichtungscode hinterlegt (Secret ADMIN_EINRICHTUNGSCODE, mindestens 12 Zeichen)." }, 400);
+      if (!gleich(await sha256(String(daten.code || "").trim()), await sha256(soll))) { await ds.fehlversuch("ip:" + ip); return json({ fehler: "Der Einrichtungscode stimmt nicht." }, 401); }
+      const r = await ds.einrichtungToken(); if (r.fehler) return json(r, 400);
+      return json({ ok: true, token: r.token });
     }
     if (pfad === "einrichtung/konto") {
       const r = await ds.einrichtungKonto(daten.token, daten.name, daten.email, daten.passwort); if (r.fehler) return json(r, 400);

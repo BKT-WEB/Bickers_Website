@@ -9,6 +9,8 @@ Die Website hat unter **/admin** eine Verwaltung mit Zwei-Faktor-Anmeldung. Dami
 3. Den QR-Code mit einer Authenticator-App scannen, z. B. Microsoft Authenticator, Google Authenticator oder 1Password. Dann den 6-stelligen Code eingeben.
 4. Die **10 Notfall-Codes** sichern. Jeder Code funktioniert einmal, falls das Handy verloren geht.
 
+**Ohne E-Mail (Einrichtungscode):** In Cloudflare unter Workers → bickers-website → Settings → Variables and Secrets ein Secret `ADMIN_EINRICHTUNGSCODE` anlegen, mindestens 12 Zeichen, frei gewählt. Dann auf /admin unter „Oder mit Einrichtungscode“ eingeben. Nach der Einrichtung kann das Secret wieder gelöscht werden.
+
 Danach ist die Ersteinrichtung gesperrt.
 
 Voraussetzung: Die Firmenadresse ist in Cloudflare Email Routing als Zieladresse bestätigt. Sie steht in `wrangler.jsonc` unter `send_email`.

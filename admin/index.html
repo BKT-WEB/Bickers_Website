@@ -51,6 +51,12 @@
     <p>Es gibt noch keinen Zugang. Fordern Sie einen einmaligen Einrichtungslink an. Er geht an die hinterlegte Firmenadresse und ist 1 Stunde gültig.</p>
     <button class="btn primary voll" type="button" id="startKnopf">Einrichtungslink anfordern</button>
     <p class="fehler" id="startFehler"></p>
+    <div class="grp" style="border-top:1px solid var(--ui-line);padding-top:14px">
+      <h3>Oder mit Einrichtungscode</h3>
+      <p class="hinweis">Ohne E-Mail: Den Code hinterlegen Sie selbst in Cloudflare als Secret <span class="mono">ADMIN_EINRICHTUNGSCODE</span>. Nur wer Zugriff auf Ihr Cloudflare-Konto hat, kann so einrichten.</p>
+      <input class="inp" id="startCode" type="password" autocomplete="off" placeholder="Einrichtungscode" aria-label="Einrichtungscode">
+      <button class="btn voll" type="button" id="startCodeKnopf">Mit Code einrichten</button>
+    </div>
   </div>
 </div>
 

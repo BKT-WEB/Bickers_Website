@@ -56,6 +56,16 @@ $("#startKnopf").onclick = async () => {
   catch (x) { $("#startFehler").textContent = x.message; }
 };
 
+$("#startCodeKnopf").onclick = async () => {
+  $("#startFehler").textContent = "";
+  try {
+    const r = await api("einrichtung/code", { code: $("#startCode").value });
+    $("#startCode").value = "";
+    konto = { modus: "einrichtung", token: r.token };
+    $("#kontoTitel").textContent = "Zugang anlegen"; zeige("konto");
+  } catch (x) { $("#startFehler").textContent = x.message; }
+};
+
 $("#kontoForm").onsubmit = async (e) => {
   e.preventDefault(); $("#kontoFehler").textContent = "";
   if ($("#kPw").value !== $("#kPw2").value) return ($("#kontoFehler").textContent = "Die Passwörter stimmen nicht überein.");
