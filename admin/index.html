@@ -54,7 +54,7 @@
   </div>
 </div>
 
-<!-- ========== Konto anlegen (Ersteinrichtung oder Einladung) ========== -->
+<!-- ========== Konto anlegen (Ersteinrichtung) ========== -->
 <div id="v-konto" class="auth" hidden>
   <form class="card" id="kontoForm" novalidate>
     <div class="marke"><i>B</i>Bickers Website</div>
@@ -62,7 +62,7 @@
     <h1 id="kontoTitel">Zugang anlegen</h1>
     <p id="kontoText">Legen Sie Ihr Administratorkonto an. Danach richten Sie die Zwei-Faktor-Anmeldung ein.</p>
     <div class="field"><label for="kName">Name</label><input class="inp" id="kName" autocomplete="name" required></div>
-    <div class="field"><label for="kMail">E-Mail</label><input class="inp" id="kMail" type="email" autocomplete="username" required></div>
+    <input type="text" autocomplete="username" value="Bickers Website Admin" hidden readonly>
     <div class="field"><label for="kPw">Passwort (mindestens 12 Zeichen)</label><input class="inp" id="kPw" type="password" autocomplete="new-password" minlength="12" required></div>
     <div class="field"><label for="kPw2">Passwort wiederholen</label><input class="inp" id="kPw2" type="password" autocomplete="new-password" required></div>
     <button class="btn primary voll" type="submit">Weiter</button>
@@ -76,8 +76,8 @@
     <div class="marke"><i>B</i>Bickers Website</div>
     <div class="schrittbalken" aria-hidden="true"><span class="on"></span><span></span></div>
     <h1>Anmelden</h1>
-    <p>Nur für freigegebene Mitarbeitende. Nach dem Passwort folgt der Code aus Ihrer Authenticator-App.</p>
-    <div class="field"><label for="lMail">E-Mail</label><input class="inp" id="lMail" type="email" autocomplete="username" required></div>
+    <p>Nur für freigegebene Mitarbeitende. Passwort eingeben, danach folgt der Code aus Ihrer Authenticator-App.</p>
+    <input type="text" autocomplete="username" value="Bickers Website Admin" hidden readonly>
     <div class="field"><label for="lPw">Passwort</label><input class="inp" id="lPw" type="password" autocomplete="current-password" required></div>
     <button class="btn primary voll" type="submit">Weiter</button>
     <p class="fehler" id="loginFehler"></p>
@@ -207,15 +207,7 @@
           <input class="inp" type="password" id="pwAlt" placeholder="Bisheriges Passwort" autocomplete="current-password" aria-label="Bisheriges Passwort">
           <input class="inp" type="password" id="pwNeu" placeholder="Neues Passwort (mind. 12 Zeichen)" autocomplete="new-password" aria-label="Neues Passwort">
           <button class="btn" type="button" id="pwAendern">Passwort ändern</button></div>
-        <div class="grp" id="zugaengeGrp"><h3>Zugänge</h3><ul class="verlauf liste-zugaenge" id="zugangListe"></ul>
-          <div id="einladenBox" class="grp">
-            <input class="inp" id="eName" placeholder="Name" aria-label="Name">
-            <input class="inp" id="eMail" type="email" placeholder="E-Mail" aria-label="E-Mail">
-            <select class="inp" id="eRolle" aria-label="Rolle"><option value="redaktion">Redaktion (bearbeiten und veröffentlichen)</option><option value="admin">Admin (zusätzlich Zugänge verwalten)</option></select>
-            <button class="btn" type="button" id="einladen"><svg class="i"><use href="#i-plus"/></svg>Einladungslink erstellen</button>
-            <div class="secret" id="einladungLink" hidden></div>
-            <p class="hinweis">Den Link geben Sie selbst weiter (7 Tage gültig). Die Person legt damit ihr Passwort und ihre Zwei-Faktor-Anmeldung an.</p>
-          </div></div>
+        <p class="hinweis">Es gibt genau einen Zugang. Nach 4 Stunden werden Sie automatisch abgemeldet. Bei Verlust des Handys melden Sie sich mit einem Notfall-Code an.</p>
       </div>
     </aside>
 

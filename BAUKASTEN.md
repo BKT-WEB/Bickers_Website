@@ -5,25 +5,22 @@ Die Website hat unter **/admin** eine Verwaltung mit Zwei-Faktor-Anmeldung. Dami
 ## Erste Einrichtung (einmalig)
 
 1. `https://<website>/admin/` öffnen und **Einrichtungslink anfordern** klicken.
-2. Der Link geht an **info@bickers.de** und ist 1 Stunde gültig. Dort Name, E-Mail und Passwort (mindestens 12 Zeichen) festlegen.
+2. Der Link geht an die hinterlegte Firmenadresse und ist 1 Stunde gültig. Dort Name und Passwort (mindestens 12 Zeichen) festlegen.
 3. Den QR-Code mit einer Authenticator-App scannen, z. B. Microsoft Authenticator, Google Authenticator oder 1Password. Dann den 6-stelligen Code eingeben.
 4. Die **10 Notfall-Codes** sichern. Jeder Code funktioniert einmal, falls das Handy verloren geht.
 
-Danach ist die Ersteinrichtung gesperrt. Weitere Zugänge entstehen nur noch per Einladung.
+Danach ist die Ersteinrichtung gesperrt.
 
-Voraussetzung: info@bickers.de ist in Cloudflare Email Routing als Zieladresse bestätigt. Sie steht bereits in `wrangler.jsonc` unter `send_email`.
+Voraussetzung: Die Firmenadresse ist in Cloudflare Email Routing als Zieladresse bestätigt. Sie steht in `wrangler.jsonc` unter `send_email`.
 
 ## Anmeldung und Sicherheit
 
-- **Anmeldung:** E-Mail und Passwort, danach der Code aus der App oder ein Notfall-Code.
-- **Sperre:** Nach 5 Fehlversuchen ist die Anmeldung 15 Minuten gesperrt, je E-Mail und je IP-Adresse.
-- **Sitzung:** Sie läuft 8 Stunden. Das Cookie ist HttpOnly, Secure und SameSite=Strict, und Änderungen sind nur von der eigenen Seite aus möglich.
+- **Ein Zugang:** Es gibt genau einen Zugang. Er ist fest an die Firmenadresse gebunden und lässt sich nicht erweitern. Einladungen gibt es nicht.
+- **E-Mail-Adresse:** Sie wird in der Verwaltung, in der Authenticator-App und in keiner Serverantwort angezeigt.
+- **Anmeldung:** Passwort, danach der Code aus der App oder ein Notfall-Code.
+- **Sperre:** Nach 5 Fehlversuchen ist die Anmeldung 15 Minuten gesperrt, je Zugang und je IP-Adresse.
+- **Sitzung:** Nach **4 Stunden** wird man automatisch abgemeldet, 5 Minuten vorher erscheint ein Hinweis. Entwürfe bleiben gespeichert. Das Cookie ist HttpOnly, Secure und SameSite=Strict, und Änderungen sind nur von der eigenen Seite aus möglich.
 - **Gespeicherte Daten:** Passwörter liegen nur als PBKDF2-Hash vor, Notfall-Codes nur als Hash.
-- **Rollen:**
-  - **Admin:** Zusätzlich Zugänge verwalten, also einladen, entfernen und 2FA zurücksetzen.
-  - **Redaktion:** Bearbeiten und veröffentlichen.
-- **Einladung:** Unter Konto → Zugänge einen Einladungslink erstellen und selbst weitergeben. Er ist 7 Tage gültig.
-- **Neues Handy:** Ein Admin setzt die 2FA zurück, die Person richtet sie beim nächsten Anmelden neu ein.
 
 ## Bearbeiten
 

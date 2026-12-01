@@ -1,5 +1,5 @@
 // Bickers Baukasten – Verwaltungsoberfläche unter /admin
-// Anmeldung (Passwort + Authenticator-Code), Ersteinrichtung, Einladungen und der Baukasten selbst.
+// Anmeldung (Passwort + Authenticator-Code), Ersteinrichtung und der Baukasten selbst. Genau ein Zugang.
 // Die Website wird in einem iframe mit ?bearbeiten=1 geladen; dort läuft /admin/bruecke.js.
 
 import { BAUSTEINE, KATEGORIEN } from "/admin/bausteine.js";
@@ -37,20 +37,10 @@ const hashWert = (k) => { const m = location.hash.match(new RegExp("[#&]" + k + 
 let konto = { modus: null, token: null };
 
 async function start() {
-  const einrichten = hashWert("einrichten"), einladung = hashWert("einladung");
+  const einrichten = hashWert("einrichten");
   if (einrichten) {
     konto = { modus: "einrichtung", token: einrichten };
-    $("#kontoTitel").textContent = "Ersten Zugang anlegen"; zeige("konto"); return;
-  }
-  if (einladung) {
-    try {
-      const e = await api("einladung?token=" + encodeURIComponent(einladung));
-      konto = { modus: "einladung", token: einladung };
-      $("#kontoTitel").textContent = "Einladung annehmen";
-      $("#kontoText").textContent = "Legen Sie Ihr Passwort fest. Danach richten Sie die Zwei-Faktor-Anmeldung ein.";
-      $("#kName").value = e.name; $("#kMail").value = e.email; $("#kName").readOnly = $("#kMail").readOnly = true;
-      zeige("konto"); setTimeout(() => $("#kPw").focus(), 40); return;
-    } catch (x) { history.replaceState(null, "", "/admin/"); toast(x.message); }
+    $("#kontoTitel").textContent = "Zugang anlegen"; zeige("konto"); return;
   }
   let st;
   try { st = await api("status"); } catch (x) { $("#v-laden").textContent = x.message; return; }
@@ -62,7 +52,7 @@ async function start() {
 
 $("#startKnopf").onclick = async () => {
   $("#startFehler").textContent = "";
-  try { const r = await api("einrichtung/start", {}); $("#startKnopf").disabled = true; $("#v-start p").textContent = `Der Link ist unterwegs an ${r.an}. Bitte das Postfach öffnen und dem Link folgen (1 Stunde gültig).`; }
+  try { await api("einrichtung/start", {}); $("#startKnopf").disabled = true; $("#v-start p").textContent = "Der Link ist unterwegs an die hinterlegte Firmenadresse. Bitte das Postfach öffnen und dem Link folgen (1 Stunde gültig)."; }
   catch (x) { $("#startFehler").textContent = x.message; }
 };
 
@@ -70,9 +60,7 @@ $("#kontoForm").onsubmit = async (e) => {
   e.preventDefault(); $("#kontoFehler").textContent = "";
   if ($("#kPw").value !== $("#kPw2").value) return ($("#kontoFehler").textContent = "Die Passwörter stimmen nicht überein.");
   try {
-    const r = konto.modus === "einrichtung"
-      ? await api("einrichtung/konto", { token: konto.token, name: $("#kName").value, email: $("#kMail").value, passwort: $("#kPw").value })
-      : await api("einladung/annehmen", { token: konto.token, passwort: $("#kPw").value });
+    const r = await api("einrichtung/konto", { token: konto.token, name: $("#kName").value, passwort: $("#kPw").value });
     history.replaceState(null, "", "/admin/");
     zweiFaktorEinrichten(r);
   } catch (x) { $("#kontoFehler").textContent = x.message; }
@@ -81,7 +69,7 @@ $("#kontoForm").onsubmit = async (e) => {
 $("#loginForm").onsubmit = async (e) => {
   e.preventDefault(); $("#loginFehler").textContent = "";
   try {
-    const r = await api("anmelden", { email: $("#lMail").value, passwort: $("#lPw").value });
+    const r = await api("anmelden", { passwort: $("#lPw").value });
     $("#lPw").value = "";
     if (r.phase === "2fa-einrichten") zweiFaktorEinrichten(r); else zeige("code");
   } catch (x) { $("#loginFehler").textContent = x.message; }
@@ -203,8 +191,13 @@ async function baukastenStarten() {
   try { e = await api("entwurf"); } catch (x) { if (x.status === 401) return zeige("anmeldung"); toast(x.message); return; }
   S.daten = e.daten || { seiten: {}, korrekturen: {} }; S.daten.seiten = S.daten.seiten || {}; S.daten.korrekturen = S.daten.korrekturen || {}; aufraeumen();
   S.version = e.version; S.live = e.live || { version: 0 }; S.ich = e.ich;
-  $("#kontoName").textContent = S.ich.name; $("#kontoMail").textContent = `${S.ich.email} · ${S.ich.rolle === "admin" ? "Admin" : "Redaktion"} · 2FA aktiv`;
-  $("#zugaengeGrp").hidden = false; $("#einladenBox").hidden = S.ich.rolle !== "admin";
+  const bis = new Date(S.ich.bis).toLocaleTimeString("de-DE", { hour: "2-digit", minute: "2-digit" });
+  $("#kontoName").textContent = S.ich.name; $("#kontoMail").textContent = `2FA aktiv · automatische Abmeldung um ${bis} Uhr`;
+  // Nach 4 Stunden: Entwurf sichern und zur Anmeldung
+  clearTimeout(S.ablauf); clearTimeout(S.warnung);
+  const rest = S.ich.bis - Date.now();
+  S.warnung = setTimeout(() => toast("In 5 Minuten werden Sie automatisch abgemeldet. Änderungen sind gespeichert."), Math.max(0, rest - 5 * 60000));
+  S.ablauf = setTimeout(async () => { if (S.speichern) await speichernJetzt().catch(() => {}); zeige("anmeldung"); toast("Sie wurden nach 4 Stunden automatisch abgemeldet."); }, Math.max(0, rest));
   zeige("baukasten");
   geraetSetzen(S.geraet); rasterUi(); knoepfe(); spracheUi(); frameLaden();
 }
@@ -462,7 +455,6 @@ function drawer(d) {
   $$("#drawer .inhalt").forEach((x) => (x.hidden = x.dataset.d !== d));
   $$(".rail [data-d]").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.d === d)));
   if (d === "verlauf") versionenLaden();
-  if (d === "konto") zugaengeLaden();
   if (d === "sprachen") spracheUi();
   if (d === "seiten") seitenListe();
   setTimeout(groesse, 20);
@@ -514,31 +506,11 @@ $("#verwerfen").onclick = async () => {
   try { await api("verwerfen", {}); S.zurueck = []; S.vor = []; await baukastenStarten(); toast("Entwurf verworfen"); } catch (x) { toast(x.message); }
 };
 
-async function zugaengeLaden() {
-  try {
-    const l = await api("zugaenge"); const admin = S.ich.rolle === "admin";
-    $("#zugangListe").innerHTML = l.map((z) => `<li><span><b>${esc(z.name)}</b><br><span class="hinweis">${esc(z.email)} · ${z.totpAktiv ? "2FA aktiv" : "2FA noch nicht eingerichtet"}</span></span><span class="pill ${z.rolle === "admin" ? "ok" : ""}" style="margin-left:auto">${z.rolle === "admin" ? "Admin" : "Redaktion"}</span>${admin && z.email !== S.ich.email ? `<button class="btn mini" type="button" data-zr="${esc(z.email)}" title="Zwei-Faktor zurücksetzen (z. B. neues Handy)">2FA neu</button><button class="btn mini" type="button" data-zw="${esc(z.email)}" title="Zugang entfernen">×</button>` : ""}</li>`).join("");
-  } catch (x) { toast(x.message); }
-}
-$("#zugangListe").onclick = async (e) => {
-  const r = e.target.closest("[data-zr]"), w = e.target.closest("[data-zw]");
-  try {
-    if (r && confirm(`Zwei-Faktor-Anmeldung für ${r.dataset.zr} zurücksetzen? Die Person richtet sie beim nächsten Anmelden neu ein.`)) { await api("2fa-zuruecksetzen", { email: r.dataset.zr }); toast("Zurückgesetzt"); zugaengeLaden(); }
-    if (w && confirm(`Zugang ${w.dataset.zw} entfernen?`)) { await api("zugang-entfernen", { email: w.dataset.zw }); toast("Zugang entfernt"); zugaengeLaden(); }
-  } catch (x) { toast(x.message); }
-};
-$("#einladen").onclick = async () => {
-  try {
-    const r = await api("einladen", { name: $("#eName").value, email: $("#eMail").value, rolle: $("#eRolle").value });
-    $("#einladungLink").hidden = false; $("#einladungLink").textContent = r.link;
-    navigator.clipboard && navigator.clipboard.writeText(r.link).then(() => toast("Einladungslink kopiert"), () => {});
-  } catch (x) { toast(x.message); }
-};
 $("#pwAendern").onclick = async () => {
   try { await api("passwort", { alt: $("#pwAlt").value, neu: $("#pwNeu").value }); $("#pwAlt").value = $("#pwNeu").value = ""; toast("Passwort geändert"); } catch (x) { toast(x.message); }
 };
 $("#abmelden").onclick = async () => { if (S.speichern) await speichernJetzt(); await api("abmelden", {}).catch(() => {}); location.replace("/admin/"); };
 addEventListener("beforeunload", (e) => { if (S.speichern || S.speichertGerade) { e.preventDefault(); e.returnValue = ""; } });
 
-addEventListener("hashchange", () => { if (hashWert("einrichten") || hashWert("einladung")) start(); });
+addEventListener("hashchange", () => { if (hashWert("einrichten")) start(); });
 start();

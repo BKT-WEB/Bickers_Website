@@ -1,8 +1,9 @@
-// Bickers Website – Verwaltung unter /admin: Anmeldung mit Zwei-Faktor (TOTP), Zugänge, Baukasten-Daten
+// Bickers Website – Verwaltung unter /admin: Anmeldung mit Zwei-Faktor (TOTP), Baukasten-Daten
 //
 // • Ersteinrichtung: Gibt es noch kein Konto, schickt /admin einen einmaligen Link an info@bickers.de.
-// • Anmeldung: E-Mail + Passwort, danach 6-stelliger Code aus einer Authenticator-App (oder Notfall-Code).
-// • Sitzung: Cookie „bk_admin“ (HttpOnly, Secure, SameSite=Strict), 8 Stunden.
+// • Anmeldung: Passwort, danach 6-stelliger Code aus einer Authenticator-App (oder Notfall-Code).
+// • Sitzung: Cookie „bk_admin“ (HttpOnly, Secure, SameSite=Strict), nach 4 Stunden abgemeldet.
+// • Nur ein Zugang, fest an die Firmenadresse gebunden; die Adresse wird nirgends angezeigt.
 // • Baukasten: Entwurf speichern, veröffentlichen (Versionen), Übersetzungskorrekturen.
 // Alle Daten liegen im Durable Object „AdminSpeicher“ (eine Instanz, stark konsistent).
 // Veröffentlichte Anpassungen werden nach KV gespiegelt („anpassungen:live“), von dort liest die Website.
@@ -11,10 +12,9 @@ import { DurableObject } from "cloudflare:workers";
 import { EmailMessage } from "cloudflare:email";
 
 const COOKIE = "bk_admin";
-const SITZUNG_MS = 8 * 60 * 60 * 1000;
+const SITZUNG_MS = 4 * 60 * 60 * 1000; // nach 4 Stunden automatisch abgemeldet
 const ZWISCHENSCHRITT_MS = 15 * 60 * 1000; // Zeit für den Code nach dem Passwort
 const EINRICHTUNG_MS = 60 * 60 * 1000;
-const EINLADUNG_MS = 7 * 24 * 60 * 60 * 1000;
 const MAX_FEHLVERSUCHE = 5;
 const SPERRE_MS = 15 * 60 * 1000;
 const EINRICHTUNG_AN = "info@bickers.de";
@@ -96,7 +96,8 @@ export class AdminSpeicher extends DurableObject {
     if (await this.eingerichtet()) return { fehler: "Die Verwaltung ist bereits eingerichtet." };
     const e = await this.g("einrichtung", null);
     if (!e || e.bis < Date.now() || !gleich(e.hash, await sha256(String(token || "")))) return { fehler: "Der Einrichtungslink ist ungültig oder abgelaufen." };
-    const r = await this.nutzerAnlegen(name, email, passwort, "admin");
+    // Es gibt genau einen Zugang, fest an die Firmenadresse gebunden
+    const r = await this.nutzerAnlegen(name || "Administrator", EINRICHTUNG_AN, passwort, "admin");
     if (r.fehler) return r;
     await this.ctx.storage.delete("einrichtung");
     return { ...r, sitzung: await this.sitzungNeu(r.email, "2fa-einrichten") };
@@ -168,36 +169,6 @@ export class AdminSpeicher extends DurableObject {
     return { ok: true, notfallCodes, restNotfall: n.notfall.length };
   }
 
-  // ---- Zugänge
-  async zugaenge() { return Object.values(await this.g("nutzer", {})).map((n) => ({ name: n.name, email: n.email, rolle: n.rolle, totpAktiv: n.totpAktiv, erstellt: n.erstellt })); }
-  async einladen(name, email, rolle) {
-    email = String(email || "").trim().toLowerCase();
-    if (!/^[^\s@]+@[^\s@]+\.[a-z]{2,}$/i.test(email)) return { fehler: "Bitte eine gültige E-Mail-Adresse angeben." };
-    if ((await this.g("nutzer", {}))[email]) return { fehler: "Für diese E-Mail-Adresse gibt es schon einen Zugang." };
-    const token = b64url(zufall(24)); const e = await this.g("einladungen", {});
-    e[await sha256(token)] = { name: String(name || "").trim(), email, rolle: ROLLEN.includes(rolle) ? rolle : "redaktion", bis: Date.now() + EINLADUNG_MS };
-    await this.p("einladungen", e); return { token };
-  }
-  async einladungInfo(token) { const v = (await this.g("einladungen", {}))[await sha256(String(token || ""))]; return v && v.bis > Date.now() ? { name: v.name, email: v.email } : null; }
-  async einladungAnnehmen(token, passwort) {
-    const e = await this.g("einladungen", {}); const h = await sha256(String(token || "")); const v = e[h];
-    if (!v || v.bis < Date.now()) return { fehler: "Die Einladung ist ungültig oder abgelaufen." };
-    const r = await this.nutzerAnlegen(v.name, v.email, passwort, v.rolle); if (r.fehler) return r;
-    delete e[h]; await this.p("einladungen", e);
-    return { ...r, sitzung: await this.sitzungNeu(r.email, "2fa-einrichten") };
-  }
-  async zugangEntfernen(email, vonEmail) {
-    const nutzer = await this.g("nutzer", {}); email = String(email || "").toLowerCase();
-    if (email === vonEmail) return { fehler: "Den eigenen Zugang bitte nicht selbst entfernen." };
-    if (!nutzer[email]) return { fehler: "Zugang nicht gefunden." };
-    delete nutzer[email]; await this.p("nutzer", nutzer);
-    const s = await this.g("sitzungen", {}); for (const [k, v] of Object.entries(s)) if (v.email === email) delete s[k]; await this.p("sitzungen", s);
-    return { ok: true };
-  }
-  async zweiFaktorZuruecksetzen(email) {
-    const nutzer = await this.g("nutzer", {}); const n = nutzer[String(email || "").toLowerCase()]; if (!n) return { fehler: "Zugang nicht gefunden." };
-    n.geheim = base32(zufall(20)); n.totpAktiv = false; n.notfall = []; n.totpZuletzt = 0; await this.p("nutzer", nutzer); return { ok: true };
-  }
   async passwortAendern(email, alt, neu) {
     const nutzer = await this.g("nutzer", {}); const n = nutzer[email];
     if (!gleich((await passwortHash(String(alt || ""), n.salz)).hash, n.hash)) return { fehler: "Das bisherige Passwort stimmt nicht." };
@@ -239,7 +210,7 @@ export class AdminSpeicher extends DurableObject {
 }
 
 export function leereAnpassungen() { return { seiten: {}, korrekturen: { en: {}, es: {}, fr: {} } }; }
-function otpauth(email, geheim) { return `otpauth://totp/${encodeURIComponent("Bickers Website:" + email)}?secret=${geheim}&issuer=${encodeURIComponent("Bickers Website")}&algorithm=SHA1&digits=6&period=30`; }
+function otpauth(email, geheim) { return `otpauth://totp/${encodeURIComponent("Bickers Website:Admin")}?secret=${geheim}&issuer=${encodeURIComponent("Bickers Website")}&algorithm=SHA1&digits=6&period=30`; }
 
 // ---------------------------------------------------------------------------
 // HTTP: /admin und /admin/api/…
@@ -287,7 +258,7 @@ export async function adminRoute(request, env, ctx) {
     // ---- ohne Anmeldung
     if (pfad === "status") {
       const s = await ds.sitzung(token);
-      return json({ eingerichtet: await ds.eingerichtet(), sitzung: s ? { name: s.name, email: s.email, rolle: s.rolle, phase: s.phase } : null });
+      return json({ eingerichtet: await ds.eingerichtet(), sitzung: s ? { name: s.name, phase: s.phase } : null });
     }
     if (pfad === "einrichtung/start") {
       const r = await ds.einrichtungStarten(); if (r.fehler) return json(r, 400);
@@ -298,9 +269,9 @@ export async function adminRoute(request, env, ctx) {
       } catch (e) {
         console.error("Einrichtungslink nicht versendet:", e && e.stack ? e.stack : e);
         await ds.einrichtungZuruecksetzen();
-        return json({ fehler: "Die E-Mail konnte nicht gesendet werden. Ist info@bickers.de in Cloudflare Email Routing als Zieladresse bestätigt? (" + String((e && e.message) || e).slice(0, 120) + ")" }, 502);
+        return json({ fehler: "Die E-Mail konnte nicht gesendet werden. Bitte in Cloudflare Email Routing prüfen, ob die Firmenadresse als Zieladresse bestätigt ist. (" + String((e && e.message) || e).slice(0, 120) + ")" }, 502);
       }
-      return json({ ok: true, an: EINRICHTUNG_AN.replace(/^(.).*@/, "$1…@") });
+      return json({ ok: true });
     }
     if (pfad === "einrichtung/konto") {
       const r = await ds.einrichtungKonto(daten.token, daten.name, daten.email, daten.passwort); if (r.fehler) return json(r, 400);
@@ -308,7 +279,7 @@ export async function adminRoute(request, env, ctx) {
     }
     if (pfad === "anmelden") {
       const min = await ds.gesperrt("ip:" + ip); if (min) return json({ fehler: `Zu viele Fehlversuche. Bitte in ${min} Minuten erneut versuchen.` }, 429);
-      const r = await ds.anmelden(daten.email, daten.passwort);
+      const r = await ds.anmelden(EINRICHTUNG_AN, daten.passwort); // nur der eine Zugang
       if (r.fehler) { await ds.fehlversuch("ip:" + ip); return json(r, 401); }
       return json({ ok: true, phase: r.phase, otpauth: r.otpauth, geheim: r.geheim }, 200, { "Set-Cookie": cookieSetzen(r.sitzung, ZWISCHENSCHRITT_MS) });
     }
@@ -316,19 +287,13 @@ export async function adminRoute(request, env, ctx) {
       const r = await ds.zweiterFaktor(token, daten.code); if (r.fehler) return json(r, 401);
       return json(r, 200, { "Set-Cookie": cookieSetzen(token, SITZUNG_MS) });
     }
-    if (pfad === "einladung") { const r = await ds.einladungInfo(url.searchParams.get("token")); return r ? json(r) : json({ fehler: "Die Einladung ist ungültig oder abgelaufen." }, 404); }
-    if (pfad === "einladung/annehmen") {
-      const r = await ds.einladungAnnehmen(daten.token, daten.passwort); if (r.fehler) return json(r, 400);
-      return json({ ok: true, otpauth: r.otpauth, geheim: r.geheim }, 200, { "Set-Cookie": cookieSetzen(r.sitzung, ZWISCHENSCHRITT_MS) });
-    }
     if (pfad === "abmelden") { await ds.sitzungEnde(token); return json({ ok: true }, 200, { "Set-Cookie": cookieLoeschen() }); }
 
     // ---- ab hier nur mit vollständiger Anmeldung
     const s = await ds.sitzung(token);
     if (!s || s.phase !== "voll") return json({ fehler: "Bitte anmelden." }, 401);
-    const admin = s.rolle === "admin";
 
-    if (pfad === "entwurf" && request.method === "GET") return json({ ...(await ds.entwurf()), live: await ds.liveInfo(), ich: { name: s.name, email: s.email, rolle: s.rolle } });
+    if (pfad === "entwurf" && request.method === "GET") return json({ ...(await ds.entwurf()), live: await ds.liveInfo(), ich: { name: s.name, bis: s.bis } });
     if (pfad === "verwerfen") return json(await ds.verwerfen(s.name));
     if (pfad === "entwurf" && request.method === "PUT") {
       if (JSON.stringify(daten.daten || {}).length > 900000) return json({ fehler: "Zu viele Änderungen auf einmal." }, 413);
@@ -344,11 +309,6 @@ export async function adminRoute(request, env, ctx) {
     }
     if (pfad === "passwort") { const r = await ds.passwortAendern(s.email, daten.alt, daten.neu); return json(r, r.fehler ? 400 : 200); }
 
-    if (pfad === "zugaenge") return json(await ds.zugaenge());
-    if (!admin) return json({ fehler: "Nur für Administratoren." }, 403);
-    if (pfad === "einladen") { const r = await ds.einladen(daten.name, daten.email, daten.rolle); return r.fehler ? json(r, 400) : json({ link: `${url.origin}/admin/#einladung=${r.token}` }); }
-    if (pfad === "zugang-entfernen") { const r = await ds.zugangEntfernen(daten.email, s.email); return json(r, r.fehler ? 400 : 200); }
-    if (pfad === "2fa-zuruecksetzen") { const r = await ds.zweiFaktorZuruecksetzen(daten.email); return json(r, r.fehler ? 400 : 200); }
     return json({ fehler: "Unbekannte Anfrage." }, 404);
   } catch (e) {
     console.error("Admin-Fehler:", e && e.stack ? e.stack : e);
