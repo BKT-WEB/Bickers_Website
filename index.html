@@ -280,8 +280,8 @@ section.block[id]{scroll-margin-top:170px}
 header.site .logo img{transition:height .3s ease}
 header.site .head-top{transition:padding .3s ease}
 @media (min-width:961px){header.site.compact .logo img{height:54px}header.site.compact .head-top{padding-top:6px}}
-#toTop{position:fixed;right:20px;bottom:20px;z-index:55;width:46px;height:46px;border:0;border-radius:6px;background:var(--sec);color:#fff;display:grid;place-items:center;cursor:pointer;box-shadow:var(--shadow);opacity:0;transform:translateY(12px);pointer-events:none;transition:opacity .25s,transform .25s,background .2s}
-#toTop.show{opacity:1;transform:none;pointer-events:auto}
+#toTop{position:fixed;right:20px;bottom:20px;z-index:55;width:46px;height:46px;border:0;border-radius:6px;background:var(--sec);color:#fff;display:grid;place-items:center;cursor:pointer;box-shadow:var(--shadow);opacity:var(--tt,0);transform:translateY(calc((1 - var(--tt,0)) * 76px));pointer-events:none;transition:background .2s}
+#toTop.show{pointer-events:auto}
 #toTop:hover{background:var(--orange)}
 .s-two-img{overflow:hidden;border-radius:6px}
 .s-two-img img{transition:transform .6s ease}
@@ -1505,7 +1505,7 @@ section.block.why-band.lp-band{background:var(--bg)}
 .gj-hero .mech-claim.gj-claim{font-size:clamp(22px,2.4vw,30px);line-height:1.2}
 .s-cta .s-eyebrow{color:#E1F4FF}
 /* Schwebender Aufruf Musterverklebung */
-.fab-sample{position:fixed;right:calc(76px + env(safe-area-inset-right,0px));bottom:calc(20px + env(safe-area-inset-bottom,0px));z-index:54;display:inline-flex;align-items:center;gap:8px;background:var(--orange);color:#fff;border:0;border-radius:999px;padding:12px 18px;font-weight:700;font-size:15px;cursor:pointer;box-shadow:0 12px 26px -10px rgba(200,86,0,.7);transition:background .2s,transform .2s}
+.fab-sample{position:fixed;right:calc(20px + 56px * var(--tt,0) + env(safe-area-inset-right,0px));bottom:calc(20px + env(safe-area-inset-bottom,0px));z-index:54;display:inline-flex;align-items:center;gap:8px;background:var(--orange);color:#fff;border:0;border-radius:999px;padding:12px 18px;font-weight:700;font-size:15px;cursor:pointer;box-shadow:0 12px 26px -10px rgba(200,86,0,.7);transition:background .2s,transform .2s}
 .fab-sample:hover{background:var(--orange-deep);transform:translateY(-2px)}
 .fab-sample[hidden]{display:none!important}
 @media (max-width:520px){.fab-sample{padding:10px 14px;font-size:14px}}
@@ -2752,8 +2752,14 @@ function startLeadCube(){
   const faces=[...cube.children]; let step=0;
   const set=(i)=>{ faces[i%4].textContent=phrases[i%phrases.length]; };
   set(0); set(1); cube.style.transform='rotateX(0deg)';
-  window.__cubeT=setInterval(()=>{ if(!document.body.contains(cube)){ clearInterval(window.__cubeT); return; }
-    step++; set(step+1); cube.style.transform=`rotateX(${step*90}deg)`; },cube.closest('.k-hero')?2200:3400);
+  const ms=cube.closest('.k-hero')?2200:3400;
+  const tick=()=>{ if(!document.body.contains(cube)){ clearInterval(window.__cubeT); return; }
+    step++; set(step+1); cube.style.transform=`rotateX(${step*90}deg)`; };
+  // Ist der Tab nicht sichtbar, steht der Würfel; beim Zurückkommen läuft er im normalen Takt weiter
+  const run=()=>{ clearInterval(window.__cubeT); if(!document.hidden) window.__cubeT=setInterval(tick,ms); };
+  if(window.__cubeVis) document.removeEventListener('visibilitychange',window.__cubeVis);
+  window.__cubeVis=run; document.addEventListener('visibilitychange',run);
+  run();
 }
 function countUp(el){
   if(el.dataset.done) return; el.dataset.done=1;
@@ -2783,7 +2789,10 @@ function countUp(el){
       const onStart=!!document.querySelector('#app .s-hero');
       const v=window.__view||'start', onPlotter=v==='maschinen'||NAV_GROUP[v]==='maschinen';
       hd.style.setProperty('--pg','1'); hd.style.setProperty('--pb',onPlotter?'0':onStart?k.toFixed(3):'1'); }
-    document.getElementById('toTop')?.classList.toggle('show', y>700);
+    { // Pfeil nach oben kommt scrollgebunden von unten, der orange Button rückt dafür nach links
+      const t=Math.max(0,Math.min(1,(y-450)/300)), tt=t*t*(3-2*t);
+      document.body.style.setProperty('--tt',tt.toFixed(3));
+      document.getElementById('toTop')?.classList.toggle('show', tt>.6); }
     const bg=document.querySelector('.s-hero-fig');
     if(bg && !FX_REDUCED && window.innerWidth>900) bg.style.transform=`translate3d(0,${y*0.18}px,0)`;
   };
@@ -3699,8 +3708,8 @@ RG.forEach(a=>{ VIEWS['ratgeber-'+a.id]=()=>viewArtikel(a.id); });
 /* ---------- Bedienelemente: Musterverklebung, Entwurfshinweise ---------- */
 document.addEventListener('click',e=>{ const s=e.target.closest('[data-sample]'); if(s){ e.preventDefault(); openSample(s.dataset.sample); } });
 (function(){
-  const fab=document.createElement('button'); fab.type='button'; fab.id='fabSample'; fab.className='fab-sample'; fab.hidden=true; fab.dataset.sample='Musterverklebung (schwebender Button)';
-  fab.innerHTML='<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3c3.5 4.4 6 7.8 6 11a6 6 0 0 1-12 0c0-3.2 2.5-6.6 6-11z"/></svg>Musterverklebung anfragen';
+  const fab=document.createElement('button'); fab.type='button'; fab.id='fabSample'; fab.className='fab-sample'; fab.hidden=true; fab.dataset.showroom='';
+  fab.innerHTML='<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.1-7-11.5A7 7 0 0 1 19 9.5C19 14.9 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Showroom';
   document.body.appendChild(fab);
 })();
 
