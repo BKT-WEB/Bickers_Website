@@ -4,10 +4,10 @@
 <title>Bickers Klebetechnik | Klebeplotter, Klebepistolen und Klebstoffe</title>
 <meta name="description" content="Bickers Klebetechnik aus Essen: XY-Klebeplotter GLUEJET® und TAPEJET®, Klebepistolen, Schmelz- und Kaltklebstoffe.">
 <link rel="canonical" href="https://www.bickers.de/de/">
-<link rel="icon" href="img/favicon-de.ico" sizes="48x48">
-<link rel="icon" type="image/png" href="img/favicon-de-32.png" sizes="32x32">
-<link rel="icon" type="image/png" href="img/favicon-de-512.png" sizes="512x512">
-<link rel="apple-touch-icon" href="img/apple-touch-icon-de.png">
+<link rel="icon" href="img/favicon-de.ico?v=3" sizes="48x48">
+<link rel="icon" type="image/png" href="img/favicon-de-32.png?v=3" sizes="32x32">
+<link rel="icon" type="image/png" href="img/favicon-de-512.png?v=3" sizes="512x512">
+<link rel="apple-touch-icon" href="img/apple-touch-icon-de.png?v=3">
 <script>document.documentElement.lang='de'</script>
 <link rel="preload" href="fonts/open-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
 <style>/* Open Sans, lokal eingebunden (keine Verbindung zu Google) */
@@ -2142,6 +2142,27 @@ html body #app > section:not(.s-sec-dark){border-top:0;border-bottom:0}
 .vcard-yt .vcard-pic img{max-width:none;max-height:none;width:100%;height:100%;object-fit:cover}
 .vcard-yt .vcard-play{left:50%;top:50%;right:auto;bottom:auto;width:60px;height:60px;margin:-30px 0 0 -30px}
 .vcard-yt .vcard-play svg{width:26px;height:26px}
+
+/* Video-Vorschau mit G bzw. T, Abspielen groß auf der Website */
+button.vcard{font:inherit;text-align:left;padding:0;cursor:pointer;width:100%}
+.vcard-logo .vcard-pic{border-bottom:3px solid var(--orange)}
+.vcard-logo .vcard-pic img{max-width:none;width:auto;height:46%;object-fit:contain}
+.vcard-logo .vcard-play{left:auto;top:auto;bottom:14px;right:14px;margin:0}
+.vid-lb{position:fixed;inset:0;z-index:96;background:rgba(6,22,38,.92);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;padding:16px;opacity:0;transition:opacity .2s}
+.vid-lb.open{opacity:1}
+/* immer exakt 16:9: Breite richtet sich nach Bildschirmbreite UND -höhe, damit YouTube keine Balken einfügt */
+.vid-frame{--vw:min(860px,calc(100vw - 32px),calc((100vh - 120px) * 16 / 9));width:var(--vw);height:calc(var(--vw) * 9 / 16);background:#000;border-radius:var(--r-l);overflow:hidden;box-shadow:0 30px 60px rgba(0,0,0,.5);transition:width .25s ease,height .25s ease}
+.vid-lb.big .vid-frame{--vw:min(1600px,calc(100vw - 32px),calc((100vh - 96px) * 16 / 9))}
+.vid-bar{display:flex;justify-content:flex-end;gap:8px;width:var(--vw);--vw:min(860px,calc(100vw - 32px),calc((100vh - 120px) * 16 / 9));transition:width .25s ease}
+.vid-lb.big .vid-bar{--vw:min(1600px,calc(100vw - 32px),calc((100vh - 96px) * 16 / 9))}
+.vid-size{display:inline-flex;align-items:center;gap:8px;height:40px;padding:0 14px;border:0;border-radius:999px;background:rgba(255,255,255,.14);color:#fff;font:inherit;font-weight:600;font-size:14px;cursor:pointer}
+.vid-size:hover{background:rgba(255,255,255,.28)}
+.vid-size svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.vid-size .vs-small,.vid-lb.big .vid-size .vs-big{display:none}.vid-lb.big .vid-size .vs-small{display:inline}
+.vid-frame iframe{display:block;width:100%;height:100%;border:0}
+.vid-x{position:static;width:40px;height:40px;border-radius:50%;border:0;background:rgba(255,255,255,.14);color:#fff;font-size:28px;line-height:1;cursor:pointer}
+.vid-x:hover{background:rgba(255,255,255,.28)}
+@media (max-width:600px){.vid-size{display:none}}
 </style>
 
 
@@ -2420,7 +2441,7 @@ const LOGO_EN=(()=>{ const q=new URLSearchParams(location.search).get('logo'); i
   const L=(navigator.languages&&navigator.languages.length?navigator.languages:[navigator.language||'de']).map(x=>String(x).toLowerCase());
   const l=L[0]||'de'; return !(/^(de|nl)(-|$)/.test(l)||/-(de|ch|at|nl)$/.test(l)); })();
 { const fl=LOGO_EN?'en':'de'; const set=(sel,h)=>{ const l=document.querySelector(sel); if(l) l.href=h; };
-  set('link[rel="icon"][sizes="48x48"]','img/favicon-'+fl+'.ico'); set('link[rel="icon"][sizes="32x32"]','img/favicon-'+fl+'-32.png'); set('link[rel="icon"][sizes="512x512"]','img/favicon-'+fl+'-512.png'); set('link[rel="apple-touch-icon"]','img/apple-touch-icon-'+fl+'.png'); }
+  set('link[rel="icon"][sizes="48x48"]','img/favicon-'+fl+'.ico?v=3'); set('link[rel="icon"][sizes="32x32"]','img/favicon-'+fl+'-32.png?v=3'); set('link[rel="icon"][sizes="512x512"]','img/favicon-'+fl+'-512.png?v=3'); set('link[rel="apple-touch-icon"]','img/apple-touch-icon-'+fl+'.png?v=3'); }
 if(LOGO_EN) document.querySelectorAll('img[src="img/logo-bickers.webp"]').forEach(i=>{ i.src='img/logo-bickers-en.webp'; i.alt='Bickers – Your gluing expert'; });
 /* Seite Erfahrungsberichte: auf Englisch fest „Customer Testimonials“ (nicht maschinell übersetzt) */
 const ERF_T=PDF_SPRACHE==='en'?'Customer Testimonials':'Erfahrungsberichte';
@@ -3304,8 +3325,23 @@ function appCards(skip){ return `<div class="app-cards">${APPS.filter(a=>a[0]!==
 const GJ_VIDS=['s7QX7q-W_Z8','ZKirTVMN6Do','wIqLA1dPIUw'];
 /* Video-Vorschau im Bickers-Stil: Logo, oranger Play-Knopf, kurzer Titel und Text. Texte je Video in VID_INFO eintragen. */
 const VID_INFO={'s7QX7q-W_Z8':['GLUEJET® im Einsatz','Kurzbeschreibung folgt'],'ZKirTVMN6Do':['GLUEJET® im Einsatz','Kurzbeschreibung folgt'],'wIqLA1dPIUw':['GLUEJET® im Einsatz','Kurzbeschreibung folgt'],'f3afXgblL6w':['TAPEJET® im Einsatz','Kurzbeschreibung folgt'],'jdLRzi-fvcI':['TAPEJET® im Einsatz','Kurzbeschreibung folgt'],'4KSiTW3oD4E':['TAPEJET® im Einsatz','Kurzbeschreibung folgt']};
-const vcard=(v,i,name)=>{ const t=(VID_INFO[v]||[name+' Video'])[0];
-  return `<a class="vcard vcard-yt" href="https://www.youtube.com/watch?v=${v}" target="_blank" rel="noopener" aria-label="${esc(t)} ${i+1}: Video auf YouTube ansehen"><span class="vcard-pic"><img src="https://i.ytimg.com/vi/${v}/hqdefault.jpg" alt="" loading="lazy" onerror="this.style.visibility='hidden'"><span class="vcard-play"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z" fill="currentColor"/></svg></span></span></a>`; };
+const vcard=(v,i,name)=>{ const tj=/TAPEJET/i.test(name); const t=(tj?'TAPEJET':'GLUEJET')+' Video '+(i+1);
+  return `<button class="vcard vcard-logo" type="button" data-ytv="${v}" aria-label="${t} abspielen"><span class="vcard-pic"><img src="${tj?'img/logo-tapejet.webp':'img/logo-gluejet.webp'}" alt="" loading="lazy"><span class="vcard-play"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z" fill="currentColor"/></svg></span></span></button>`; };
+/* Video groß auf der Website abspielen (YouTube im erweiterten Datenschutzmodus, lädt erst beim Klick) */
+(function(){
+  const lb=document.createElement('div'); lb.className='vid-lb'; lb.hidden=true; lb.setAttribute('role','dialog'); lb.setAttribute('aria-modal','true'); lb.setAttribute('aria-label','Video');
+  lb.innerHTML='<div class="vid-bar"><button class="vid-size" type="button" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="vs-big" d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/><path class="vs-small" d="M9 4v5H4M15 4v5h5M9 20v-5H4M15 20v-5h5"/></svg><span>Größer</span></button><button class="vid-x" type="button" aria-label="Video schließen">×</button></div><div class="vid-frame"></div>';
+  document.body.appendChild(lb); let back=null;
+  const big=o=>{ lb.classList.toggle('big',o); const b=lb.querySelector('.vid-size'); b.setAttribute('aria-pressed',o); b.querySelector('span').textContent=o?'Kleiner':'Größer'; };
+  const close=()=>{ big(false); lb.classList.remove('open'); lb.querySelector('.vid-frame').innerHTML=''; lb.hidden=true; document.body.style.overflow=''; if(back&&back.focus) back.focus(); };
+  document.addEventListener('click',e=>{ const c=e.target.closest&&e.target.closest('[data-ytv]'); if(c){ e.preventDefault(); back=c;
+      lb.querySelector('.vid-frame').innerHTML=`<iframe src="https://www.youtube-nocookie.com/embed/${c.dataset.ytv}?autoplay=1&rel=0&modestbranding=1" title="Video" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>`;
+      lb.hidden=false; document.body.style.overflow='hidden'; requestAnimationFrame(()=>lb.classList.add('open')); lb.querySelector('.vid-x').focus(); return; }
+    if(!lb.hidden&&e.target.closest('.vid-size')){ big(!lb.classList.contains('big')); return; }
+    if(!lb.hidden&&(e.target===lb||e.target.closest('.vid-x'))) close(); });
+  document.addEventListener('keydown',e=>{ if(!lb.hidden&&e.key==='Escape'){ e.stopPropagation(); close(); } },true);
+  window.addEventListener('hashchange',()=>{ if(!lb.hidden) close(); });
+})();
 const vidsHTML=(vids,name)=>`<div class="gj-vids">${vids.map((v,i)=>vcard(v,i,name)).join('')}</div>`;
 
 /* Wirtschaftlichkeitsrechner: [Schlüssel, Beschriftung, Einheit, Startwert, min, max, Schritt] */
@@ -4390,9 +4426,9 @@ function viewDatenschutz(){ const nt=x=>`<span translate="no">${x}</span>`, ml='
    </ol>
    <h4>2. Videos (YouTube)</h4>
    <ol>
-    <li>Auf unserer Website verweisen wir auf Videos, die auf der Plattform YouTube der ${nt('Google Ireland Limited, Gordon House, Barrow Street, Dublin 4, Irland')} („Google“) veröffentlicht sind. Die Vorschaubilder der Videos werden beim Aufruf der jeweiligen Seite von Servern von YouTube (${nt('i.ytimg.com')}) geladen. Dabei werden Ihre IP-Adresse sowie Datum und Uhrzeit des Abrufs an Google übertragen; Cookies werden dabei nicht gesetzt.</li>
-    <li>Erst wenn Sie ein Video anklicken, wird es auf YouTube geöffnet bzw. – soweit ein Video direkt auf unserer Seite abgespielt wird – im erweiterten Datenschutzmodus über ${nt('www.youtube-nocookie.com')} geladen. Dabei werden Daten wie Ihre IP-Adresse, Datum und Uhrzeit sowie die aufgerufene Seite an Google übertragen; Google kann dabei Cookies setzen. Sind Sie bei einem Google-Konto angemeldet, kann Google den Abruf Ihrem Konto zuordnen. Google ist unter dem EU-US Data Privacy Framework zertifiziert.</li>
-    <li>Rechtsgrundlage für die Anzeige der Vorschaubilder ist unser berechtigtes Interesse nach Art. 6 Abs. 1 S. 1 lit. f) DSGVO an einer ansprechenden Darstellung unserer Produktvideos; Rechtsgrundlage für das Abspielen eines Videos ist Ihre Einwilligung nach Art. 6 Abs. 1 S. 1 lit. a) DSGVO und § 25 Abs. 1 TDDDG, die Sie durch den Klick auf das Video erteilen. Weitere Informationen finden Sie in der Datenschutzerklärung von Google unter ${ext('https://policies.google.com/privacy')}.</li>
+    <li>Auf unserer Website verweisen wir auf Videos, die auf der Plattform YouTube der ${nt('Google Ireland Limited, Gordon House, Barrow Street, Dublin 4, Irland')} („Google“) veröffentlicht sind. Die Vorschaubilder stammen von unserem eigenen Server; beim bloßen Aufruf unserer Seiten werden keine Daten an YouTube übertragen.</li>
+    <li>Erst wenn Sie ein Video anklicken, wird es auf unserer Seite im erweiterten Datenschutzmodus über ${nt('www.youtube-nocookie.com')} geladen und abgespielt. Dabei werden Daten wie Ihre IP-Adresse, Datum und Uhrzeit sowie die aufgerufene Seite an Google übertragen; Google kann dabei Cookies setzen. Sind Sie bei einem Google-Konto angemeldet, kann Google den Abruf Ihrem Konto zuordnen. Google ist unter dem EU-US Data Privacy Framework zertifiziert.</li>
+    <li>Rechtsgrundlage ist Ihre Einwilligung nach Art. 6 Abs. 1 S. 1 lit. a) DSGVO und § 25 Abs. 1 TDDDG, die Sie durch den Klick auf das Video erteilen. Weitere Informationen finden Sie in der Datenschutzerklärung von Google unter ${ext('https://policies.google.com/privacy')}.</li>
    </ol>
    <h4>3. Karte (Google Maps)</h4>
    <ol>
@@ -4602,7 +4638,7 @@ function markeSetzen(k){
   const ic={gj:['img/favicon.ico','img/favicon-32.png','img/favicon-512.png','img/apple-touch-icon.png'],
             bk:['img/favicon-'+fl+'.ico','img/favicon-'+fl+'-32.png','img/favicon-'+fl+'-512.png','img/apple-touch-icon-'+fl+'.png'],
             tj:TJ_ICON?[TJ_ICON+'.ico',TJ_ICON+'-32.png',TJ_ICON+'-512.png','img/apple-touch-icon-tapejet.png']:null}[k];
-  if(ic){ const set=(sel,h)=>{ const l=document.querySelector(sel); if(l&&l.getAttribute('href')!==h) l.href=h; };
+  if(ic){ const set=(sel,h)=>{ h=h+'?v=3'; const l=document.querySelector(sel); if(l&&l.getAttribute('href')!==h) l.href=h; };
     set('link[rel="icon"][sizes="48x48"]',ic[0]); set('link[rel="icon"][sizes="32x32"]',ic[1]); set('link[rel="icon"][sizes="512x512"]',ic[2]); set('link[rel="apple-touch-icon"]',ic[3]); }
   const g=document.querySelector('header.site .lg-g img'); if(g){ const want=(k==='tj'&&TJ_LOGO)?TJ_LOGO:'img/logo-gluejet.webp';
     if(g.getAttribute('src')!==want){ g.style.transition='opacity .35s'; g.style.opacity='0'; setTimeout(()=>{ g.src=want; g.alt=k==='tj'?'TAPEJET':'GLUEJET'; g.style.opacity='1'; },350); } }
