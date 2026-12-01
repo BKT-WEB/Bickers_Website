@@ -1356,7 +1356,7 @@ body:not(.grp-kleb) .page-head:not(.gj-head) strong{color:#fff}/* Getauscht: Vid
 .lp-hero .pact{margin-top:26px}
 .lp-media{position:relative}
 .lp-media img{display:block;width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;border-radius:6px;box-shadow:0 30px 50px -30px rgba(0,60,100,.55)}
-.lp-media .lp-vid{display:block;width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;border-radius:6px;background:var(--sec);box-shadow:0 30px 50px -30px rgba(0,60,100,.55)}
+.lp-media .lp-vid{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:contain;border-radius:6px;background:var(--sec);box-shadow:0 30px 50px -30px rgba(0,60,100,.55)}
 .lp-media.contain img{object-fit:contain;box-shadow:none;filter:drop-shadow(0 26px 26px rgba(0,90,136,.18))}
 .lp-media::before{content:"";position:absolute;inset:22px -18px -18px 22px;border:3px solid var(--orange);border-radius:4px;z-index:-1}
 .lp-media.contain::before{display:none}
@@ -3021,19 +3021,19 @@ const GJ_VARS=[['GLUEJET PAi','Prospekt als PDF','GLUEJET-PAi.pdf','proPAi'],['G
 const LP={
   'klebeplotter-verpackungen':{
     title:'Klebeplotter für Verpackungen | GLUEJET® Bickers',
-    desc:'Automatisieren Sie den Klebstoffauftrag auf Wellpappe, Karton und Verpackungszuschnitten. Flexible XY-Klebeplotter für Heiß- und Kaltleim.',
+    desc:'Automatisieren Sie den Klebstoffauftrag auf Karton und Verpackungszuschnitten. Flexible XY-Klebeplotter für Heiß- und Kaltleim.',
     crumb:'Klebeplotter für Verpackungen', eyebrow:'Klebeplotter · Verpackungsindustrie',
-    h1:'Klebeplotter für Verpackungen und Wellpappe',
+    h1:'Klebeplotter für Verpackungen',
     img:'img/gluejet-halle.jpg', alt:'GLUEJET® XY-Klebeplotter in der Produktion', imgW:1920, imgH:1235,
-    intro:['Mit den <strong>GLUEJET® XY-Klebeplottern</strong> von Bickers automatisieren Sie den Klebstoffauftrag bei der Herstellung von <strong>Verpackungen, Kartonagen und Wellpappenprodukten</strong>.',
+    intro:['Mit den <strong>GLUEJET® XY-Klebeplottern</strong> von Bickers automatisieren Sie den Klebstoffauftrag bei der Herstellung von <strong>Verpackungen und Kartonagen</strong>.',
       'Ob individuelle Verpackungslösungen, Kleinserien oder industrielle Serienfertigung: GLUEJET® ermöglicht einen <strong>präzisen und reproduzierbaren Auftrag von Heißleim und Kaltleim</strong> auf unterschiedlichsten Materialien und Verpackungsformaten.',
       'Reduzieren Sie den manuellen Arbeitsaufwand, optimieren Sie Ihren Klebstoffverbrauch und steigern Sie Ihre Produktionskapazität bei gleichbleibender Qualität. Mit Arbeitsformaten bis <strong>2.000 × 3.000 mm</strong> lassen sich auch komplexe Klebemuster wirtschaftlich realisieren.'],
     kpis:[['bis 2.000 × 3.000 mm','Arbeitsformat'],['Heiß- & Kaltleim','Raupen- oder Sprühauftrag'],['bis 6,0 m/s','Auftragsleistung mit TRIPLE-Smart-Head']],
     inq:'GLUEJET® Musterverklebung Verpackungen',
-    apps:{eye:'Anwendungen',h:'Typische Verpackungsanwendungen',p:'Überall dort, wo Zuschnitte heute von Hand verleimt werden, übernimmt der GLUEJET® den Klebstoffauftrag.',items:[['Faltschachteln und Sonderformate','Laschen, Böden und Seitennähte bei wechselnden Formaten, für die sich keine eigene Faltschachtelklebemaschine lohnt.'],['Versand- und Transportverpackungen','Raupen und Punkte auf Wellpappe für stabile Verbindungen im E-Commerce- und Industrieversand.'],['Einlagen und Polster','Einlagen, Stege und Polster präzise auf Position verkleben.'],['Kaschierte Verpackungen','Flächiger Sprühauftrag für das Kaschieren von Bögen und Zuschnitten.'],['Kleinserien und Muster','Neue Verpackungen ohne Werkzeug: Klebebild per DXF übernehmen und sofort produzieren.']]},
+    apps:{eye:'Anwendungen',h:'Typische Verpackungsanwendungen',p:'Überall dort, wo Zuschnitte heute von Hand verleimt werden, übernimmt der GLUEJET® den Klebstoffauftrag.',items:[['Faltschachteln und Sonderformate','Laschen, Böden und Seitennähte bei wechselnden Formaten, für die sich keine eigene Faltschachtelklebemaschine lohnt.'],['Versand- und Transportverpackungen','Raupen und Punkte für stabile Verbindungen im E-Commerce- und Industrieversand.'],['Einlagen und Polster','Einlagen, Stege und Polster präzise auf Position verkleben.'],['Kaschierte Verpackungen','Flächiger Sprühauftrag für das Kaschieren von Bögen und Zuschnitten.'],['Kleinserien und Muster','Neue Verpackungen ohne Werkzeug: Klebebild per DXF übernehmen und sofort produzieren.']]},
     cmp:{eye:'Vergleich',h:'Manueller und automatisierter Klebstoffauftrag',p:'Wo der Unterschied im Alltag Ihrer Verpackungsfertigung liegt.',cols:['','Manuell mit Klebepistole','Automatisiert mit GLUEJET®'],rows:[['Genauigkeit','abhängig von Person, Erfahrung und Tagesform','programmgesteuert und reproduzierbar'],['Klebstoffverbrauch','schwankend, häufig überdosiert','definierte Raupen, Punkte und Flächen'],['Wiederholaufträge','neu einrichten und anlernen','gespeichertes Programm abrufen, unbegrenzt viele Programme'],['Formatwechsel','Schablonen und Einweisung','DXF-Import, Joystick, Laser und Kamera'],['Personal','bindet Mitarbeitende dauerhaft am Klebetisch','Bedienung beschränkt sich auf Auflegen und Entnehmen'],['Qualität','schwer nachweisbar','gleichbleibend, Serie für Serie']]},
     refs:true, vids:true, calc:true,
-    faq:[['Welche Verpackungen lassen sich mit dem GLUEJET® verkleben?','Typisch sind Zuschnitte aus Karton und Wellpappe, Faltschachteln in Sonderformaten, Versandverpackungen, Inlays und kaschierte Bögen. Ob Ihr Material geeignet ist, klären wir am schnellsten mit einer Musterverklebung im Showroom.'],
+    faq:[['Welche Verpackungen lassen sich mit dem GLUEJET® verkleben?','Typisch sind Kartonzuschnitte, Faltschachteln in Sonderformaten, Versandverpackungen, Inlays und kaschierte Bögen. Ob Ihr Material geeignet ist, klären wir am schnellsten mit einer Musterverklebung im Showroom.'],
       ['Heißleim oder Kaltleim: was ist besser für Verpackungen?','Das hängt von Material, Taktzeit und geforderter Festigkeit ab. Heißleim bindet in Sekunden ab, Kaltleim eignet sich besonders für großflächiges Kaschieren. Der GLUEJET® verarbeitet beides, und die passenden Klebstoffe liefert Bickers aus dem eigenen Sortiment.'],
       ['Ist der GLUEJET® eine Alternative zur Faltschachtelklebemaschine?','Für sehr hohe Stückzahlen standardisierter Faltschachteln bleibt die Faltschachtelklebemaschine die erste Wahl. Der GLUEJET® spielt seine Stärken bei wechselnden Formaten, Sonderzuschnitten, Kleinserien und flächigem Auftrag aus, also dort, wo heute oft noch von Hand geklebt wird.'],
       ['Lohnt sich ein Klebeplotter schon bei Kleinserien?','Weil jedes Klebebild als Programm gespeichert wird und neue Formate per DXF übernommen werden, sind Umrüstzeiten kurz. Mit dem <a href="#wirtschaftlichkeitsrechner">Wirtschaftlichkeitsrechner</a> können Sie Ihre eigenen Werte durchspielen.']]},
@@ -3042,7 +3042,7 @@ const LP={
     desc:'Klebemaschine für Wellpappe: Der GLUEJET® XY-Klebeplotter trägt Kaltleim und Heißleim programmgesteuert auf, auch auf großformatigen Bögen bis 2.000 × 3.000 mm.',
     crumb:'Klebeplotter für Wellpappe', eyebrow:'Klebeplotter · Wellpappe und Kartonagen',
     h1:'Klebeplotter für Wellpappe',
-    img:'img/plotter-cut.webp', alt:'GLUEJET® XY-Klebeplotter für großformatige Wellpappe', imgW:1848, imgH:1583, contain:true,
+    img:'img/anw-wellpappe.webp', alt:'Wellpappe im Querschnitt', imgW:1536, imgH:1024,
     intro:['Wellpappe stellt eigene Anforderungen an den Klebstoffauftrag: <strong>saugfähige Deckpapiere, offene Kanten und große Zuschnitte</strong>. Der GLUEJET® XY-Klebeplotter trägt Kaltleim und Heißleim programmgesteuert auf, als Raupe, Punkt oder Sprühbild, genau dort, wo die Verbindung halten soll.',
       'Großformatige Bögen bis <strong>2.000 × 3.000 mm</strong>, Sondergrößen auf Anfrage, lassen sich in einem Durchgang bearbeiten. Hubtische mit Stapelhöhen von 350 oder 800 mm sorgen für eine ergonomische Materialhandhabung, auch bei schweren Stapeln.',
       'Jedes Klebebild wird als Programm gespeichert. So läuft der Wiederholauftrag in derselben Qualität wie der erste, unabhängig davon, wer an der Maschine steht.'],
