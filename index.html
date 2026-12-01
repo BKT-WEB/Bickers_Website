@@ -403,6 +403,10 @@ footer.site a{color:#C9D5E3;text-decoration:none;display:block;padding:3px 0}
 footer.site a:hover{color:#fff}
 footer.site .bottom{margin-top:40px;padding-top:20px;border-top:1px solid rgba(255,255,255,.12);display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-size:13px;opacity:.8}
 
+/* ® hinter GLUEJET/TAPEJET hochgestellt und klein, überall */
+sup.reg{font-size:.5em;line-height:0;vertical-align:baseline;position:relative;top:-.85em;margin-left:.04em;font-weight:inherit;letter-spacing:0;text-transform:none}
+sup.reg.md{font-size:.38em;top:-1.3em}
+sup.reg.lg{font-size:.3em;top:-1.72em;margin-left:.08em}
 .toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%) translateY(20px);background:var(--sec);color:#fff;padding:12px 18px;border-radius:10px;box-shadow:var(--shadow);z-index:90;opacity:0;pointer-events:none;transition:opacity .2s,transform .2s;font-weight:600;font-size:15px}
 .toast.show{opacity:1;transform:translateX(-50%)}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
@@ -1802,8 +1806,9 @@ section.block.bio-intro,body.grp-kleb section.block.bio-intro{background:var(--e
 .kfab-row{display:flex;gap:12px;align-items:flex-start;padding:9px 0;border-bottom:1px solid var(--line);color:var(--ink);text-decoration:none;font-size:15px;line-height:1.4}
 .kfab-row svg{flex:none;color:var(--blue);margin-top:3px}
 .kfab-row small{display:block;font-size:12px;color:var(--muted)}
-a.kfab-row span{font-weight:600;color:var(--blue-ink);word-break:break-word}
-a.kfab-row:hover span{color:var(--orange)}
+.kfab-row a{display:block;font-weight:600;color:var(--blue-ink);text-decoration:none;word-break:break-word}
+.kfab-row a:hover{color:var(--orange)}
+.kfab[hidden]{display:none!important}
 .kfab-act{display:flex;gap:8px;margin-top:14px;flex-wrap:wrap}
 .kfab-act .btn{flex:1 1 auto;justify-content:center;text-align:center;padding:10px 12px;font-size:14px}
 @media (max-width:520px){.kfab{left:calc(14px + env(safe-area-inset-left,0px));bottom:calc(16px + env(safe-area-inset-bottom,0px))}.kfab-btn{padding:12px}.kfab-btn span{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}}
@@ -1937,7 +1942,7 @@ const MAT_ICONS = {
 function matIcon(name){ const k=name.toLowerCase(); const body=MAT_ICONS[k]||MAT_ICONS.andere; return `<svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="48" fill="#fff"/>${body}</svg>`; }
 
 /* Neue Bickers-Symbole (freigestellt) statt der bisherigen Strich-Icons */
-ICONS.maschinenAlt='<img class="ic-img" src="img/ic-tapejet.webp" alt="">'; Object.assign(ICONS,{tank:'<img class="ic-img" src="img/ic-tank.png" alt="">',reiniger:'<img class="ic-img" src="img/ic-reiniger.png" alt="">',maschinen:'<img class="ic-img" src="img/ic-gluejet.webp" alt="">',pistolen:'<img class="ic-img" src="img/ic-mech.webp" alt="">',pneu:'<img class="ic-img" src="img/ic-pneu.webp" alt="">',schmelz:'<img class="ic-img" src="img/ic-sticks.webp" alt="">'});
+ICONS.maschinenAlt='<img class="ic-img" src="img/ic-tapejet.webp" alt="">'; Object.assign(ICONS,{tank:'<img class="ic-img" src="img/ic-tank.png" alt="">',reiniger:'<img class="ic-img" src="img/ic-reiniger.png" alt="">',maschinen:'<img class="ic-img" src="img/ic-gluejet.webp" alt="">',pistolen:'<img class="ic-img" src="img/ic-mech.webp" alt="">',pneu:'<img class="ic-img" src="img/ic-pneu.webp" alt="">',schmelz:'<img class="ic-img" src="img/ic-sticks.webp" alt="">',kalt:'<img class="ic-img" src="img/ic-kalt.webp" alt="">'});
 function viewStart(){
   const I=CONTENT.intro, G=CONTENT.gj, K=CONTENT.kp;
   const secs = CONTENT.order.filter(id=>!CONTENT.hidden.includes(id)).map(id=>sectionHTML(id)).join('');
@@ -3707,6 +3712,7 @@ function postRender(v){
   app.querySelectorAll('.dn').forEach(n=>n.remove()); /* Entwurfshinweise entfernt */
   if(!app.querySelector('h1')){ const h=app.querySelector('.page-head h2, .vt-intro h2'); if(h){ const n=document.createElement('h1'); [...h.attributes].forEach(a=>n.setAttribute(a.name,a.value)); n.innerHTML=h.innerHTML; h.replaceWith(n); } }
   const fab=document.getElementById('fabSample'); if(fab) fab.hidden=!(v==='maschinen'||NAV_GROUP[v]==='maschinen'||v.startsWith('ratgeber-'))||v==='musterverklebung';
+  const kf=document.getElementById('kfab'); if(kf){ kf.hidden=v==='kontakt'; kf.classList.remove('open'); }
 }
 /* ---------- Strukturierte Daten (JSON-LD) je Seite ---------- */
 function setJsonLd(v){
@@ -3777,13 +3783,13 @@ function galHTML(key,name){
   w.innerHTML=`<button class="kfab-btn" type="button" aria-expanded="false" aria-controls="kfabPanel">${i('<path d="M21 12a8 8 0 0 1-11.8 7L4 20l1.1-4.6A8 8 0 1 1 21 12z"/>')}<span>Kontakt</span></button>
   <div class="kfab-panel" id="kfabPanel" role="dialog" aria-label="Kontakt">
     <div class="kfab-hd"><b>So erreichen Sie uns</b><button class="kfab-x" type="button" aria-label="Kontaktfenster schließen">×</button></div>
-    <a class="kfab-row" href="${tel}">${i(ph)}<span><small>Telefon</small>${esc(K.tel)}</span></a>
-    <a class="kfab-row" href="mailto:${esc(K.mail)}">${i(ml)}<span><small>Klebepistolen und Klebstoffe</small>${esc(K.mail)}</span></a>
-    <a class="kfab-row" href="mailto:${esc(VT_MAIL)}">${i(ml)}<span><small>Klebeplotter GLUEJET® und TAPEJET®</small>${esc(VT_MAIL)}</span></a>
-    <div class="kfab-row">${i(pin)}<span><small>Adresse</small>${esc(K.firma)}<br>${esc(K.strasse)}, ${esc(K.ort)}</span></div>
+    <div class="kfab-row">${i(ph)}<span><small>Telefon</small><a href="${tel}" translate="no">${esc(K.tel)}</a></span></div>
+    <div class="kfab-row">${i(ml)}<span><small>Klebepistolen und Klebstoffe</small><a href="mailto:${esc(K.mail)}" translate="no">${esc(K.mail)}</a></span></div>
+    <div class="kfab-row">${i(ml)}<span><small>Klebeplotter GLUEJET® und TAPEJET®</small><a href="mailto:${esc(VT_MAIL)}" translate="no">${esc(VT_MAIL)}</a></span></div>
+    <div class="kfab-row">${i(pin)}<span><small>Adresse</small><span translate="no">${esc(K.firma)}<br>${esc(K.strasse)}, ${esc(K.ort)}</span></span></div>
     <div class="kfab-act"><a class="btn btn-primary" href="#kontakt">Kontaktformular</a><a class="btn s-btn-out" href="#kontakt" data-showroom>Showroom-Termin</a></div>
   </div>`;
-  document.body.appendChild(w);
+  document.body.appendChild(w); w.hidden=window.__view==='kontakt';
   const btn=w.querySelector('.kfab-btn');
   const set=o=>{ w.classList.toggle('open',o); btn.setAttribute('aria-expanded',o); if(o) w.querySelector('.kfab-x').focus(); };
   btn.addEventListener('click',()=>set(true));
@@ -4002,6 +4008,19 @@ document.addEventListener('click',e=>{
 });
 window.addEventListener('popstate',()=>route());
 route();
+
+/* ® überall hochstellen: Textknoten mit ® bekommen <sup class="reg">, auch nach jedem Seitenwechsel, in Fenstern und nach der Übersetzung */
+(function(){
+  const SKIP=/^(SCRIPT|STYLE|TEXTAREA|OPTION|TITLE|SUP|svg|text)$/;
+  const wrap=root=>{ if(!root) return; const w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT,{acceptNode:n=>{ if(n.nodeValue.indexOf('\u00AE')<0) return NodeFilter.FILTER_REJECT; const p=n.parentNode; if(!p||SKIP.test(p.nodeName)||(p.closest&&p.closest('sup.reg,svg,[contenteditable]'))) return NodeFilter.FILTER_REJECT; return NodeFilter.FILTER_ACCEPT; }});
+    const list=[]; while(w.nextNode()) list.push(w.currentNode);
+    list.forEach(n=>{ const parts=n.nodeValue.split('\u00AE'); const f=document.createElement('span'); f.className='reg-t';
+      parts.forEach((t,i)=>{ if(t) f.appendChild(document.createTextNode(t)); if(i<parts.length-1){ const s=document.createElement('sup'); s.className='reg'; s.textContent='\u00AE'; f.appendChild(s); } });
+      n.parentNode.replaceChild(f,n);
+      const fs=parseFloat(getComputedStyle(f).fontSize)||16; if(fs>=28) f.querySelectorAll('sup.reg').forEach(x=>x.classList.add('lg')); else if(fs>=20) f.querySelectorAll('sup.reg').forEach(x=>x.classList.add('md')); }); };
+  wrap(document.body);
+  let q=false; new MutationObserver(()=>{ if(q) return; q=true; requestAnimationFrame(()=>{ q=false; wrap(document.body); }); }).observe(document.body,{childList:true,subtree:true,characterData:true});
+})();
 </script>
 
 </body></html>
