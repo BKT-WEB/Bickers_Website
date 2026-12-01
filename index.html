@@ -2163,6 +2163,18 @@ button.vcard{font:inherit;text-align:left;padding:0;cursor:pointer;width:100%}
 .vid-x{position:static;width:40px;height:40px;border-radius:50%;border:0;background:rgba(255,255,255,.14);color:#fff;font-size:28px;line-height:1;cursor:pointer}
 .vid-x:hover{background:rgba(255,255,255,.28)}
 @media (max-width:600px){.vid-size{display:none}}
+
+/* YouTube-Vorschaubild ohne Balken, Logo nur als Ersatz */
+.vcard-yt .vcard-pic{background:linear-gradient(160deg,#fff 0%,var(--surface) 100%);border-bottom:3px solid var(--orange);overflow:hidden}
+.vcard-yt .vc-thumb{position:absolute;inset:0;width:100%;height:100%;max-width:none;max-height:none;object-fit:cover;opacity:0;transition:opacity .3s}
+.vcard-yt.has-thumb .vc-thumb{opacity:1}
+.vcard-yt .vc-thumb[src*="hqdefault"]{transform:scale(1.34)}
+.vcard-yt .vcard-pic img.vc-fb{position:absolute;left:50%;top:50%;width:auto;height:46%;max-width:none;max-height:none;transform:translate(-50%,-50%);object-fit:contain;opacity:0}
+.vcard-yt.no-thumb .vcard-pic img.vc-fb{opacity:1}
+.vcard-yt.no-thumb .vc-thumb{display:none}
+.vcard-yt .vcard-play{left:50%;top:50%;right:auto;bottom:auto;width:60px;height:60px;margin:-30px 0 0 -30px}
+.vcard-yt .vcard-play svg{width:26px;height:26px}
+.vcard-yt.no-thumb .vcard-play{left:auto;top:auto;right:14px;bottom:14px;width:48px;height:48px;margin:0}
 </style>
 
 
@@ -3326,7 +3338,12 @@ const GJ_VIDS=['s7QX7q-W_Z8','ZKirTVMN6Do','wIqLA1dPIUw'];
 /* Video-Vorschau im Bickers-Stil: Logo, oranger Play-Knopf, kurzer Titel und Text. Texte je Video in VID_INFO eintragen. */
 const VID_INFO={'s7QX7q-W_Z8':['GLUEJET® im Einsatz','Kurzbeschreibung folgt'],'ZKirTVMN6Do':['GLUEJET® im Einsatz','Kurzbeschreibung folgt'],'wIqLA1dPIUw':['GLUEJET® im Einsatz','Kurzbeschreibung folgt'],'f3afXgblL6w':['TAPEJET® im Einsatz','Kurzbeschreibung folgt'],'jdLRzi-fvcI':['TAPEJET® im Einsatz','Kurzbeschreibung folgt'],'4KSiTW3oD4E':['TAPEJET® im Einsatz','Kurzbeschreibung folgt']};
 const vcard=(v,i,name)=>{ const tj=/TAPEJET/i.test(name); const t=(tj?'TAPEJET':'GLUEJET')+' Video '+(i+1);
-  return `<button class="vcard vcard-logo" type="button" data-ytv="${v}" aria-label="${t} abspielen"><span class="vcard-pic"><img src="${tj?'img/logo-tapejet.webp':'img/logo-gluejet.webp'}" alt="" loading="lazy"><span class="vcard-play"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z" fill="currentColor"/></svg></span></span></button>`; };
+  return `<button class="vcard vcard-yt" type="button" data-ytv="${v}" aria-label="${t} abspielen"><span class="vcard-pic"><img class="vc-thumb" src="https://i.ytimg.com/vi/${v}/maxresdefault.jpg" alt="" loading="lazy" onload="vcThumb(this)" onerror="vcThumb(this,1)"><img class="vc-fb" src="${tj?'img/logo-tapejet.webp':'img/logo-gluejet.webp'}" alt="" loading="lazy"><span class="vcard-play"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z" fill="currentColor"/></svg></span></span></button>`; };
+/* Vorschaubild: große Fassung von YouTube (16:9, ohne Balken); fehlt sie, die Standardfassung (Balken werden weggeschnitten); lädt nichts, erscheint das G bzw. T */
+function vcThumb(im,err){ const card=im.closest('.vcard'); const hq=im.src.includes('hqdefault');
+  if(!err&&im.naturalWidth>200){ card.classList.add('has-thumb'); return; }
+  if(!hq){ im.src=im.src.replace('maxresdefault','hqdefault'); return; }
+  card.classList.add('no-thumb'); }
 /* Video groß auf der Website abspielen (YouTube im erweiterten Datenschutzmodus, lädt erst beim Klick) */
 (function(){
   const lb=document.createElement('div'); lb.className='vid-lb'; lb.hidden=true; lb.setAttribute('role','dialog'); lb.setAttribute('aria-modal','true'); lb.setAttribute('aria-label','Video');
@@ -4426,9 +4443,9 @@ function viewDatenschutz(){ const nt=x=>`<span translate="no">${x}</span>`, ml='
    </ol>
    <h4>2. Videos (YouTube)</h4>
    <ol>
-    <li>Auf unserer Website verweisen wir auf Videos, die auf der Plattform YouTube der ${nt('Google Ireland Limited, Gordon House, Barrow Street, Dublin 4, Irland')} („Google“) veröffentlicht sind. Die Vorschaubilder stammen von unserem eigenen Server; beim bloßen Aufruf unserer Seiten werden keine Daten an YouTube übertragen.</li>
+    <li>Auf unserer Website verweisen wir auf Videos, die auf der Plattform YouTube der ${nt('Google Ireland Limited, Gordon House, Barrow Street, Dublin 4, Irland')} („Google“) veröffentlicht sind. Die Vorschaubilder der Videos werden beim Aufruf der jeweiligen Seite von Servern von YouTube (${nt('i.ytimg.com')}) geladen. Dabei werden Ihre IP-Adresse sowie Datum und Uhrzeit des Abrufs an Google übertragen; Cookies werden dabei nicht gesetzt.</li>
     <li>Erst wenn Sie ein Video anklicken, wird es auf unserer Seite im erweiterten Datenschutzmodus über ${nt('www.youtube-nocookie.com')} geladen und abgespielt. Dabei werden Daten wie Ihre IP-Adresse, Datum und Uhrzeit sowie die aufgerufene Seite an Google übertragen; Google kann dabei Cookies setzen. Sind Sie bei einem Google-Konto angemeldet, kann Google den Abruf Ihrem Konto zuordnen. Google ist unter dem EU-US Data Privacy Framework zertifiziert.</li>
-    <li>Rechtsgrundlage ist Ihre Einwilligung nach Art. 6 Abs. 1 S. 1 lit. a) DSGVO und § 25 Abs. 1 TDDDG, die Sie durch den Klick auf das Video erteilen. Weitere Informationen finden Sie in der Datenschutzerklärung von Google unter ${ext('https://policies.google.com/privacy')}.</li>
+    <li>Rechtsgrundlage für die Anzeige der Vorschaubilder ist unser berechtigtes Interesse nach Art. 6 Abs. 1 S. 1 lit. f) DSGVO an einer ansprechenden Darstellung unserer Produktvideos; Rechtsgrundlage für das Abspielen eines Videos ist Ihre Einwilligung nach Art. 6 Abs. 1 S. 1 lit. a) DSGVO und § 25 Abs. 1 TDDDG, die Sie durch den Klick auf das Video erteilen. Weitere Informationen finden Sie in der Datenschutzerklärung von Google unter ${ext('https://policies.google.com/privacy')}.</li>
    </ol>
    <h4>3. Karte (Google Maps)</h4>
    <ol>
