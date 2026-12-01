@@ -114,7 +114,7 @@ $("#zweiForm").onsubmit = async (e) => {
 };
 $("#codesKopieren").onclick = () => { navigator.clipboard.writeText($$("#notfallCodes span").map((s) => s.textContent).join("\n")).then(() => toast("Codes kopiert")); };
 $("#codesDrucken").onclick = () => print();
-$("#zumBaukasten").onclick = () => baukastenStarten();
+$("#zumBaukasten").onclick = () => { $("#notfallCodes").innerHTML = ""; baukastenStarten(); }; // Codes danach nirgends mehr im Browser
 
 // ---------------------------------------------------------------------------
 // Baukasten: Zustand
