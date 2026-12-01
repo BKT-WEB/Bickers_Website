@@ -50,6 +50,9 @@ const DEUTSCH = {
   "vertreter-asien": "kontakt/vertreter/asien",
   "vertreter-afrika": "kontakt/vertreter/afrika",
   "vertreter-australien": "kontakt/vertreter/australien",
+  impressum: "impressum",
+  datenschutz: "datenschutz",
+  agb: "agb",
 };
 
 // Abschnitt → [Englisch, Spanisch, Französisch]
@@ -98,6 +101,9 @@ const ABSCHNITTE = {
   asien: ["asia", "asia", "asie"],
   afrika: ["africa", "africa", "afrique"],
   australien: ["australia", "australia", "australie"],
+  impressum: ["imprint", "aviso-legal", "mentions-legales"],
+  datenschutz: ["privacy-policy", "politica-de-privacidad", "politique-de-confidentialite"],
+  agb: ["terms-and-conditions", "condiciones-generales", "conditions-generales"],
 };
 
 const FREMD = ["en", "es", "fr"];
