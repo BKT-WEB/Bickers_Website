@@ -1927,8 +1927,6 @@ footer.site .foot-legal a:hover{color:#fff;text-decoration:underline}
 
 /* ===== Gestaltung v.5b ===== */
 /* Partner: Logos in Graustufen, farbig beim Darüberfahren */
-.partners .partner .partner-logo{filter:grayscale(1);opacity:.65;transition:filter .3s,opacity .3s}
-.partners .partner:hover .partner-logo,.partners .partner:focus-visible .partner-logo{filter:none;opacity:1}
 /* Drehender Untertitel: größer, kräftiger, Orange */
 .s-hero .s-lead-cube,.k-hero .s-lead-cube{font-size:clamp(19px,1.8vw,24px)}
 .s-lead-cube.on .s-face{color:var(--orange-deep);font-weight:700}
@@ -1976,6 +1974,33 @@ html body header.site > .wrap .head-actions{grid-column:1;grid-row:1;justify-sel
 html body header.site > .wrap .logo{grid-column:3;grid-row:1;justify-self:end}
 html body header.site .lang-menu{left:0;right:auto}
 @media (max-width:960px){html body header.site > .wrap{grid-template-columns:1fr auto}html body header.site > .wrap .head-actions{grid-column:1;justify-self:start}html body header.site > .wrap .logo{grid-column:2;justify-self:end}}
+
+/* Galerie „im Einsatz“ */
+.gx{display:flex;flex-direction:column;gap:12px}
+.gx-main{position:relative;display:block;width:100%;padding:0;border:0;border-radius:var(--r-l);overflow:hidden;cursor:zoom-in;background:var(--sec);aspect-ratio:16/9;box-shadow:0 30px 50px -30px rgba(0,60,100,.5)}
+.gx-main img{display:block;width:100%;height:100%;object-fit:cover}
+.gx-main.is-vid{cursor:pointer}
+.gx-main.is-cut{background:linear-gradient(160deg,#fff,var(--surface))}
+.gx-main.is-cut img{object-fit:contain;padding:3%}
+.gx-th.is-cut{background:linear-gradient(160deg,#fff,var(--surface))}
+.gx-th.is-cut img{object-fit:contain}
+.gx-play{position:absolute;left:50%;top:50%;width:64px;height:64px;margin:-32px 0 0 -32px;border-radius:50%;background:rgba(236,101,0,.94);color:#fff;display:none;place-items:center;box-shadow:0 8px 22px rgba(0,0,0,.35)}
+.gx-play svg{width:28px;height:28px;margin-left:4px}
+.gx-main.is-vid .gx-play,.gx-th.is-vid .gx-play{display:grid}
+.gx-th .gx-play{width:30px;height:30px;margin:-15px 0 0 -15px}.gx-th .gx-play svg{width:14px;height:14px;margin-left:2px}
+.gx-cap{position:absolute;left:0;bottom:0;background:rgba(11,36,64,.78);color:#fff;font-size:14px;font-weight:600;padding:8px 14px;border-radius:0 var(--r-l) 0 0}
+.gx-zoom{position:absolute;right:12px;top:12px;display:inline-flex;align-items:center;gap:6px;background:rgba(255,255,255,.92);color:var(--blue-ink);font-size:13px;font-weight:700;padding:6px 10px;border-radius:var(--r-s);opacity:0;transition:opacity .2s}
+.gx-zoom svg{width:16px;height:16px}
+.gx-main:hover .gx-zoom,.gx-main:focus-visible .gx-zoom{opacity:1}
+.gx-thumbs{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(104px,1fr));gap:10px}
+.gx-th{position:relative;display:block;width:100%;padding:0;border:2px solid transparent;border-radius:var(--r-s);overflow:hidden;cursor:pointer;background:#fff;aspect-ratio:4/3;transition:border-color .2s,transform .2s}
+.gx-th img{display:block;width:100%;height:100%;object-fit:cover}
+.gx-th:hover{transform:translateY(-2px);border-color:var(--line)}
+.gx-th.on{border-color:var(--orange)}
+.gx-vh{color:var(--blue-ink);font-size:20px;margin:36px 0 14px}
+.gx-hint{display:inline-block;margin-bottom:18px;color:#E1F4FF;font-weight:600;font-size:15px;text-decoration:none;border-bottom:1px solid rgba(255,255,255,.35)}
+.gx-hint:hover{color:#fff;border-bottom-color:#fff}
+@media (max-width:600px){.gx-thumbs{grid-template-columns:repeat(5,1fr);gap:6px}.gx-cap{font-size:12px;padding:6px 10px}}
 </style>
 
 
@@ -2545,6 +2570,7 @@ function viewGluejet(){
       <div class="pact"><button class="btn btn-primary" type="button" data-sample="GLUEJET® Musterverklebung">Musterverklebung anfragen</button><button class="btn s-btn-out" type="button" data-inquiry="GLUEJET">Angebot anfragen</button><a class="btn s-btn-out" href="#kontakt" data-showroom>Showroom-Termin</a></div>
       <span class="dn">Installationszahl „500+“ vor Veröffentlichung bestätigen. Technische Leistungswerte sind konfigurationsabhängig.</span></div>
   </div></section>
+  ${einsatzHTML('gluejet','GLUEJET®',vids,'Fotos aus Produktion und Messe sowie Videos aus dem Einsatz: Raupen, Punkte und Sprühauftrag auf Karton und Wellpappe.')}
   <section class="block lp-band"><div class="wrap">
     <div class="k-sec-head"><span class="eyebrow">Anwendungen</span><h2>Lösungen für Ihre Branche</h2><p>Für jede Anwendung zeigen wir typische Klebeaufgaben, technische Daten und den Weg zur Musterverklebung.</p></div>
     ${appCards('wirtschaftlichkeitsrechner')}
@@ -2560,15 +2586,11 @@ function viewGluejet(){
       <div class="lp-vars"><a class="lp-var" href="#software-bedienung"><span class="gj-ic">${svg('<rect x="3" y="4" width="18" height="12" rx="1.5"/><path d="M8 20h8M12 16v4"/>')}</span><span><b>Software und Bedienung</b><span>DXF-Import, Joystick, Laser und Kamera</span></span></a><a class="lp-var" href="#gluejet-oder-tapejet"><span class="gj-ic">${svg('<path d="M4 7h11M4 17h16M15 4l3 3-3 3M9 14l-3 3 3 3"/>')}</span><span><b>GLUEJET® oder TAPEJET®?</b><span>Leim oder Klebeband im Vergleich</span></span></a><a class="lp-var" href="#lebenszykluskosten"><span class="gj-ic">${svg('<path d="M4 19h16M7 16V9M12 16V5M17 16v-4"/>')}</span><span><b>Lebenszykluskosten</b><span>Kosten über die gesamte Nutzungsdauer</span></span></a></div></div>
   </div></section>
   <section class="block s-sec-dark gj-pros"><div class="wrap">
+    <a class="gx-hint" href="#gluejet/galerie">Bilder und Videos im Einsatz ansehen ↑</a>
     <div class="k-sec-head"><span class="eyebrow">Downloads</span><h2>Erfahren Sie mehr über den GLUEJET®</h2><p>Weitere technische Informationen, Ausstattungsvarianten und Anwendungsmöglichkeiten finden Sie in unseren Prospekten.</p></div>
     <div class="gj-dl">${pros.map(([t,u,im])=>`<a class="gj-doc" href="${base+u}" target="_blank" rel="noopener" aria-label="${t} herunterladen (PDF)" title="${t} herunterladen"><span class="gj-cover"><img src="${IMG[im]}" alt="Titelseite ${t}" loading="lazy"></span></a>`).join('')}</div>
   </div></section>
-  ${galHTML('gluejet','GLUEJET®')}
-  <section class="block"><div class="wrap">
-    <div class="k-sec-head"><span class="eyebrow">Videos</span><h2>Der GLUEJET® in Aktion</h2><p>Reale Produktionsprozesse: Raupen, Punkte und Sprühauftrag auf Karton und Wellpappe.</p></div>
-    <div class="gj-vids">${vids.map((v,i)=>vcard(v,i,'GLUEJET')).join('')}</div>
-  </div></section>
-  <section class="block lp-band"><div class="wrap">
+    <section class="block lp-band"><div class="wrap">
     <div class="k-sec-head"><span class="eyebrow">Praxis und Service</span><h2>Referenzen, Service und Ihr nächster Schritt</h2></div>
     <div class="opt-cards" style="grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr))">
       <article class="opt-card"><h3${PDF_SPRACHE==='en'?' translate="no"':''}>${ERF_T}</h3><p>Reale Anwendungen mit messbaren Ergebnissen: Zeitersparnis je Stück, Klebstoffverbrauch, Amortisation.</p><a class="btn s-btn-out" href="#referenzen">Zu den Erfahrungsberichten</a></article>
@@ -2599,19 +2621,16 @@ function viewTapejet(){
       <p>Entwickelt für anspruchsvolle industrielle Anwendungen, verarbeitet der <strong>TAPEJET®</strong> unterschiedlichste Materialien und komplexe Konturen schnell, präzise und wirtschaftlich, auch bei hohen Stückzahlen. <strong>Gebaut für Jahrzehnte, entwickelt für höchste Zuverlässigkeit.</strong></p>
       <div class="pact"><button class="btn btn-primary" type="button" data-sample="TAPEJET® Musterverklebung">Musterverklebung anfragen</button><button class="btn s-btn-out" type="button" data-inquiry="TAPEJET">Angebot anfragen</button><a class="btn s-btn-out" href="#gluejet-oder-tapejet">GLUEJET® oder TAPEJET®?</a></div></div>
   </div></section>
+  ${einsatzHTML('tapejet','TAPEJET®',vids,'Fotos und Videos aus dem Einsatz: Klebebänder automatisch, präzise und ohne Ausschuss aufgebracht.')}
   <section class="block s-sec-dark gj-feats-band"><div class="wrap">
     <div class="gj-feats">${feat.map(([k,t,x])=>`<article class="gj-feat"><span class="gj-ic">${svg(ic[k])}</span><h3>${t}</h3><p>${x}</p></article>`).join('')}</div>
   </div></section>
   <section class="block s-sec-dark gj-pros"><div class="wrap">
+    <a class="gx-hint" href="#tapejet/galerie">Bilder und Videos im Einsatz ansehen ↑</a>
     <div class="k-sec-head"><span class="eyebrow">Downloads</span><h2>Erfahren Sie mehr über den TAPEJET®</h2><p>Technische Daten, Ausstattung und Anwendungsbeispiele finden Sie in unseren Prospekten.</p></div>
     <div class="gj-dl">${pros.map(([t,u,im])=>`<a class="gj-doc" href="pdf/${u}" target="_blank" rel="noopener" aria-label="${t} öffnen (PDF)" title="${t} öffnen"><span class="gj-cover"><img src="img/${im}" alt="Titelseite ${t}" loading="lazy" width="700" height="990"></span></a>`).join('')}</div>
   </div></section>
-  ${galHTML('tapejet','TAPEJET®')}
-  <section class="block"><div class="wrap">
-    <div class="k-sec-head"><span class="eyebrow">Videos</span><h2>Der TAPEJET® in Aktion</h2></div>
-    <div class="gj-vids">${vids.map((v,i)=>vcard(v,i,'TAPEJET')).join('')}</div>
-  </div></section>
-  ${plotCta('TAPEJET®')}`;
+    ${plotCta('TAPEJET®')}`;
 }
 
 /* Vertreter je Region: Kontakte einmal definiert, Länder verweisen darauf */
@@ -3090,7 +3109,7 @@ function startPlotterShow(){
   const v=document.querySelector('#app .pl-vid'); if(v){ if(FX_REDUCED){ v.removeAttribute('autoplay'); v.pause(); } else { v.muted=true; const pr=v.play(); if(pr&&pr.catch) pr.catch(()=>{ v.classList.add('pl-vid-still'); }); } }
   const show=document.querySelector('#app .pl-show'); if(!show || FX_REDUCED) return;
   const slides=[...show.querySelectorAll('.pl-slide')], rts=[...document.querySelectorAll('#app .pl-rt')], dots=[...document.querySelectorAll('#app .pl-dots span')]; let i=0;
-  const next=()=>{ if(!document.body.contains(show)) return; i=(i+1)%slides.length; [slides,rts,dots].forEach(set=>set.forEach((el,k)=>el.classList.toggle('on',k===i))); setTimeout(next,5000); };
+  const next=()=>{ if(!document.body.contains(show)) return; i=(i+1)%slides.length; [slides,rts,dots].forEach(set=>set.forEach((el,k)=>el.classList.toggle('on',k===i))); if(window.__view==='maschinen') markeSetzen(i===1?'tj':'gj'); setTimeout(next,5000); };
   setTimeout(next,5000);
 }
 /* Kleberspur Hochformat (bis 900 px): Zickzack exakt auf die Größe des blauen Abschnitts zuschneiden */
@@ -3145,7 +3164,7 @@ const GJ_VIDS=['s7QX7q-W_Z8','ZKirTVMN6Do','wIqLA1dPIUw'];
 /* Video-Vorschau im Bickers-Stil: Logo, oranger Play-Knopf, kurzer Titel und Text. Texte je Video in VID_INFO eintragen. */
 const VID_INFO={'s7QX7q-W_Z8':['GLUEJET® im Einsatz','Kurzbeschreibung folgt'],'ZKirTVMN6Do':['GLUEJET® im Einsatz','Kurzbeschreibung folgt'],'wIqLA1dPIUw':['GLUEJET® im Einsatz','Kurzbeschreibung folgt'],'f3afXgblL6w':['TAPEJET® im Einsatz','Kurzbeschreibung folgt'],'jdLRzi-fvcI':['TAPEJET® im Einsatz','Kurzbeschreibung folgt'],'4KSiTW3oD4E':['TAPEJET® im Einsatz','Kurzbeschreibung folgt']};
 const vcard=(v,i,name)=>{ const [t,x]=VID_INFO[v]||[name+' Video '+(i+1),'']; const tj=/TAPEJET/i.test(name+t);
-  return `<a class="vcard" href="https://www.youtube.com/watch?v=${v}" target="_blank" rel="noopener" aria-label="${esc(t)}: Video auf YouTube ansehen"><span class="vcard-pic"><img src="${tj?(LOGO_EN?'img/logo-bickers-en.webp':'img/logo-bickers.webp'):'img/logo-gluejet.webp'}" alt="" loading="lazy" class="${tj?'vc-bk':'vc-gj'}"><span class="vcard-play"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z" fill="currentColor"/></svg></span><span class="vcard-n">Video ${i+1}</span></span><span class="vcard-txt"><b>${t}</b>${x?`<span>${x}</span>`:''}</span></a>`; };
+  return `<a class="vcard" href="https://www.youtube.com/watch?v=${v}" target="_blank" rel="noopener" aria-label="${esc(t)}: Video auf YouTube ansehen"><span class="vcard-pic"><img src="${tj?(TJ_LOGO||(LOGO_EN?'img/logo-bickers-en.webp':'img/logo-bickers.webp')):'img/logo-gluejet.webp'}" alt="" loading="lazy" class="${tj?(TJ_LOGO?'vc-gj':'vc-bk'):'vc-gj'}"><span class="vcard-play"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z" fill="currentColor"/></svg></span><span class="vcard-n">Video ${i+1}</span></span><span class="vcard-txt"><b>${t}</b>${x?`<span>${x}</span>`:''}</span></a>`; };
 const vidsHTML=(vids,name)=>`<div class="gj-vids">${vids.map((v,i)=>vcard(v,i,name)).join('')}</div>`;
 
 /* Wirtschaftlichkeitsrechner: [Schlüssel, Beschriftung, Einheit, Startwert, min, max, Schritt] */
@@ -3928,7 +3947,7 @@ const GAL_SLOTS=8;
 /* Vorschaubild der Galerie-Leiste (440 px); große Datei lädt erst im Galeriefenster */
 const GAL_TH=src=>/^img\/(plotter-cut|gluejet-halle|gluejet-galerie-\d|gluejet-drupa-\d|tapejet|tapejet-halle|plotter)\.(webp|jpg)$/.test(src)?src.replace(/\.(webp|jpg)$/,'-th.webp'):src;
 const GAL={
-  gluejet:[[IMG.plotterCut,'GLUEJET® XY-Klebeplotter'],['img/gluejet-halle.jpg','GLUEJET® in der Produktion'],['img/gluejet-galerie-0.jpg','GLUEJET® Großformat-Anlage in der Halle'],['img/gluejet-galerie-1.jpg','GLUEJET® Auftragsköpfe'],['img/gluejet-galerie-2.jpg','GLUEJET® Auftragskopf im Detail'],['img/gluejet-galerie-3.jpg','GLUEJET® Portal über dem Arbeitstisch'],['img/gluejet-galerie-4.jpg','GLUEJET® Bedienpult'],['img/gluejet-galerie-5.jpg','GLUEJET® Bedienelemente'],['img/gluejet-drupa-1.webp','Video: Sechseckiges Display, auf der drupa verklebt','img/gluejet-drupa-1.mp4'],['img/gluejet-drupa-2.webp','Video: Bodenaufsteller mit Fenster, auf der drupa verklebt','img/gluejet-drupa-2.mp4']],
+  gluejet:[[IMG.plotterCut,'GLUEJET® XY-Klebeplotter'],['img/gluejet-halle.jpg','GLUEJET® in der Produktion'],['img/gluejet-galerie-0.jpg','GLUEJET® Großformat-Anlage in der Halle'],['img/gluejet-galerie-1.jpg','GLUEJET® Auftragsköpfe'],['img/gluejet-galerie-2.jpg','GLUEJET® Auftragskopf im Detail'],['img/gluejet-galerie-3.jpg','GLUEJET® Portal über dem Arbeitstisch'],['img/gluejet-galerie-4.jpg','GLUEJET® Bedienpult'],['img/gluejet-galerie-5.jpg','GLUEJET® Bedienelemente'],['img/gluejet-drupa-1.webp','Video: Sechseckiges Display','img/gluejet-drupa-1.mp4'],['img/gluejet-drupa-2.webp','Video: Bodenaufsteller mit Fenster','img/gluejet-drupa-2.mp4']],
   tapejet:[['img/tapejet.webp','TAPEJET® XY-Klebebandplotter'],['img/tapejet-halle.jpg','TAPEJET® in der Produktion']]
 };
 const GAL_IC='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="2"/><path d="M21 16l-5-5-9 9"/></svg>';
@@ -4212,6 +4231,25 @@ Object.assign(VIEWS,{impressum:viewImpressum,datenschutz:viewDatenschutz,agb:vie
 Object.assign(PATHS,{impressum:'/de/impressum/',datenschutz:'/de/datenschutz/',agb:'/de/agb/'});
 Object.assign(TITLES,{impressum:'Impressum | Bickers Klebetechnik',datenschutz:'Datenschutzerklärung | Bickers Klebetechnik',agb:'Allgemeine Geschäftsbedingungen | Bickers Klebetechnik'});
 Object.assign(DESCS,{impressum:'Impressum der Bickers Klebetechnik GmbH, Essen.',datenschutz:'Datenschutzerklärung der Bickers Klebetechnik GmbH.',agb:'Allgemeine Geschäftsbedingungen der Bickers Klebetechnik GmbH.'});
+/* GLUEJET/TAPEJET: „im Einsatz“ direkt unter dem Einstieg – großes Hauptbild, Vorschauleiste, darunter die Videos */
+function einsatzHTML(key,name,vids,intro){
+  const L=GAL[key]||[]; if(!L.length&&!vids.length) return '';
+  const CUT=src=>/plotter-cut|\/tapejet\.webp|^img\/tapejet\.webp/.test(src);
+  const mi=L.findIndex(x=>!CUT(x[0])&&!x[2]); const m0=mi<0?0:mi; const main=L[m0];
+  const play='<span class="gx-play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z" fill="currentColor"/></svg></span>';
+  return `<section class="block lp-white gx-sec" id="galerie"><div class="wrap">
+    <div class="k-sec-head"><span class="eyebrow">Bilder und Videos</span><h2>Der ${name} im Einsatz</h2><p>${intro}</p></div>
+    ${L.length?`<div class="gx">
+      <button class="gx-main${main[2]?' is-vid':''}${CUT(main[0])?' is-cut':''}" type="button" data-gal="${key}" data-gi="${m0}" aria-label="Bild vergrößern: ${esc(main[1])}"><img src="${main[0]}" alt="${esc(main[1])}">${play}<span class="gx-cap">${esc(main[1])}</span><span class="gx-zoom" aria-hidden="true">${GAL_IC} Galerie öffnen</span></button>
+      <ul class="gx-thumbs">${L.map(([src,alt,vid],i)=>`<li><button class="gx-th${i===m0?' on':''}${vid?' is-vid':''}${CUT(src)?' is-cut':''}" type="button" data-gx="${i}" data-src="${src}" data-alt="${esc(alt)}" aria-label="${vid?'Video':'Bild'} ${i+1} anzeigen: ${esc(alt)}"><img src="${GAL_TH(src)}" alt="" loading="lazy">${vid?play:''}</button></li>`).join('')}</ul>
+    </div>`:''}
+    ${vids.length?`<h3 class="gx-vh">Videos</h3><div class="gj-vids">${vids.map((v,i)=>vcard(v,i,name.replace('®',''))).join('')}</div>`:''}
+  </div></section>`;
+}
+/* Vorschau anklicken: Hauptbild wechseln; Hauptbild anklicken öffnet die große Galerie */
+document.addEventListener('click',e=>{ const t=e.target.closest&&e.target.closest('.gx-th'); if(!t) return; const gx=t.closest('.gx'), m=gx.querySelector('.gx-main'), im=m.querySelector('img');
+  gx.querySelectorAll('.gx-th').forEach(x=>x.classList.toggle('on',x===t)); im.removeAttribute('srcset'); im.removeAttribute('sizes'); im.src=t.dataset.src; im.alt=t.dataset.alt;
+  m.dataset.gi=t.dataset.gx; m.classList.toggle('is-vid',t.classList.contains('is-vid')); m.classList.toggle('is-cut',t.classList.contains('is-cut')); m.querySelector('.gx-cap').textContent=t.dataset.alt; m.setAttribute('aria-label',(t.classList.contains('is-vid')?'Video abspielen: ':'Bild vergrößern: ')+t.dataset.alt); });
 /* Mega-Menü: Klick auf POS-Displays oder Verpackungen öffnet rechts die einzelnen Anwendungen (aus AN_GRUPPEN).
    Das Menü bleibt dann offen, auch wenn die Maus es verlässt; es schließt per Klick daneben, Escape oder Auswahl. */
 function closeFly(){ document.querySelectorAll('nav.main .mm-sub.open').forEach(x=>{ x.classList.remove('open'); x.querySelector(':scope > a').setAttribute('aria-expanded','false'); }); document.querySelectorAll('nav.main .dd.fly-pin').forEach(d=>d.classList.remove('fly-pin')); }
@@ -4324,8 +4362,25 @@ function trailInit(){ const els=document.querySelectorAll('#app .page-head, #app
   if(window.__trailIO) window.__trailIO.disconnect();
   window.__trailIO=new IntersectionObserver(es=>es.forEach(e=>{ if(e.isIntersecting){ e.target.classList.add('trail-on'); window.__trailIO.unobserve(e.target); } }),{threshold:.4});
   els.forEach(e=>window.__trailIO.observe(e)); }
+/* Marke je Seite: Browser-Icon und Logo oben in der Ecke.
+   GLUEJET-Seiten (Klebeplotter-Bereich): GLUEJET-G. TAPEJET-Seite: TAPEJET-Logo (TJ_LOGO / TJ_ICON eintragen, sobald vorhanden).
+   Übrige Seiten: Bickers-Logo nach Browsersprache. Auf der Klebeplotter-Übersicht wechselt beides mit GLUEJET/TAPEJET. */
+const TJ_LOGO='img/logo-tapejet.webp';          /* z. B. 'img/logo-tapejet.webp' – leer = noch nicht vorhanden */
+const TJ_ICON='img/favicon-tapejet';          /* z. B. 'img/favicon-tapejet' (Dateien -32.png, -512.png, .ico, apple-touch-icon-tapejet.png) */
+function markeSetzen(k){
+  if(k==='tj'&&!TJ_ICON&&!TJ_LOGO) k=window.__view==='maschinen'?'gj':'bk';
+  const fl=LOGO_EN?'en':'de';
+  const ic={gj:['img/favicon.ico','img/favicon-32.png','img/favicon-512.png','img/apple-touch-icon.png'],
+            bk:['img/favicon-'+fl+'.ico','img/favicon-'+fl+'-32.png','img/favicon-'+fl+'-512.png','img/apple-touch-icon-'+fl+'.png'],
+            tj:TJ_ICON?[TJ_ICON+'.ico',TJ_ICON+'-32.png',TJ_ICON+'-512.png','img/apple-touch-icon-tapejet.png']:null}[k];
+  if(ic){ const set=(sel,h)=>{ const l=document.querySelector(sel); if(l&&l.getAttribute('href')!==h) l.href=h; };
+    set('link[rel="icon"][sizes="48x48"]',ic[0]); set('link[rel="icon"][sizes="32x32"]',ic[1]); set('link[rel="icon"][sizes="512x512"]',ic[2]); set('link[rel="apple-touch-icon"]',ic[3]); }
+  const g=document.querySelector('header.site .lg-g img'); if(g){ const want=(k==='tj'&&TJ_LOGO)?TJ_LOGO:'img/logo-gluejet.webp';
+    if(g.getAttribute('src')!==want){ g.style.transition='opacity .35s'; g.style.opacity='0'; setTimeout(()=>{ g.src=want; g.alt=k==='tj'?'TAPEJET':'GLUEJET'; g.style.opacity='1'; },350); } }
+}
+function markeFuerSeite(v){ const plot=v==='maschinen'||(typeof NAV_GROUP!=='undefined'&&NAV_GROUP[v]==='maschinen'); markeSetzen(v==='tapejet'?'tj':plot?'gj':'bk'); }
 /* Menü: Unterpunkt der aktuellen Seite in Bickers-Blau markieren (Haupt- und Klappmenü) */
-function markNav(v,t){ if(typeof closeFly==='function') closeFly(); document.querySelectorAll('nav.main .dd-menu a').forEach(a=>{ const h=a.getAttribute('href')||''; let hv='',ht='';
+function markNav(v,t){ if(typeof closeFly==='function') closeFly(); markeFuerSeite(v); document.querySelectorAll('nav.main .dd-menu a').forEach(a=>{ const h=a.getAttribute('href')||''; let hv='',ht='';
     if(h[0]==='#'){ [hv,ht]=h.slice(1).split('/'); ht=ht||''; } else { const pp=h.replace(/#.*$/,'').replace(/\/?$/,'/'); for(const k in PATHS){ if(PATHS[k]===pp){ hv=k; break; } } }
     const grp=a.closest('.dd')&&a.closest('.dd').querySelector(':scope > a[data-nav]'); const on=!a.hasAttribute('data-sample')&&hv===v&&(!ht||ht===t)&&(!grp||grp.dataset.nav===((typeof NAV_GROUP!=='undefined'&&NAV_GROUP[v])||v)); a.classList.toggle('current',on); if(on) a.setAttribute('aria-current','page'); else a.removeAttribute('aria-current'); }); }
 /* Große Bilder: Handys laden die 800-px-Variante (srcset), Desktop die große Datei */
