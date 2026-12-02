@@ -2175,6 +2175,106 @@ button.vcard{font:inherit;text-align:left;padding:0;cursor:pointer;width:100%}
 .vcard-yt .vcard-play{left:50%;top:50%;right:auto;bottom:auto;width:60px;height:60px;margin:-30px 0 0 -30px}
 .vcard-yt .vcard-play svg{width:26px;height:26px}
 .vcard-yt.no-thumb .vcard-play{left:auto;top:auto;right:14px;bottom:14px;width:48px;height:48px;margin:0}
+
+html body nav.main .dd-mega-2 > .dd-menu{grid-template-columns:repeat(2,minmax(0,1fr));width:min(560px,calc(100vw - 48px))}
+
+@media (min-width:961px){html body nav.main .dd-mega > .dd-menu{left:var(--mm-x,50%);transform:none}html body .hdr-cta[hidden]{display:none}}
+html body .hdr-cta[hidden]{display:none}
+
+/* GLUEJET: Vorteile als Akkordeon, daneben Prospekte */
+.gj-fx{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);gap:clamp(24px,4vw,48px);align-items:start}
+.gj-acc{display:flex;flex-direction:column;gap:12px}
+.gj-ai{background:#fff;border-radius:var(--r-l);border-top:3px solid var(--orange);box-shadow:0 20px 40px -24px rgba(0,0,0,.55);overflow:hidden}
+.gj-ai summary{list-style:none;display:flex;align-items:center;gap:14px;padding:18px 22px;cursor:pointer}
+.gj-ai summary::-webkit-details-marker{display:none}
+.gj-ai summary h3{flex:1;margin:0;color:var(--blue-ink);font-size:18px}
+.gj-ai summary .gj-ic{flex:none}
+.gj-ai-chev{flex:none;width:12px;height:12px;border-right:2.5px solid var(--blue-ink);border-bottom:2.5px solid var(--blue-ink);transform:rotate(45deg) translate(-3px,-3px);transition:transform .25s}
+.gj-ai[open] .gj-ai-chev{transform:rotate(-135deg) translate(-3px,-3px)}
+.gj-ai summary:hover h3{color:var(--orange-deep)}
+.gj-ai-body{padding:0 22px 20px 84px;color:var(--ink);font-size:16px}
+.gj-pro-side{position:sticky;top:110px;color:#fff}
+.gj-pro-side .eyebrow{color:#E1F4FF}
+.gj-pro-side h2{color:#fff;font-size:clamp(24px,2.4vw,30px);margin:4px 0 8px}
+.gj-pro-side > p{color:rgba(255,255,255,.82);font-size:15px;margin-bottom:16px}
+.gj-pro-list{display:flex;flex-direction:column;gap:10px}
+.gj-pro{display:flex;align-items:center;gap:14px;background:#fff;border-radius:var(--r-l);padding:10px 14px 10px 10px;text-decoration:none;color:var(--blue-ink);border:1px solid transparent;transition:transform .2s,box-shadow .2s,border-color .2s}
+.gj-pro:hover{transform:translateY(-3px);box-shadow:var(--shadow);border-color:var(--orange)}
+.gj-pro-c{flex:none;width:58px;height:80px;background:var(--bg);border-radius:var(--r-s);overflow:hidden;display:grid;place-items:center}
+.gj-pro-c img{width:100%;height:100%;object-fit:cover;object-position:top}
+.gj-pro-t{display:flex;flex-direction:column;gap:2px}
+html body .gj-pro-side .gj-pro-t b{font-size:15px;color:var(--blue-ink)}
+html body .gj-ai h3{color:var(--blue-ink)}html body .gj-ai summary:hover h3{color:var(--orange-deep)}html body .gj-ai-body p,html body .gj-ai-body strong{color:var(--ink)}
+.gj-pro-t span{font-size:13px;color:var(--orange-deep);font-weight:600}
+@media (max-width:900px){.gj-fx{grid-template-columns:1fr}.gj-pro-side{position:static}.gj-ai-body{padding-left:22px}}
+
+html body .gj-fx{grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);column-gap:clamp(24px,3vw,40px);grid-template-areas:". head" "acc list";row-gap:16px}
+html body .gj-fx-head{grid-area:head;color:#fff}
+html body .gj-fx-head .eyebrow{color:#E1F4FF}
+html body .gj-fx-head h2{color:#fff;font-size:clamp(24px,2.4vw,30px);margin:4px 0 8px}
+html body .gj-fx-head p{color:rgba(255,255,255,.82);font-size:15px}
+html body .gj-fx .gj-acc{grid-area:acc}
+html body .gj-fx .gj-pro-list{grid-area:list;align-self:start}
+html body .gj-fx .gj-pro-t b{color:var(--blue-ink)}
+@media (max-width:900px){html body .gj-fx{grid-template-columns:1fr;grid-template-areas:"acc" "head" "list"}html body .gj-fx-head{margin-top:16px}}
+
+/* Prospekte: nur Titelseiten zum Anklicken */
+html body .gj-fx .gj-pro-list{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;flex-direction:initial}
+html body .gj-fx .gj-pro-cov{display:block;padding:0;background:#fff;border-radius:var(--r-s);overflow:hidden;box-shadow:0 14px 28px -14px rgba(0,0,0,.6);border:2px solid transparent}
+html body .gj-fx .gj-pro-cov img{display:block;width:100%;height:auto;max-width:100%;max-height:none;opacity:1;visibility:visible}
+html body .gj-fx .gj-pro-cov:hover{border-color:var(--orange);transform:translateY(-3px)}
+
+/* Prospekte: Überschrift bündig mit dem obersten, Titelbilder bündig mit dem untersten Block */
+html body .gj-fx{grid-template-areas:none;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);align-items:stretch;row-gap:0}
+html body .gj-fx .gj-acc{grid-area:auto}
+html body .gj-fx-side{display:flex;flex-direction:column;justify-content:space-between;gap:16px}
+html body .gj-fx-side .gj-fx-head h2{margin:0 0 6px;line-height:1.1}
+html body .gj-fx-side .gj-pro-list{grid-area:auto}
+@media (max-width:900px){html body .gj-fx{grid-template-columns:1fr;row-gap:28px}}
+
+/* GLUEJET: Konfigurationsmöglichkeiten als schmaler, ausklappbarer Abschnitt */
+html body #app > section.gj-konf-sec{padding-top:var(--sp-s);padding-bottom:var(--sp-s)}
+.gj-konf{background:#fff;border-radius:var(--r-l);border-top:3px solid var(--orange);box-shadow:0 2px 4px rgba(0,0,0,.08)}
+.gj-konf summary{list-style:none;display:flex;align-items:center;gap:14px;padding:16px 22px;cursor:pointer}
+.gj-konf summary::-webkit-details-marker{display:none}
+.gj-konf-t{flex:1;display:flex;flex-direction:column;gap:2px}
+.gj-konf-t .eyebrow{margin:0}
+.gj-konf-t b{color:var(--blue-ink);font-size:18px}
+.gj-konf summary:hover .gj-konf-t b{color:var(--orange-deep)}
+.gj-konf[open] .gj-ai-chev{transform:rotate(-135deg) translate(-3px,-3px)}
+.gj-konf-body{padding:4px 22px 24px}
+
+/* GLUEJET: Ausstattungstabelle zentriert */
+html body .gj-konf-body.lp-tech{display:block}
+html body .gj-konf-body .pl-spec{max-width:760px;margin:0 auto}
+
+/* Flaggen im Sprachwähler */
+.lang-flag{display:inline-block;flex:none;width:22px;height:15px;border-radius:2px;overflow:hidden;box-shadow:0 0 0 1px rgba(0,0,0,.12)}
+.lang-flag svg{display:block;width:100%;height:100%}
+#langBtn .lang-flag{width:20px;height:14px}
+#langBtn svg.lang-chev{width:14px;height:14px}
+.lang-menu a .lang-n{flex:1}
+.lang-menu a .lang-badge{min-width:26px;height:20px;font-size:11px;background:transparent;color:var(--muted)}
+.lang-menu a[aria-current] .lang-badge{background:transparent;color:var(--blue)}
+html body #langBtn .lang-flag svg{width:100%;height:100%;fill:initial;stroke:none}
+
+/* Cookie-Auswahl */
+.ck-banner{position:fixed;left:16px;right:16px;bottom:16px;z-index:97;display:flex;justify-content:center;pointer-events:none;opacity:0;transform:translateY(12px);transition:opacity .25s,transform .25s}
+.ck-banner.open{opacity:1;transform:none}
+.ck-banner[hidden]{display:none}
+.ck-in{pointer-events:auto;width:min(980px,100%);background:#fff;border-radius:var(--r-l);border-top:4px solid var(--orange);box-shadow:0 24px 60px -16px rgba(0,30,60,.45),0 0 0 1px var(--line);padding:20px 22px;display:flex;gap:20px;align-items:flex-end;flex-wrap:wrap}
+.ck-txt{flex:1 1 420px;min-width:0}
+.ck-txt b{color:var(--blue-ink);font-size:17px}
+.ck-txt p{font-size:14px;color:var(--ink);margin-top:6px;line-height:1.5}
+.ck-opts{display:flex;flex-direction:column;gap:10px;margin-top:14px}
+.ck-opts[hidden]{display:none}
+.ck-opt{display:flex;gap:10px;align-items:flex-start;font-size:14px;cursor:pointer}
+.ck-opt input{width:18px;height:18px;margin-top:2px;accent-color:var(--blue);flex:none}
+.ck-opt b{display:block;font-size:14px;color:var(--blue-ink)}
+.ck-opt small{display:block;color:var(--muted);font-size:13px}
+.ck-act{display:flex;gap:8px;flex-wrap:wrap;flex:0 0 auto}
+@media (max-width:600px){.ck-banner{left:8px;right:8px;bottom:8px}.ck-in{padding:16px}.ck-act{width:100%}.ck-act .btn{flex:1 1 auto}}
+@media print{.ck-banner{display:none!important}}
 </style>
 
 
@@ -2187,7 +2287,7 @@ button.vcard{font:inherit;text-align:left;padding:0;cursor:pointer;width:100%}
       <a class="logo" href="#start" aria-label="Bickers Startseite"><span class="lg-part lg-g"><img src="img/logo-gluejet.webp" alt="GLUEJET" width="161" height="160"></span><span class="lg-part lg-b"><img src="img/logo-bickers.webp" alt="Bickers – Ihr Klebespezialist" width="438" height="160"></span></a>
       <div class="head-actions">
         <button class="icon-btn" type="button" id="langBtn" aria-label="Sprache / Language" translate="no">DE</button>
-        <a class="btn btn-primary btn-sm hdr-cta" href="#kontakt">Anfrage</a>
+        <a class="btn btn-primary btn-sm hdr-cta" href="#kontakt">Jetzt anfragen</a>
         <button class="icon-btn menu-toggle" id="menuBtn" type="button" aria-label="Menü">
           <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
         </button>
@@ -2195,23 +2295,19 @@ button.vcard{font:inherit;text-align:left;padding:0;cursor:pointer;width:100%}
     </div>
     <nav class="main" id="mainNav">
       <a href="#start" data-nav="start">Start</a>
-      <div class="dd dd-mega dd-mega-3"><a href="#klebstoffe" data-nav="klebstoffe">Pistolen und Klebstoffe</a>
+      <div class="dd dd-mega dd-mega-2"><a href="#klebstoffe" data-nav="klebstoffe">Pistolen und Klebstoffe</a>
         <div class="dd-menu">
           <div class="mm-col"><span class="mm-h">Geräte</span><a href="#mechanische">Mechanische Klebepistolen</a><a href="#pneumatische">Pneumatische Klebepistolen</a><a href="#tank">Tankschmelzgerät</a><a href="#zubehoer">Zubehör</a></div>
-          <div class="mm-col"><span class="mm-h">Klebstoffe</span><a href="#schmelzklebstoffe">Schmelzklebstoffe</a><a href="#kaltklebstoffe">Kaltklebstoffe</a><a href="#bio-schmelzklebstoffe">Biologisch abbaubare Schmelzklebstoffe</a></div>
-          <div class="mm-col"><span class="mm-h">Reinigung und Beratung</span><a href="#klebstoffentferner">Klebstoffentferner und Reinigungsmittel</a><a href="#kontakt" class="mm-cta">Produktempfehlung anfragen</a></div>
+          <div class="mm-col"><span class="mm-h">Klebstoffe und Reinigung</span><a href="#schmelzklebstoffe">Schmelzklebstoffe</a><a href="#kaltklebstoffe">Kaltklebstoffe</a><a href="#bio-schmelzklebstoffe">Biologisch abbaubare Schmelzklebstoffe</a><a href="#klebstoffentferner">Klebstoffentferner und Reinigungsmittel</a></div>
         </div></div>
-      <div class="dd dd-mega"><a href="#maschinen" data-nav="maschinen">Klebeplotter</a>
+      <div class="dd dd-mega dd-mega-2"><a href="#maschinen" data-nav="maschinen">Klebeplotter</a>
         <div class="dd-menu">
-          <div class="mm-col"><span class="mm-h">Maschinen</span><a href="#gluejet">GLUEJET®</a><a href="#tapejet">TAPEJET®</a><a href="#gluejet-oder-tapejet">Maschinenvergleich</a><a href="#software-bedienung">Software und Bedienung</a></div>
-          <div class="mm-col"><span class="mm-h">Anwendungen</span><a href="#klebeplotter-pos-displays">POS-Displays</a><a href="#klebeplotter-verpackungen">Verpackungen</a><a href="#weitere-anwendungen">Weitere Anwendungen</a><a href="#musterverklebung" data-sample="Individuelle Anwendung prüfen lassen (Menü)">Ihre Anwendung prüfen lassen</a></div>
-          <div class="mm-col"><span class="mm-h">Investitionsplanung</span><a href="#wirtschaftlichkeitsrechner">Wirtschaftlichkeitsrechner</a><a href="#lebenszykluskosten">Lebenszykluskosten</a><a href="#referenzen" data-erf>Erfahrungsberichte</a></div>
-          <div class="mm-col"><span class="mm-h">Service und Beratung</span><a href="#service">Service und Ersatzteile</a><a href="#musterverklebung" class="mm-cta">Musterverklebung anfragen</a></div>
+          <div class="mm-col"><span class="mm-h">Maschinen</span><a href="#gluejet">GLUEJET®</a><a href="#tapejet">TAPEJET®</a><a href="#referenzen" data-erf>Erfahrungsberichte</a></div>
+          <div class="mm-col"><span class="mm-h">Anwendungen</span><a href="#klebeplotter-pos-displays">POS-Displays</a><a href="#klebeplotter-verpackungen">Verpackungen</a><a href="#weitere-anwendungen">Weitere Anwendungen</a></div>
         </div></div>
       <a href="#service" data-nav="service">Service</a>
       <a href="#faq" data-nav="faq">FAQ</a>
-      <div class="dd"><a href="#news" data-nav="news">News</a>
-        <div class="dd-menu"><a href="#ratgeber">Ratgeber</a></div></div>
+      <a href="#news" data-nav="news">News</a>
       <a href="#unternehmen" data-nav="unternehmen">Über uns</a>
       <div class="dd"><a href="#kontakt" data-nav="kontakt">Kontakt</a>
         <div class="dd-menu"><a href="#vertreter">Vertreter</a></div></div>
@@ -2231,10 +2327,9 @@ button.vcard{font:inherit;text-align:left;padding:0;cursor:pointer;width:100%}
       <div><h4>Produkte</h4>
         <a href="#klebstoffe">Pistolen &amp; Klebstoffe</a>
         <a href="#maschinen">GLUEJET® &amp; TAPEJET®</a>
-        <a href="#wirtschaftlichkeitsrechner">Wirtschaftlichkeitsrechner</a>
       </div>
       <div><h4>Service</h4>
-        <a href="#musterverklebung">Musterverklebung</a>
+        <a href="#musterverklebung" data-sample="Musterverklebung (Footer)">Musterverklebung</a>
         <a href="#service">Service und Ersatzteile</a>
         <a href="#vertreter">Vertreter</a>
         <a href="#faq">FAQ</a>
@@ -2244,7 +2339,7 @@ button.vcard{font:inherit;text-align:left;padding:0;cursor:pointer;width:100%}
     </div>
     <div class="bottom">
       <span>© 2026 Bickers Klebetechnik GmbH</span>
-      <span class="foot-legal"><a href="#impressum">Impressum</a> · <a href="#datenschutz">Datenschutz</a> · <a href="#cookies">Cookie-Richtlinien</a> · <a href="#agb">AGB</a></span>
+      <span class="foot-legal"><a href="#impressum">Impressum</a> · <a href="#datenschutz">Datenschutz</a> · <a href="#cookies">Cookie-Richtlinien</a> · <a href="#cookie-einstellungen" data-consent>Cookie-Einstellungen</a> · <a href="#agb">AGB</a></span>
     </div>
   </div>
 </footer>
@@ -2712,8 +2807,7 @@ function viewMaschinen(){
   ${row({id:'tapejet',rev:true,img:'img/tapejet-halle.jpg',w:1920,h:1440,photo:true,eye:'Klebebandauftrag',name:'TAPEJET®',claim:'Klebeband automatisch, präzise und ohne Ausschuss.',
     text:'XY-Klebebandplotter für das <strong>exakte Aufbringen von Klebebändern</strong> auf Karton, Wellpappe und Druckbögen. <strong>Pick &amp; Place</strong> mit zwei Hubtischen und Kamerakontrolle entlasten Ihre Mitarbeitenden und sichern gleichbleibende Qualität.',
     facts:[['bis 1,0 m/s','Geschwindigkeit'],['8–29 mm','Klebebandbreite'],['±0,5 mm','Präzision'],['2.100 × 1.600 mm','Format, Sondergrößen möglich']]})}
-  <section class="block lp-white"><div class="wrap"><div class="k-sec-head"><span class="eyebrow">Anwendungen</span><h2>Klebeplotter nach Anwendung</h2><p>Lösungen für Verpackungen, Wellpappe und POS-Displays, mit eigenem Rechner für Ihr Einsparpotenzial.</p></div>${appCards()}
-    <div class="tk-acc"><div><b>GLUEJET® oder TAPEJET®?</b><p>Leim oder Klebeband: Der direkte Vergleich zeigt, welche Anlage zu Ihrer Anwendung passt und wann sich beide ergänzen.</p></div><a class="btn btn-primary" href="#gluejet-oder-tapejet">Zum Vergleich ${arrow}</a></div></div></section>
+  <section class="block lp-white"><div class="wrap"><div class="k-sec-head"><span class="eyebrow">Anwendungen</span><h2>Klebeplotter nach Anwendung</h2><p>Lösungen für Verpackungen, Wellpappe und POS-Displays.</p></div>${appCards()}</div></section>
   ${whyHTML('lp-band')}`;
 }
 
@@ -2749,22 +2843,14 @@ function viewGluejet(){
     <div class="k-sec-head"><span class="eyebrow">Anwendungen</span><h2>Lösungen für Ihre Branche</h2><p>Für jede Anwendung zeigen wir typische Klebeaufgaben, technische Daten und den Weg zur Musterverklebung.</p></div>
     ${appCards('wirtschaftlichkeitsrechner')}
   </div></section>
-  <section class="block s-sec-dark gj-feats-band"><div class="wrap">
-    <div class="gj-feats">${feat.map(([k,t,x])=>`<article class="gj-feat"><span class="gj-ic">${svg(ic[k])}</span><h3>${t}</h3><p>${x}</p></article>`).join('')}</div>
+  ${fxBand(feat,ic,svg,pros.map(([t,u,im])=>[t,base+u,IMG[im]]))}
+  <section class="block lp-band gj-konf-sec"><div class="wrap">
+    <details class="gj-konf"><summary><span class="gj-ic">${svg('<path d="M4 6h10M18 6h2M4 12h4M12 12h8M4 18h12M20 18h0"/><circle cx="16" cy="6" r="2"/><circle cx="10" cy="12" r="2"/><circle cx="18" cy="18" r="2"/>')}</span><span class="gj-konf-t"><span class="eyebrow">Konfigurationsmöglichkeiten</span><b>Technische Daten und Ausstattung</b></span><span class="gj-ai-chev" aria-hidden="true"></span></summary>
+      <div class="gj-konf-body lp-tech"><table class="pl-spec"><tbody>${GJ_SPEC.map(([a,b])=>`<tr><th scope="row">${a}</th><td>${b}</td></tr>`).join('')}</tbody></table></div>
+    </details>
   </div></section>
   ${tripleHTML()}
-  ${whyHTML('')}
-  <section class="block lp-band"><div class="wrap">
-    <div class="k-sec-head"><span class="eyebrow">Maschinenvarianten</span><h2>Technische Daten und Ausstattung</h2><p>Die wichtigsten Daten im Überblick. Programmierung und Bedienung zeigen wir auf einer eigenen Seite.</p></div>
-    <div class="lp-tech"><table class="pl-spec"><tbody>${GJ_SPEC.map(([a,b])=>`<tr><th scope="row">${a}</th><td>${b}</td></tr>`).join('')}</tbody></table>
-      <div class="lp-vars"><a class="lp-var" href="#software-bedienung"><span class="gj-ic">${svg('<rect x="3" y="4" width="18" height="12" rx="1.5"/><path d="M8 20h8M12 16v4"/>')}</span><span><b>Software und Bedienung</b><span>DXF-Import, Joystick, Laser und Kamera</span></span></a><a class="lp-var" href="#gluejet-oder-tapejet"><span class="gj-ic">${svg('<path d="M4 7h11M4 17h16M15 4l3 3-3 3M9 14l-3 3 3 3"/>')}</span><span><b>GLUEJET® oder TAPEJET®?</b><span>Leim oder Klebeband im Vergleich</span></span></a><a class="lp-var" href="#lebenszykluskosten"><span class="gj-ic">${svg('<path d="M4 19h16M7 16V9M12 16V5M17 16v-4"/>')}</span><span><b>Lebenszykluskosten</b><span>Kosten über die gesamte Nutzungsdauer</span></span></a></div></div>
-  </div></section>
-  <section class="block s-sec-dark gj-pros"><div class="wrap">
-    <a class="gx-hint" href="#gluejet/galerie">Bilder und Videos im Einsatz ansehen ↑</a>
-    <div class="k-sec-head"><span class="eyebrow">Downloads</span><h2>Erfahren Sie mehr über den GLUEJET®</h2><p>Weitere technische Informationen, Ausstattungsvarianten und Anwendungsmöglichkeiten finden Sie in unseren Prospekten.</p></div>
-    <div class="gj-dl">${pros.map(([t,u,im])=>`<a class="gj-doc" href="${base+u}" target="_blank" rel="noopener" aria-label="${t} herunterladen (PDF)" title="${t} herunterladen"><span class="gj-cover"><img src="${IMG[im]}" alt="Titelseite ${t}" loading="lazy"></span></a>`).join('')}</div>
-  </div></section>
-    <section class="block lp-band"><div class="wrap">
+      <section class="block lp-band"><div class="wrap">
     <div class="k-sec-head"><span class="eyebrow">Praxis und Service</span><h2>Referenzen, Service und Ihr nächster Schritt</h2></div>
     <div class="opt-cards" style="grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr))">
       <article class="opt-card"><h3${PDF_SPRACHE==='en'?' translate="no"':''}>${ERF_T}</h3><p>Reale Anwendungen mit messbaren Ergebnissen: Zeitersparnis je Stück, Klebstoffverbrauch, Amortisation.</p><a class="btn s-btn-out" href="#referenzen">Zu den Erfahrungsberichten</a></article>
@@ -2793,18 +2879,11 @@ function viewTapejet(){
     <div class="prose"><p class="mech-claim">Präzision, Automatisierung und höchste Prozesssicherheit.</p>
       <p>Der <strong>TAPEJET® XY-Klebebandplotter</strong> automatisiert das <strong>präzise Aufbringen von Klebebändern</strong> und verbindet <strong>hohe Verarbeitungsgeschwindigkeit</strong> mit <strong>reproduzierbarer Qualität</strong> und zuverlässigen Produktionsprozessen.</p>
       <p>Entwickelt für anspruchsvolle industrielle Anwendungen, verarbeitet der <strong>TAPEJET®</strong> unterschiedlichste Materialien und komplexe Konturen schnell, präzise und wirtschaftlich, auch bei hohen Stückzahlen. <strong>Gebaut für Jahrzehnte, entwickelt für höchste Zuverlässigkeit.</strong></p>
-      <div class="pact"><button class="btn btn-primary" type="button" data-sample="TAPEJET® Musterverklebung">Musterverklebung anfragen</button><button class="btn s-btn-out" type="button" data-inquiry="TAPEJET">Angebot anfragen</button><a class="btn s-btn-out" href="#gluejet-oder-tapejet">GLUEJET® oder TAPEJET®?</a></div></div>
+      <div class="pact"><button class="btn btn-primary" type="button" data-sample="TAPEJET® Musterverklebung">Musterverklebung anfragen</button><button class="btn s-btn-out" type="button" data-inquiry="TAPEJET">Angebot anfragen</button></div></div>
   </div></section>
   ${einsatzHTML('tapejet','TAPEJET®',vids,'Fotos und Videos aus dem Einsatz: Klebebänder automatisch, präzise und ohne Ausschuss aufgebracht.')}
-  <section class="block s-sec-dark gj-feats-band"><div class="wrap">
-    <div class="gj-feats">${feat.map(([k,t,x])=>`<article class="gj-feat"><span class="gj-ic">${svg(ic[k])}</span><h3>${t}</h3><p>${x}</p></article>`).join('')}</div>
-  </div></section>
-  <section class="block s-sec-dark gj-pros"><div class="wrap">
-    <a class="gx-hint" href="#tapejet/galerie">Bilder und Videos im Einsatz ansehen ↑</a>
-    <div class="k-sec-head"><span class="eyebrow">Downloads</span><h2>Erfahren Sie mehr über den TAPEJET®</h2><p>Technische Daten, Ausstattung und Anwendungsbeispiele finden Sie in unseren Prospekten.</p></div>
-    <div class="gj-dl">${pros.map(([t,u,im])=>`<a class="gj-doc" href="pdf/${u}" target="_blank" rel="noopener" aria-label="${t} öffnen (PDF)" title="${t} öffnen"><span class="gj-cover"><img src="img/${im}" alt="Titelseite ${t}" loading="lazy" width="700" height="990"></span></a>`).join('')}</div>
-  </div></section>
-    ${plotCta('TAPEJET®')}`;
+  ${fxBand(feat,ic,svg,pros.map(([t,u,im])=>[t,'pdf/'+u,'img/'+im]))}
+`;
 }
 
 /* Vertreter je Region: Kontakte einmal definiert, Länder verweisen darauf */
@@ -2935,12 +3014,12 @@ function viewFaq(){
     ['Lösungen & Service',[
       ['Kann Bickers individuelle Klebelösungen entwickeln?','Ja. Neben unserem Standardsortiment entwickeln und modifizieren wir gemeinsam mit unseren technischen Partnern individuelle Produkte und Systeme, die exakt auf die Anforderungen unserer Kunden zugeschnitten sind.'],
       ['Was ist ein GLUEJET®-Klebeplotter?','GLUEJET®-Systeme sind automatisierte XY-Klebeplotter, die Klebstoff präzise und reproduzierbar auftragen. Sie eignen sich besonders für industrielle Anwendungen mit hohen Anforderungen an Genauigkeit, Geschwindigkeit und Prozesssicherheit. <a href="#gluejet">Zum GLUEJET®</a>'],
-      ['Lohnt sich ein Klebeplotter für meine Verpackungsproduktion?','Das hängt vor allem von Stückzahl, heutigem Handaufwand und Personalkosten ab. Mit unserem <a href="#wirtschaftlichkeitsrechner">Wirtschaftlichkeitsrechner</a> spielen Sie Ihre eigenen Werte durch. Typische Anwendungen zeigen wir auf den Seiten <a href="#klebeplotter-verpackungen">Klebeplotter für Verpackungen</a>, <a href="#klebeplotter-wellpappe">Wellpappe</a> und <a href="#klebeplotter-pos-displays">POS-Displays</a>.'],
+      ['Lohnt sich ein Klebeplotter für meine Verpackungsproduktion?','Das hängt vor allem von Stückzahl, heutigem Handaufwand und Personalkosten ab. Gern rechnen wir das mit Ihren Werten gemeinsam mit Ihnen durch. Typische Anwendungen zeigen wir auf den Seiten <a href="#klebeplotter-verpackungen">Klebeplotter für Verpackungen</a>, <a href="#klebeplotter-wellpappe">Wellpappe</a> und <a href="#klebeplotter-pos-displays">POS-Displays</a>.'],
       ['Liefert Bickers auch international?','Ja. Neben dem deutschen Markt beliefert Bickers Kunden weltweit und arbeitet mit internationalen Partnern und Vertriebspartnern zusammen. <a href="#vertreter">Zu unseren Vertretern</a>']]],
     ['Musterverklebung, Kosten und Bedienung',[
       ['Kann ich den GLUEJET® mit meinem eigenen Material testen?','Ja. Schicken Sie uns Musterteile, bringen Sie sie zu einem Termin im Showroom mit oder vereinbaren Sie eine Online-Vorführung. <a href="#musterverklebung">Zur Musterverklebung</a>'],
-      ['Was kostet ein Klebeplotter über seine gesamte Lebensdauer?','Neben dem Anschaffungspreis zählen Wartung, Ersatzteile, Energie und Stillstände. Mit dem Vergleich der <a href="#lebenszykluskosten">Lebenszykluskosten</a> rechnen Sie das mit Ihren eigenen Werten durch.'],
-      ['Wie wird der GLUEJET® programmiert?','Über Joystick, Laser und Kamerasystem oder direkt per CAD- und DXF-Import. Es lassen sich unbegrenzt viele Programme speichern. <a href="#software-bedienung">Mehr zu Software und Bedienung</a>'],
+      ['Was kostet ein Klebeplotter über seine gesamte Lebensdauer?','Neben dem Anschaffungspreis zählen Wartung, Ersatzteile, Energie und Stillstände. Gern stellen wir Ihnen diese Kosten über die gesamte Nutzungsdauer gemeinsam auf.'],
+      ['Wie wird der GLUEJET® programmiert?','Über Joystick, Laser und Kamerasystem oder direkt per CAD- und DXF-Import. Es lassen sich unbegrenzt viele Programme speichern.'],
       ['Wie erhalte ich Service und Ersatzteile?','Die integrierte Fernwartung ermöglicht eine schnelle Diagnose. Service und Ersatzteile koordinieren wir aus Essen und über unsere Vertreter in 68 Ländern. <a href="#service">Zum Service</a>']]],
     ['Materialien',[
       ['Welcher Industrieklebstoff eignet sich für Kunststoff?','Die Wahl des richtigen Kunststoffklebstoffs hängt von den zu verklebenden Materialien und den Anforderungen der Anwendung ab. Für viele industrielle Kunststoffverklebungen hat sich der <strong>Magnolit Kleber</strong> bewährt. Er bietet eine hohe Haftfestigkeit auf zahlreichen Kunststoffen und eignet sich für dauerhafte Verbindungen ebenso wie für anspruchsvolle Anwendungen im industriellen Umfeld. <a href="#kaltklebstoffe">Zu den Kaltklebstoffen</a>'],
@@ -3330,15 +3409,16 @@ function drawGlueWord(h){
 const svgI=p=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${p}</svg>`;
 const ARR='<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>';
 const APP_IC={box:'<path d="M3 7.5 12 3l9 4.5v9L12 21l-9-4.5z"/><path d="M3 7.5 12 12l9-4.5M12 12v9"/>',flute:'<path d="M3 6h18M3 18h18"/><path d="M3 12c1.5-4 3-4 4.5 0s3 4 4.5 0 3-4 4.5 0 3 4 4.5 0"/>',display:'<path d="M6 3h12v14H6z"/><path d="M6 8h12M6 13h12M9 17l-2 4M15 17l2 4"/>',calc:'<rect x="5" y="3" width="14" height="18" rx="2"/><path d="M8 7h8M8 11h2M12 11h2M8 15h2M12 15h2M16 11v7"/>',more:'<rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><path d="M17.5 14v7M14 17.5h7"/>',heavy:'<path d="M3 9l9-5 9 5v10l-9 4-9-4z"/><path d="M3 9l9 5 9-5M12 14v9M7.5 6.5l9 5"/>',series:'<rect x="3" y="14" width="5" height="7" rx="1"/><rect x="10" y="9" width="5" height="12" rx="1"/><path d="M17 4h4v4M21 4l-6 6"/>',special:'<path d="M12 3l8 4.5v9L12 21l-8-4.5v-9z"/><path d="M12 8v8M8 12h8"/>',honey:'<path d="M7 3l4 2.3v4.6L7 12.2 3 9.9V5.3zM17 3l4 2.3v4.6l-4 2.3-4-2.3V5.3zM12 11.8l4 2.3v4.6L12 21l-4-2.3v-4.6z"/>',foam:'<rect x="3" y="6" width="18" height="12" rx="3"/><circle cx="8" cy="11" r="1.2"/><circle cx="13" cy="13.5" r="1.6"/><circle cx="17" cy="10" r="1"/>',grid:'<rect x="3" y="3" width="18" height="18" rx="1"/><path d="M9 3v18M15 3v18M3 9h18M3 15h18"/>',proto:'<path d="M4 20l4-1 11-11-3-3L5 16z"/><path d="M14 6l3 3"/>',truck:'<path d="M3 6h11v10H3zM14 10h4l3 3v3h-7z"/><circle cx="7" cy="17.5" r="1.8"/><circle cx="17" cy="17.5" r="1.8"/>'};
-const APPS=[['klebeplotter-pos-displays','display','POS-Displays','Boden- und Thekendisplays, Aufsteller mit Sichtfenster, Schütten und Muster.'],['klebeplotter-verpackungen','box','Verpackungen','Transport-, Industrie- und Spezialverpackungen sowie Wellpapppolster.'],['klebeplotter-verpackungen/wellpappepolster','flute','Wellpapppolster','Polster, Stege und Kantenschutz aus mehreren Lagen Wellpappe.'],['wirtschaftlichkeitsrechner','calc','Wirtschaftlichkeitsrechner','Einsparpotenzial und Amortisation Ihres Klebeprozesses berechnen.']];
+const APPS=[['klebeplotter-pos-displays','display','POS-Displays','Boden- und Thekendisplays, Aufsteller mit Sichtfenster, Schütten und Muster.'],['klebeplotter-verpackungen','box','Verpackungen','Transport-, Industrie- und Spezialverpackungen sowie Wellpapppolster.'],['klebeplotter-verpackungen/wellpappepolster','flute','Wellpapppolster','Polster, Stege und Kantenschutz aus mehreren Lagen Wellpappe.']];
 /* v.5: Rechner nicht mehr als eigene Karte, sondern als länglicher Button unter den Anwendungen (überall gleich) */
-const CALC_BAR=`<a class="calc-bar" href="#wirtschaftlichkeitsrechner"><span class="ai">${svgI(APP_IC.calc)}</span><span class="cb-txt"><b>Wirtschaftlichkeitsrechner</b><span>Einsparpotenzial und Amortisation Ihres Klebeprozesses berechnen</span></span><em>Jetzt berechnen ${ARR}</em></a>`;
+const CALC_BAR_ALT=`<a class="calc-bar" href="#wirtschaftlichkeitsrechner"><span class="ai">${svgI(APP_IC.calc)}</span><span class="cb-txt"><b>Wirtschaftlichkeitsrechner</b><span>Einsparpotenzial und Amortisation Ihres Klebeprozesses berechnen</span></span><em>Jetzt berechnen ${ARR}</em></a>`;
+const CALC_BAR='';
 function appCards(skip){ return `<div class="app-cards">${APPS.filter(a=>a[0]!==skip && a[0]!=='wirtschaftlichkeitsrechner').map(([id,ic,t,x])=>`<a class="app-card" href="#${id}"><span class="ai">${svgI(APP_IC[ic])}</span><b>${t}</b><span>${x}</span><em>Mehr erfahren →</em></a>`).join('')}</div>${CALC_BAR}`; }
 const GJ_VIDS=['s7QX7q-W_Z8','ZKirTVMN6Do','wIqLA1dPIUw'];
 /* Video-Vorschau im Bickers-Stil: Logo, oranger Play-Knopf, kurzer Titel und Text. Texte je Video in VID_INFO eintragen. */
 const VID_INFO={'s7QX7q-W_Z8':['GLUEJET® im Einsatz','Kurzbeschreibung folgt'],'ZKirTVMN6Do':['GLUEJET® im Einsatz','Kurzbeschreibung folgt'],'wIqLA1dPIUw':['GLUEJET® im Einsatz','Kurzbeschreibung folgt'],'f3afXgblL6w':['TAPEJET® im Einsatz','Kurzbeschreibung folgt'],'jdLRzi-fvcI':['TAPEJET® im Einsatz','Kurzbeschreibung folgt'],'4KSiTW3oD4E':['TAPEJET® im Einsatz','Kurzbeschreibung folgt']};
 const vcard=(v,i,name)=>{ const tj=/TAPEJET/i.test(name); const t=(tj?'TAPEJET':'GLUEJET')+' Video '+(i+1);
-  return `<button class="vcard vcard-yt" type="button" data-ytv="${v}" aria-label="${t} abspielen"><span class="vcard-pic"><img class="vc-thumb" src="https://i.ytimg.com/vi/${v}/maxresdefault.jpg" alt="" loading="lazy" onload="vcThumb(this)" onerror="vcThumb(this,1)"><img class="vc-fb" src="${tj?'img/logo-tapejet.webp':'img/logo-gluejet.webp'}" alt="" loading="lazy"><span class="vcard-play"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z" fill="currentColor"/></svg></span></span></button>`; };
+  return `<button class="vcard vcard-yt${consentMedia()?'':' no-thumb'}" type="button" data-ytv="${v}" aria-label="${t} abspielen"><span class="vcard-pic"><img class="vc-thumb" ${consentMedia()?'src':'data-src'}="https://i.ytimg.com/vi/${v}/maxresdefault.jpg" alt="" loading="lazy" onload="vcThumb(this)" onerror="vcThumb(this,1)"><img class="vc-fb" src="${tj?'img/logo-tapejet.webp':'img/logo-gluejet.webp'}" alt="" loading="lazy"><span class="vcard-play"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z" fill="currentColor"/></svg></span></span></button>`; };
 /* Vorschaubild: große Fassung von YouTube (16:9, ohne Balken); fehlt sie, die Standardfassung (Balken werden weggeschnitten); lädt nichts, erscheint das G bzw. T */
 function vcThumb(im,err){ const card=im.closest('.vcard'); const hq=im.src.includes('hqdefault');
   if(!err&&im.naturalWidth>200){ card.classList.add('has-thumb'); return; }
@@ -3419,7 +3499,7 @@ const LP={
     faq:[['Welche Verpackungen lassen sich mit dem GLUEJET® verkleben?','Typisch sind Kartonzuschnitte, Faltschachteln in Sonderformaten, Versandverpackungen, Inlays und kaschierte Bögen. Ob Ihr Material geeignet ist, klären wir am schnellsten mit einer Musterverklebung im Showroom.'],
       ['Heißleim oder Kaltleim: was ist besser für Verpackungen?','Das hängt von Material, Taktzeit und geforderter Festigkeit ab. Heißleim bindet in Sekunden ab, Kaltleim eignet sich besonders für großflächiges Kaschieren. Der GLUEJET® verarbeitet beides, und die passenden Klebstoffe liefert Bickers aus dem eigenen Sortiment.'],
       ['Ist der GLUEJET® eine Alternative zur Faltschachtelklebemaschine?','Für sehr hohe Stückzahlen standardisierter Faltschachteln bleibt die Faltschachtelklebemaschine die erste Wahl. Der GLUEJET® spielt seine Stärken bei wechselnden Formaten, Sonderzuschnitten, Kleinserien und flächigem Auftrag aus, also dort, wo heute oft noch von Hand geklebt wird.'],
-      ['Lohnt sich ein Klebeplotter schon bei Kleinserien?','Weil jedes Klebebild als Programm gespeichert wird und neue Formate per DXF übernommen werden, sind Umrüstzeiten kurz. Mit dem <a href="#wirtschaftlichkeitsrechner">Wirtschaftlichkeitsrechner</a> können Sie Ihre eigenen Werte durchspielen.']]},
+      ['Lohnt sich ein Klebeplotter schon bei Kleinserien?','Weil jedes Klebebild als Programm gespeichert wird und neue Formate per DXF übernommen werden, sind Umrüstzeiten kurz. Gern rechnen wir das mit Ihren Werten gemeinsam mit Ihnen durch.']]},
   'klebeplotter-wellpappe':{
     title:'Klebeplotter für Wellpappe | Kalt- und Heißleim | GLUEJET® Bickers',
     desc:'Klebemaschine für Wellpappe: Der GLUEJET® XY-Klebeplotter trägt Kaltleim und Heißleim programmgesteuert auf, auch auf großformatigen Bögen bis 2.000 × 3.000 mm.',
@@ -3451,7 +3531,7 @@ const LP={
     apps:{eye:'Anwendungen',h:'Displays, die Sie automatisiert verkleben können',p:'Vom Prototyp bis zur Kampagnenauflage.',items:[['Bodendisplays','Fachböden, Rückwände und Sockel mit reproduzierbaren Klebebildern.'],['Thekendisplays','Kleine Formate mit feinen Raupen und Punkten, sauber und ohne Überstände.'],['Schütten und Palettendisplays','Große Zuschnitte und stabile Verbindungen für schwere Ware.'],['Prototypen und Musterbau','Erste Muster schnell verkleben und das Programm für die Serie direkt weiterverwenden.']]},
     steps:{eye:'Ablauf',h:'Von der Konstruktion zum fertigen Display',items:[['DXF importieren','Klebebild direkt aus der Displaykonstruktion übernehmen.'],['Auftrag festlegen','Raupe, Punkt oder Sprühbild, Heiß- oder Kaltleim.'],['Auflegen und kleben','Zuschnitte auf bis zu vier Arbeitsplätzen bearbeiten.'],['Wiederholen','Programm speichern und Nachauflagen in gleicher Qualität fertigen.']]},
     refs:true, vids:true, calc:false,
-    faq:[['Lohnt sich ein Klebeplotter bei Displays mit kleinen Auflagen?','Gerade dann: Da kein Werkzeug gebaut werden muss und das Klebebild aus der DXF-Datei kommt, sind auch kleine Auflagen und Muster wirtschaftlich. Rechnen Sie es mit dem <a href="#wirtschaftlichkeitsrechner">Wirtschaftlichkeitsrechner</a> nach.'],
+    faq:[['Lohnt sich ein Klebeplotter bei Displays mit kleinen Auflagen?','Gerade dann: Da kein Werkzeug gebaut werden muss und das Klebebild aus der DXF-Datei kommt, sind auch kleine Auflagen und Muster wirtschaftlich. Gern rechnen wir das mit Ihnen für Ihre Stückzahlen durch.'],
       ['Können wir Klebeband und Leim kombinieren?','Ja. Der GLUEJET® trägt Heiß- oder Kaltleim auf, der <a href="#tapejet">TAPEJET®</a> bringt Klebebänder auf. Beide Anlagen arbeiten mit denselben Konstruktionsdaten.']]}
 };
 function viewLanding(key){
@@ -3472,7 +3552,7 @@ function viewLanding(key){
   parts.push(sec('lp-band',['Technik','Technische Daten und Maschinenvarianten','Die wichtigsten Daten des GLUEJET® im Überblick. Alle Details finden Sie in den Prospekten.'],`<div class="lp-tech"><table class="pl-spec"><tbody>${GJ_SPEC.map(([a,b])=>`<tr><th scope="row">${a}</th><td>${b}</td></tr>`).join('')}</tbody></table>
     <div class="lp-vars">${(PDF_ENGLISCH?[[GJ_PRO_EN[0],'Prospekt als PDF',GJ_PRO_EN[1],GJ_PRO_EN[2]]]:GJ_VARS).map(([t,s,u,im])=>`<a class="lp-var" href="pdf/${u}" target="_blank" rel="noopener"><img src="${IMG[im]}" alt="" loading="lazy"><span><b>${t}</b><span>${s}</span></span></a>`).join('')}<a class="btn btn-primary" href="#gluejet" style="justify-self:start;margin-top:6px">Zum GLUEJET® ${ARR}</a></div></div>`));
   parts.push(whyHTML('lp-white'));
-  if(L.calc) parts.push(`<section class="block s-sec-dark" id="lp-rechner"><div class="wrap"><div class="k-sec-head"><span class="eyebrow">Wirtschaftlichkeit</span><h2>Was bringt die Automatisierung Ihres Klebeprozesses?</h2><p>Geben Sie Ihre eigenen Werte ein. Das Ergebnis aktualisiert sich sofort.</p></div>${calcHTML()}</div></section>`);
+  if(false&&L.calc) parts.push(`<section class="block s-sec-dark" id="lp-rechner"><div class="wrap"><div class="k-sec-head"><span class="eyebrow">Wirtschaftlichkeit</span><h2>Was bringt die Automatisierung Ihres Klebeprozesses?</h2><p>Geben Sie Ihre eigenen Werte ein. Das Ergebnis aktualisiert sich sofort.</p></div>${calcHTML()}</div></section>`);
   /* Referenzbereich auf den Anwendungsseiten entfällt, bis freigegebene Kundenprojekte vorliegen (Seite „Referenzen“ zeigt den Hinweis). */
   if(L.vids) parts.push(sec('lp-white',['Videos','Reale Produktionsprozesse mit dem GLUEJET®'],vidsHTML(GJ_VIDS,'GLUEJET')));
   parts.push(`<section class="s-cta"><div class="wrap s-cta-in"><div><h2>Testen Sie den GLUEJET® mit Ihrem Material</h2><p>Wir verkleben Ihre Musterteile mit passendem Klebstoff, bei Ihnen per Einsendung oder live in unserem Showroom.</p></div><div class="pact" style="margin:0"><button class="btn btn-primary" type="button" data-sample="${esc(L.inq)}">Musterverklebung anfragen</button><a class="btn s-btn-out-light" href="#kontakt" data-showroom>Showroom-Termin</a></div></div></section>`);
@@ -3507,9 +3587,12 @@ function setMeta(v){
   const db=document.getElementById('dbUrl'); if(db) db.textContent='bickers.de'+path;
 }
 Object.assign(NAV_GROUP,{'klebeplotter-verpackungen':'maschinen','klebeplotter-wellpappe':'maschinen','klebeplotter-pos-displays':'maschinen',wirtschaftlichkeitsrechner:'maschinen'});
-const VIEWS = {'klebeplotter-verpackungen':()=>viewLanding('klebeplotter-verpackungen'),'klebeplotter-wellpappe':()=>viewLanding('klebeplotter-wellpappe'),'klebeplotter-pos-displays':()=>viewLanding('klebeplotter-pos-displays'),wirtschaftlichkeitsrechner:viewRechner,start:viewStart,klebstoffe:viewKlebstoffe,maschinen:viewMaschinen,unternehmen:viewUnternehmen,kontakt:viewKontakt,service:()=>viewInfo('service'),faq:viewFaq,news:viewNews,pneumatische:viewPneumatische,schmelzklebstoffe:viewSchmelz,kaltklebstoffe:viewKalt,klebstoffentferner:viewEntferner,gluejet:viewGluejet,tapejet:viewTapejet,mechanische:viewMechanische,tank:()=>viewFolgt('tank'),zubehoer:viewZubehoer,vertreter:viewVertreter,'vertreter-nordamerika':()=>viewVertreterRegion('nordamerika'),'vertreter-suedamerika':()=>viewVertreterRegion('suedamerika'),'vertreter-europa':()=>viewVertreterRegion('europa'),'vertreter-asien':()=>viewVertreterRegion('asien'),'vertreter-afrika':()=>viewVertreterRegion('afrika'),'vertreter-australien':()=>viewVertreterRegion('australien')};
+const VIEWS = {'klebeplotter-verpackungen':()=>viewLanding('klebeplotter-verpackungen'),'klebeplotter-wellpappe':()=>viewLanding('klebeplotter-wellpappe'),'klebeplotter-pos-displays':()=>viewLanding('klebeplotter-pos-displays'),start:viewStart,klebstoffe:viewKlebstoffe,maschinen:viewMaschinen,unternehmen:viewUnternehmen,kontakt:viewKontakt,service:()=>viewInfo('service'),faq:viewFaq,news:viewNews,pneumatische:viewPneumatische,schmelzklebstoffe:viewSchmelz,kaltklebstoffe:viewKalt,klebstoffentferner:viewEntferner,gluejet:viewGluejet,tapejet:viewTapejet,mechanische:viewMechanische,tank:()=>viewFolgt('tank'),zubehoer:viewZubehoer,vertreter:viewVertreter,'vertreter-nordamerika':()=>viewVertreterRegion('nordamerika'),'vertreter-suedamerika':()=>viewVertreterRegion('suedamerika'),'vertreter-europa':()=>viewVertreterRegion('europa'),'vertreter-asien':()=>viewVertreterRegion('asien'),'vertreter-afrika':()=>viewVertreterRegion('afrika'),'vertreter-australien':()=>viewVertreterRegion('australien')};
 function route(){
   let [v,target,alt] = aktuelleAnsicht();
+  if(/^#?musterverklebung$/.test(location.hash)||/\/musterverklebung\/$/.test(location.pathname)){ v='maschinen'; target=''; if(window.__ADRESSEN) alt=true; else try{ history.replaceState(null,'','#maschinen'); }catch(_){} setTimeout(()=>openSample('Musterverklebung'),300); }
+  else if(/^#?ratgeber(-[a-z-]+)?$/.test(location.hash)||/\/ratgeber\//.test(location.pathname)){ v='news'; target=''; if(window.__ADRESSEN) alt=true; else try{ history.replaceState(null,'','#news'); }catch(_){} }
+  else if(/^#?(wirtschaftlichkeitsrechner|lebenszykluskosten|software-bedienung|gluejet-oder-tapejet)$/.test(location.hash)||/\/(wirtschaftlichkeit|lebenszykluskosten|software-bedienung|gluejet-oder-tapejet)\/$/.test(location.pathname)){ v='maschinen'; target=''; if(window.__ADRESSEN) alt=true; else try{ history.replaceState(null,'','#maschinen'); }catch(_){} }
   if(typeof AN_ALT!=='undefined'&&v in AN_ALT){ const z=AN_ZU(AN_ALT[v]||target||''); v=z[0]; target=z[1]; if(window.__ADRESSEN) alt=true; else try{ history.replaceState(null,'','#'+v+(target?'/'+target:'')); }catch(_){} }
   else if(typeof AN_GRUPPEN!=='undefined'&&AN_GRUPPEN[v]&&target&&!AN_GRUPPEN[v].ids.includes(target)){ const z=AN_ZU(target); if(z[0]!==v){ v=z[0]; target=z[1]; if(window.__ADRESSEN) alt=true; else try{ history.replaceState(null,'','#'+v+(target?'/'+target:'')); }catch(_){} } }
   if(alt&&window.__ADRESSEN) history.replaceState(null,'',pfadFuer(v)+(target?'#'+target:''));
@@ -3586,14 +3669,20 @@ document.querySelectorAll('nav.main .dd').forEach((dd,i)=>{ const a=dd.querySele
   dd.addEventListener('mouseenter',()=>{ if(!NARROW.matches||!FINE.matches||dd.classList.contains('open')) return; clearTimeout(ht); ht=setTimeout(()=>setOpen(true),120); });
   dd.addEventListener('mouseleave',()=>clearTimeout(ht));
   a.after(b); });
+/* Flaggen als SVG (Emoji-Flaggen fehlen unter Windows) */
+const FLAG={de:'<svg preserveAspectRatio="xMidYMid slice" viewBox="0 0 5 3"><rect width="5" height="3" fill="#000"/><rect y="1" width="5" height="2" fill="#D00"/><rect y="2" width="5" height="1" fill="#FFCE00"/></svg>',
+ en:'<svg preserveAspectRatio="xMidYMid slice" viewBox="0 0 60 30"><defs><clipPath id="fgt"><path d="M30 15h30v15zv15H0zH0V0zV0h30z"/></clipPath><clipPath id="fus"><path d="M0 0H60L0 30z"/></clipPath><clipPath id="fuk"><path d="M60 0V30H0z"/></clipPath></defs><g clip-path="url(#fuk)"><path d="M0 0v30h60V0z" fill="#012169"/><path d="M0 0l60 30m0-30L0 30" stroke="#fff" stroke-width="6"/><path d="M0 0l60 30m0-30L0 30" clip-path="url(#fgt)" stroke="#C8102E" stroke-width="4"/><path d="M30 0v30M0 15h60" stroke="#fff" stroke-width="10"/><path d="M30 0v30M0 15h60" stroke="#C8102E" stroke-width="6"/></g><g clip-path="url(#fus)"><rect width="60" height="30" fill="#fff"/><rect y="0.000" width="60" height="2.308" fill="#B22234"/><rect y="4.615" width="60" height="2.308" fill="#B22234"/><rect y="9.231" width="60" height="2.308" fill="#B22234"/><rect y="13.846" width="60" height="2.308" fill="#B22234"/><rect y="18.462" width="60" height="2.308" fill="#B22234"/><rect y="23.077" width="60" height="2.308" fill="#B22234"/><rect y="27.692" width="60" height="2.308" fill="#B22234"/><rect width="24" height="16.154" fill="#3C3B6E"/><circle cx="2.0" cy="1.6" r=".55" fill="#fff"/><circle cx="6.8" cy="1.6" r=".55" fill="#fff"/><circle cx="11.6" cy="1.6" r=".55" fill="#fff"/><circle cx="16.4" cy="1.6" r=".55" fill="#fff"/><circle cx="21.2" cy="1.6" r=".55" fill="#fff"/><circle cx="4.4" cy="3.7" r=".55" fill="#fff"/><circle cx="9.2" cy="3.7" r=".55" fill="#fff"/><circle cx="14.0" cy="3.7" r=".55" fill="#fff"/><circle cx="18.8" cy="3.7" r=".55" fill="#fff"/><circle cx="23.6" cy="3.7" r=".55" fill="#fff"/><circle cx="2.0" cy="5.8" r=".55" fill="#fff"/><circle cx="6.8" cy="5.8" r=".55" fill="#fff"/><circle cx="11.6" cy="5.8" r=".55" fill="#fff"/><circle cx="16.4" cy="5.8" r=".55" fill="#fff"/><circle cx="21.2" cy="5.8" r=".55" fill="#fff"/><circle cx="4.4" cy="7.9" r=".55" fill="#fff"/><circle cx="9.2" cy="7.9" r=".55" fill="#fff"/><circle cx="14.0" cy="7.9" r=".55" fill="#fff"/><circle cx="18.8" cy="7.9" r=".55" fill="#fff"/><circle cx="23.6" cy="7.9" r=".55" fill="#fff"/><circle cx="2.0" cy="10.0" r=".55" fill="#fff"/><circle cx="6.8" cy="10.0" r=".55" fill="#fff"/><circle cx="11.6" cy="10.0" r=".55" fill="#fff"/><circle cx="16.4" cy="10.0" r=".55" fill="#fff"/><circle cx="21.2" cy="10.0" r=".55" fill="#fff"/><circle cx="4.4" cy="12.1" r=".55" fill="#fff"/><circle cx="9.2" cy="12.1" r=".55" fill="#fff"/><circle cx="14.0" cy="12.1" r=".55" fill="#fff"/><circle cx="18.8" cy="12.1" r=".55" fill="#fff"/><circle cx="23.6" cy="12.1" r=".55" fill="#fff"/><circle cx="2.0" cy="14.2" r=".55" fill="#fff"/><circle cx="6.8" cy="14.2" r=".55" fill="#fff"/><circle cx="11.6" cy="14.2" r=".55" fill="#fff"/><circle cx="16.4" cy="14.2" r=".55" fill="#fff"/><circle cx="21.2" cy="14.2" r=".55" fill="#fff"/></g><path d="M60 0L0 30" stroke="#fff" stroke-width="1.2"/></svg>',
+ es:'<svg preserveAspectRatio="xMidYMid slice" viewBox="0 0 3 2"><rect width="3" height="2" fill="#AA151B"/><rect y=".5" width="3" height="1" fill="#F1BF00"/></svg>',
+ fr:'<svg preserveAspectRatio="xMidYMid slice" viewBox="0 0 3 2"><rect width="3" height="2" fill="#ED2939"/><rect width="2" height="2" fill="#fff"/><rect width="1" height="2" fill="#002395"/></svg>'};
+const flagHTML=k=>`<span class="lang-flag" aria-hidden="true">${FLAG[k]||''}</span>`;
 /* Sprachumschalter DE/EN/ES/FR. Die Übersetzung liefert der Cloudflare Worker (DeepL), siehe worker/uebersetzung.js */
 (()=>{ const L=[['de','Deutsch'],['en','English'],['es','Español'],['fr','Français']];
   const m=location.pathname.match(/^\/(de|en|es|fr)\//), cur=m?m[1]:'de', b=$('#langBtn');
   const w=document.createElement('span'); w.className='lang-wrap'; w.setAttribute('translate','no'); b.before(w);
   const box=document.createElement('div'); box.className='lang-menu'; box.id='langMenu'; box.hidden=true;
-  box.innerHTML=`<span class="lang-h">Sprache / Language</span>`+L.map(([k,n])=>`<a href="/${k}/" lang="${k}" hreflang="${k}"${k===cur?' aria-current="true"':''}><span class="lang-badge">${k.toUpperCase()}</span>${n}</a>`).join('');
+  box.innerHTML=`<span class="lang-h">Sprache / Language</span>`+L.map(([k,n])=>`<a href="/${k}/" lang="${k}" hreflang="${k}"${k===cur?' aria-current="true"':''}>${flagHTML(k)}<span class="lang-n">${n}</span></a>`).join('');
   w.append(b,box);
-  b.innerHTML=`<svg class="lang-ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.6 2.6 3.9 5.6 3.9 9s-1.3 6.4-3.9 9c-2.6-2.6-3.9-5.6-3.9-9s1.3-6.4 3.9-9z"/></svg><span class="lang-code">${cur.toUpperCase()}</span><svg class="lang-chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>`; b.title=L.find(x=>x[0]===cur)[1]; b.setAttribute('aria-label','Sprache / Language'); b.setAttribute('aria-haspopup','true'); b.setAttribute('aria-expanded','false'); b.setAttribute('aria-controls','langMenu');
+  b.innerHTML=`${flagHTML(cur)}<span class="lang-code">${cur.toUpperCase()}</span><svg class="lang-chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>`; b.title=L.find(x=>x[0]===cur)[1]; b.setAttribute('aria-label','Sprache / Language'); b.setAttribute('aria-haspopup','true'); b.setAttribute('aria-expanded','false'); b.setAttribute('aria-controls','langMenu');
   const open=o=>{ box.hidden=!o; b.setAttribute('aria-expanded',o); };
   b.onclick=e=>{ e.stopPropagation(); open(box.hidden); if(!box.hidden) box.querySelector('a').focus(); };
   box.querySelectorAll('a').forEach(a=>a.addEventListener('click',e=>{ const k=a.getAttribute('lang');
@@ -3627,7 +3716,7 @@ function whyHTML(cls){ return `<section class="block why-band ${cls}"><div class
   <div class="why-head"><div><span class="s-eyebrow">Warum Bickers</span><h2>Prozesssicherheit und Wirtschaftlichkeit über die gesamte Lebensdauer</h2></div>
     <p>Ein Klebeplotter ist eine langfristige Investition. Entscheidend sind ein zuverlässiger Dauerbetrieb, die exakte Abstimmung von Klebstoff und Auftragstechnik sowie ein wirtschaftlicher Betrieb über die gesamte Nutzungsdauer.</p></div>
   <ul class="why-grid">${WHY.map(([a,b])=>`<li><b>${a}</b><span>${b}</span></li>`).join('')}</ul>
-  <div class="why-foot"><div class="pact"><a class="btn btn-primary" href="#lebenszykluskosten">Lebenszykluskosten berechnen ${ARR}</a><a class="btn s-btn-out" href="#referenzen">Erfahrungsberichte ansehen</a></div></div>
+  <div class="why-foot"><div class="pact"><a class="btn btn-primary" href="#referenzen">Erfahrungsberichte ansehen</a></div></div>
   <span class="dn">Jede Aussage braucht vor Livegang einen Nachweis: aktuelle Installationszahl, Referenzmaschinen mit Baujahr, Ersatzteildaten. Übersicht in der <a href="#livegang-checkliste">Livegang-Checkliste</a>.</span>
 </div></section>`; }
 /* v.4: drei konkrete Referenzprojekte als Vorlage (Empfehlung der Analyse), statt allgemeiner Platzhalter */
@@ -3985,7 +4074,7 @@ function viewService3(){
   <section class="block" style="padding-top:0"><div class="wrap">
     <div class="svc-contact">
       <a class="svc-cc" href="${telHref}"><span class="gj-ic">${svgI(ph)}</span><small>Telefon</small><b>${esc(K.tel)}</b><span>Mo. bis Fr., direkt zu Ihrem Ansprechpartner</span></a>
-      <a class="svc-cc" href="mailto:${esc(K.mail)}"><span class="gj-ic">${svgI(ml)}</span><small>E-Mail</small><b>${esc(K.mail)}</b><span>Klebepistolen, Klebstoffe und Ersatzteile</span></a>
+      <a class="svc-cc" href="mailto:${esc(K.mail)}"><span class="gj-ic">${svgI(ml)}</span><small>E-Mail</small><b>${esc(K.mail)}</b><span>Klebepistolen und Klebstoffe</span></a>
       <a class="svc-cc" href="mailto:${esc(VT_MAIL)}"><span class="gj-ic">${svgI(ml)}</span><small>E-Mail Klebeplotter</small><b>${esc(VT_MAIL)}</b><span>GLUEJET® und TAPEJET®</span></a>
     </div>
     <span class="dn">Servicezeiten und eventuell eine eigene Service-Durchwahl oder Service-Adresse eintragen, sobald festgelegt.</span>
@@ -4021,13 +4110,13 @@ function viewBio(){
 /* ---------- Ratgeber ---------- */
 const RG=[
  {id:'klebeplotter-lohnt-sich',t:'Ab wann lohnt sich ein Klebeplotter?',d:'Stückzahl, Handaufwand und Personalkosten: So schätzen Sie ab, ob sich die Automatisierung Ihres Klebeprozesses rechnet.',key:['Entscheidend ist die eingesparte Zeit je Stück, nicht die Stückzahl allein.','Viele Formate und kleine Auflagen sprechen eher für einen Klebeplotter.','Rechnen Sie mit eigenen Zeiten und den Kosten über die Lebensdauer.'],
-  body:`<h2>Die drei Stellgrößen</h2><p>Ob sich ein XY-Klebeplotter rechnet, hängt vor allem von drei Werten ab: wie viele Teile Sie pro Tag verkleben, wie lange das heute von Hand dauert und was eine Arbeitsstunde in Ihrem Betrieb kostet. Aus der Differenz zwischen manuellem und automatisiertem Aufwand je Stück ergibt sich die eingesparte Arbeitszeit.</p><h2>Kleinserien sind kein Ausschlusskriterium</h2><p>Jedes Klebebild wird als Programm gespeichert, neue Formate kommen per CAD- oder DXF-Datei. Dadurch sind Umrüstzeiten kurz. Gerade Betriebe mit vielen Varianten und kleinen Auflagen kleben oft noch von Hand, weil sich eine Spezialmaschine nicht lohnt. Hier spielt der Klebeplotter seine Stärken aus.</p><h2>Was außer Personalkosten zählt</h2><ul><li>gleichbleibende Qualität, unabhängig von Person und Tagesform</li><li>definierter Klebstoffauftrag statt Überdosierung</li><li>Mitarbeitende werden für andere Aufgaben frei</li><li>Kosten über die gesamte Lebensdauer: Wartung, Ersatzteile, Stillstand</li></ul><h2>So gehen Sie vor</h2><p>Messen Sie die Zeit je Stück an einem typischen Auftrag und setzen Sie die Werte in den <a href="#wirtschaftlichkeitsrechner">Wirtschaftlichkeitsrechner</a> ein. Für die Gesamtkosten über 10 bis 20 Jahre nutzen Sie den Vergleich der <a href="#lebenszykluskosten">Lebenszykluskosten</a>. Die belastbarste Grundlage ist eine <a href="#musterverklebung">Musterverklebung</a> mit Ihrem Material.</p>`},
+  body:`<h2>Die drei Stellgrößen</h2><p>Ob sich ein XY-Klebeplotter rechnet, hängt vor allem von drei Werten ab: wie viele Teile Sie pro Tag verkleben, wie lange das heute von Hand dauert und was eine Arbeitsstunde in Ihrem Betrieb kostet. Aus der Differenz zwischen manuellem und automatisiertem Aufwand je Stück ergibt sich die eingesparte Arbeitszeit.</p><h2>Kleinserien sind kein Ausschlusskriterium</h2><p>Jedes Klebebild wird als Programm gespeichert, neue Formate kommen per CAD- oder DXF-Datei. Dadurch sind Umrüstzeiten kurz. Gerade Betriebe mit vielen Varianten und kleinen Auflagen kleben oft noch von Hand, weil sich eine Spezialmaschine nicht lohnt. Hier spielt der Klebeplotter seine Stärken aus.</p><h2>Was außer Personalkosten zählt</h2><ul><li>gleichbleibende Qualität, unabhängig von Person und Tagesform</li><li>definierter Klebstoffauftrag statt Überdosierung</li><li>Mitarbeitende werden für andere Aufgaben frei</li><li>Kosten über die gesamte Lebensdauer: Wartung, Ersatzteile, Stillstand</li></ul><h2>So gehen Sie vor</h2><p>Messen Sie die Zeit je Stück an einem typischen Auftrag. Mit diesen Werten rechnen wir Einsparung und Gesamtkosten über 10 bis 20 Jahre gern gemeinsam mit Ihnen durch. Die belastbarste Grundlage ist eine <a href="#musterverklebung">Musterverklebung</a> mit Ihrem Material.</p>`},
  {id:'heissleim-oder-kaltleim',t:'Heißleim oder Kaltleim: Was passt zu Ihrer Verpackung?',d:'Abbindezeit, Flächenauftrag, saugfähige Oberflächen: die Unterschiede zwischen Schmelzklebstoff und Dispersionsleim in der Verpackungsfertigung.',key:['Heißleim bindet in Sekunden ab und eignet sich für Raupen und Punkte.','Kaltleim ist stark beim großflächigen Kaschieren.','Der GLUEJET® verarbeitet beides.'],
   body:`<h2>Heißleim: schnell und sofort belastbar</h2><p>Schmelzklebstoffe werden aufgeschmolzen aufgetragen und binden beim Abkühlen in Sekunden ab. Die Teile lassen sich sofort weiterverarbeiten. Typisch sind Raupen und Punkte auf Laschen, Stegen und Einlagen.</p><h2>Kaltleim: stark in der Fläche</h2><p>Dispersionsleime binden langsamer ab, dafür dringen sie in saugfähige Deckpapiere ein und verankern sich dort. Für das Kaschieren, Laminieren und Verstärken großer Flächen sind sie oft die bessere Wahl. Die Presszeit muss eingeplant werden.</p><h2>Entscheidungshilfe</h2><ul><li><strong>Taktzeit kritisch, Teile sofort stapeln:</strong> eher Heißleim</li><li><strong>Großflächiger Auftrag, Kaschieren:</strong> eher Kaltleim</li><li><strong>Sehr saugfähige Oberflächen:</strong> Kaltleim verankert sich, Heißleim haftet sofort an der Oberfläche</li><li><strong>Recycling und Nachhaltigkeit:</strong> fragen Sie nach <a href="#bio-schmelzklebstoffe">biologisch abbaubaren Schmelzklebstoffen</a></li></ul><h2>Beides mit einer Anlage</h2><p>Der <a href="#gluejet">GLUEJET®</a> trägt Heiß- und Kaltleim auf, als Raupe, Punkt oder Sprühbild. Die passenden <a href="#schmelzklebstoffe">Schmelzklebstoffe</a> und <a href="#kaltklebstoffe">Kaltklebstoffe</a> kommen aus dem Bickers-Sortiment. Welcher Klebstoff zu Ihrer Verpackung passt, testen wir in einer <a href="#musterverklebung">Musterverklebung</a>.</p>`},
  {id:'klebeplotter-oder-faltschachtelklebemaschine',t:'Klebeplotter oder Faltschachtelklebemaschine?',d:'Hohe Stückzahlen standardisierter Faltschachteln oder viele wechselnde Formate: wann welche Maschine die richtige ist.',key:['Für sehr hohe Stückzahlen gleicher Faltschachteln bleibt die Faltschachtelklebemaschine erste Wahl.','Bei Sonderformaten, Kleinserien und Flächenauftrag ist der Klebeplotter im Vorteil.','Beide Maschinen ergänzen sich häufig.'],
   body:`<h2>Zwei Maschinen, zwei Aufgaben</h2><p>Eine Faltschachtelklebemaschine ist auf hohe Geschwindigkeit bei gleichbleibenden Formaten ausgelegt. Ein XY-Klebeplotter wie der GLUEJET® fährt dagegen jedes beliebige Klebebild ab: Raupen, Punkte und Flächen an jeder Stelle des Zuschnitts.</p><h2>Wo der Klebeplotter seine Stärken hat</h2><ul><li>Sonderformate und Zuschnitte, für die sich keine eigene Faltschachtelklebemaschine lohnt</li><li>Kleinserien und Muster: Klebebild per DXF übernehmen und sofort produzieren</li><li>Flächiger Sprühauftrag für das Kaschieren von Bögen</li><li>Einlagen und Stege, die an beliebiger Position verklebt werden</li><li>großformatige Bögen bis 2.000 × 3.000 mm</li></ul><h2>Ergänzen statt ersetzen</h2><p>In vielen Betrieben laufen beide Maschinen nebeneinander. Die Faltschachtelklebemaschine übernimmt die Serie, der Klebeplotter alles, was heute noch von Hand geklebt wird. Typische Anwendungen zeigen wir auf der Seite <a href="#klebeplotter-verpackungen">Klebeplotter für Verpackungen</a>.</p>`},
  {id:'klebeband-oder-leim',t:'Klebeband oder Leim: GLUEJET® oder TAPEJET®?',d:'Wann Leimauftrag, wann doppelseitiges Klebeband die bessere Verbindung ist, und wie sich GLUEJET® und TAPEJET® ergänzen.',key:['Leim für feste, dauerhafte Konstruktionen.','Klebeband, wenn der Kunde später selbst montiert.','Beide Anlagen nutzen dieselben Konstruktionsdaten.'],
-  body:`<h2>Leim: die Konstruktion zusammenhalten</h2><p>Für feste, dauerhafte Verbindungen in Verpackung, Display und Möbelbau ist Leim die erste Wahl. Der <a href="#gluejet">GLUEJET®</a> trägt Heiß- und Kaltleim programmgesteuert auf.</p><h2>Klebeband: vorbereiten für später</h2><p>Doppelseitiges Klebeband kommt dort zum Einsatz, wo die Verbindung erst beim Kunden geschlossen wird, etwa beim Aufbau eines Displays am Point of Sale. Der <a href="#tapejet">TAPEJET®</a> bringt Klebebänder von 8 bis 29 mm automatisch auf, mit Kamerakontrolle und ±0,5 mm Präzision.</p><h2>Beides kombinieren</h2><p>Viele Displays brauchen beides. Weil GLUEJET® und TAPEJET® mit denselben Konstruktionsdaten arbeiten, bleibt das Klebebild in beiden Schritten deckungsgleich. Den direkten Vergleich finden Sie unter <a href="#gluejet-oder-tapejet">GLUEJET® oder TAPEJET®?</a></p>`}
+  body:`<h2>Leim: die Konstruktion zusammenhalten</h2><p>Für feste, dauerhafte Verbindungen in Verpackung, Display und Möbelbau ist Leim die erste Wahl. Der <a href="#gluejet">GLUEJET®</a> trägt Heiß- und Kaltleim programmgesteuert auf.</p><h2>Klebeband: vorbereiten für später</h2><p>Doppelseitiges Klebeband kommt dort zum Einsatz, wo die Verbindung erst beim Kunden geschlossen wird, etwa beim Aufbau eines Displays am Point of Sale. Der <a href="#tapejet">TAPEJET®</a> bringt Klebebänder von 8 bis 29 mm automatisch auf, mit Kamerakontrolle und ±0,5 mm Präzision.</p><h2>Beides kombinieren</h2><p>Viele Displays brauchen beides. Weil GLUEJET® und TAPEJET® mit denselben Konstruktionsdaten arbeiten, bleibt das Klebebild in beiden Schritten deckungsgleich.</p>`}
 ];
 RG.forEach(a=>{ PATHS['ratgeber-'+a.id]='/de/ratgeber/'+a.id+'/'; NAV_GROUP['ratgeber-'+a.id]='news'; });
 function viewRatgeber(){
@@ -4084,7 +4173,7 @@ function viewCheckliste(){
   <section class="block lp-white"><div class="wrap">${secH('Seitenstruktur','URLs, Seitentitel und Descriptions','Grün: Titel 30–60 Zeichen, Description 70–160 Zeichen. Orange: prüfen.')}
     <div class="art-wrap"><table class="art-table meta-tbl"><thead><tr><th>Geplante URL</th><th>Seitentitel</th><th>Zeichen</th><th>Description</th><th>Zeichen</th></tr></thead><tbody>${keys.map(k=>{ const m=metaFor(k); return `<tr><td><a href="#${k}"><code>${m.path}</code></a></td><td>${esc(m.t)}</td><td>${len(m.t.length,30,60)}</td><td>${esc(m.d)}${dup.has(m.d)?' <span class="len warn">Dublette</span>':''}</td><td>${len(m.d.length,70,160)}</td></tr>`; }).join('')}</tbody></table></div></div></section>
   <section class="block lp-band"><div class="wrap ck-two">
-    <div class="ck-box"><h3>Weiterleitungen (301)</h3><p>Entwurfsadressen werden im Live-System zu eigenständigen URLs, zum Beispiel:</p><ul>${['gluejet','klebeplotter-verpackungen','wirtschaftlichkeitsrechner','vertreter-europa'].map(k=>`<li><code>#${k}</code> → <code>${PATHS[k]}</code></li>`).join('')}</ul><p style="margin-top:8px">Zusätzlich alle bisherigen URLs von bickers.de und gluejet.com aus der Search Console exportieren und jeweils der neuen Zielseite zuordnen.</p></div>
+    <div class="ck-box"><h3>Weiterleitungen (301)</h3><p>Entwurfsadressen werden im Live-System zu eigenständigen URLs, zum Beispiel:</p><ul>${['gluejet','klebeplotter-verpackungen','referenzen','vertreter-europa'].map(k=>`<li><code>#${k}</code> → <code>${PATHS[k]}</code></li>`).join('')}</ul><p style="margin-top:8px">Zusätzlich alle bisherigen URLs von bickers.de und gluejet.com aus der Search Console exportieren und jeweils der neuen Zielseite zuordnen.</p></div>
     <div class="ck-box"><h3>Technik für den Livegang</h3><ul><li>Serverseitiges Rendering oder statische Generierung, damit Inhalte ohne JavaScript im HTML stehen</li><li>sitemap.xml mit allen URLs aus der Tabelle, robots.txt</li><li>hreflang de/en, sobald die englische Version steht</li><li>Strukturierte Daten sind im Entwurf vorbereitet: Organization, Product, FAQPage, BreadcrumbList, Article</li><li>Video „Im Einsatz“ (7,9 MB) für mobile Ladezeiten komprimieren</li><li>Empfänger aller Formulare vor Livegang prüfen</li></ul></div>
   </div></section>`;
 }
@@ -4124,8 +4213,8 @@ function setJsonLd(v){
 }
 
 /* ---------- Registrierung der neuen Seiten ---------- */
-Object.assign(VIEWS,{musterverklebung:viewMuster,'gluejet-oder-tapejet':viewVergleich,'software-bedienung':viewSoftware,lebenszykluskosten:viewTCO,referenzen:viewReferenzen,service:viewService3,'bio-schmelzklebstoffe':viewBio,ratgeber:viewRatgeber,'livegang-checkliste':viewCheckliste});
-RG.forEach(a=>{ VIEWS['ratgeber-'+a.id]=()=>viewArtikel(a.id); });
+Object.assign(VIEWS,{referenzen:viewReferenzen,service:viewService3,'bio-schmelzklebstoffe':viewBio,'livegang-checkliste':viewCheckliste});
+/* Ratgeber entfernt */
 
 /* ---------- Bedienelemente: Musterverklebung, Entwurfshinweise ---------- */
 document.addEventListener('click',e=>{ const s=e.target.closest('[data-sample]'); if(s){ e.preventDefault(); openSample(s.dataset.sample); } });
@@ -4241,9 +4330,9 @@ Object.assign(LP,{
     apps:{eye:'Anwendungen',h:'Sonderverpackungen, die Sie automatisiert verkleben können',p:'Überall dort, wo Formate wechseln und die Stückzahl für eine Spezialmaschine zu klein ist.',items:[['Präsentations- und Geschenkverpackungen','Sichtbare Klebestellen sauber und ohne Überstände, auch auf bedruckten und veredelten Oberflächen.'],['Verpackungen mit Einlagen','Stege, Polster und Inlays an der richtigen Stelle fixieren, Teil für Teil reproduzierbar.'],['Formatvarianten einer Serie','Ein Programm je Variante. Der Wechsel zwischen den Formaten dauert so lange wie der Programmaufruf.'],['Kombinationen aus Karton und Kunststoff','Klebstoff und Auftragsart passend zum Material wählen. Wir testen die Verbindung an Ihren Teilen.']]},
     steps:{eye:'Ablauf',h:'Vom neuen Format zur ersten Verpackung',items:[['Datei übernehmen','Klebebild aus der CAD- oder DXF-Konstruktion laden oder per Joystick und Laser am Teil einrichten.'],['Klebstoff wählen','Heißleim für schnelle Taktzeiten, Kaltleim für flächigen Auftrag.'],['Erstes Teil prüfen','Klebebild am Muster kontrollieren und bei Bedarf direkt an der Maschine anpassen.'],['Speichern','Das Programm steht für jeden Folgeauftrag bereit.']]},
     refs:true, vids:true, calc:false,
-    faq:[['Lohnt sich ein Klebeplotter für Sonderverpackungen mit kleinen Auflagen?','Weil kein Werkzeug gebaut wird und das Klebebild aus der Konstruktion kommt, sind die Rüstzeiten kurz. Ob es sich für Ihre Stückzahlen rechnet, zeigt der <a href="#wirtschaftlichkeitsrechner">Wirtschaftlichkeitsrechner</a> mit Ihren eigenen Werten.'],
+    faq:[['Lohnt sich ein Klebeplotter für Sonderverpackungen mit kleinen Auflagen?','Weil kein Werkzeug gebaut wird und das Klebebild aus der Konstruktion kommt, sind die Rüstzeiten kurz. Ob es sich für Ihre Stückzahlen rechnet, klären wir gern gemeinsam mit Ihnen.'],
       ['Welche Materialien lassen sich verkleben?','Typisch sind Karton, Vollpappe und Wellpappe, auch bedruckt oder kaschiert. Für Kunststoffe und Verbundmaterialien wählen wir den Klebstoff in einer <a href="#musterverklebung">Musterverklebung</a> aus.'],
-      ['Kann der GLUEJET® neben einer Faltschachtelklebemaschine arbeiten?','Ja. Die Faltschachtelklebemaschine übernimmt die Serie, der GLUEJET® die Sonderformate. Mehr dazu im Ratgeber <a href="#ratgeber-klebeplotter-oder-faltschachtelklebemaschine">Klebeplotter oder Faltschachtelklebemaschine?</a>']]},
+      ['Kann der GLUEJET® neben einer Faltschachtelklebemaschine arbeiten?','Ja. Die Faltschachtelklebemaschine übernimmt die Serie, der GLUEJET® die Sonderformate.']]},
   'klebeplotter-schwerlastverpackungen':{
     title:'Klebeplotter für Schwerlastverpackungen | GLUEJET® Bickers',
     desc:'Großformatige Zuschnitte für Schwerlast- und Industrieverpackungen automatisch verkleben: Kalt- oder Heißleim, Hubtische bis 800 mm Stapelhöhe.',
@@ -4277,7 +4366,7 @@ Object.assign(LP,{
     apps:{eye:'Anwendungen',h:'Wo sich der Klebeplotter in kleinen Auflagen auszahlt',p:'Typische Fälle aus Verpackung, Display und Musterbau.',items:[['Nullserien und Muster','Erste Teile für die Kundenfreigabe kleben und das Programm danach in die Serie übernehmen.'],['Variantenreiche Aufträge','Viele Formate mit wenigen Stück je Format, jedes als eigenes Programm.'],['Wiederkehrende Nachauflagen','Programm aufrufen, Material auflegen, kleben. Ohne neues Anlernen.'],['Prototypen im Musterbau','Klebebild am Muster prüfen und direkt an der Maschine anpassen.']]},
     steps:{eye:'Ablauf',h:'Von der Datei zur Kleinserie',items:[['Datei laden','DXF-Datei aus der Konstruktion übernehmen.'],['Klebebild festlegen','Raupe, Punkt oder Fläche, Heiß- oder Kaltleim.'],['Kleben','Auf bis zu vier Arbeitsplätzen auflegen und verkleben.'],['Nachauflage','Gespeichertes Programm abrufen.']]},
     refs:true, vids:false, calc:true,
-    faq:[['Ab welcher Stückzahl lohnt sich ein Klebeplotter?','Entscheidend ist nicht die Stückzahl allein, sondern die eingesparte Zeit je Stück und wie oft Sie ähnliche Aufträge haben. Spielen Sie Ihre Werte im Rechner auf dieser Seite durch oder lesen Sie den Ratgeber <a href="#ratgeber-klebeplotter-lohnt-sich">Ab wann lohnt sich ein Klebeplotter?</a>'],
+    faq:[['Ab welcher Stückzahl lohnt sich ein Klebeplotter?','Entscheidend ist nicht die Stückzahl allein, sondern die eingesparte Zeit je Stück und wie oft Sie ähnliche Aufträge haben. Gern rechnen wir das mit Ihren Werten gemeinsam mit Ihnen durch.'],
       ['Wie lange dauert das Einrichten eines neuen Formats?','Das hängt von Klebebild und Datenlage ab. Liegt eine DXF-Datei vor, wird das Klebebild übernommen statt neu gezeichnet. Bei einer Musterverklebung zeigen wir Ihnen das an Ihrem eigenen Teil.']]}
 });
 
@@ -4443,9 +4532,9 @@ function viewDatenschutz(){ const nt=x=>`<span translate="no">${x}</span>`, ml='
    </ol>
    <h4>2. Videos (YouTube)</h4>
    <ol>
-    <li>Auf unserer Website verweisen wir auf Videos, die auf der Plattform YouTube der ${nt('Google Ireland Limited, Gordon House, Barrow Street, Dublin 4, Irland')} („Google“) veröffentlicht sind. Die Vorschaubilder der Videos werden beim Aufruf der jeweiligen Seite von Servern von YouTube (${nt('i.ytimg.com')}) geladen. Dabei werden Ihre IP-Adresse sowie Datum und Uhrzeit des Abrufs an Google übertragen; Cookies werden dabei nicht gesetzt.</li>
+    <li>Auf unserer Website verweisen wir auf Videos, die auf der Plattform YouTube der ${nt('Google Ireland Limited, Gordon House, Barrow Street, Dublin 4, Irland')} („Google“) veröffentlicht sind. Die Vorschaubilder der Videos werden nur dann von Servern von YouTube (${nt('i.ytimg.com')}) geladen, wenn Sie in der Cookie-Auswahl „Externe Medien“ erlaubt haben. Dabei werden Ihre IP-Adresse sowie Datum und Uhrzeit des Abrufs an Google übertragen; Cookies werden dabei nicht gesetzt. Ohne diese Einwilligung zeigen wir stattdessen unser eigenes Logo an.</li>
     <li>Erst wenn Sie ein Video anklicken, wird es auf unserer Seite im erweiterten Datenschutzmodus über ${nt('www.youtube-nocookie.com')} geladen und abgespielt. Dabei werden Daten wie Ihre IP-Adresse, Datum und Uhrzeit sowie die aufgerufene Seite an Google übertragen; Google kann dabei Cookies setzen. Sind Sie bei einem Google-Konto angemeldet, kann Google den Abruf Ihrem Konto zuordnen. Google ist unter dem EU-US Data Privacy Framework zertifiziert.</li>
-    <li>Rechtsgrundlage für die Anzeige der Vorschaubilder ist unser berechtigtes Interesse nach Art. 6 Abs. 1 S. 1 lit. f) DSGVO an einer ansprechenden Darstellung unserer Produktvideos; Rechtsgrundlage für das Abspielen eines Videos ist Ihre Einwilligung nach Art. 6 Abs. 1 S. 1 lit. a) DSGVO und § 25 Abs. 1 TDDDG, die Sie durch den Klick auf das Video erteilen. Weitere Informationen finden Sie in der Datenschutzerklärung von Google unter ${ext('https://policies.google.com/privacy')}.</li>
+    <li>Rechtsgrundlage für die Anzeige der Vorschaubilder ist Ihre Einwilligung in der Cookie-Auswahl nach Art. 6 Abs. 1 S. 1 lit. a) DSGVO und § 25 Abs. 1 TDDDG, die Sie jederzeit über „Cookie-Einstellungen“ am Seitenende widerrufen können; Rechtsgrundlage für das Abspielen eines Videos ist Ihre Einwilligung nach Art. 6 Abs. 1 S. 1 lit. a) DSGVO und § 25 Abs. 1 TDDDG, die Sie durch den Klick auf das Video erteilen. Weitere Informationen finden Sie in der Datenschutzerklärung von Google unter ${ext('https://policies.google.com/privacy')}.</li>
    </ol>
    <h4>3. Karte (Google Maps)</h4>
    <ol>
@@ -4472,14 +4561,21 @@ function viewDatenschutz(){ const nt=x=>`<span translate="no">${x}</span>`, ml='
    </ol>
   </section>
 
-  <section class="rt-sec"><h2>B. Einsatz von Cookies</h2>
-   <p>Cookies sind kleine Textdateien, die Ihr Browser beim Besuch einer Website speichert. Unsere Website kommt weitgehend ohne Cookies aus. Wir setzen ausschließlich technisch notwendige Cookies bzw. Browser-Speicher ein, und zwar nur, wenn Sie die jeweilige Funktion nutzen:</p>
+  <section class="rt-sec"><h2>B. Einsatz von Cookies und Browserangaben</h2>
+   <p>Cookies sind kleine Textdateien, die Ihr Browser beim Besuch einer Website speichert. Wir verwenden keine Cookies zu Analyse-, Marketing- oder Werbezwecken und setzen keine Tracking-Dienste ein.</p>
+   <h3>1. Cookie-Auswahl</h3>
+   <p>Beim ersten Besuch fragen wir Sie in einem Hinweisfenster, ob Sie neben den technisch notwendigen Speicherungen auch externe Medien zulassen möchten. Ihre Auswahl speichern wir in Ihrem Browser (Local Storage, Eintrag ${nt('„cookie-einwilligung“')}) für zwölf Monate, damit wir Sie nicht bei jedem Besuch erneut fragen. Sie können Ihre Auswahl jederzeit über den Link „Cookie-Einstellungen“ am Ende jeder Seite ändern oder widerrufen.</p>
+   <h3>2. Technisch notwendige Speicherungen</h3>
    <ul>
     <li><b>Sprachauswahl:</b> Wählen Sie oben eine andere Sprache, speichern wir diese Auswahl im Cookie ${nt('„sprache“')} (Speicherdauer ein Jahr), damit Ihnen die Website beim nächsten Besuch in Ihrer Sprache angezeigt wird.</li>
+    <li><b>Ihre Cookie-Auswahl:</b> wie oben beschrieben.</li>
     <li><b>Browser-Speicher:</b> Auf einzelnen Arbeitsseiten speichern wir Einstellungen ausschließlich lokal in Ihrem Browser (Local Storage). Diese Daten werden nicht an uns übertragen.</li>
    </ul>
-   <p>Rechtsgrundlage ist § 25 Abs. 2 Nr. 2 TDDDG, da die Speicherung für die von Ihnen ausdrücklich gewünschte Funktion unbedingt erforderlich ist, sowie unser berechtigtes Interesse nach Art. 6 Abs. 1 S. 1 lit. f) DSGVO. Wir verwenden keine Cookies zu Analyse-, Marketing- oder Werbezwecken und setzen keine Tracking-Dienste ein. Deshalb ist auch kein Cookie-Banner erforderlich.</p>
-   <p>Erst wenn Sie ein Video oder die Karte aktiv laden (siehe A. IV.), kann der jeweilige Anbieter eigene Cookies setzen. Eine Übersicht finden Sie in unseren <a href="#cookies">Cookie-Richtlinien</a>. Sie können Cookies in den Einstellungen Ihres Browsers jederzeit einsehen und löschen.</p>
+   <p>Rechtsgrundlage ist § 25 Abs. 2 Nr. 2 TDDDG, da die Speicherung für die von Ihnen gewünschte Funktion unbedingt erforderlich ist, sowie unser berechtigtes Interesse nach Art. 6 Abs. 1 S. 1 lit. f) DSGVO.</p>
+   <h3>3. Auslesen der Browsersprache</h3>
+   <p>Beim Aufruf einer Seite liest unsere Website die in Ihrem Browser eingestellte Sprache und Region aus (zum Beispiel „de-DE“ oder „en-US“). Damit entscheiden wir, ob unser Logo und das Symbol im Browser-Tab mit dem deutschen Zusatz „Ihr Klebespezialist“ oder dem englischen „Your gluing expert“ angezeigt werden. Diese Angabe wird nur in Ihrem Browser ausgewertet; sie wird weder gespeichert noch an uns oder Dritte übertragen. Rechtsgrundlage ist unser berechtigtes Interesse nach Art. 6 Abs. 1 S. 1 lit. f) DSGVO an einer zur Sprache des Besuchers passenden Darstellung.</p>
+   <h3>4. Externe Medien</h3>
+   <p>Haben Sie „Externe Medien“ erlaubt, laden wir die Vorschaubilder unserer YouTube-Videos (siehe A. IV.). Videos und die Karte auf der Kontaktseite laden in jedem Fall erst, wenn Sie sie anklicken; dabei kann der jeweilige Anbieter eigene Cookies setzen. Eine Übersicht finden Sie in unseren <a href="#cookies">Cookie-Richtlinien</a>. Sie können Cookies in den Einstellungen Ihres Browsers jederzeit einsehen und löschen.</p>
   </section>
   </div></section>`; }
 function viewAgb(){ return rechtSeite('Rechtliches','Allgemeine Geschäftsbedingungen','Allgemeine Liefer- und Zahlungsbedingungen.',[
@@ -4495,17 +4591,20 @@ function viewAgb(){ return rechtSeite('Rechtliches','Allgemeine Geschäftsbeding
 function viewCookies(){ const ck=x=>`<code translate="no">${x}</code>`;
   const rows=[
    ['Präferenzen','essenziell',['Speichert die von Ihnen gewählte Sprache der Website, damit sie Ihnen beim nächsten Besuch wieder in dieser Sprache angezeigt wird. Wird nur gesetzt, wenn Sie die Sprache aktiv wechseln.','Speicherdauer: ein Jahr.'],['sprache']],
+   ['Cookie-Auswahl','essenziell',['Speichert Ihre Auswahl im Cookie-Hinweis (notwendig oder auch externe Medien), damit wir Sie nicht bei jedem Besuch erneut fragen. Liegt nur in Ihrem Browser (Local Storage).','Speicherdauer: zwölf Monate, danach fragen wir erneut.'],['cookie-einwilligung']],
+   ['Browsersprache','essenziell, keine Speicherung',['Beim Aufruf liest die Website die in Ihrem Browser eingestellte Sprache und Region aus, um Logo und Tab-Symbol auf Deutsch oder Englisch anzuzeigen. Die Angabe wird nur in Ihrem Browser ausgewertet, nicht gespeichert und nicht übertragen.'],['wird nicht gespeichert']],
    ['Lokaler Speicher','essenziell',['Speichert Einstellungen einzelner Arbeitsseiten ausschließlich in Ihrem Browser (Local Storage), zum Beispiel abgehakte Punkte einer Checkliste. Die Daten verlassen Ihr Gerät nicht.','Bleibt gespeichert, bis Sie die Website-Daten in Ihrem Browser löschen.'],['bickers-ck-v4']],
+   ['Externe Medien: Video-Vorschaubilder','optional, nach Einwilligung',['Haben Sie „Externe Medien“ erlaubt, laden wir die Vorschaubilder unserer Videos von YouTube (Google Ireland Limited). Dabei werden IP-Adresse sowie Datum und Uhrzeit an Google übertragen, es werden keine Cookies gesetzt. Ohne Einwilligung zeigen wir unser eigenes Logo.'],['keine Cookies']],
    ['Videos (YouTube)','optional, erst nach Klick',['Wenn Sie ein Video anklicken, wird es von YouTube (Google Ireland Limited) geladen. Dabei kann YouTube eigene Cookies setzen. Vorher werden keine Daten an YouTube übertragen.','Mehr dazu in der <a href="#datenschutz">Datenschutzerklärung</a> und unter <a href="https://policies.google.com/technologies/cookies" target="_blank" rel="noopener">Cookies bei Google</a>.'],['von YouTube festgelegt']],
    ['Karte (Google Maps)','optional, erst nach Klick',['Wenn Sie auf der Kontaktseite „Karte laden“ wählen, wird die Karte von Google Maps (Google Ireland Limited) geladen. Dabei kann Google eigene Cookies setzen. Vorher werden keine Daten an Google übertragen.'],['von Google festgelegt']]];
   return `${headDark('Rechtliches','Cookie-Richtlinien','')}
   <section class="block lp-white"><div class="wrap rt-wrap ds ck">
    <p class="rt-stand" style="margin:0 0 8px">Stand: Dezember 2026</p>
    <p>Cookies sind kleine Textbausteine, die beim Besuch einer Website in Ihrem Browser gespeichert und später wieder an den Server geschickt werden. Ähnlich funktioniert der lokale Speicher Ihres Browsers (Local Storage).</p>
-   <p>Unsere Website kommt weitgehend ohne Cookies aus. Wir verwenden keine Cookies zu Analyse-, Marketing- oder Werbezwecken und setzen keine Tracking-Dienste ein. Technisch notwendige Cookies setzen wir nur, wenn Sie eine Funktion nutzen, die sie benötigt. Inhalte von Drittanbietern laden erst, wenn Sie sie aktiv anklicken.</p>
+   <p>Unsere Website kommt weitgehend ohne Cookies aus. Wir verwenden keine Cookies zu Analyse-, Marketing- oder Werbezwecken und setzen keine Tracking-Dienste ein. Beim ersten Besuch fragen wir Sie in der Cookie-Auswahl, ob Sie externe Medien zulassen möchten. Ihre Auswahl können Sie jederzeit ändern: <a href="#cookie-einstellungen" data-consent>Cookie-Einstellungen öffnen</a>.</p>
    <p>Hier finden Sie eine Übersicht über die Cookies und Speicherungen, die auf Ihrem Gerät vorkommen können, wenn Sie unsere Website besuchen:</p>
    <div class="ck-wrap"><table class="ck-tbl"><thead><tr><th scope="col">Kategorie</th><th scope="col">Zweck</th><th scope="col">Name</th></tr></thead>
-   <tbody>${rows.map(([k,art,zw,bsp])=>`<tr><th scope="row">${k}<span class="ck-art ck-${art.startsWith('optional')?'optional':'essenziell'}">${art}</span></th><td>${zw.map(t=>`<p>${t}</p>`).join('')}</td><td>${bsp.map(x=>x.startsWith('von ')?x:ck(x)).join('<br>')}</td></tr>`).join('')}</tbody></table></div>
+   <tbody>${rows.map(([k,art,zw,bsp])=>`<tr><th scope="row">${k}<span class="ck-art ck-${art.startsWith('optional')?'optional':'essenziell'}">${art}</span></th><td>${zw.map(t=>`<p>${t}</p>`).join('')}</td><td>${bsp.map(x=>/^(von |wird |keine )/.test(x)?x:ck(x)).join('<br>')}</td></tr>`).join('')}</tbody></table></div>
    <p>Sie können wählen, ob Ihr Computer Sie jedes Mal warnen soll, wenn ein Cookie gesendet wird, oder ob Sie alle Cookies deaktivieren möchten. Jeder Browser ist ein wenig anders. Schauen Sie daher in das Hilfemenü Ihres Browsers, um zu erfahren, wie Sie Ihre Cookies korrekt ändern können.</p>
    <p>Weitere Informationen zur Verarbeitung Ihrer Daten finden Sie in unserer <a href="#datenschutz">Datenschutzerklärung</a>.</p>
   </div></section>`; }
@@ -4532,6 +4631,53 @@ function einsatzHTML(key,name,vids,intro){
 document.addEventListener('click',e=>{ const t=e.target.closest&&e.target.closest('.gx-th'); if(!t) return; const gx=t.closest('.gx'), m=gx.querySelector('.gx-main'), im=m.querySelector('img');
   gx.querySelectorAll('.gx-th').forEach(x=>x.classList.toggle('on',x===t)); im.removeAttribute('srcset'); im.removeAttribute('sizes'); im.src=t.dataset.src; im.alt=t.dataset.alt;
   m.dataset.gi=t.dataset.gx; m.classList.toggle('is-vid',t.classList.contains('is-vid')); m.classList.toggle('is-cut',t.classList.contains('is-cut')); m.querySelector('.gx-cap').textContent=t.dataset.alt; m.setAttribute('aria-label',(t.classList.contains('is-vid')?'Video abspielen: ':'Bild vergrößern: ')+t.dataset.alt); });
+/* Musterverklebung hat keine eigene Seite mehr: jeder Link darauf öffnet das Formular */
+document.addEventListener('click',e=>{ const a=e.target.closest&&e.target.closest('a[href="#musterverklebung"]'); if(!a||a.hasAttribute('data-sample')) return; e.preventDefault(); e.stopImmediatePropagation(); openSample('Musterverklebung'); },true);
+/* Mega-Menü unter dem jeweiligen Menüpunkt zentrieren (am Bildschirmrand begrenzt) */
+function megaPos(){ if(window.innerWidth<=960) return; document.querySelectorAll('nav.main .dd-mega').forEach(dd=>{ const a=dd.querySelector(':scope > a'), m=dd.querySelector(':scope > .dd-menu'); if(!a||!m) return;
+  const op=(m.offsetParent||document.body).getBoundingClientRect(), ar=a.getBoundingClientRect(), w=m.offsetWidth, c=ar.left+ar.width/2, l=Math.max(16,Math.min(window.innerWidth-16-w,c-w/2));
+  m.style.setProperty('--mm-x',(l-op.left)+'px'); }); }
+window.addEventListener('resize',megaPos); window.addEventListener('load',megaPos); document.addEventListener('mouseover',e=>{ if(e.target.closest&&e.target.closest('nav.main .dd-mega')) megaPos(); },{passive:true}); setTimeout(megaPos,0);
+/* GLUEJET/TAPEJET: Vorteile als Akkordeon (alle eingeklappt), rechts die Prospekte; erster Block auf Höhe des ersten Prospekts */
+function fxBand(feat,ic,svg,pros){ return `<section class="block s-sec-dark gj-feats-band gj-fx-band"><div class="wrap gj-fx">
+    <div class="gj-acc">${feat.map(([k,t,x])=>`<details class="gj-ai"><summary><span class="gj-ic">${svg(ic[k])}</span><h3>${t}</h3><span class="gj-ai-chev" aria-hidden="true"></span></summary><div class="gj-ai-body"><p>${x}</p></div></details>`).join('')}</div>
+    <div class="gj-fx-side"><div class="gj-fx-head"><h2>Prospekte</h2><p>Technische Informationen, Ausstattungsvarianten und Anwendungsmöglichkeiten.</p></div>
+    <div class="gj-pro-list">${pros.map(([t,href,img])=>`<a class="gj-pro gj-pro-cov" href="${href}" target="_blank" rel="noopener" aria-label="${t} öffnen (PDF)" title="${t} öffnen"><img src="${img}" alt="Titelseite ${t}" width="700" height="990"></a>`).join('')}</div></div>
+  </div></section>`; }
+/* ---------- Cookie-Auswahl ----------
+   Notwendig (immer): Sprachwahl-Cookie, Einwilligung, lokaler Speicher.
+   Externe Medien (optional): YouTube-Vorschaubilder; Videos und Karte laden zusätzlich erst nach Klick.
+   Gespeichert im Local Storage „cookie-einwilligung“ für 12 Monate. */
+var CONSENT_KEY='cookie-einwilligung';
+function consentGet(){ try{ const c=JSON.parse(localStorage.getItem(CONSENT_KEY)||'null'); if(c&&c.t&&Date.now()-c.t<365*864e5) return c; }catch(_){} return null; }
+function consentMedia(){ const c=consentGet(); return !!(c&&c.media); }
+function consentSave(media){ try{ localStorage.setItem(CONSENT_KEY,JSON.stringify({v:1,media:!!media,t:Date.now()})); }catch(_){}
+  document.querySelectorAll('.vcard-yt .vc-thumb').forEach(im=>{ const card=im.closest('.vcard');
+    if(media){ if(!im.getAttribute('src')&&im.dataset.src){ card.classList.remove('no-thumb'); im.src=im.dataset.src; } }
+    else { if(im.getAttribute('src')){ im.dataset.src=im.dataset.src||im.getAttribute('src'); im.removeAttribute('src'); } card.classList.remove('has-thumb'); card.classList.add('no-thumb'); } }); }
+(function(){
+  const bx=document.createElement('div'); bx.className='ck-banner'; bx.id='ckBanner'; bx.hidden=true;
+  bx.setAttribute('role','dialog'); bx.setAttribute('aria-modal','false'); bx.setAttribute('aria-labelledby','ckBannerH');
+  bx.innerHTML=`<div class="ck-in">
+    <div class="ck-txt"><b id="ckBannerH">Cookies und externe Inhalte</b>
+      <p>Wir verwenden nur technisch notwendige Cookies, zum Beispiel für Ihre Sprachauswahl. Optional können Sie externe Medien erlauben: Dann zeigen wir Vorschaubilder unserer YouTube-Videos an. Dabei werden Daten an Google übertragen. Mehr in der <a href="#datenschutz">Datenschutzerklärung</a> und den <a href="#cookies">Cookie-Richtlinien</a>.</p>
+      <div class="ck-opts" hidden>
+        <label class="ck-opt"><input type="checkbox" checked disabled><span><b>Notwendig</b><small>Sprachauswahl, Speicherung dieser Auswahl. Immer aktiv.</small></span></label>
+        <label class="ck-opt"><input type="checkbox" id="ckMedia"><span><b>Externe Medien</b><small>Vorschaubilder der YouTube-Videos. Videos und Karte laden zusätzlich erst, wenn Sie sie anklicken.</small></span></label>
+      </div></div>
+    <div class="ck-act"><button class="btn s-btn-out btn-sm" type="button" data-ck="nec">Nur notwendige</button><button class="btn s-btn-out btn-sm" type="button" data-ck="set">Einstellungen</button><button class="btn btn-primary btn-sm" type="button" data-ck="all">Alle akzeptieren</button></div>
+  </div>`;
+  document.body.appendChild(bx);
+  const opts=bx.querySelector('.ck-opts'), media=bx.querySelector('#ckMedia'), setBtn=bx.querySelector('[data-ck="set"]');
+  const open=(withOpts)=>{ const c=consentGet(); media.checked=!!(c&&c.media); opts.hidden=!withOpts; setBtn.dataset.ck=withOpts?'save':'set'; setBtn.textContent=withOpts?'Auswahl speichern':'Einstellungen'; bx.hidden=false; requestAnimationFrame(()=>bx.classList.add('open')); };
+  const close=()=>{ bx.classList.remove('open'); bx.hidden=true; };
+  window.openConsent=open;
+  bx.addEventListener('click',e=>{ const b=e.target.closest('[data-ck]'); if(!b) return; const k=b.dataset.ck;
+    if(k==='set'){ open(true); return; }
+    consentSave(k==='all'?true:k==='save'?media.checked:false); close(); });
+  document.addEventListener('click',e=>{ const a=e.target.closest&&e.target.closest('[data-consent]'); if(!a) return; e.preventDefault(); e.stopImmediatePropagation(); open(true); },true);
+  if(!consentGet()) setTimeout(()=>open(false),400);
+})();
 /* Mega-Menü: Klick auf POS-Displays oder Verpackungen öffnet rechts die einzelnen Anwendungen (aus AN_GRUPPEN).
    Das Menü bleibt dann offen, auch wenn die Maus es verlässt; es schließt per Klick daneben, Escape oder Auswahl. */
 function closeFly(){ document.querySelectorAll('nav.main .mm-sub.open').forEach(x=>{ x.classList.remove('open'); x.querySelector(':scope > a').setAttribute('aria-expanded','false'); }); document.querySelectorAll('nav.main .dd.fly-pin').forEach(d=>d.classList.remove('fly-pin')); }
@@ -4618,7 +4764,7 @@ function viewCheckliste4(){
   <section class="block lp-white"><div class="wrap ck-two">
     <div class="ck-box"><h3>Entwurf sitemap.xml</h3><p>${pub.length} öffentliche Seiten, ohne interne Seiten.</p><pre class="ck-pre">${esc(sitemap)}</pre></div>
     <div class="ck-box"><h3>Entwurf robots.txt</h3><pre class="ck-pre">${esc(robots)}</pre>
-      <h3 style="margin-top:20px">Weiterleitungen (301)</h3><ul>${['gluejet','klebeplotter-verpackungen','klebeplotter-kleinserien','wirtschaftlichkeitsrechner'].map(k=>`<li><code>#${k}</code> → <code>${PATHS[k]}</code></li>`).join('')}</ul><p style="margin-top:8px">Dazu alle bisherigen URLs von bickers.de und gluejet.com aus der Search Console der neuen Zielseite zuordnen.</p></div>
+      <h3 style="margin-top:20px">Weiterleitungen (301)</h3><ul>${['gluejet','klebeplotter-verpackungen','klebeplotter-kleinserien','referenzen'].map(k=>`<li><code>#${k}</code> → <code>${PATHS[k]}</code></li>`).join('')}</ul><p style="margin-top:8px">Dazu alle bisherigen URLs von bickers.de und gluejet.com aus der Search Console der neuen Zielseite zuordnen.</p></div>
   </div></section>`;
 }
 PROOFS.forEach(r=>{ if(r[0]==='TRIPLE-Smart-Head') r[1]='Produktionsvideo und gemessener Durchsatz bei einer realen Kundenanwendung. Als Auftragsleistung kommunizieren, nicht als Verfahrgeschwindigkeit'; if(r[0].startsWith('Rund 500')) r[1]='Aktuelle Installationszahl. Nicht mit der Zahl der Kundenunternehmen gleichsetzen'; });
@@ -4662,7 +4808,7 @@ function markeSetzen(k){
 }
 function markeFuerSeite(v){ const plot=v==='maschinen'||(typeof NAV_GROUP!=='undefined'&&NAV_GROUP[v]==='maschinen'); markeSetzen(v==='tapejet'?'tj':plot?'gj':'bk'); }
 /* Menü: Unterpunkt der aktuellen Seite in Bickers-Blau markieren (Haupt- und Klappmenü) */
-function markNav(v,t){ if(typeof closeFly==='function') closeFly(); markeFuerSeite(v); document.querySelectorAll('nav.main .dd-menu a').forEach(a=>{ const h=a.getAttribute('href')||''; let hv='',ht='';
+function markNav(v,t){ if(typeof closeFly==='function') closeFly(); { const hc=document.querySelector('.hdr-cta'); if(hc) hc.hidden=v==='kontakt'; } markeFuerSeite(v); document.querySelectorAll('nav.main .dd-menu a').forEach(a=>{ const h=a.getAttribute('href')||''; let hv='',ht='';
     if(h[0]==='#'){ [hv,ht]=h.slice(1).split('/'); ht=ht||''; } else { const pp=h.replace(/#.*$/,'').replace(/\/?$/,'/'); for(const k in PATHS){ if(PATHS[k]===pp){ hv=k; break; } } }
     const grp=a.closest('.dd')&&a.closest('.dd').querySelector(':scope > a[data-nav]'); const on=!a.hasAttribute('data-sample')&&hv===v&&(!ht||ht===t)&&(!grp||grp.dataset.nav===((typeof NAV_GROUP!=='undefined'&&NAV_GROUP[v])||v)); a.classList.toggle('current',on); if(on) a.setAttribute('aria-current','page'); else a.removeAttribute('aria-current'); }); }
 /* Große Bilder: Handys laden die 800-px-Variante (srcset), Desktop die große Datei */
