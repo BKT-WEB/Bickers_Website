@@ -53,6 +53,13 @@ const DEUTSCH = {
   impressum: "impressum",
   datenschutz: "datenschutz",
   agb: "agb",
+  cookies: "cookie-richtlinien",
+  "sortiment-klebesticks": "klebstoffe/schmelzklebstoffe/klebesticks",
+  "sortiment-klebegranulate": "klebstoffe/schmelzklebstoffe/klebegranulate",
+  "sortiment-haftschmelzklebstoff": "klebstoffe/schmelzklebstoffe/haftschmelzklebstoff",
+  "sortiment-magnolit": "klebstoffe/kaltklebstoffe/magnolit",
+  "sortiment-ms-polymer": "klebstoffe/kaltklebstoffe/ms-polymer",
+  "sortiment-repair-sticks": "klebstoffe/kaltklebstoffe/repair-sticks",
 };
 
 // Abschnitt → [Englisch, Spanisch, Französisch]
@@ -104,6 +111,13 @@ const ABSCHNITTE = {
   impressum: ["imprint", "aviso-legal", "mentions-legales"],
   datenschutz: ["privacy-policy", "politica-de-privacidad", "politique-de-confidentialite"],
   agb: ["terms-and-conditions", "condiciones-generales", "conditions-generales"],
+  "cookie-richtlinien": ["cookie-policy", "politica-de-cookies", "politique-de-cookies"],
+  klebesticks: ["glue-sticks", "barras-de-pegamento", "batons-de-colle"],
+  klebegranulate: ["glue-granules", "granulados-adhesivos", "granules-de-colle"],
+  haftschmelzklebstoff: ["pressure-sensitive-hot-melt", "adhesivo-termofusible-sensible-a-la-presion", "colle-thermofusible-sensible-a-la-pression"],
+  magnolit: ["magnolit", "magnolit", "magnolit"],
+  "ms-polymer": ["ms-polymer", "ms-polimero", "ms-polymere"],
+  "repair-sticks": ["repair-sticks", "barras-de-reparacion", "batons-de-reparation"],
 };
 
 const FREMD = ["en", "es", "fr"];
