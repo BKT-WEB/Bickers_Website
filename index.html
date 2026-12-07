@@ -622,8 +622,11 @@ header.site .logo .lg-part{display:block;overflow:hidden;height:var(--lh)}
 header.site .logo .lg-part img{display:block;height:var(--lh);width:auto;max-width:none;transition:none;will-change:transform}
 header.site .logo .lg-g{width:calc(var(--lh)*1.006*var(--pg,1));opacity:var(--pg,1)}
 header.site .logo .lg-g img{transform:translateX(calc((1 - var(--pg,1))*-12px))}
-header.site .logo .lg-b{width:calc(var(--lh)*2.7375*var(--pb,1));margin-left:calc(var(--lh)*.30*var(--pg,1)*var(--pb,1));opacity:var(--pb,1)}
-header.site .logo .lg-b img{transform:translateX(calc((1 - var(--pb,1))*12px))}
+header.site .logo .lg-b{width:calc(var(--lh)*2.7375*max(var(--pb,1),var(--kk,0)));margin-left:calc(var(--lh)*.30*var(--pg,1)*max(var(--pb,1),var(--kk,0)));opacity:max(var(--pb,1),var(--kk,0))}
+header.site .logo .lg-b img{transform:translateX(calc((1 - max(var(--pb,1),var(--kk,0)))*12px))}
+/* Start Klebepistolen & Klebstoffe: Bickers kommt im Logo zum G dazu (fließend, auch beim automatischen Wechsel) */
+@property --kk{syntax:'<number>';inherits:true;initial-value:0}
+header.site{transition:--kk .8s cubic-bezier(.65,0,.35,1)}
 header.site .logo{--lh:calc(54px - 12px*var(--hk,0))}
 @media (max-width:1180px) and (min-width:961px){header.site .logo{--lh:calc(44px - 6px*var(--hk,0))}}
 @media (max-width:960px){header.site .logo{--lh:38px}}
@@ -2406,8 +2409,8 @@ function matIcon(name){ const k=name.toLowerCase(); const body=MAT_ICONS[k]||MAT
 /* Neue Bickers-Symbole (freigestellt) statt der bisherigen Strich-Icons */
 ICONS.maschinenAlt='<img class="ic-img" src="img/ic-tapejet.webp" alt="">'; Object.assign(ICONS,{tank:'<img class="ic-img" src="img/ic-tank.png" alt="">',reiniger:'<img class="ic-img" src="img/ic-reiniger.png" alt="">',maschinen:'<img class="ic-img" src="img/ic-gluejet.webp" alt="">',pistolen:'<img class="ic-img" src="img/ic-mech.webp" alt="">',pneu:'<img class="ic-img" src="img/ic-pneu.webp" alt="">',schmelz:'<img class="ic-img" src="img/ic-sticks.webp" alt="">',kalt:'<img class="ic-img" src="img/ic-kalt.webp" alt="">'});
 const START_KLEB=()=>{ try{ return sessionStorage.getItem('bkStart')==='kleb'; }catch(_){ return false; } };
-/* Startseite Pistolen & Klebstoffe: Nachhaltigkeit und Industrieklebstoffe aus der Übersichtsseite */
-function startKlebExtra(){ const K=viewKlebstoffe(), a=K.indexOf('<section class="block eco-band"'); return a<0?'':K.slice(a); }
+/* Startseite Klebepistolen & Klebstoffe: Geräte, Nachhaltigkeit und Industrieklebstoffe aus der Übersichtsseite */
+function startKlebExtra(){ const K=viewKlebstoffe(), a=K.indexOf('<section class="block"><div class="wrap">\n    <span class="eyebrow">Geräte</span>'); return a<0?'':K.slice(a); }
 function viewStart(){
   const I=CONTENT.intro, G=CONTENT.gj, K=CONTENT.kp;
   const secs = CONTENT.order.filter(id=>!CONTENT.hidden.includes(id)).map(id=>sectionHTML(id)).join('');
@@ -2415,17 +2418,12 @@ function viewStart(){
   const check='<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--orange)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>';
   const cat=(href,icon,t,x)=>`<a class="s-cat" href="${href}"><span class="s-cat-ic">${ICONS[icon]}</span><span class="s-cat-txt"><b>${t}</b><span>${x}</span></span><span class="s-cat-go">${arrow}</span></a>`;
   return `
-  <div class="scn${START_KLEB()?' two':''}" id="scn"><div class="scn-stage">
-    <div class="scn-switch" role="tablist" aria-label="Startseite wählen"><span class="scn-ind" aria-hidden="true"></span><button type="button" role="tab" data-scn="plot" class="${START_KLEB()?'':'on'}" aria-selected="${START_KLEB()?'false':'true'}">Klebeplotter</button><button type="button" role="tab" data-scn="kleb" class="${START_KLEB()?'on':''}" aria-selected="${START_KLEB()?'true':'false'}">Pistolen &amp; Klebstoffe</button></div>
+  <div class="scn${START_KLEB()?' two':''}" id="scn"><nav class="scn-tabs" role="tablist" aria-label="Startseite wählen"><button type="button" role="tab" data-scn="plot" class="${START_KLEB()?'':'on'}" aria-selected="${START_KLEB()?'false':'true'}"><span class="st-ic"><img src="img/ic-gluejet.webp" alt="" aria-hidden="true"></span><span class="st-tx"><b>Klebeplotter</b><small>GLUEJET® &amp; TAPEJET®</small></span></button><button type="button" role="tab" data-scn="kleb" class="${START_KLEB()?'on':''}" aria-selected="${START_KLEB()?'true':'false'}"><span class="st-ic"><img src="img/ic-mech.webp" alt="" aria-hidden="true"></span><span class="st-tx"><b>Klebepistolen &amp; Klebstoffe</b><small>Exakt® Pistolen, Schmelz- und Kaltklebstoffe</small></span></button><span class="st-bar" aria-hidden="true"></span></nav><div class="scn-stage">
   <section class="s-hero" data-logo="g"><div class="s-hero-info"><ul class="s-stats">
 <li><img class="ic-img st-ic" src="img/ic-badge.png" alt="" aria-hidden="true"><div><span class="lbl">Seit</span><b class="num">1980</b></div></li>
 <li><img class="ic-img st-ic" src="img/ic-globe.png" alt="" aria-hidden="true"><div><span class="lbl">Im Einsatz</span><b>Weltweit</b></div></li>
 <li><img class="ic-img st-ic" src="img/ic-gluejet.webp" alt="" aria-hidden="true"><div><span class="lbl">Installiert</span><b class="num"><span data-count="500">500</span>+</b><span class="sub">Maschinen</span></div></li>
-</ul></div><div class="s-hero-bg" aria-hidden="true"><div class="s-hero-fig"><svg class="s-floor" viewBox="0 0 485 432" aria-hidden="true"><defs><filter id="flb" x="-30%" y="-60%" width="160%" height="220%"><feGaussianBlur stdDeviation="14"/></filter><filter id="flc" x="-30%" y="-60%" width="160%" height="220%"><feGaussianBlur stdDeviation="5"/></filter></defs><polygon points="10,334 360,426 482,318 150,252" fill="#005A88" opacity=".26" filter="url(#flb)"/><polygon points="30,330 355,418 465,314 160,262" fill="#005A88" opacity=".17" filter="url(#flc)"/></svg><div class="hx" data-act="">
-  <a class="hx-t" data-k="gj" href="#maschinen" tabindex="-1"><span class="hx-img"><img src="${IMG.plotterCut}" alt="" width="1148" height="990"></span><span class="hx-l">Klebeplotter</span></a>
-  <a class="hx-t" data-k="guns" href="#mechanische" tabindex="-1"><span class="hx-img"><img src="${IMG.gunsHd}" alt="" width="1200" height="591"></span><span class="hx-l">Klebepistolen</span></a>
-  <a class="hx-t" data-k="glue" href="#schmelzklebstoffe" tabindex="-1"><span class="hx-img"><img src="${IMG.indKleb}" alt="" width="1789" height="765"></span><span class="hx-l">Industrieklebstoffe</span></a>
-</div></div></div><div class="wrap s-hero-grid">
+</ul></div><div class="s-hero-bg" aria-hidden="true"><div class="s-hero-fig"><svg class="s-floor" viewBox="0 0 485 432" aria-hidden="true"><defs><filter id="flb" x="-30%" y="-60%" width="160%" height="220%"><feGaussianBlur stdDeviation="14"/></filter><filter id="flc" x="-30%" y="-60%" width="160%" height="220%"><feGaussianBlur stdDeviation="5"/></filter></defs><polygon points="10,334 360,426 482,318 150,252" fill="#005A88" opacity=".26" filter="url(#flb)"/><polygon points="30,330 355,418 465,314 160,262" fill="#005A88" opacity=".17" filter="url(#flc)"/></svg><img src="${IMG.plotterCut}" alt="" width="485" height="432"></div></div><div class="wrap s-hero-grid">
     <div class="s-hero-copy">
       <span class="s-eyebrow">Klebeplotter GLUEJET &amp; TAPEJET</span>
       <h1>${esc(I.title)}</h1>
@@ -2434,10 +2432,10 @@ function viewStart(){
     </div>
   </div>
 </section>
-    <section class="scn2" data-logo="b" aria-label="Pistolen und Klebstoffe">
-      <div class="scn2-fig" aria-hidden="true"><span class="scn2-floor"></span><img class="scn2-guns" src="${IMG.gunsHd}" alt="" width="1200" height="591"><img class="scn2-glue" src="${IMG.indKleb}" alt="" width="1789" height="765"></div>
+    <section class="scn2" data-logo="b" aria-label="Klebepistolen und Klebstoffe">
+      <div class="scn2-fig" aria-hidden="true"><span class="scn2-floor"></span><img class="scn2-img" src="img/kleb-combo.webp" alt="" width="1400" height="695"></div>
       <div class="wrap scn2-grid"><div class="scn2-copy">
-        <span class="s-eyebrow">Pistolen &amp; Klebstoffe</span>
+        <span class="s-eyebrow">Klebepistolen &amp; Klebstoffe</span>
         <h2 class="scn2-h">Von Hand kleben.<br>Mit System.</h2>
         <p class="scn2-lead">Exakt® Klebepistolen, Schmelz- und Kaltklebstoffe, Reiniger. Aufeinander abgestimmt, aus einer Hand.</p>
         <div class="s-ctas"><a class="btn btn-primary" href="#klebstoffe">Zum Sortiment ${arrow}</a><a class="btn s-btn-out" href="#schmelzklebstoffe">Klebstoffe</a></div>
@@ -4746,6 +4744,7 @@ MEASURES.push(
  ['P0','Seiteninhalte direkt als HTML ausliefern (SSR oder statische Generierung)','Hoch','tech','Der Entwurf rendert per JavaScript. Externe Abrufe sehen bisher nur Navigation und Fußzeile. Live jede Seite mit vollständigem Inhalt im HTML ausliefern.'],
  ['P0','Individuelle Seitentitel, H1 und Meta-Descriptions','Gering','ok','Für alle Seiten hinterlegt, je Seite genau eine H1. Längen und Dubletten werden unten automatisch geprüft.'],
  ['P0','Weiterleitungskonzept für bickers.de und gluejet.com','Mittel','part','Zuordnung der Entwurfsadressen unten. Bisherige URLs beider Domains aus der Search Console exportieren und je einer Zielseite zuordnen.'],
+ ['P0','Produktdomains gluejet.com/.de und tapejet.com/.de auf ihre Seiten leiten','Gering','tech','Je eine 301-Weiterleitung beim Hoster: GLUEJET-Domains auf die GLUEJET-Seite, TAPEJET-Domains auf die TAPEJET-Seite. Im Entwurf als Browser-Weiterleitung vorbereitet.'],
  ['P0','XML-Sitemap, robots.txt und Canonical-Tags','Gering','part','Canonical je Seite im Entwurf gesetzt. Entwürfe für sitemap.xml und robots.txt unten. Im Live-System ausliefern und in der Search Console einreichen.'],
  ['P0','Indexierbarkeit und Google-Rendering prüfen','Gering','tech','Nach dem Livegang je Seitentyp mit der URL-Prüfung der Search Console testen (Live-Test, gerenderter HTML-Code).'],
  ['P1','Mehrsprachigkeit mit eigenen Sprach-URLs und hreflang','Mittel','tech','Struktur /de/ und /en/ vorgesehen. hreflang-Paare setzen, sobald die englische Version steht.'],
@@ -4784,7 +4783,7 @@ function viewCheckliste4(){
     <div class="lp-cmp-wrap"><table class="lp-cmp ana"><thead><tr><th scope="col">Kriterium</th><th scope="col">Bickers</th><th scope="col">FELIX GLUER</th><th scope="col">F-Service</th></tr></thead><tbody>${COMP.map(([a,b,c,d])=>`<tr><th scope="row">${a}</th><td>${b}</td><td>${c}</td><td>${d}</td></tr>`).join('')}</tbody></table></div>
     <div class="ck-two" style="margin-top:24px">
       <div class="ck-box"><h3>Positionierung</h3><p>FELIX GLUER besetzt <strong>Digitalisierung und Anwendungsvielfalt</strong>, F-Service <strong>Geschwindigkeit und Bedienbarkeit</strong>. Bickers positioniert sich über <strong>Wirtschaftlichkeit, Lebenszykluskosten und Klebstoffkompetenz</strong>. FELIX GLUER bleibt der Maßstab für Anwendungsinhalte und Referenzen.</p></div>
-      <div class="ck-box"><h3>Domainstrategie</h3><p>Eine zentrale Website auf bickers.de mit GLUEJET-Bereich unter <code>/de/klebeplotter/</code>. gluejet.com erst nach Auswertung von Rankings, Backlinks und Besucherzahlen weiterleiten.</p></div>
+      <div class="ck-box"><h3>Domainstrategie</h3><p>Eine zentrale Website auf bickers.de mit GLUEJET-Bereich unter <code>/de/klebeplotter/</code>. Die Produktdomains führen per 301 direkt auf ihre Produktseite:</p><ul><li><code>gluejet.com</code>, <code>gluejet.de</code> (mit und ohne www) → <code>${PATHS.gluejet}</code></li><li><code>tapejet.com</code>, <code>tapejet.de</code> (mit und ohne www) → <code>${PATHS.tapejet}</code></li></ul><p style="margin-top:8px">Beim Hoster als 301 einrichten, alle vier Domains in der Search Console bestätigen und bei gluejet.com die Änderung der Adresse melden. Bisherige Unterseiten von gluejet.com einzeln ihrer neuen Zielseite zuordnen. Die Seite leitet zusätzlich im Browser um, falls eine Domain direkt auf sie zeigt.</p></div>
     </div></div></section>
   <section class="block lp-white"><div class="wrap">${secH('Nachweise','Was Bickers für die Differenzierung liefern muss')}
     <div class="lp-cmp-wrap"><table class="lp-cmp even"><thead><tr><th scope="col">Aussage auf der Website</th><th scope="col">Erforderlicher Nachweis</th></tr></thead><tbody>${PROOFS.map(([a,b])=>`<tr><th scope="row">${a}</th><td>${b}</td></tr>`).join('')}</tbody></table></div></div></section>
@@ -4841,7 +4840,7 @@ function markNav(v,t){ if(typeof closeFly==='function') closeFly(); { const hc=d
     if(h[0]==='#'){ [hv,ht]=h.slice(1).split('/'); ht=ht||''; } else { const pp=h.replace(/#.*$/,'').replace(/\/?$/,'/'); for(const k in PATHS){ if(PATHS[k]===pp){ hv=k; break; } } }
     const grp=a.closest('.dd')&&a.closest('.dd').querySelector(':scope > a[data-nav]'); const on=!a.hasAttribute('data-sample')&&hv===v&&(!ht||ht===t)&&(!grp||grp.dataset.nav===((typeof NAV_GROUP!=='undefined'&&NAV_GROUP[v])||v)); a.classList.toggle('current',on); if(on) a.setAttribute('aria-current','page'); else a.removeAttribute('aria-current'); }); }
 /* Große Bilder: Handys laden die 800-px-Variante (srcset), Desktop die große Datei */
-const SRCSET={'img/plotter-cut.webp':['img/plotter-cut-800.webp',1600],'img/tapejet.webp':['img/tapejet-800.webp',1600],'img/guns-hd.webp':['img/guns-hd-800.webp',1200],'img/ind-kleb-cut.webp':['img/ind-kleb-cut-800.webp',1400],'img/gluejet-halle.jpg':['img/gluejet-halle-800.jpg',1400],'img/tapejet-halle.jpg':['img/tapejet-halle-800.jpg',1400],'img/anw-wellpappe.webp':['img/anw-wellpappe-800.webp',1200],'img/plotter.webp':['img/plotter-800.webp',1148]};
+const SRCSET={'img/kleb-combo.webp':['img/kleb-combo-800.webp',1400],'img/plotter-cut.webp':['img/plotter-cut-800.webp',1600],'img/tapejet.webp':['img/tapejet-800.webp',1600],'img/guns-hd.webp':['img/guns-hd-800.webp',1200],'img/ind-kleb-cut.webp':['img/ind-kleb-cut-800.webp',1400],'img/gluejet-halle.jpg':['img/gluejet-halle-800.jpg',1400],'img/tapejet-halle.jpg':['img/tapejet-halle-800.jpg',1400],'img/anw-wellpappe.webp':['img/anw-wellpappe-800.webp',1200],'img/plotter.webp':['img/plotter-800.webp',1148]};
 function mitSrcset(h){ h=h.replace(/<b>bis (\d[^<]*)<\/b>(\s*)<span>/g,'<b>$1</b>$2<span>').replace(/<span>Sondergrößen möglich/g,'<span>Arbeitsformat, Sondergrößen möglich'); return h.replace(/<img\b([^>]*?)\ssrc="([^"]+)"([^>]*)>/g,(m,a,src,b)=>{ const v=SRCSET[src]; if(!v||/srcset=/.test(a+b)) return m;
   return `<img${a} src="${src}" srcset="${v[0]} 800w, ${src} ${v[1]}w" sizes="(max-width: 900px) 100vw, 64vw"${b}>`; }); }
 function pfadFuer(v){ return PATHS[v]||('/'+SEITE_SPRACHE+'/'); }
@@ -4932,8 +4931,7 @@ const SV_DOCS={};
 function svDocReg(s,v){ const k=s.id+'|'+v.name; SV_DOCS[k]={s,v}; return k; }
 function openDocs(k){ const o=SV_DOCS[k]; if(!o) return; const {s,v}=o;
   const dl='<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>';
-  openModal(`<div class="dk">
-    <div class="dk-img">${v.img?`<img src="${v.img}" alt="${esc(v.name)}">`:`<div class="dk-ph"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="2"/><path d="M21 17l-5-5-9 8"/></svg><span>Produktbild folgt</span></div>`}</div>
+  openModal(`<div class="dk dk-noimg">
     <div class="dk-body"><span class="eyebrow">Dokumente</span><h2>${esc(v.name)}</h2>
       ${v.arts?`<p class="dk-nr">Art.-Nr. ${v.arts.map(x=>x[1]).join(' · ')}</p>`:''}
       <div class="dk-docs">${v.docs.map(d=>`<a class="dk-doc" href="${d.f}" target="_blank" rel="noopener"><span class="dk-cover">${d.img?`<img src="${d.img}" alt="" loading="lazy">`:''}<em>PDF</em></span><b>${d.t}</b>${d.sub?`<small>${d.sub}</small>`:''}<span class="dk-dl">${dl}Herunterladen</span></a>`).join('')}</div>
@@ -5142,7 +5140,8 @@ document.head.insertAdjacentHTML('beforeend',`<style>
 .sv .sv-act .btn{margin-top:0}
 .sv-doc-btn{background:var(--blue-ink);color:#fff;display:inline-flex;gap:7px}
 .sv-doc-btn:hover{background:var(--blue)}
-#modal.modal-docs{width:min(1180px,calc(100% - 48px))}
+#modal.modal-docs{width:min(820px,calc(100% - 48px))}
+.dk.dk-noimg{grid-template-columns:1fr}
 .dk{display:grid;grid-template-columns:minmax(0,.75fr) minmax(0,1.25fr)}
 .dk-img{background:radial-gradient(120% 90% at 50% 35%,#fff 0,var(--bg) 100%);display:grid;place-items:center;padding:32px;min-height:520px;border-right:1px solid var(--line)}
 .dk-img img{width:100%;max-height:460px;object-fit:contain}
@@ -5166,71 +5165,45 @@ document.head.insertAdjacentHTML('beforeend',`<style>
 
 
 
-/* v.5: Startseite: GLUEJET, Pistolen und Industrieklebstoffe als überlappende Kacheln; die Kachel unter der Maus wird groß */
-.hx{position:absolute;inset:0}
-.hx-t{position:absolute;display:block;text-decoration:none;pointer-events:auto;z-index:1;transition:left .6s cubic-bezier(.65,0,.35,1),top .6s cubic-bezier(.65,0,.35,1),width .6s cubic-bezier(.65,0,.35,1),height .6s cubic-bezier(.65,0,.35,1),opacity .4s,filter .4s}
-.hx-img{position:absolute;inset:0 0 30px 0;display:block}
-.hx-t img{position:absolute;inset:0;width:100%!important;height:100%!important;object-fit:contain;-webkit-mask-image:none!important;mask-image:none!important;filter:drop-shadow(0 18px 20px rgba(0,60,100,.2));transition:transform .4s ease}
-.hx-l{position:absolute;left:50%;bottom:0;transform:translateX(-50%);white-space:nowrap;background:#fff;color:var(--blue-ink);border:1px solid var(--line);border-radius:999px;padding:5px 14px;font-size:13px;font-weight:700;letter-spacing:.04em;box-shadow:0 8px 18px -10px rgba(0,60,100,.5);transition:background .25s,color .25s,opacity .3s}
-.hx-t:hover .hx-l{background:var(--orange);border-color:var(--orange);color:#fff}
-/* Grundstellung: übereinander gekachelt */
-.hx-t[data-k="gj"]{left:28%;top:2%;width:54%;height:50%;z-index:1}
-.hx-t[data-k="guns"]{left:46%;top:30%;width:56%;height:38%;z-index:2}
-.hx-t[data-k="glue"]{left:24%;top:58%;width:56%;height:34%;z-index:3}
-.hx:not([data-act=""]) .hx-t .hx-l,.hx[data-act=""] .hx-t[data-k="glue"] .hx-l{left:50%;right:auto;top:auto;bottom:0;transform:translateX(-50%)}
-.hx[data-act=""] .hx-t[data-k="gj"] .hx-l{left:0;bottom:auto;top:8%;transform:none}
-.hx[data-act=""] .hx-t[data-k="guns"] .hx-l{left:auto;right:0;bottom:auto;top:-4%;transform:none}
-/* Eine Kachel aktiv: groß wie der GLUEJET bisher, die anderen als kleine Vorschau unten */
-.hx[data-act]:not([data-act=""]) .hx-t{opacity:.9;z-index:4}
-.hx[data-act]:not([data-act=""]) .hx-t .hx-l{font-size:12px;padding:3px 10px}
-.hx[data-act="gj"] .hx-t[data-k="gj"],.hx[data-act="guns"] .hx-t[data-k="guns"],.hx[data-act="glue"] .hx-t[data-k="glue"]{left:0;top:0;width:100%;height:80%;opacity:1;z-index:3}
-.hx[data-act="guns"] .hx-t[data-k="guns"],.hx[data-act="glue"] .hx-t[data-k="glue"]{left:16%;width:86%;top:4%;height:74%}
-.hx[data-act="gj"] .hx-t[data-k="gj"] .hx-l,.hx[data-act="guns"] .hx-t[data-k="guns"] .hx-l,.hx[data-act="glue"] .hx-t[data-k="glue"] .hx-l{opacity:0}
-.hx[data-act="gj"] .hx-t[data-k="gj"] .hx-img,.hx[data-act="guns"] .hx-t[data-k="guns"] .hx-img,.hx[data-act="glue"] .hx-t[data-k="glue"] .hx-img{inset:0}
-.hx[data-act]:not([data-act=""]) .hx-t[data-slot="a"]{left:22%;top:79%;width:26%;height:15%}
-.hx[data-act]:not([data-act=""]) .hx-t[data-slot="b"]{left:54%;top:79%;width:26%;height:15%}
-.hx[data-act]:not([data-act=""]) .hx-t:not(:hover) .hx-img{inset:0 0 24px 0}
-@media (min-width:901px){.s-hero .s-hero-grid{pointer-events:none}.s-hero .s-hero-copy{pointer-events:auto}.s-hero-fig:has(.hx){pointer-events:auto}}
-@media (max-width:900px){.s-hero-fig .hx{position:relative;inset:auto;aspect-ratio:485/432}.hx-t{pointer-events:auto}}
-.s-hero-fig .s-floor{transition:opacity .5s}
-.s-hero-fig:has(.hx[data-act=""]) .s-floor{opacity:.6}
-.s-hero-fig:has(.hx[data-act="guns"]) .s-floor,.s-hero-fig:has(.hx[data-act="glue"]) .s-floor{opacity:.3}
-@media (prefers-reduced-motion:reduce){.hx-t{transition:none}}
 
-/* v.5: Startseite mit Umschalter: Klebeplotter | Pistolen & Klebstoffe (zwei eigene Startseiten) */
+/* v.5: Startseite mit Umschalter: Klebeplotter | Klebepistolen & Klebstoffe (zwei eigene Startseiten) */
 @property --p1{syntax:'<number>';inherits:true;initial-value:0}
 @property --p2{syntax:'<number>';inherits:true;initial-value:0}
 .scn{--p1:0;--p2:0;position:relative;transition:--p1 .85s cubic-bezier(.65,0,.35,1) .12s,--p2 .8s cubic-bezier(.65,0,.35,1)}
 .scn.two{--p1:1;--p2:1;transition:--p1 .85s cubic-bezier(.65,0,.35,1),--p2 .95s cubic-bezier(.65,0,.35,1) .12s}
 .scn.scn-now{transition:none!important}
 .scn2{display:none}
-.scn-switch{position:relative;display:inline-flex;background:#fff;border:1px solid var(--line);border-radius:999px;padding:5px;box-shadow:0 14px 30px -16px rgba(0,60,100,.45);z-index:6;isolation:isolate}
-.scn-switch button{position:relative;z-index:1;border:0;background:transparent;font:inherit;font-weight:700;font-size:15px;color:var(--blue-ink);padding:11px 22px;border-radius:999px;cursor:pointer;white-space:nowrap;transition:color .35s}
-.scn-switch button.on{color:#fff}
-.scn-switch button:not(.on):hover{color:var(--orange)}
-.scn-ind{position:absolute;z-index:0;top:5px;bottom:5px;left:5px;border-radius:999px;background:var(--orange);box-shadow:0 6px 14px -6px rgba(200,86,0,.7);transform:translateX(calc(var(--sx,0px) * var(--p2)));width:calc(var(--sw1,130px) + (var(--sw2,190px) - var(--sw1,130px)) * var(--p2))}
+/* Umschalter als Reiter unter der Menüleiste */
+.scn-tabs{position:relative;display:grid;grid-template-columns:1fr 1fr;background:var(--bg);border-top:1px solid var(--line);border-bottom:1px solid var(--line);z-index:6}
+.scn-tabs button{display:flex;align-items:center;justify-content:center;gap:14px;border:0;background:transparent;font:inherit;color:var(--muted);padding:14px 24px 16px;cursor:pointer;text-align:left;transition:color .3s,background .3s}
+.scn-tabs button + button{border-left:1px solid var(--line)}
+.scn-tabs .st-ic{width:42px;height:42px;flex:none;border-radius:50%;display:grid;place-items:center;background:#fff;color:var(--blue);transition:background .3s,color .3s}
+.scn-tabs .st-ic svg{width:22px;height:22px}
+.scn-tabs .st-ic{width:64px;height:48px;border-radius:0;padding:0;background:transparent;box-shadow:none}
+.scn-tabs .st-ic img{width:100%;height:100%;object-fit:contain;display:block}
+.scn-tabs .st-tx{display:flex;flex-direction:column;min-width:0}
+.scn-tabs b{font-size:18px;color:inherit;line-height:1.2}
+.scn-tabs small{font-size:13px;color:var(--muted);margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.scn-tabs button.on{color:var(--blue-ink)}
+.scn-tabs button:not(.on):hover{background:rgba(255,255,255,.55);color:var(--blue-ink)}
+.scn-tabs button:not(.on):hover .st-ic{color:var(--orange)}
+.st-bar{position:absolute;left:0;bottom:-1px;width:50%;height:4px;background:var(--orange);border-radius:4px 4px 0 0;transform:translateX(calc(100% * var(--p2)));pointer-events:none}
 .start-body.sb-in{animation:sbIn .6s cubic-bezier(.2,.7,.2,1) both}
 .start-body[data-start="kleb"] .s-cats{margin-top:0}
 @keyframes sbIn{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:none}}
 @media (min-width:901px){
-  .scn-stage{position:relative;height:calc(100svh - 92px);min-height:640px;overflow:hidden}
+  .scn-stage{position:relative;height:calc(100svh - var(--hdr,82px) - var(--tabs-h,76px) + 2px);min-height:600px;overflow:hidden}
   .scn-stage > .s-hero{position:absolute;inset:0;min-height:0!important;height:100%}
-  .scn-switch{position:absolute;left:40px;top:clamp(24px,13%,110px)}
-}
-@media (min-width:901px) and (max-width:1180px){.scn-switch{left:24px}}
-@media (min-width:901px){
   .scn .s-hero-bg{transform:translate3d(calc(-38% * var(--p1)),calc(4% * var(--p1)),0) scale(calc(1 - .28 * var(--p1)));opacity:calc(1 - var(--p1) * 1.15);transform-origin:30% 60%}
   .scn .s-hero-copy{transform:translate3d(0,calc(-46px * var(--p1)),0);opacity:calc(1 - var(--p1) * 1.6)}
   .scn .s-hero-info{opacity:calc(.85 - var(--p1) * 1.4)!important;translate:calc(40px * var(--p1)) 0}
-  .scn.two .s-hero-copy,.scn.two .s-hero-info,.scn.two .s-hero-bg,.scn.two .s-hero-fig{pointer-events:none!important;visibility:hidden;transition:visibility 0s .5s}
+  .scn.two .s-hero-copy,.scn.two .s-hero-info{pointer-events:none!important;visibility:hidden;transition:visibility 0s .5s}
   .scn2{display:block;position:absolute;inset:0}
   .scn:not(.two) .scn2{pointer-events:none;visibility:hidden;transition:visibility 0s .6s}
   .scn2-fig{position:absolute;left:clamp(60px,6vw,140px);right:0;top:-2%;bottom:4%}
-  .scn2-guns,.scn2-glue{position:absolute;display:block;height:auto;will-change:transform,opacity}
-  .scn2-guns{width:min(40%,600px);left:43%;top:18%;transform:translate3d(calc(55% * (1 - var(--p2))),calc(-6% * (1 - var(--p2))),0) rotate(calc(6deg * (1 - var(--p2))));opacity:calc(var(--p2) * 1.4);filter:drop-shadow(0 26px 26px rgba(0,60,100,.22))}
-  .scn2-glue{width:min(30%,440px);left:40%;top:50%;transform:translate3d(calc(-40% * (1 - var(--p2))),calc(30% * (1 - var(--p2))),0);opacity:calc(var(--p2) * 1.6 - .2);filter:drop-shadow(0 28px 22px rgba(0,40,70,.3))}
-  .scn2-floor{position:absolute;left:38%;right:22%;bottom:16%;height:14%;background:radial-gradient(50% 50% at 50% 50%,rgba(0,90,136,.24),transparent 70%);filter:blur(10px);opacity:var(--p2)}
-  .scn2-grid{position:relative;z-index:2;height:100%;display:flex;align-items:center;max-width:none;padding-left:40px;padding-right:40px}
+  .scn2-img{position:absolute;display:block;height:auto;width:min(38%,560px);left:35%;top:28%;will-change:transform,opacity;transform:translate3d(calc(45% * (1 - var(--p2))),calc(-4% * (1 - var(--p2))),0) rotate(calc(4deg * (1 - var(--p2))));opacity:calc(var(--p2) * 1.4);filter:drop-shadow(0 26px 26px rgba(0,60,100,.22))}
+  .scn2-floor{position:absolute;left:38%;right:24%;top:62%;bottom:auto;height:14%;background:radial-gradient(50% 50% at 50% 50%,rgba(0,90,136,.24),transparent 70%);filter:blur(10px);opacity:var(--p2)}
+  .scn .scn2 .scn2-grid.wrap{position:relative;z-index:2;height:100%;display:flex;align-items:center;max-width:none!important;width:100%;margin:0!important;padding-left:40px!important;padding-right:40px!important}
   .scn2-copy{max-width:520px;transform:translate3d(0,calc(54px * (1 - var(--p2))),0);opacity:calc(var(--p2) * 1.8 - .8)}
   .scn2-copy .s-eyebrow{font-size:16px;letter-spacing:.13em;margin-bottom:16px}
   .scn2-h{font-size:clamp(34px,4.4vw,54px);line-height:1.08;color:var(--blue-ink);font-weight:700;letter-spacing:.01em;text-shadow:0 0 18px var(--bg),0 0 6px var(--bg)}
@@ -5238,22 +5211,29 @@ document.head.insertAdjacentHTML('beforeend',`<style>
   .scn2-info{position:absolute;right:clamp(24px,4vw,80px);top:50%;z-index:2;transform:translate3d(calc(40px * (1 - var(--p2))),-50%,0);opacity:calc(var(--p2) * 1.8 - .8)}
   .scn2-info .s-stats li{animation:none}
 }
+@media (min-width:901px) and (max-width:1180px){.scn .scn2 .scn2-grid.wrap{padding-left:24px!important;padding-right:24px!important}}
+/* Start Klebepistolen & Klebstoffe: Bild im selben Rahmen wie der GLUEJET (gleiche Größe, gleiche Position) */
+@media (min-width:901px){
+  .scn2-fig{top:20px;bottom:14px;left:clamp(200px,18vw,320px);right:clamp(210px,15vw,280px);display:flex;align-items:center;justify-content:center}
+  .scn2-img{position:relative;left:auto;top:auto;flex:none;height:100%;width:auto;max-width:none;aspect-ratio:485/432;object-fit:contain;scale:1.4}
+  .scn2-floor{left:8%;right:8%;top:70%}
+}
 @media (min-width:901px) and (max-width:1100px){.scn2-info{display:none}}
 @media (max-width:900px){
   .scn-stage{display:flex;flex-direction:column}
-  .scn-switch{order:-1;align-self:center;margin:14px 16px 0}
-  .scn-switch button{padding:9px 14px;font-size:14px}
+  .scn-tabs button{padding:10px 8px 12px;gap:8px;justify-content:center}
+  .scn-tabs .st-ic{width:44px;height:34px;padding:0;border-radius:0}.scn-tabs .st-ic svg{width:18px;height:18px}
+  .scn-tabs b{font-size:14px}.scn-tabs small{display:none}
   .scn.two .s-hero{display:none}
   .scn.two .scn2{display:block;position:relative;padding:28px 0 40px;background:linear-gradient(180deg,var(--bg),#EAF4FA)}
-  .scn2-fig{position:relative;height:0;padding-bottom:64%;margin:0 16px 18px}
-  .scn2-guns,.scn2-glue{height:auto;display:block;position:absolute}
-  .scn2-guns{right:0;top:0;width:86%;filter:drop-shadow(0 18px 18px rgba(0,60,100,.2))}
-  .scn2-glue{left:0;bottom:0;width:66%;filter:drop-shadow(0 20px 16px rgba(0,40,70,.26))}
+  .scn2-fig{position:relative;margin:0 16px 18px}
+  .scn2-img{display:block;width:100%;height:auto;filter:drop-shadow(0 18px 18px rgba(0,60,100,.2))}
   .scn2-floor{display:none}
   .scn2-h{font-size:clamp(28px,7vw,40px);line-height:1.1;color:var(--blue-ink);font-weight:700}
   .scn2-lead{color:var(--muted);margin-top:12px}
   .scn2-info{margin:24px 16px 0}.scn2-info .s-stats li{animation:none}
 }
+@media (max-width:420px){.scn-tabs .st-ic{display:none}.scn-tabs b{font-size:13.5px;text-align:center}}
 @media (prefers-reduced-motion:reduce){.scn,.scn.two{transition:none}.start-body.sb-in{animation:none}}
 .st-sib{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,240px),1fr));gap:14px}
 .st-sib a{display:flex;align-items:center;gap:14px;background:#fff;border:1px solid var(--line);border-radius:8px;padding:12px 16px 12px 12px;text-decoration:none;color:var(--blue-ink);transition:border-color .2s,box-shadow .2s,transform .2s}
@@ -5907,9 +5887,29 @@ html body header.site .hdr-korb{width:42px;padding:0;justify-content:center}
 @media print{header.site,footer.site,.cta-dock,.cta-fly,.shp-noprint,.announce,#toast{display:none!important}body{background:#fff}.page-head{background:#fff;border:0;padding:0 0 12px}.shp-best{border:0;padding:0}section.block{padding:0}}
 </style>`);
 
+/* Start Klebepistolen & Klebstoffe: Bild so verschieben, dass das abgeschnittene Kabel rechts genau am orangen Strich der Kennzahlen endet */
+function kkAusrichten(){ const img=document.querySelector('#app .scn2-img'), fig=img&&img.parentElement, info=document.querySelector('#app .scn2-info'), st=info&&info.querySelector('.s-stats');
+  if(!img) return; img.style.translate='';
+  if(!st||innerWidth<901||!info.offsetParent||!info.offsetWidth) return;
+  const strich=info.offsetParent.getBoundingClientRect().left+info.offsetLeft+st.offsetLeft;
+  const sc=parseFloat(getComputedStyle(img).scale)||1, w=img.offsetWidth*sc;
+  const rechts=fig.getBoundingClientRect().left+img.offsetLeft+img.offsetWidth/2+w/2;
+  img.style.translate=Math.round(strich-rechts)+'px 0'; }
+addEventListener('resize',kkAusrichten); new MutationObserver(()=>setTimeout(kkAusrichten,30)).observe(document.getElementById('app'),{childList:true}); setTimeout(kkAusrichten,80); document.fonts&&document.fonts.ready.then(kkAusrichten);
 window.addEventListener('popstate',()=>route());
+/* Produktdomains: gluejet.com/.de → GLUEJET-Seite, tapejet.com/.de → TAPEJET-Seite.
+   Live zusätzlich als 301 beim Hoster einrichten (siehe Livegang-Checkliste); dies ist die Absicherung im Browser. */
+const PRODUKT_DOMAINS={gluejet:'gluejet',tapejet:'tapejet'};
+(function(){ const h=location.hostname.toLowerCase().replace(/^www\./,''), m=h.match(/^([a-z]+)\.(com|de)$/), v=m&&PRODUKT_DOMAINS[m[1]]; if(!v) return;
+  location.replace(SITE+((typeof PATHS!=='undefined'&&PATHS[v])||'/de/klebeplotter/'+v+'/')+location.hash); })();
 route();
-/* Startseite: Umschalter Klebeplotter | Pistolen & Klebstoffe (zwei eigene Startseiten, Wahl wird gemerkt) */
+/* Höhe der Reiterleiste für die erste Ansicht der Startseite */
+function tabsH(){ const t=document.querySelector('#app .scn-tabs'), hd=document.querySelector('header.site');
+  if(t) document.documentElement.style.setProperty('--tabs-h',t.getBoundingClientRect().height+'px');
+  if(hd&&window.scrollY<10) document.documentElement.style.setProperty('--hdr',hd.getBoundingClientRect().height+'px'); }
+addEventListener('resize',tabsH); new MutationObserver(tabsH).observe(document.getElementById('app'),{childList:true}); setTimeout(tabsH,60); document.fonts&&document.fonts.ready.then(tabsH);
+
+/* Startseite: Umschalter Klebeplotter | Klebepistolen & Klebstoffe (zwei eigene Startseiten, Wahl wird gemerkt) */
 function setStartMode(m,anim){ const sc=document.getElementById('scn'); if(!sc) return; const k=m==='kleb';
   if(!anim){ sc.classList.add('scn-now'); requestAnimationFrame(()=>requestAnimationFrame(()=>sc.classList.remove('scn-now'))); }
   sc.classList.toggle('two',k);
@@ -5923,19 +5923,7 @@ function scnMeasure(){ document.querySelectorAll('#app .scn-switch').forEach(sw=
 addEventListener('resize',scnMeasure); new MutationObserver(()=>scnMeasure()).observe(document.getElementById('app'),{childList:true}); setTimeout(scnMeasure,50); document.fonts&&document.fonts.ready.then(scnMeasure);
 document.addEventListener('click',e=>{ const b=e.target.closest&&e.target.closest('[data-scn]'); if(!b) return; e.preventDefault(); setStartMode(b.dataset.scn,true); });
 
-/* Startseite: Kachel unter der Maus wird groß; kurze Sperre nach dem Wechsel verhindert Flackern */
-(function(){
-  let lockT=0;
-  document.addEventListener('mouseover',e=>{ const t=e.target.closest&&e.target.closest('.hx-t'); if(!t) return; const d=t.closest('.hx'); if(!d||Date.now()<lockT||d.dataset.act===t.dataset.k) return;
-    /* Plätze bleiben stabil: die bisher große Kachel rückt auf den Platz der angefahrenen Vorschau */
-    const tiles=[...d.querySelectorAll('.hx-t')], prev=d.dataset.act, slot=t.dataset.slot;
-    if(!prev){ tiles.filter(x=>x!==t).forEach((x,i)=>x.dataset.slot=i?'b':'a'); }
-    else { const pt=d.querySelector('.hx-t[data-k="'+prev+'"]'); if(pt) pt.dataset.slot=slot||'a'; }
-    t.dataset.slot=''; d.dataset.act=t.dataset.k; lockT=Date.now()+550; });
-  /* Zurück in die Grundstellung erst, wenn die Maus den ganzen Bildbereich verlässt */
-  document.addEventListener('mouseout',e=>{ const f=e.target.closest&&e.target.closest('.s-hero-fig'); if(!f) return; const to=e.relatedTarget; if(to&&f.contains(to)) return;
-    const d=f.querySelector('.hx'); setTimeout(()=>{ if(d&&!f.matches(':hover')) d.dataset.act=''; },300); });
-})();
+
 
 
 
@@ -5976,6 +5964,99 @@ document.addEventListener('click',e=>{ const b=e.target.closest&&e.target.closes
   const req=()=>{ if(!raf) raf=requestAnimationFrame(upd); };
   addEventListener('scroll',req,{passive:true}); addEventListener('resize',req); addEventListener('hashchange',()=>setTimeout(req,60)); addEventListener('popstate',()=>setTimeout(req,60));
   setTimeout(req,300);
+})();
+
+
+/* Startseite: jede neue Ansicht wechselt selbstständig zwischen Klebeplotter und Klebepistolen & Klebstoffe (ohne orangen Strich).
+   Beim ersten Scrollen oder sobald oben eine Seite gewählt wird, rastet die Startseite ein und der orange Strich erscheint unter ihr.
+   Nur PC (Maus, ab 1024 px): beim Scrollen bleibt die Auswahlleiste unter dem Menü stehen und wird fließend zu einer waagerechten
+   Pille unter Sprachauswahl und „Jetzt anfragen“, genau so breit wie beide zusammen. Symbole, Titel und Strich gleiten einzeln. */
+(function(){
+  const ROT_MS=5500, WEG=220, GAP=12;
+  const st=document.createElement('style');
+  st.textContent=`
+.scn .st-bar{transition:opacity .45s}
+.scn:not(.locked) .st-bar{opacity:0}
+.scn-pill{position:fixed;left:0;top:0;z-index:39;display:none;pointer-events:none;border:1px solid var(--line);will-change:transform,width,height}
+.scn-pill.on{display:block}
+.sp-div{position:absolute;left:50%;top:18%;bottom:18%;width:1px;background:var(--line)}
+.sp-b{position:fixed;left:0;top:0;z-index:39;display:none;grid-template-columns:1fr 1fr;gap:2px;padding:4px;pointer-events:none;box-sizing:border-box}
+.sp-b.on{display:grid}.sp-b.act{pointer-events:auto}
+.sp-b button{display:flex;align-items:center;justify-content:center;gap:6px;min-width:0;border:0;background:none;font:inherit;color:var(--muted);padding:6px 6px 8px;border-radius:999px;cursor:pointer;transition:color .3s,background .3s}
+.sp-b button.on{color:var(--blue-ink)}
+.sp-b.act button:hover{background:var(--bg);color:var(--blue-ink)}
+.sp-b img{width:26px;height:19px;flex:none;object-fit:contain;display:block;transform-origin:0 0;will-change:transform}
+.sp-t{position:relative;display:block;font-size:12px;font-weight:700;line-height:1.2;white-space:nowrap;transform-origin:0 0;will-change:transform}
+.sp-s{display:block;opacity:var(--so,1)}
+.sp-l{position:absolute;left:0;top:0;opacity:var(--to,0)}
+.sp-l small{position:absolute;left:0;top:100%;margin-top:1.33px;font-size:8.67px;font-weight:400;line-height:1.2;color:var(--muted);white-space:nowrap;opacity:var(--sm,0)}
+.sp-ind{position:absolute;top:0;left:0;height:3px;background:var(--orange);border-radius:3px;transform-origin:0 0;will-change:transform;transition:left .45s cubic-bezier(.65,0,.35,1),opacity .4s}
+.sp-b:not(.locked) .sp-ind{opacity:0}`;
+  document.head.appendChild(st);
+  const box=document.createElement('div'); box.className='scn-pill'; box.setAttribute('aria-hidden','true'); box.innerHTML='<span class="sp-div"></span>';
+  const B=document.createElement('div'); B.className='sp-b'; B.setAttribute('role','group'); B.setAttribute('aria-label','Startseite wählen');
+  B.innerHTML=`<button type="button" data-scn="plot" aria-label="Klebeplotter" title="Klebeplotter"><img src="img/ic-gluejet.webp" alt="" aria-hidden="true"><span class="sp-t" aria-hidden="true"><span class="sp-s">Plotter</span><span class="sp-l">Klebeplotter<small>GLUEJET® &amp; TAPEJET®</small></span></span></button><button type="button" data-scn="kleb" aria-label="Klebepistolen &amp; Klebstoffe" title="Klebepistolen &amp; Klebstoffe"><img src="img/ic-mech.webp" alt="" aria-hidden="true"><span class="sp-t" aria-hidden="true"><span class="sp-s">Pistolen</span><span class="sp-l">Klebepistolen &amp; Klebstoffe<small>Exakt® Pistolen, Schmelz- und Kaltklebstoffe</small></span></span></button><span class="sp-ind" aria-hidden="true"></span>`;
+  document.body.appendChild(box); document.body.appendChild(B);
+  const div=box.querySelector('.sp-div'), ind=B.querySelector('.sp-ind'), btns=[...B.querySelectorAll('button')];
+  const pc=matchMedia('(min-width:1024px) and (any-hover:hover) and (any-pointer:fine)'), cl=x=>Math.max(0,Math.min(1,x));
+  const ease=t=>t*t*t*(t*(6*t-15)+10), lerp=(a,b,e)=>a+(b-a)*e, R=(l,t,w,h)=>({left:l,top:t,width:w,height:h});
+  let LOCK=false, lastS=null, timer=0, raf=0;
+  const sc=()=>document.getElementById('scn');
+  const logoKK=on=>{ const hd=document.querySelector('header.site'); if(hd) hd.style.setProperty('--kk',on?'1':'0'); };
+  function sync(){ const s=sc(); if(!s) return logoKK(false); const k=s.classList.contains('two'); logoKK(k);
+    s.classList.toggle('locked',LOCK); B.classList.toggle('locked',LOCK);
+    btns.forEach(b=>{ const on=(b.dataset.scn==='kleb')===k; b.classList.toggle('on',on); b.setAttribute('aria-pressed',on?'true':'false'); });
+    if(!B.offsetWidth) return; const a=k?btns[1]:btns[0];
+    ind.style.left=(a.offsetLeft+12)+'px'; ind.style.width=(a.offsetWidth-24)+'px'; ind.style.top=(B.offsetHeight-6)+'px'; }
+  function stop(){ clearInterval(timer); timer=0; }
+  function lock(){ if(LOCK) return; LOCK=true; stop(); sync(); }
+  function rotate(){ if(timer||LOCK||!sc()) return;
+    timer=setInterval(()=>{ const s=sc(); if(!s||LOCK) return stop(); if(document.hidden) return;
+      setStartMode(s.classList.contains('two')?'plot':'kleb',true); sync(); },ROT_MS); }
+  function off(){ box.classList.remove('on'); B.classList.remove('on','act'); const s=sc(), bar=s&&s.querySelector('.scn-tabs'); if(bar) bar.style.visibility=''; }
+  /* FLIP: Teil steht am Ziel (Pille) und wird per Transform auf die Zwischenlage zwischen Leiste (S) und Pille (F) gesetzt */
+  const flip=(el,S,F,e,uni)=>{ const x=lerp(S.left,F.left,e), y=lerp(S.top,F.top,e), w=lerp(S.width,F.width,e), h=lerp(S.height,F.height,e);
+    const sy=h/F.height, sx=uni?sy:w/F.width; el.style.transform=`translate(${(x-F.left).toFixed(2)}px,${(y-F.top).toFixed(2)}px) scale(${sx.toFixed(4)},${sy.toFixed(4)})`; };
+  /* Zielbreite: von der Sprachauswahl bis zum Ende von „Jetzt anfragen“ */
+  function ziel(){ const l=document.getElementById('langBtn'), c=document.querySelector('header.site .hdr-cta'); if(!l||!c) return null;
+    const a=l.getBoundingClientRect(), b=c.getBoundingClientRect(); if(!a.width||!b.width) return null; return {x:a.left, w:b.right-a.left}; }
+  function upd(){ raf=0; const s=sc(), bar=s&&s.querySelector('.scn-tabs'), hd=document.querySelector('header.site'), z=ziel();
+    if(!pc.matches||!bar||!hd||!z) return off();
+    const t=cl(scrollY/WEG), e=ease(t);
+    if(t<=0) return off();
+    const hb=hd.getBoundingClientRect().bottom, a0=bar.getBoundingClientRect(), dy=Math.max(0,hb-a0.top);
+    const a=R(a0.left,a0.top+dy,a0.width,a0.height); /* Leiste bleibt unter dem Menü stehen */
+    const top=Math.max(GAP,hb+GAP), X=z.x;
+    box.classList.add('on'); B.classList.add('on'); B.classList.toggle('act',e>.75); bar.style.visibility='hidden';
+    B.style.left=X+'px'; B.style.top=top+'px'; B.style.width=z.w+'px'; sync();
+    const bw=B.offsetWidth, bh=B.offsetHeight;
+    const w=lerp(a.width,bw+2,e), h=lerp(a.height,bh+2,e), x=lerp(a.left,X-1,e), y=lerp(a.top,top-1,e);
+    box.style.transform=`translate(${x.toFixed(2)}px,${y.toFixed(2)}px)`; box.style.width=w.toFixed(2)+'px'; box.style.height=h.toFixed(2)+'px';
+    box.style.borderRadius=(h/2*ease(cl(t*1.25))).toFixed(2)+'px';
+    box.style.background=`rgb(${Math.round(lerp(242,255,e))},${Math.round(lerp(244,255,e))},${Math.round(lerp(246,255,e))})`;
+    box.style.boxShadow=`0 ${(14*e).toFixed(1)}px ${(34*e).toFixed(1)}px -16px rgba(0,60,100,${(.45*e).toFixed(3)})`;
+    div.style.opacity=cl(1-e*3).toFixed(3);
+    const tabs=bar.querySelectorAll('button[data-scn]');
+    btns.forEach((pb,i)=>{ const tb=tabs[i]; if(!tb) return;
+      const si=tb.querySelector('.st-ic img')||tb.querySelector('.st-ic'), stt=tb.querySelector('.st-tx b');
+      const im=pb.querySelector('img'), tx=pb.querySelector('.sp-t');
+      const Fi=R(X+im.offsetLeft,top+im.offsetTop,im.offsetWidth,im.offsetHeight), Ft=R(X+tx.offsetLeft,top+tx.offsetTop,tx.offsetWidth,tx.offsetHeight);
+      if(si){ const r=si.getBoundingClientRect(); flip(im,R(r.left,r.top+dy,r.width,r.height),Fi,e,false); }
+      if(stt){ const r=stt.getBoundingClientRect(); flip(tx,R(r.left,r.top+dy,r.width,r.height),Ft,e,true); }
+      /* langer Titel blendet in den kurzen Pillen-Titel über, Unterzeile blendet zuerst aus */
+      tx.style.setProperty('--to',cl(1-(e-.2)/.4).toFixed(3)); tx.style.setProperty('--so',cl((e-.3)/.4).toFixed(3)); tx.style.setProperty('--sm',cl(1-e*2.6).toFixed(3)); });
+    const sbar=bar.querySelector('.st-bar');
+    if(sbar){ const r=sbar.getBoundingClientRect();
+      flip(ind,R(r.left,r.top+dy,r.width,r.height),R(X+ind.offsetLeft,top+ind.offsetTop,ind.offsetWidth,ind.offsetHeight),e,false); }
+  }
+  const req=()=>{ if(!raf) raf=requestAnimationFrame(upd); };
+  /* Jeder neue Aufruf der Startseite wechselt wieder automatisch, bis gescrollt oder gewählt wird */
+  function init(){ const s=sc(); if(s){ if(s!==lastS){ lastS=s; LOCK=false; stop(); } sync(); if(scrollY>2) lock(); else rotate(); } else { lastS=null; stop(); sync(); } req(); }
+  addEventListener('scroll',()=>{ if(!LOCK&&sc()&&scrollY>2) lock(); req(); },{passive:true});
+  addEventListener('resize',req);
+  document.addEventListener('click',e=>{ const b=e.target.closest&&e.target.closest('[data-scn]'); if(!b) return; lock(); setTimeout(()=>{ sync(); req(); },0); });
+  new MutationObserver(()=>setTimeout(init,0)).observe(document.getElementById('app'),{childList:true});
+  init();
 })();
 
 
