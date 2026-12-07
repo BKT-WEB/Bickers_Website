@@ -51,12 +51,12 @@ await a.screenshot({ path: "test/screenshots/41-admin-testmodus-an.png" });
 // (frischer Browser: der Katalog wird 30 Sekunden zwischengespeichert)
 const g2 = await (await browser.newContext({ viewport: { width: 1366, height: 900 } })).newPage(); beobachten(g2, "Gast 2");
 await g2.goto(WEB + "/de/shop/"); await g2.waitForSelector(".shp-card:not(.shp-skel)");
-ok((await g2.locator(".shp-card:not(.shp-skel)").count()) === 3, "Katalog zeigt 3 Testartikel");
+ok((await g2.locator(".shp-card:not(.shp-skel)").count()) === 32, "Katalog zeigt 5 mechanische Klebepistolen und 27 Klebesticks"); ok((await g2.locator(".shp-card").first().textContent()).includes("Exakt VE-192"), "Erster Artikel: Bickers Exakt VE-192");
 ok(!(await g2.locator(".shp-preis").allTextContents()).join(" ").includes("€"), "Gast sieht keine Preise");
 const bild = await g2.evaluate(async () => { const r = await fetch(document.querySelector(".shp-card img").getAttribute("src")); return r.headers.get("content-type"); });
-ok(/svg/.test(bild), "Testartikel haben ein Testbild von der Website (keine Odoo-Anfrage)");
-await g2.locator('[data-menge="990012"]').fill("12");
-await g2.locator('[data-korb-add="990012"]').click();
+ok(/image\/webp/.test(bild), "Testartikel zeigen das Bild von der Website (keine Odoo-Anfrage)");
+await g2.locator('[data-menge="990022"]').fill("12");
+await g2.locator('[data-korb-add="990022"]').click();
 await g2.goto(WEB + "/de/shop/kasse/"); await g2.waitForSelector("#shpGastForm");
 await g2.fill("#sa-firma", "Probe GmbH"); await g2.fill("#sa-name", "Paula Probe"); await g2.fill("#sa-mail", "paula@probe.example");
 await g2.fill("#sa-tel", "0201 1"); await g2.fill("#sa-rech", "Probe GmbH\nWeg 1\n45127 Essen"); await g2.fill("#sa-kdnr", "TEST-1002");
@@ -81,7 +81,7 @@ await k.goto(WEB + "/de/konto/anmelden/"); await k.fill("#sl-mail", "paula@probe
 await k.click("#shpLogin button[type=submit]"); await k.waitForSelector(".shp-konto-kopf");
 ok((await k.locator(".shp-konto-kopf").textContent()).includes("TEST-1002"), "Mein Konto zeigt Testkunde TEST-1002");
 await k.goto(WEB + "/de/shop/"); await k.waitForSelector(".shp-card .shp-preis");
-const preis = await k.locator('.shp-card:has([data-korb-add="990012"]) .shp-preis').textContent();
+const preis = await k.locator('.shp-card:has([data-korb-add="990022"]) .shp-preis').textContent();
 ok(preis.includes("13,05") && preis.includes("11,00"), "Preisliste −10 % (13,05 €) und Staffel ab 10 Stück (11,00 €)");
 await k.screenshot({ path: "test/screenshots/42-testmodus-katalog-kunde-handy.png", fullPage: true });
 await k.locator('[data-korb-add="990011"]').click();

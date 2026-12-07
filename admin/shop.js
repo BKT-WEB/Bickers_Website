@@ -227,11 +227,11 @@ function kontenBinden() {
 function testenHTML(d) {
   const test = d.testmodus
     ? `<div class="grp testmodus an"><h3>Testmodus ist an</h3>
-      <p>Im Shop stehen drei <b>TEST</b>-Artikel. Zum Zuordnen gibt es zwei Testkunden: <span class="mono">TEST-1001</span> (Listenpreise) und <span class="mono">TEST-1002</span> (Preisliste −10 %, Klebesticks ab 10 Stück 11,00 €).</p>
+      <p>Im Shop stehen die <b>mechanischen Klebepistolen</b> (5) und <b>alle Klebesticks</b> (27) aus Ihrem Sortiment, mit Artikelnummern und Bildern von der Website. Die Preise sind <b>Testpreise</b>. Zum Zuordnen gibt es zwei Testkunden: <span class="mono">TEST-1001</span> (Listenpreise) und <span class="mono">TEST-1002</span> (Preisliste −10 %, Klebestick 040 gelblich Ø 11,3 mm ab 10 Stück 11,00 €).</p>
       <p class="hinweis">Bestellungen von Testkunden gehen nicht an Odoo. Die Website tut so, als hätte Odoo ein Angebot angelegt. Unter „Bestellungen“ können Sie „bestätigt“ oder „storniert“ nachspielen.</p>
       <p><button class="btn" type="button" data-test="aus">Testdaten entfernen</button> <span class="hinweis">löscht Testartikel, Testkunden, Testbestellungen sowie Anträge und Konten, die dazu gehören</span></p></div>`
     : `<div class="grp testmodus"><h3>Testmodus</h3>
-      <p>Den Shop ohne Odoo ausprobieren: Beispielartikel, eine Preisliste und zwei Testkunden anlegen. Testdaten sind gekennzeichnet und erscheinen nicht in der Sitemap.</p>
+      <p>Den Shop ohne Odoo ausprobieren: die mechanischen Klebepistolen und alle Klebesticks aus Ihrem Sortiment (mit Testpreisen), eine Testpreisliste und zwei Testkunden anlegen. Testdaten erscheinen nicht in der Sitemap und werden nicht von Suchmaschinen erfasst.</p>
       <p><button class="btn primary" type="button" data-test="an">Testdaten laden</button></p></div>`;
   return `${test}
   <div class="grp"><h3>So spielen Sie den Ablauf durch</h3>
@@ -240,7 +240,7 @@ function testenHTML(d) {
       <br><a class="btn mini" href="/de/shop/" target="_blank" rel="noopener">Shop in neuem Tab öffnen</a></li>
     <li><b>Als Gast:</b> Artikel in den Warenkorb legen, „Bestellung anfragen“ ausfüllen und ein Kundenkonto mit Passwort beantragen. Als Kundennummer z. B. <span class="mono">TEST-1002</span> eintragen. Gäste sehen keine Preise.</li>
     <li><b>Hier in /admin:</b> Reiter „Anträge“ → Testkunden auswählen → „Zuordnen und freigeben“. Die Bestellung steht danach unter „Bestellungen“ mit einer TEST-Angebotsnummer.</li>
-    <li><b>Als Kunde anmelden</b> (am besten in einem privaten Fenster): Preise ansehen (TEST-1002: −10 %, Klebesticks ab 10 Stück 11,00 €), direkt bestellen, „Mein Konto“ ansehen.</li>
+    <li><b>Als Kunde anmelden</b> (am besten in einem privaten Fenster): Preise ansehen (TEST-1002: −10 %, Klebestick 040 gelblich Ø 11,3 mm ab 10 Stück 11,00 €), direkt bestellen, „Mein Konto“ ansehen.</li>
     <li><b>Status nachspielen:</b> unter „Bestellungen“ auf „Test: bestätigen“ oder „Test: stornieren“ klicken und „Mein Konto“ neu laden.</li>
     <li><b>Konten ausprobieren:</b> unter „Konten“ sperren, entsperren, einen Passwort-Link erzeugen.</li>
     <li>Zum Schluss <b>Testdaten entfernen</b>.</li>

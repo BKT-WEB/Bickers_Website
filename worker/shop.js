@@ -148,26 +148,53 @@ const BESTELL_ID = /BK\d{6}-[A-Z2-7]{5}/;
 // nicht an Odoo; die Website simuliert die Rückmeldung (siehe senden()).
 const TEST_AB = 990000;
 const TEST_LISTE = [990001, "Testpreisliste Händler (−10 %)"];
+// Testartikel aus dem Sortiment der Website (index.html: mechanische Klebepistolen, SORT „klebesticks“).
+// Namen, Artikelnummern und Bilder wie auf der Website; Preise sind TESTPREISE (Odoo liefert später die echten).
+const TEST_PISTOLEN = [
+  ["Bickers Exakt VE-192", "VE-192", 39.9, "img/mech192.webp", "Leichte, handliche Klebepistole für den täglichen Einsatz. Arbeitstemperatur 190 °C mit Überhitzungsschutz, 100 W Heizleistung, für Klebesticks Ø 11,3 mm."],
+  ["Bickers Exakt VE-212", "VE-212", 59.9, "img/mech212.webp", "Klebepistole mit Temperaturregler von 120 bis 220 °C, 220 W Heizleistung, Dosiermengenbegrenzer, für Klebesticks Ø 11,3 mm."],
+  ["Bickers Exakt VE-230", "VE-230", 79.9, "img/mech230.webp", "Leistungsstarke Klebepistole mit Temperaturregler von 130 bis 230 °C, 300 W Heizleistung, großer abnehmbarer Ständer, für Klebesticks Ø 11,3 mm."],
+  ["Bickers Super-306", "Super-306", 169.0, "img/mech306.webp", "Industrieklebepistole mit 600 W und Temperaturregler von 140 bis 230 °C, für Klebesticks Ø 18,3 mm."],
+  ["Bickers MS-250", "MS-250", 690.0, "img/pn-ms250.webp", "Granulatgerät mit mechanisch betätigter Handpumpe, Temperatureinstellung von 20 bis 200 °C, 600 W Heizleistung, 250 g Tankinhalt."],
+];
+const S11 = "Ø 11,3 × 200 mm", S18 = "Ø 18,3 × 300 mm";
+// [Typ, Farbe, Größen, Ausnahmen der Artikelnummer]; Artikelnummer sonst 100 + Typ-Ziffern + 200 bzw. 300 (wie auf der Website)
+const TEST_STICKS = [
+  ["039-KF", "klar", [S11]], ["040", "gelblich", [S11, S18]], ["041-H", "transparent", [S11, S18], { [S11]: "10041203" }],
+  ["041-K", "klar", [S11, S18], { [S18]: "10041305" }], ["042", "braun", [S11, S18]], ["043", "weiß", [S11, S18]],
+  ["044", "grau", [S11, S18]], ["045", "schwarz", [S11, S18]], ["046", "bernstein", [S11, S18]], ["047", "grün", [S11]],
+  ["048", "gelb", [S11]], ["049", "blau", [S11]], ["050", "rot", [S11]], ["052-B", "transparent", [S11]],
+  ["053-A", "transparent", [S11, S18]], ["054", "orange", [S11, S18]], ["061 Polyamid", "natur", [S11], { [S11]: "10061090" }],
+];
+const TEST_ARTIKEL = [
+  ...TEST_PISTOLEN.map(([name, code, preis, bild, text], i) => ({ id: 990011 + i, name, default_code: code, list_price: preis, description_sale: text, public_categ_ids: [990001], website_sequence: i + 1, bild })),
+  ...TEST_STICKS.flatMap(([typ, farbe, groessen, ex = {}]) => groessen.map((g) => ({ typ, farbe, g, art: ex[g] || "100" + typ.slice(1, 3) + (g === S11 ? "200" : "300") })))
+    .map(({ typ, farbe, g, art }, i) => ({
+      id: 990021 + i, name: `Klebestick ${typ} ${farbe}, ${g}`, default_code: art, list_price: typ.includes("Polyamid") ? 34.9 : g === S11 ? 14.5 : 19.9,
+      description_sale: `Bickers Schmelzklebstoff-Stick, Farbe ${farbe}, ${g}. Passend für ${g === S11 ? "Bickers Exakt VE-192, VE-212 und VE-230" : "Bickers Super-306"}.`,
+      public_categ_ids: [g === S11 ? 990002 : 990003], website_sequence: 100 + i, bild: "img/sch-sticks.webp",
+    })),
+];
+const TEST_STAFFEL_ID = 990022; // Klebestick 040 gelblich, Ø 11,3 × 200 mm
 const TEST_DATEN = {
   "product.public.category": [
-    { id: 990001, name: "Klebepistolen (Test)", sequence: 1 },
-    { id: 990002, name: "Schmelzklebstoffe (Test)", sequence: 2 },
+    { id: 990001, name: "Mechanische Klebepistolen", sequence: 1 },
+    { id: 990002, name: "Klebesticks Ø 11,3 mm", sequence: 2 },
+    { id: 990003, name: "Klebesticks Ø 18,3 mm", sequence: 3 },
   ],
-  "product.template": [
-    { id: 990011, name: "TEST Klebepistole 150 W", default_code: "TEST-KP150", list_price: 39.9, description_sale: "Testartikel: Handliche Heißklebepistole für Klebesticks 11 mm. Nur zum Ausprobieren des Shops.", public_categ_ids: [990001], website_sequence: 1 },
-    { id: 990012, name: "TEST Klebesticks transparent 11 × 200 mm, 1 kg", default_code: "TEST-KS11", list_price: 14.5, description_sale: "Testartikel: Universal-Klebesticks. Für Kunden mit Testpreisliste ab 10 Stück 11,00 €.", public_categ_ids: [990002], website_sequence: 2 },
-    { id: 990013, name: "TEST Klebegranulat braun, 5 kg", default_code: "TEST-GR5", list_price: 52, description_sale: "Testartikel: Schmelzklebstoff-Granulat für Tankanlagen.", public_categ_ids: [990002], website_sequence: 3 },
-  ].map((p) => ({ ...p, is_published: true, sale_ok: true, active: true, write_date: "2026-12-07 12:00:00" })),
+  "product.template": TEST_ARTIKEL.map((p) => ({ ...p, is_published: true, sale_ok: true, active: true, write_date: "2026-12-07 12:00:00" })),
   "product.pricelist": [{ id: TEST_LISTE[0], name: TEST_LISTE[1], active: true, currency_id: [1, "EUR"] }],
   "product.pricelist.item": [
     { id: 990001, pricelist_id: TEST_LISTE, applied_on: "3_global", compute_price: "percentage", percent_price: 10, base: "list_price", min_quantity: 0, active: true },
-    { id: 990002, pricelist_id: TEST_LISTE, applied_on: "1_product", product_tmpl_id: [990012, "TEST Klebesticks"], compute_price: "fixed", fixed_price: 11, min_quantity: 10, active: true },
+    { id: 990002, pricelist_id: TEST_LISTE, applied_on: "1_product", product_tmpl_id: [TEST_STAFFEL_ID, "Klebestick 040"], compute_price: "fixed", fixed_price: 11, min_quantity: 10, active: true },
   ],
   "res.partner": [
     { id: 990101, ref: "TEST-1001", name: "Testkunde Listenpreis GmbH", property_product_pricelist: false, active: true },
     { id: 990102, ref: "TEST-1002", name: "Testkunde Preisliste GmbH", property_product_pricelist: TEST_LISTE, active: true },
   ],
 };
+// Alte Test-IDs (frühere Testdaten), damit „Testdaten entfernen“ auch sie erwischt
+const TEST_ALT = { "product.template": [990011, 990012, 990013], "product.public.category": [990001, 990002] };
 const istTestBestellung = (b) => !!b && ((b.kunde && b.kunde >= TEST_AB) || (b.positionen || []).some((p) => p.id >= TEST_AB));
 
 const sichtbar = (p) => p && p.veroeffentlicht === true && p.verkaufbar !== false && p.aktiv !== false && !!p.name;
@@ -256,7 +283,7 @@ export class ShopSpeicher extends DurableObject {
     return { stand: stand["product.template"] ? stand["product.template"].zeit : null, kategorien, produkte: liste };
   }
   async artikelKurz(id) { const p = await this.g("p:" + id, null); return sichtbar(p) ? { name: p.name, beschreibung: (p.beschreibung || "").replace(/\s+/g, " ").slice(0, 160), test: !!p.test } : null; }
-  async produktSichtbar(id) { const p = await this.g("p:" + id, null); return sichtbar(p) ? { geaendert: p.geaendert || "", test: !!p.test, name: p.name } : null; }
+  async produktSichtbar(id) { const p = await this.g("p:" + id, null); return sichtbar(p) ? { geaendert: p.geaendert || "", test: !!p.test, testBild: p.testBild || null, name: p.name } : null; }
 
   async preiseFuer(kontoId) {
     const k = await this.g("konto:" + kontoId, null);
@@ -586,13 +613,15 @@ export class ShopSpeicher extends DurableObject {
 
   async testdaten(an) {
     if (an) {
+      for (const [modell, ids] of Object.entries(TEST_ALT)) for (const id of ids) { const r = await this.g(MODELLE[modell].praefix + id, null); if (r && r.test) await this.d(MODELLE[modell].praefix + id); }
       for (const [modell, saetze] of Object.entries(TEST_DATEN)) {
         const M = MODELLE[modell];
-        for (const r of saetze) { const key = M.praefix + r.id; await this.p(key, { ...M.uebernehmen(r, { id: r.id }), id: r.id, test: true, empfangen: Date.now() }); }
+        for (const r of saetze) { const key = M.praefix + r.id; await this.p(key, { ...M.uebernehmen(r, { id: r.id }), id: r.id, test: true, ...(r.bild ? { testBild: r.bild } : {}), empfangen: Date.now() }); }
       }
       return { ok: true, test: true };
     }
     for (const [modell, saetze] of Object.entries(TEST_DATEN)) for (const r of saetze) await this.d(MODELLE[modell].praefix + r.id);
+    for (const [modell, ids] of Object.entries(TEST_ALT)) for (const id of ids) { const r = await this.g(MODELLE[modell].praefix + id, null); if (r && r.test) await this.d(MODELLE[modell].praefix + id); }
     let bestellungen = 0, konten = 0, antraege = 0;
     const testBest = new Set();
     for (const b of await this.alle("best:")) if (istTestBestellung(b)) { testBest.add(b.id); await this.d("best:" + b.id); await this.d("offen:" + b.id); bestellungen++; }
@@ -780,10 +809,12 @@ async function produktBild(request, env, ctx, rest, url) {
   if (!id || !env.ODOO_URL) return new Response("Nicht gefunden", { status: 404 });
   const info = await speicher(env).produktSichtbar(id);
   if (!info) return new Response("Nicht gefunden", { status: 404 });
-  if (info.test) { // Testartikel haben kein Bild in Odoo
-    const farbe = ["#0E6FA0", "#5B7FC4", "#A77BC4"][id % 3];
-    const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512"><rect width="512" height="512" rx="24" fill="${farbe}"/><text x="256" y="270" font-family="Arial,sans-serif" font-size="56" font-weight="700" fill="#fff" text-anchor="middle">TESTARTIKEL</text></svg>`;
-    return new Response(svg, { headers: { "Content-Type": "image/svg+xml", "Cache-Control": "public, max-age=300", "X-Content-Type-Options": "nosniff" } });
+  if (info.test) { // Testartikel: Bild von der Website selbst (kein Odoo)
+    if (info.testBild && env.ASSETS) {
+      const r = await env.ASSETS.fetch(new Request(new URL("/" + info.testBild, url.origin)));
+      if (r.ok) return new Response(r.body, { headers: { "Content-Type": r.headers.get("Content-Type") || "image/webp", "Cache-Control": "public, max-age=3600", "X-Content-Type-Options": "nosniff" } });
+    }
+    return new Response("Nicht gefunden", { status: 404 });
   }
   const cache = typeof caches !== "undefined" ? caches.default : null;
   const schluessel = new Request(`${url.origin}/api/shop/bild/${id}?v=${encodeURIComponent(info.geaendert.replace(/\D/g, ""))}`);

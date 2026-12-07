@@ -216,10 +216,10 @@ Zurück zur Übersicht geht es über das **B-Logo** oben links im Baukasten oder
 
 ### Shop testen (ohne Odoo)
 
-Unter **Shop testen** → **Testdaten laden** legt die Website drei TEST-Artikel, zwei Shop-Kategorien, eine Testpreisliste (−10 %, Klebesticks ab 10 Stück 11,00 €) und zwei Testkunden an: `TEST-1001` (Listenpreise) und `TEST-1002` (Testpreisliste). Damit lässt sich alles auf bickers.de durchspielen: Gast-Anfrage mit Kontoantrag, Zuordnen in /admin, Anmelden, Preise, Bestellen, „Mein Konto“.
+Unter **Shop testen** → **Testdaten laden** legt die Website die **mechanischen Klebepistolen** (Exakt VE-192, VE-212, VE-230, Super-306, MS-250) und **alle Klebesticks** (17 Typen, 27 Artikel in Ø 11,3 und 18,3 mm) aus dem Sortiment der Website an: Namen, Artikelnummern und Bilder wie auf der Website, Preise als **Testpreise**. Dazu kommen drei Shop-Kategorien, eine Testpreisliste (−10 %, Klebestick 040 gelblich Ø 11,3 mm ab 10 Stück 11,00 €) und zwei Testkunden: `TEST-1001` (Listenpreise) und `TEST-1002` (Testpreisliste). Damit lässt sich alles auf bickers.de durchspielen: Gast-Anfrage mit Kontoantrag, Zuordnen in /admin, Anmelden, Preise, Bestellen, „Mein Konto“.
 
 - Bestellungen von Testkunden gehen **nicht an Odoo**; die Website tut so, als hätte Odoo ein Angebot angelegt (Angebotsnummer `TEST-…`). Unter „Bestellungen“ spielen **Test: bestätigen** und **Test: stornieren** die Statusänderung aus Odoo nach.
-- Testartikel haben ein Platzhalterbild, stehen nicht in der Sitemap und sind `noindex`. Für Besucher sind sie aber im Shop sichtbar, solange der Testmodus an ist.
+- Testartikel zeigen die Bilder der Website, stehen nicht in der Sitemap und sind `noindex`. Sobald Odoo angebunden ist, vor dem ersten Abgleich **Testdaten entfernen**: Die echten Artikel kommen dann mit Odoo-IDs und echten Preisen. Für Besucher sind sie aber im Shop sichtbar, solange der Testmodus an ist.
 - Der Katalog wird bis zu 30 Sekunden zwischengespeichert; nach dem Laden oder Entfernen ggf. kurz warten und neu laden.
 - **Testdaten entfernen** löscht Testartikel, Testkunden, Testbestellungen sowie Anträge und Konten, die zu Testkunden oder Testbestellungen gehören. Echte Daten aus Odoo bleiben unberührt (Testdaten haben IDs ab 990000).
 
