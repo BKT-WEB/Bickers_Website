@@ -47,6 +47,14 @@
 
   // Zusätzlich nötig (Cloudflare → Workers → bickers-website → Settings → Variables and Secrets):
   //   DEEPL_API_KEY  (Typ "Secret") – Schlüssel von DeepL API Free oder Pro
+  // Für den Shop (Anbindung an Odoo, siehe SHOP.md):
+  //   ODOO_DB        (Typ "Text" oder "Secret") – Name der Odoo-Datenbank
+  //   ODOO_LOGIN     (Typ "Secret") – Anmeldename des Odoo-Benutzers mit dem API-Schlüssel
+  //   ODOO_API_KEY   (Typ "Secret") – API-Schlüssel aus Odoo
+  // ODOO_URL steht unten unter "vars" (nicht im Dashboard doppelt anlegen, sonst überschreibt der Deploy es).
+  "vars": {
+    "ODOO_URL": "https://axmi-odoo-bickers.odoo.com"
+  },
 
   // E-Mail-Versand über Cloudflare Email Routing.
   // Nur diese Adressen dürfen Empfänger sein; jede muss in Cloudflare bestätigt sein.

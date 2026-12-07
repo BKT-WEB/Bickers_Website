@@ -60,6 +60,7 @@ const DEUTSCH = {
   "sortiment-magnolit": "klebstoffe/kaltklebstoffe/magnolit",
   "sortiment-ms-polymer": "klebstoffe/kaltklebstoffe/ms-polymer",
   "sortiment-repair-sticks": "klebstoffe/kaltklebstoffe/repair-sticks",
+  shop: "shop",
 };
 
 // Abschnitt → [Englisch, Spanisch, Französisch]
@@ -118,6 +119,7 @@ const ABSCHNITTE = {
   magnolit: ["magnolit", "magnolit", "magnolit"],
   "ms-polymer": ["ms-polymer", "ms-polimero", "ms-polymere"],
   "repair-sticks": ["repair-sticks", "barras-de-reparacion", "batons-de-reparation"],
+  shop: ["shop", "tienda", "boutique"],
 };
 
 const FREMD = ["en", "es", "fr"];

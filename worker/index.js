@@ -2,6 +2,7 @@
 //
 // Verteilt die Anfragen:
 //  • /api/formular            → Formular-Versand (formular.js)
+//  • /api/shop                → Artikel, Preise und Lagerstatus aus Odoo (shop.js)
 //  • /, /de/, /en/, /es/, /fr/ → Sprachversionen und automatische Übersetzung (uebersetzung.js)
 //  • /api/uebersetzung, /sitemap.xml, /robots.txt → ebenfalls uebersetzung.js
 //  • /admin, /admin/api/…      → Verwaltung mit Zwei-Faktor-Anmeldung und Baukasten (admin.js)
@@ -10,6 +11,7 @@
 // Welche Adressen überhaupt beim Worker ankommen, steht in wrangler.jsonc unter "run_worker_first".
 
 import formular from "./formular.js";
+import shop from "./shop.js";
 import { uebersetzungRoute } from "./uebersetzung.js";
 import { adminRoute } from "./admin.js";
 export { WoerterbuchSpeicher } from "./uebersetzung.js";
@@ -20,6 +22,7 @@ export default {
     const url = new URL(request.url);
 
     if (url.pathname === "/api/formular") return formular.fetch(request, env, ctx);
+    if (url.pathname === "/api/shop") return shop(request, env, ctx);
     if (url.pathname === "/admin" || url.pathname.startsWith("/admin/")) return adminRoute(request, env, ctx);
 
     try {
