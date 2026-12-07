@@ -156,16 +156,15 @@ async function seite(request, env, sprache, ansicht = "start", id = null) {
     return u ? textAusUebersetzung(u, zahlen, sprache) : text;
   };
 
-  const noindex = NOINDEX.includes(ansicht);
-  const hreflang = noindex ? "" :
-    SPRACHEN.map((s) => `<link rel="alternate" hreflang="${s}" href="${adresseVon(s, ansicht, id)}">`).join("") +
-    `<link rel="alternate" hreflang="x-default" href="${ansicht === "start" ? E.site + "/" : adresseVon(E.quelle, ansicht, id)}">`;
-
   // Artikelseite: Titel und Beschreibung aus den Shop-Daten (Odoo), damit Suchmaschinen sie ohne JavaScript sehen
   let artikel = null;
   if (MIT_ID[ansicht] && id && env.SHOP) {
     try { artikel = await env.SHOP.get(env.SHOP.idFromName("shop")).artikelKurz(Number(id)); } catch (e) { console.error("Artikel für Titel:", e); }
   }
+  const noindex = NOINDEX.includes(ansicht) || !!(artikel && artikel.test); // Testartikel nicht indexieren
+  const hreflang = noindex ? "" :
+    SPRACHEN.map((s) => `<link rel="alternate" hreflang="${s}" href="${adresseVon(s, ansicht, id)}">`).join("") +
+    `<link rel="alternate" hreflang="x-default" href="${ansicht === "start" ? E.site + "/" : adresseVon(E.quelle, ansicht, id)}">`;
 
   let titel = "";
   let headErledigt = false;
@@ -174,7 +173,9 @@ async function seite(request, env, sprache, ansicht = "start", id = null) {
     .on("html", {
       element(el) {
         el.setAttribute("lang", sprache);
-        if (fremd) el.setAttribute("class", "ue-laedt");
+        // „im-shop“: Anmelden und Warenkorb im Kopf nur auf Shop-Seiten (ohne Aufblitzen beim Laden)
+        const klassen = [fremd ? "ue-laedt" : "", ansicht.startsWith("shop") ? "im-shop" : ""].filter(Boolean).join(" ");
+        if (klassen) el.setAttribute("class", klassen);
       },
     })
     .on("head", {
@@ -667,7 +668,7 @@ async function glossarSicherstellen(env, sprache) {
 async function sitemap(env) {
   const seiten = Object.keys(ADRESSEN).filter((a) => !NOINDEX.includes(a) && !MIT_ID[a]);
   let artikel = [];
-  try { if (env && env.SHOP) artikel = (await env.SHOP.get(env.SHOP.idFromName("shop")).katalog()).produkte.map((p) => p.id); } catch (e) { console.error("Sitemap: Artikel:", e); }
+  try { if (env && env.SHOP) artikel = (await env.SHOP.get(env.SHOP.idFromName("shop")).katalog()).produkte.filter((p) => !p.test).map((p) => p.id); } catch (e) { console.error("Sitemap: Artikel:", e); }
   const eintrag = (ansicht, id) => {
     const alternativen =
       SPRACHEN.map((s) => `    <xhtml:link rel="alternate" hreflang="${s}" href="${adresseVon(s, ansicht, id)}"/>`).join("\n") +

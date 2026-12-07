@@ -143,6 +143,33 @@ const MODELLE = {
 const MODELL_NAMEN = { "product.template": "Artikel", "product.public.category": "Shop-Kategorien", "product.category": "Produktkategorien", "product.pricelist": "Preislisten", "product.pricelist.item": "Preisregeln", "res.partner": "Webshop-Kunden", "sale.order": "Aufträge" };
 
 const BESTELL_ID = /BK\d{6}-[A-Z2-7]{5}/;
+// ---- Testmodus (nur /admin): Beispieldaten, damit der Shop ohne Odoo durchgeklickt werden kann.
+// IDs ab 990000, damit sie nicht mit echten Odoo-IDs zusammenfallen. Bestellungen von Testkunden gehen
+// nicht an Odoo; die Website simuliert die Rückmeldung (siehe senden()).
+const TEST_AB = 990000;
+const TEST_LISTE = [990001, "Testpreisliste Händler (−10 %)"];
+const TEST_DATEN = {
+  "product.public.category": [
+    { id: 990001, name: "Klebepistolen (Test)", sequence: 1 },
+    { id: 990002, name: "Schmelzklebstoffe (Test)", sequence: 2 },
+  ],
+  "product.template": [
+    { id: 990011, name: "TEST Klebepistole 150 W", default_code: "TEST-KP150", list_price: 39.9, description_sale: "Testartikel: Handliche Heißklebepistole für Klebesticks 11 mm. Nur zum Ausprobieren des Shops.", public_categ_ids: [990001], website_sequence: 1 },
+    { id: 990012, name: "TEST Klebesticks transparent 11 × 200 mm, 1 kg", default_code: "TEST-KS11", list_price: 14.5, description_sale: "Testartikel: Universal-Klebesticks. Für Kunden mit Testpreisliste ab 10 Stück 11,00 €.", public_categ_ids: [990002], website_sequence: 2 },
+    { id: 990013, name: "TEST Klebegranulat braun, 5 kg", default_code: "TEST-GR5", list_price: 52, description_sale: "Testartikel: Schmelzklebstoff-Granulat für Tankanlagen.", public_categ_ids: [990002], website_sequence: 3 },
+  ].map((p) => ({ ...p, is_published: true, sale_ok: true, active: true, write_date: "2026-12-07 12:00:00" })),
+  "product.pricelist": [{ id: TEST_LISTE[0], name: TEST_LISTE[1], active: true, currency_id: [1, "EUR"] }],
+  "product.pricelist.item": [
+    { id: 990001, pricelist_id: TEST_LISTE, applied_on: "3_global", compute_price: "percentage", percent_price: 10, base: "list_price", min_quantity: 0, active: true },
+    { id: 990002, pricelist_id: TEST_LISTE, applied_on: "1_product", product_tmpl_id: [990012, "TEST Klebesticks"], compute_price: "fixed", fixed_price: 11, min_quantity: 10, active: true },
+  ],
+  "res.partner": [
+    { id: 990101, ref: "TEST-1001", name: "Testkunde Listenpreis GmbH", property_product_pricelist: false, active: true },
+    { id: 990102, ref: "TEST-1002", name: "Testkunde Preisliste GmbH", property_product_pricelist: TEST_LISTE, active: true },
+  ],
+};
+const istTestBestellung = (b) => !!b && ((b.kunde && b.kunde >= TEST_AB) || (b.positionen || []).some((p) => p.id >= TEST_AB));
+
 const sichtbar = (p) => p && p.veroeffentlicht === true && p.verkaufbar !== false && p.aktiv !== false && !!p.name;
 const bestellbarerKunde = (k) => !!(k && k.ref && k.aktiv !== false);
 
@@ -221,15 +248,15 @@ export class ShopSpeicher extends DurableObject {
     const liste = produkte
       .sort((a, b) => (a.seq ?? 0) - (b.seq ?? 0) || a.name.localeCompare(b.name, "de"))
       .map((p) => ({
-        id: p.id, name: p.name, code: p.code || "", beschreibung: p.beschreibung || "",
+        id: p.id, name: p.name, code: p.code || "", beschreibung: p.beschreibung || "", ...(p.test ? { test: true } : {}),
         kategorien: (p.kategorien || []).filter((k) => katName[k]).map((k) => ({ id: k, name: katName[k] })),
         bild: `/api/shop/bild/${p.id}` + (p.geaendert ? "?v=" + encodeURIComponent(p.geaendert.replace(/\D/g, "")) : ""),
       }));
     const stand = await this.g("stand", {});
     return { stand: stand["product.template"] ? stand["product.template"].zeit : null, kategorien, produkte: liste };
   }
-  async artikelKurz(id) { const p = await this.g("p:" + id, null); return sichtbar(p) ? { name: p.name, beschreibung: (p.beschreibung || "").replace(/\s+/g, " ").slice(0, 160) } : null; }
-  async produktSichtbar(id) { const p = await this.g("p:" + id, null); return sichtbar(p) ? { geaendert: p.geaendert || "" } : null; }
+  async artikelKurz(id) { const p = await this.g("p:" + id, null); return sichtbar(p) ? { name: p.name, beschreibung: (p.beschreibung || "").replace(/\s+/g, " ").slice(0, 160), test: !!p.test } : null; }
+  async produktSichtbar(id) { const p = await this.g("p:" + id, null); return sichtbar(p) ? { geaendert: p.geaendert || "", test: !!p.test, name: p.name } : null; }
 
   async preiseFuer(kontoId) {
     const k = await this.g("konto:" + kontoId, null);
@@ -417,6 +444,13 @@ export class ShopSpeicher extends DurableObject {
     if (!b || !["gespeichert", "wiederholen"].includes(b.status)) { await this.d("offen:" + bestId); return b; }
     const env = this.env;
     let fehler = null;
+    const testKunde = b.kunde ? await this.g("kd:" + b.kunde, null) : null;
+    if (testKunde && testKunde.test) { // Testmodus: nicht an Odoo senden, Rückmeldung „Angebot angelegt“ simulieren
+      Object.assign(b, { status: "gesendet", gesendet: Date.now(), fehler: null, versuche: (b.versuche || 0) + 1, letzterVersuch: Date.now(),
+        odoo: { id: null, name: "TEST-" + b.id.slice(-5), state: "draft", zeit: Date.now(), test: true } });
+      await this.d("offen:" + b.id); await this.p("best:" + b.id, b);
+      return b;
+    }
     if (!env.ODOO_BESTELL_URL || !env.ODOO_BESTELL_SECRET) fehler = "ODOO_BESTELL_URL oder ODOO_BESTELL_SECRET fehlt in Cloudflare";
     else {
       const payload = {
@@ -494,6 +528,7 @@ export class ShopSpeicher extends DurableObject {
       mailDienst: kundenMailAktiv(this.env),
       bestellUrl: !!(this.env.ODOO_BESTELL_URL && this.env.ODOO_BESTELL_SECRET),
       eingangToken: !!this.env.ODOO_EINGANG_TOKEN,
+      testmodus: !!(await this.g("kd:990101", null)),
     };
   }
 
@@ -549,6 +584,28 @@ export class ShopSpeicher extends DurableObject {
     return { ok: true };
   }
 
+  async testdaten(an) {
+    if (an) {
+      for (const [modell, saetze] of Object.entries(TEST_DATEN)) {
+        const M = MODELLE[modell];
+        for (const r of saetze) { const key = M.praefix + r.id; await this.p(key, { ...M.uebernehmen(r, { id: r.id }), id: r.id, test: true, empfangen: Date.now() }); }
+      }
+      return { ok: true, test: true };
+    }
+    for (const [modell, saetze] of Object.entries(TEST_DATEN)) for (const r of saetze) await this.d(MODELLE[modell].praefix + r.id);
+    let bestellungen = 0, konten = 0, antraege = 0;
+    const testBest = new Set();
+    for (const b of await this.alle("best:")) if (istTestBestellung(b)) { testBest.add(b.id); await this.d("best:" + b.id); await this.d("offen:" + b.id); bestellungen++; }
+    for (const a of await this.alle("antrag:")) {
+      if (!testBest.has(a.bestellung) && !(a.kunde && a.kunde.id >= TEST_AB)) continue;
+      if (a.konto) { await this.kontoEntfernen(a.konto); konten++; }
+      await this.d("antrag:" + a.id); antraege++;
+    }
+    for (const k of await this.alle("konto:")) if (k.kunde && k.kunde >= TEST_AB) { await this.kontoEntfernen(k.id); konten++; }
+    await this.alarmPlanen();
+    return { ok: true, test: false, bestellungen, konten, antraege };
+  }
+
   async kontoEntfernen(kontoId) {
     const k = await this.g("konto:" + kontoId, null); if (!k) return;
     await this.sitzungenBeenden(k.id);
@@ -593,6 +650,11 @@ export class ShopSpeicher extends DurableObject {
       await this.p("best:" + b.id, b);
       const n = await this.senden(b.id); await this.alarmPlanen();
       return { ok: true, status: n.status, fehler: n.fehler || null };
+    }
+    if (aktion === "test-bestaetigt" || aktion === "test-storniert") {
+      if (!b.odoo || !b.odoo.test) return { fehler: "Nur für Testbestellungen." };
+      b.odoo.state = aktion === "test-bestaetigt" ? "sale" : "cancel"; b.odoo.zeit = Date.now();
+      await this.p("best:" + b.id, b); return { ok: true };
     }
     if (aktion === "verwerfen") { b.status = "verworfen"; await this.p("best:" + b.id, b); await this.d("offen:" + b.id); return { ok: true }; }
     return { fehler: "Unbekannte Aktion." };
@@ -718,6 +780,11 @@ async function produktBild(request, env, ctx, rest, url) {
   if (!id || !env.ODOO_URL) return new Response("Nicht gefunden", { status: 404 });
   const info = await speicher(env).produktSichtbar(id);
   if (!info) return new Response("Nicht gefunden", { status: 404 });
+  if (info.test) { // Testartikel haben kein Bild in Odoo
+    const farbe = ["#0E6FA0", "#5B7FC4", "#A77BC4"][id % 3];
+    const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512"><rect width="512" height="512" rx="24" fill="${farbe}"/><text x="256" y="270" font-family="Arial,sans-serif" font-size="56" font-weight="700" fill="#fff" text-anchor="middle">TESTARTIKEL</text></svg>`;
+    return new Response(svg, { headers: { "Content-Type": "image/svg+xml", "Cache-Control": "public, max-age=300", "X-Content-Type-Options": "nosniff" } });
+  }
   const cache = typeof caches !== "undefined" ? caches.default : null;
   const schluessel = new Request(`${url.origin}/api/shop/bild/${id}?v=${encodeURIComponent(info.geaendert.replace(/\D/g, ""))}`);
   if (cache) { const t = await cache.match(schluessel); if (t) return t; }
@@ -830,6 +897,7 @@ export async function shopAdminRoute(request, env) {
         if (r.token) r = { ok: true, link: `${url.origin}${sprachPfad("de", "shop-passwort")}#t=${r.token}`, email: r.email, gueltigStunden: RESET_MS / 3600000 };
       } else r = await ds.kontoAktion(d.konto, d.aktion, d.kunde);
     } else if (pfad === "bestellung") r = await ds.bestellAktion(d.bestellung, d.aktion);
+    else if (pfad === "testdaten") r = await ds.testdaten(d.an === true);
     else return json({ fehler: "Unbekannte Anfrage." }, 404);
     return json(r, r && r.fehler ? 400 : 200);
   } catch (e) {

@@ -3629,6 +3629,7 @@ function route(){
   ['#modal','#overlay'].forEach(q=>document.querySelector(q)?.classList.remove('open'));
   $('#app').innerHTML = mitSrcset(fn());
   window.__view = VIEWS[v]?v:'start';
+  document.documentElement.classList.toggle('im-shop', window.__view.startsWith('shop')); // Anmelden und Warenkorb nur im Shop
   postRender(window.__view);
   document.querySelectorAll('nav.main a').forEach(a=>a.classList.toggle('active',a.dataset.nav===(NAV_GROUP[v]||v)));
   markNav(v,target);
@@ -5879,7 +5880,8 @@ document.head.insertAdjacentHTML('beforeend',`<style>
 .shp-best .shp-tab{border:1px solid var(--line)}
 .shp-dl{display:grid;grid-template-columns:200px 1fr;gap:8px 20px;margin:0;font-size:15px}.shp-dl dt{color:var(--muted)}.shp-dl dd{margin:0}
 .shp-best .pact{display:flex;gap:12px;flex-wrap:wrap}.shp-best .pact .btn{min-width:0}
-/* Kopfbereich: Warenkorb und Konto */
+/* Kopfbereich: Warenkorb und Konto (nur auf Shop-Seiten) */
+html:not(.im-shop) body header.site .hdr-shop{display:none!important}
 html body header.site .hdr-shop{display:inline-flex;align-items:center;gap:7px;height:40px;padding:0 12px;border-radius:999px;border:1.5px solid var(--line);background:#fff;color:var(--blue-ink);font:700 14px var(--font-body);text-decoration:none;position:relative;white-space:nowrap}
 html body header.site .hdr-shop:hover{border-color:var(--blue)}
 html body header.site .hdr-korb{width:42px;padding:0;justify-content:center}
@@ -5890,12 +5892,13 @@ html body header.site .hdr-korb{width:42px;padding:0;justify-content:center}
 /* Desktop: Warenkorb und Konto brauchen Platz im Kopf; bis 1600 px nur Symbole und kompaktere Navigation */
 @media (min-width:961px) and (max-width:1600px){html body header.site .hdr-konto .hk-t{display:none}html body header.site .hdr-konto{width:42px;padding:0;justify-content:center}html body header.site > .wrap .head-actions{gap:8px}}
 @media (min-width:961px) and (max-width:1440px){html body header.site nav.main > a,html body header.site nav.main .dd > a{padding:6px 5px;font-size:14.5px}html body header.site > .wrap{column-gap:14px;padding-left:24px;padding-right:24px}html body header.site .logo{--lh:calc(44px - 6px*var(--hk,0))}}
-@media (min-width:961px) and (max-width:1240px){html body header.site nav.main > a,html body header.site nav.main .dd > a{padding:6px 3px;font-size:13.5px}html body header.site > .wrap{column-gap:10px;padding-left:16px;padding-right:16px}html body header.site .hdr-cta{display:none}html body header.site .hdr-shop,html body header.site .hdr-korb,html body header.site .hdr-konto{height:38px;width:38px}html body header.site .logo{--lh:calc(38px - 4px*var(--hk,0))}}
+@media (min-width:961px) and (max-width:1240px){html body header.site nav.main > a,html body header.site nav.main .dd > a{padding:6px 3px;font-size:13.5px}html body header.site > .wrap{column-gap:10px;padding-left:16px;padding-right:16px}html.im-shop body header.site .hdr-cta{display:none}html body header.site .hdr-shop,html body header.site .hdr-korb,html body header.site .hdr-konto{height:38px;width:38px}html body header.site .logo{--lh:calc(38px - 4px*var(--hk,0))}}
 @media (min-width:961px) and (max-width:1060px){html body header.site nav.main > a,html body header.site nav.main .dd > a{padding:6px 2px;font-size:13px}html body header.site > .wrap{column-gap:8px;padding-left:12px;padding-right:12px}html body header.site > .wrap .head-actions{gap:6px}}
+@media (min-width:961px) and (max-width:1000px){html body header.site .hdr-cta{display:none}}
 @media (min-width:961px) and (max-width:1060px){html:not([lang="de"]) body header.site nav.main > a,html:not([lang="de"]) body header.site nav.main .dd > a{font-size:12.5px}}
 @media (max-width:600px){html body header.site .hdr-konto .hk-t{display:none}html body header.site .hdr-shop{height:36px}html body header.site .hdr-konto,html body header.site .hdr-korb{width:36px;padding:0;justify-content:center}}
-/* Handy: „Jetzt anfragen“ weicht Warenkorb und Konto (Kontakt bleibt im Menü erreichbar) */
-@media (max-width:560px){html body header.site .hdr-cta{display:none}html body header.site > .wrap .head-actions{gap:6px}}
+/* Handy, Shop-Seiten: „Jetzt anfragen“ weicht Warenkorb und Konto (Kontakt bleibt im Menü erreichbar) */
+@media (max-width:560px){html.im-shop body header.site .hdr-cta{display:none}html body header.site > .wrap .head-actions{gap:6px}}
 @media (max-width:360px){html body header.site .logo{--lh:27px}html body header.site .hdr-konto,html body header.site .hdr-korb{width:34px;height:34px}}
 @media (max-width:900px){.shp-korb,.shp-kasse{grid-template-columns:1fr}.shp-sum{position:static}.shp-art{grid-template-columns:1fr;gap:24px}.shp-art-img{position:static;padding:20px;max-width:440px}.shp-zwei{grid-template-columns:1fr}}
 @media (max-width:600px){.shp-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.shp-img{padding:12px}.shp-body{padding:12px}.shp-name{font-size:15px}.shp-desc{display:none}.shp-preis b{font-size:17px}

@@ -119,8 +119,10 @@ if (code.token) {
 await a.reload();
 const ohne = await (await browser.newContext()).request.get(WEB + "/admin/api/shop/uebersicht");
 ok(ohne.status() === 401, "Shop-Verwaltung ohne Anmeldung gesperrt (401)");
-await a.waitForSelector("#railShop:not([hidden])", { timeout: 15000 });
-await a.click("#railShop"); await a.waitForSelector(".antrag");
+await a.waitForSelector('#v-auswahl [data-ziel="antraege"]:not([hidden])', { timeout: 15000 });
+ok(await a.locator("#v-auswahl").isVisible(), "/admin startet mit der Übersicht „Was möchten Sie tun?“");
+await bild(a, "09-admin-uebersicht");
+await a.click('[data-ziel="antraege"]'); await a.waitForSelector(".antrag");
 await bild(a, "10-admin-antraege");
 const such = await adminApi("shop/kunden?q=40001");
 ok(such.length === 0, "Kunde ohne Schlagwort „Webshop“ ist in der Suche nicht auffindbar");

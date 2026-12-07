@@ -30,7 +30,12 @@ pruefen();
 knopf.onclick = () => (bereich.hidden ? oeffnen() : schliessen());
 $("#shopZu").onclick = schliessen;
 function oeffnen() { bereich.hidden = false; knopf.setAttribute("aria-pressed", "true"); laden(); }
-function schliessen() { bereich.hidden = true; knopf.setAttribute("aria-pressed", "false"); }
+function schliessen() {
+  bereich.hidden = true; knopf.setAttribute("aria-pressed", "false");
+  if (S.vonUebersicht && window.zurUebersicht) { S.vonUebersicht = false; window.zurUebersicht(); }
+}
+// Aus der Übersicht: direkt einen Bereich öffnen; „Schließen“ führt dann zurück zur Übersicht
+window.shopOeffnen = (tab, vonUebersicht) => { S.tab = tab; S.vonUebersicht = !!vonUebersicht; if (tab === "antraege") S.filter = "neu"; oeffnen(); };
 bereich.addEventListener("click", (e) => { const t = e.target.closest("[data-tab]"); if (t) { S.tab = t.dataset.tab; zeichnen(); } });
 $("#shopNeu").onclick = laden;
 
@@ -44,12 +49,21 @@ function zeichnen() {
   const d = S.daten; if (!d) return;
   const neu = d.antraege.filter((a) => a.status === "neu").length;
   const fehler = d.bestellungen.filter((b) => b.status === "fehler" || b.status === "wiederholen").length;
-  $("#shopTabs").innerHTML = [["antraege", "Anträge", neu], ["bestellungen", "Bestellungen", fehler], ["konten", "Konten", 0], ["daten", "Daten aus Odoo", d.warnungen.length]]
+  $("#shopTabs").innerHTML = [["antraege", "Anträge", neu], ["bestellungen", "Bestellungen", fehler], ["konten", "Konten", 0], ["daten", "Odoo-Anbindung", d.warnungen.length], ["testen", "Shop testen", 0]]
     .map(([k, n, z]) => `<button type="button" data-tab="${k}" aria-pressed="${S.tab === k}">${n}${z ? `<span class="zahl${k === "antraege" ? "" : " warn"}">${z}</span>` : ""}</button>`).join("");
-  $("#shopInhalt").innerHTML = { antraege: antraegeHTML, bestellungen: bestellungenHTML, konten: kontenHTML, daten: datenHTML }[S.tab](d);
+  $("#shopInhalt").innerHTML = { antraege: antraegeHTML, bestellungen: bestellungenHTML, konten: kontenHTML, daten: datenHTML, testen: testenHTML }[S.tab](d);
   if (S.tab === "antraege") antraegeBinden();
   if (S.tab === "bestellungen") bestellungenBinden();
   if (S.tab === "konten") kontenBinden();
+  if (S.tab === "testen") testenBinden();
+}
+function testenBinden() {
+  document.querySelectorAll("#shopInhalt [data-test]").forEach((b) => (b.onclick = async () => {
+    const an = b.dataset.test === "an";
+    if (!an && !confirm("Alle Testdaten entfernen? Auch Testbestellungen sowie Anträge und Konten, die Testkunden zugeordnet sind, werden gelöscht.")) return;
+    b.disabled = true;
+    try { const r = await api("testdaten", { an }); toast(an ? "Testdaten geladen. Der Shop zeigt sie nach spätestens 30 Sekunden." : "Testdaten entfernt"); laden(); }
+    catch (x) { toast(x.message); b.disabled = false; } }));
 }
 
 // ---------------------------------------------------------------------------
@@ -148,7 +162,8 @@ function bestellungenHTML(d) {
     <td>${b.odoo && b.odoo.name ? `<span class="mono">${esc(b.odoo.name)}</span><br><span class="hinweis">${esc(ODOO_STATE[b.odoo.state] || b.odoo.state || "")}</span>` : '<span class="hinweis">noch keine Rückmeldung</span>'}</td>
     <td class="knoepfe">${["fehler", "wiederholen", "gespeichert"].includes(b.status) ? `<button class="btn mini" type="button" data-b="${esc(b.id)}" data-a="senden">Jetzt senden</button>` : ""}
       ${b.status === "gesendet" ? `<button class="btn mini" type="button" data-b="${esc(b.id)}" data-a="erneut-uebertragen" title="Nur nötig, wenn das Angebot in Odoo fehlt. Odoo legt dieselbe Bestell-ID nicht doppelt an.">Nochmals übertragen</button>` : ""}
-      ${["fehler", "wiederholen", "gespeichert"].includes(b.status) ? `<button class="btn ghost mini" type="button" data-b="${esc(b.id)}" data-a="verwerfen">Verwerfen</button>` : ""}</td>
+      ${["fehler", "wiederholen", "gespeichert"].includes(b.status) ? `<button class="btn ghost mini" type="button" data-b="${esc(b.id)}" data-a="verwerfen">Verwerfen</button>` : ""}
+      ${b.odoo && b.odoo.test ? `<button class="btn mini" type="button" data-b="${esc(b.id)}" data-a="test-bestaetigt" title="Testmodus: Bestätigung in Odoo nachspielen">Test: bestätigen</button> <button class="btn ghost mini" type="button" data-b="${esc(b.id)}" data-a="test-storniert" title="Testmodus: Stornierung in Odoo nachspielen">Test: stornieren</button>` : ""}</td>
   </tr>`).join("")}</tbody></table>
   <p class="hinweis">Fehlgeschlagene Übertragungen wiederholt die Website automatisch nach 1, 5, 15, 60 Minuten, 3, 12 und 24 Stunden. Danach steht die Bestellung auf „nicht übertragen“.</p>`;
 }
@@ -156,7 +171,7 @@ function bestellungenBinden() {
   document.querySelectorAll("#shopInhalt [data-b]").forEach((b) => (b.onclick = async () => {
     if (b.dataset.a === "verwerfen" && !confirm("Bestellung verwerfen? Sie wird nicht mehr an Odoo gesendet.")) return;
     b.disabled = true;
-    try { const r = await api("bestellung", { bestellung: b.dataset.b, aktion: b.dataset.a }); toast(r.fehler ? "Nicht übertragen: " + r.fehler : r.status === "gesendet" ? "An Odoo übertragen" : "Erledigt"); laden(); }
+    try { const r = await api("bestellung", { bestellung: b.dataset.b, aktion: b.dataset.a }); toast(r.fehler ? "Nicht übertragen: " + r.fehler : r.status === "gesendet" ? (b.dataset.a.startsWith("test-") ? "Erledigt" : "An Odoo übertragen") : "Erledigt"); laden(); }
     catch (x) { toast(x.message); b.disabled = false; } }));
 }
 
@@ -204,6 +219,33 @@ function kontenBinden() {
       await api("konto", { konto: id, aktion: a }); toast(a === "sperren" ? "Konto gesperrt, Sitzungen beendet" : "Konto entsperrt"); laden();
     } catch (x) { toast(x.message); }
   }));
+}
+
+// ---------------------------------------------------------------------------
+// Shop testen (ohne Odoo)
+// ---------------------------------------------------------------------------
+function testenHTML(d) {
+  const test = d.testmodus
+    ? `<div class="grp testmodus an"><h3>Testmodus ist an</h3>
+      <p>Im Shop stehen drei <b>TEST</b>-Artikel. Zum Zuordnen gibt es zwei Testkunden: <span class="mono">TEST-1001</span> (Listenpreise) und <span class="mono">TEST-1002</span> (Preisliste −10 %, Klebesticks ab 10 Stück 11,00 €).</p>
+      <p class="hinweis">Bestellungen von Testkunden gehen nicht an Odoo. Die Website tut so, als hätte Odoo ein Angebot angelegt. Unter „Bestellungen“ können Sie „bestätigt“ oder „storniert“ nachspielen.</p>
+      <p><button class="btn" type="button" data-test="aus">Testdaten entfernen</button> <span class="hinweis">löscht Testartikel, Testkunden, Testbestellungen sowie Anträge und Konten, die dazu gehören</span></p></div>`
+    : `<div class="grp testmodus"><h3>Testmodus</h3>
+      <p>Den Shop ohne Odoo ausprobieren: Beispielartikel, eine Preisliste und zwei Testkunden anlegen. Testdaten sind gekennzeichnet und erscheinen nicht in der Sitemap.</p>
+      <p><button class="btn primary" type="button" data-test="an">Testdaten laden</button></p></div>`;
+  return `${test}
+  <div class="grp"><h3>So spielen Sie den Ablauf durch</h3>
+  <ol class="schritte">
+    <li><b>Testdaten laden</b> (oben). Danach den Shop öffnen; ist er noch leer, nach 30 Sekunden neu laden.
+      <br><a class="btn mini" href="/de/shop/" target="_blank" rel="noopener">Shop in neuem Tab öffnen</a></li>
+    <li><b>Als Gast:</b> Artikel in den Warenkorb legen, „Bestellung anfragen“ ausfüllen und ein Kundenkonto mit Passwort beantragen. Als Kundennummer z. B. <span class="mono">TEST-1002</span> eintragen. Gäste sehen keine Preise.</li>
+    <li><b>Hier in /admin:</b> Reiter „Anträge“ → Testkunden auswählen → „Zuordnen und freigeben“. Die Bestellung steht danach unter „Bestellungen“ mit einer TEST-Angebotsnummer.</li>
+    <li><b>Als Kunde anmelden</b> (am besten in einem privaten Fenster): Preise ansehen (TEST-1002: −10 %, Klebesticks ab 10 Stück 11,00 €), direkt bestellen, „Mein Konto“ ansehen.</li>
+    <li><b>Status nachspielen:</b> unter „Bestellungen“ auf „Test: bestätigen“ oder „Test: stornieren“ klicken und „Mein Konto“ neu laden.</li>
+    <li><b>Konten ausprobieren:</b> unter „Konten“ sperren, entsperren, einen Passwort-Link erzeugen.</li>
+    <li>Zum Schluss <b>Testdaten entfernen</b>.</li>
+  </ol>
+  <p class="hinweis">Solange Odoo nicht angebunden ist, gehen Bestellungen echter Kunden nicht verloren: Sie bleiben gespeichert und stehen unter „Bestellungen“ mit dem Hinweis, dass die Odoo-Angaben fehlen.</p></div>`;
 }
 
 // ---------------------------------------------------------------------------

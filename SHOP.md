@@ -34,7 +34,7 @@ Inhalt: [Ablauf](#ablauf-für-kunden) · [Odoo einrichten](#odoo-einrichten-schr
 | Mein Konto | `/de/konto/` | Firma und Kundennummer, Bestellungen mit Status, „Erneut bestellen“, Passwort ändern, Abmelden. |
 | Passwort setzen | `/de/konto/passwort/` | Über einen Link aus /admin (oder per E-Mail, wenn ein E-Mail-Dienst eingerichtet ist). |
 
-Die Adressen gibt es auch auf Englisch, Spanisch und Französisch (`/en/shop/item/…`, `/es/tienda/…`, `/fr/boutique/…`; vollständige Liste in `uebersetzung/adressen.js`). Im Kopf jeder Seite stehen Warenkorb-Symbol mit Anzahl und „Anmelden“ bzw. „Mein Konto“, auch auf dem Handy. Katalog und Artikelseiten sind indexierbar; Warenkorb, Kasse, Bestätigung und Konto-Seiten haben `noindex`.
+Die Adressen gibt es auch auf Englisch, Spanisch und Französisch (`/en/shop/item/…`, `/es/tienda/…`, `/fr/boutique/…`; vollständige Liste in `uebersetzung/adressen.js`). Auf den Shop-Seiten stehen im Kopf Warenkorb-Symbol mit Anzahl und „Anmelden“ bzw. „Mein Konto“, auch auf dem Handy. Auf allen anderen Seiten sind die beiden Knöpfe ausgeblendet; dort erreicht man den Shop über den Menüpunkt „Shop“. Katalog und Artikelseiten sind indexierbar; Warenkorb, Kasse, Bestätigung und Konto-Seiten haben `noindex`.
 
 **Gast:** Er füllt „Bestellung anfragen“ aus. Die Anfrage wird **auf der Website gespeichert** (nicht in Odoo) und per E-Mail an sales@bickers.de gemeldet. Erst wenn das Team in /admin den Antrag einem Odoo-Kunden zuordnet, geht die Bestellung als Angebot an Odoo und das Konto wird freigeschaltet.
 
@@ -202,7 +202,28 @@ Unsichere Stellen im Odoo-Code sind dort mit **UNSICHER** markiert (u. a. ob die
 
 ## Team-Ablauf in /admin
 
-Der Bereich **Shop** in /admin ist nur für die Rolle **Admin** sichtbar und mit der bestehenden Zwei-Faktor-Anmeldung geschützt.
+Nach der Anmeldung (mit der bestehenden Zwei-Faktor-Anmeldung) zeigt /admin zuerst eine **Übersicht „Was möchten Sie tun?“**:
+
+| Kachel | öffnet |
+|---|---|
+| Website bearbeiten | den Baukasten (Texte, Bilder, Seiten, Übersetzungen, Veröffentlichen) |
+| Shop testen | den Testmodus (siehe unten) |
+| Anträge und Bestellungen | neue Anträge (die Zahl an der Kachel zeigt neue Anträge und nicht übertragene Bestellungen) |
+| Kundenkonten | die Kontenverwaltung |
+| Odoo-Anbindung | Einrichtungsprüfung, zuletzt empfangene Daten, Warnungen |
+
+Zurück zur Übersicht geht es über das **B-Logo** oben links im Baukasten oder über **Schließen** im Shop-Bereich. Die Shop-Kacheln sieht nur die Rolle **Admin**; andere Zugänge landen direkt im Baukasten.
+
+### Shop testen (ohne Odoo)
+
+Unter **Shop testen** → **Testdaten laden** legt die Website drei TEST-Artikel, zwei Shop-Kategorien, eine Testpreisliste (−10 %, Klebesticks ab 10 Stück 11,00 €) und zwei Testkunden an: `TEST-1001` (Listenpreise) und `TEST-1002` (Testpreisliste). Damit lässt sich alles auf bickers.de durchspielen: Gast-Anfrage mit Kontoantrag, Zuordnen in /admin, Anmelden, Preise, Bestellen, „Mein Konto“.
+
+- Bestellungen von Testkunden gehen **nicht an Odoo**; die Website tut so, als hätte Odoo ein Angebot angelegt (Angebotsnummer `TEST-…`). Unter „Bestellungen“ spielen **Test: bestätigen** und **Test: stornieren** die Statusänderung aus Odoo nach.
+- Testartikel haben ein Platzhalterbild, stehen nicht in der Sitemap und sind `noindex`. Für Besucher sind sie aber im Shop sichtbar, solange der Testmodus an ist.
+- Der Katalog wird bis zu 30 Sekunden zwischengespeichert; nach dem Laden oder Entfernen ggf. kurz warten und neu laden.
+- **Testdaten entfernen** löscht Testartikel, Testkunden, Testbestellungen sowie Anträge und Konten, die zu Testkunden oder Testbestellungen gehören. Echte Daten aus Odoo bleiben unberührt (Testdaten haben IDs ab 990000).
+
+### Shop-Bereiche
 
 **Anträge** (Filter: neu / zugeordnet / abgelehnt / alle; die Zahl am Reiter zeigt neue Anträge)
 1. Neue Anfrage kommt per E-Mail an sales@bickers.de und erscheint unter „Anträge → Neu“.
@@ -289,6 +310,10 @@ Voraussetzung: Node 20+, Python 3, Playwright mit Chromium, wrangler 4.
 4. Test laufen lassen. Er braucht einen **leeren Speicher**; vor jedem Lauf den Ordner aus Schritt 3 löschen und wrangler neu starten:
    ```bash
    node test/shop-test.mjs
+   ```
+5. Testmodus ohne Odoo (wie live, ohne Odoo-Secrets): wrangler mit einer `.dev.vars`, die nur `ADMIN_EINRICHTUNGSCODE` und `ADMIN_TESTMAIL=1` enthält, auf Port 8788 mit frischem Speicher starten, dann:
+   ```bash
+   node test/testmodus-test.mjs http://127.0.0.1:8788
    ```
 
 Der Test spielt durch: Gast mit Kontoantrag, Zuordnung in /admin, Angebot in der Nachbildung (Kunde, Preisliste, Positionen, Notiz, Aktivität, E-Mail-Vorlage), Listen- und Preislistenpreis, Staffelpreis, Statusänderung in „Mein Konto“, doppelte Bestell-ID, falsches Token, Kunde ohne Schlagwort „Webshop“, nicht unterstützte Preisregel, Fehler und Wiederholung, Passwort-Link, Sperren, Anmeldesperre, noindex, keine Odoo-Adressen im Browser, keine Kundendaten im Browser-Speicher, Handy-Ansicht und Konsolenfehler. Screenshots landen in `test/screenshots/` (nicht eingecheckt).

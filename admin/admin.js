@@ -45,7 +45,7 @@ async function start() {
   let st;
   try { st = await api("status"); } catch (x) { $("#v-laden").textContent = x.message; return; }
   if (!st.eingerichtet) return zeige("start");
-  if (st.sitzung && st.sitzung.phase === "voll") return baukastenStarten();
+  if (st.sitzung && st.sitzung.phase === "voll") return uebersicht();
   if (st.sitzung && st.sitzung.phase === "2fa") return zeige("code");
   zeige("anmeldung");
 }
@@ -91,7 +91,7 @@ $("#codeForm").onsubmit = async (e) => {
     const r = await api("zweiter-faktor", { code: $("#codeFeld").value });
     $("#codeFeld").value = "";
     if (r.restNotfall !== undefined && r.restNotfall < 3) toast(`Hinweis: nur noch ${r.restNotfall} Notfall-Codes übrig.`);
-    baukastenStarten();
+    uebersicht();
   } catch (x) {
     if (x.status === 401 && /zuerst/.test(x.message)) return zeige("anmeldung");
     $("#codeFehler").textContent = x.message;
@@ -114,7 +114,7 @@ $("#zweiForm").onsubmit = async (e) => {
 };
 $("#codesKopieren").onclick = () => { navigator.clipboard.writeText($$("#notfallCodes span").map((s) => s.textContent).join("\n")).then(() => toast("Codes kopiert")); };
 $("#codesDrucken").onclick = () => print();
-$("#zumBaukasten").onclick = () => { $("#notfallCodes").innerHTML = ""; baukastenStarten(); }; // Codes danach nirgends mehr im Browser
+$("#zumBaukasten").onclick = () => { $("#notfallCodes").innerHTML = ""; uebersicht(); }; // Codes danach nirgends mehr im Browser
 
 // ---------------------------------------------------------------------------
 // Baukasten: Zustand
@@ -192,6 +192,37 @@ $("#publish").onclick = async () => {
   try { const r = await api("veroeffentlichen", {}); S.live = { version: S.version, nr: r.nr }; knoepfe(); toast(`Veröffentlicht (Version ${r.nr}). Live in spätestens einer Minute.`); versionenLaden(); }
   catch (x) { toast(x.message); }
 };
+
+// ---------------------------------------------------------------------------
+// Übersicht: Was möchten Sie tun? (Shop-Kacheln nur für die Rolle „admin“)
+// ---------------------------------------------------------------------------
+async function uebersicht() {
+  let st;
+  try { st = await api("status"); } catch (x) { toast(x.message); return; }
+  if (!st.sitzung || st.sitzung.phase !== "voll") return zeige("anmeldung");
+  if (st.sitzung.rolle !== "admin") return baukastenStarten(); // ohne Shop-Rechte gibt es nur den Baukasten
+  $$("#v-auswahl [data-nur-admin]").forEach((k) => (k.hidden = false));
+  zeige("auswahl");
+  try { // Zahlen an den Kacheln
+    const d = await api("shop/uebersicht");
+    const neu = d.antraege.filter((a) => a.status === "neu").length;
+    const fehler = d.bestellungen.filter((b) => b.status === "fehler" || b.status === "wiederholen").length;
+    const setze = (id, text) => { const e = $(id); e.hidden = !text; e.textContent = text || ""; };
+    setze("#awNeu", [neu ? `${neu} neu` : "", fehler ? `${fehler} nicht übertragen` : ""].filter(Boolean).join(" · "));
+    setze("#awTest", d.testmodus ? "Testdaten geladen" : "");
+    setze("#awWarn", d.warnungen.length ? `${d.warnungen.length} Hinweis${d.warnungen.length === 1 ? "" : "e"}` : "");
+  } catch {}
+}
+let baukastenGeladen = false;
+async function zuBaukasten() { if (baukastenGeladen) { zeige("baukasten"); return; } await baukastenStarten(); baukastenGeladen = true; }
+$$("#v-auswahl [data-ziel]").forEach((k) => (k.onclick = async () => {
+  const ziel = k.dataset.ziel;
+  await zuBaukasten();
+  if (ziel !== "baukasten" && window.shopOeffnen) window.shopOeffnen(ziel, true);
+}));
+window.zurUebersicht = async () => { if (S.speichern) await speichernJetzt().catch(() => {}); uebersicht(); };
+$("#zurUebersicht").onclick = () => window.zurUebersicht();
+$("#awAbmelden").onclick = async () => { if (S.speichern) await speichernJetzt().catch(() => {}); await api("abmelden", {}).catch(() => {}); location.replace("/admin/"); };
 
 // ---------------------------------------------------------------------------
 // Baukasten: Start, iframe, Geräte, Sprache

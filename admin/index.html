@@ -136,10 +136,25 @@
 </div>
 
 <!-- ========== Baukasten ========== -->
+<!-- ========== Übersicht nach der Anmeldung: Was möchten Sie tun? ========== -->
+<div id="v-auswahl" class="auswahl" hidden>
+  <div class="aw-innen">
+    <header class="aw-kopf"><div class="marke"><i>B</i>Bickers Website</div><button class="btn ghost" type="button" id="awAbmelden">Abmelden</button></header>
+    <h1>Was möchten Sie tun?</h1>
+    <div class="aw-kacheln">
+      <button class="aw-kachel" type="button" data-ziel="baukasten"><svg class="i"><use href="#i-stift"/></svg><b>Website bearbeiten</b><span>Texte, Bilder und Seiten ändern, Übersetzungen prüfen und veröffentlichen</span></button>
+      <button class="aw-kachel" type="button" data-ziel="testen" data-nur-admin hidden><svg class="i"><use href="#i-shop"/></svg><b>Shop testen</b><span>Testartikel und Testkunden laden und den Bestellablauf ohne Odoo durchspielen</span><em class="aw-zahl" id="awTest" hidden></em></button>
+      <button class="aw-kachel" type="button" data-ziel="antraege" data-nur-admin hidden><svg class="i"><use href="#i-seiten"/></svg><b>Anträge und Bestellungen</b><span>Neue Kundenanträge prüfen und zuordnen, Bestellungen und ihren Status verfolgen</span><em class="aw-zahl" id="awNeu" hidden></em></button>
+      <button class="aw-kachel" type="button" data-ziel="konten" data-nur-admin hidden><svg class="i"><use href="#i-person"/></svg><b>Kundenkonten</b><span>Konten sperren oder entsperren, neu zuordnen, Passwort-Link erzeugen, löschen</span></button>
+      <button class="aw-kachel" type="button" data-ziel="daten" data-nur-admin hidden><svg class="i"><use href="#i-link"/></svg><b>Odoo-Anbindung</b><span>Einrichtung prüfen, zuletzt empfangene Daten aus Odoo, Warnungen</span><em class="aw-zahl warn" id="awWarn" hidden></em></button>
+    </div>
+  </div>
+</div>
+
 <div id="v-baukasten" hidden style="height:100%">
   <header class="top">
     <div class="links">
-      <span class="marke"><i>B</i></span>
+      <button class="marke markeknopf" type="button" id="zurUebersicht" title="Zur Übersicht"><i>B</i></button>
       <div class="rel"><button class="wahl" type="button" id="seiteKnopf" title="Seite wählen"><span id="seiteName">Startseite</span><small id="seiteUrl" class="weg">/de/</small><svg class="i pfeil"><use href="#i-ab"/></svg></button></div>
     </div>
     <div class="mitte seg" role="group" aria-label="Bildschirmgröße" id="geraete">
@@ -223,7 +238,7 @@
     <!-- Shop-Verwaltung (nur Rolle „admin“), liegt über dem Baukasten -->
     <section class="shopbereich" id="shopBereich" hidden aria-label="Shop-Verwaltung">
       <header><h2>Shop</h2><nav class="seg shoptabs" id="shopTabs" aria-label="Shop-Bereiche"></nav>
-        <div class="knoepfe"><button class="btn ghost" type="button" id="shopNeu" title="Neu laden"><svg class="i"><use href="#i-neu"/></svg></button><button class="btn ghost" type="button" id="shopZu" title="Zurück zum Baukasten"><svg class="i"><use href="#i-zu"/></svg></button></div></header>
+        <div class="knoepfe"><button class="btn ghost" type="button" id="shopNeu" title="Neu laden"><svg class="i"><use href="#i-neu"/></svg></button><button class="btn ghost" type="button" id="shopZu" title="Schließen"><svg class="i"><use href="#i-zu"/></svg></button></div></header>
       <div class="shopinhalt" id="shopInhalt"></div>
     </section>
 

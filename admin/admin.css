@@ -233,3 +233,27 @@ textarea.inp{min-height:60px;resize:vertical;line-height:1.4}
 .checks .punkt{margin-top:6px}
 .warnliste li{background:color-mix(in srgb,var(--ui-warn) 9%,var(--ui-panel));border:1px solid color-mix(in srgb,var(--ui-warn) 35%,var(--ui-line));border-radius:10px;padding:9px 12px;font-size:13px}
 @media (max-width:900px){.spalten{grid-template-columns:1fr}.shopbereich{left:0}.treffer .kunde{grid-template-columns:auto 90px 1fr}.treffer .kunde .hinweis{display:none}}
+.grp.testmodus{padding:14px 16px;border:1px dashed var(--ui-line,#cbd5e1);border-radius:10px;margin-bottom:18px}
+.grp.testmodus.an{border-style:solid;border-color:#f59e0b;background:#fffbeb}
+.grp.testmodus p{margin:0}
+
+/* ---------- Übersicht nach der Anmeldung ---------- */
+.auswahl{min-height:100%;overflow:auto;background:var(--ui-bg);padding:32px max(16px,env(safe-area-inset-left,0px)) 48px}
+.aw-innen{width:min(980px,100%);margin:0 auto;display:grid;gap:22px}
+.aw-kopf{display:flex;align-items:center;justify-content:space-between}
+.auswahl h1{margin:8px 0 0;font-size:26px;color:var(--ui-ink)}
+.aw-kacheln{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:16px}
+.aw-kachel{position:relative;display:grid;gap:8px;align-content:start;text-align:left;font:inherit;color:var(--ui-ink);background:var(--ui-panel);border:1px solid var(--ui-line);border-radius:14px;padding:22px 22px 24px;cursor:pointer;transition:border-color .15s,box-shadow .15s,transform .15s;min-height:150px}
+.aw-kachel:hover,.aw-kachel:focus-visible{border-color:var(--ui-sel);box-shadow:var(--ui-shadow);transform:translateY(-2px);outline:none}
+.aw-kachel .i{width:28px;height:28px;color:var(--ui-sel)}
+.aw-kachel b{font-size:17px}
+.aw-kachel span{color:var(--ui-muted);font-size:14px;line-height:1.45}
+.aw-kachel[data-ziel="baukasten"]{border-color:var(--ui-sel);background:linear-gradient(180deg,var(--ui-sel-soft),var(--ui-panel) 70%)}
+.aw-zahl{position:absolute;top:16px;right:16px;font-style:normal;font-size:12px;font-weight:700;background:var(--ui-accent);color:#fff;border-radius:999px;padding:3px 9px}
+.aw-zahl.warn{background:var(--ui-warn)}
+.markeknopf{border:0;background:none;padding:0;cursor:pointer;font:inherit;color:inherit}
+.markeknopf:hover i,.markeknopf:focus-visible i{box-shadow:0 0 0 3px var(--ui-sel-soft)}
+.schritte{margin:0;padding-left:20px;display:grid;gap:10px;line-height:1.5}
+.schritte .btn{margin-top:6px}
+@media (max-width:600px){.auswahl{padding-top:18px}.auswahl h1{font-size:22px}.aw-kachel{min-height:0}}
+a.btn{text-decoration:none;color:inherit;display:inline-flex;align-items:center}
