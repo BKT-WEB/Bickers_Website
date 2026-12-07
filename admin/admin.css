@@ -194,3 +194,42 @@ textarea.inp{min-height:60px;resize:vertical;line-height:1.4}
 .app>.rail{grid-column:1;grid-row:1}.app>.drawer{grid-column:2;grid-row:1}.app>.stage{grid-column:3;grid-row:1}.app>.inspektor{grid-column:4;grid-row:1}
 @media (max-width:1180px){ .app>.inspektor{grid-column:auto} }
 @media (max-width:900px){ .app>.stage{grid-column:2} }
+
+/* ---------- Shop-Verwaltung ---------- */
+.shopbereich{position:fixed;left:72px;top:56px;right:0;bottom:0;z-index:45;background:var(--ui-bg);display:flex;flex-direction:column;min-height:0}
+.shopbereich>header{display:flex;align-items:center;gap:16px;padding:12px 24px;background:var(--ui-panel);border-bottom:1px solid var(--ui-line);flex-wrap:wrap}
+.shopbereich>header h2{margin:0;font-size:17px}
+.shopbereich>header .knoepfe{margin-left:auto}
+.shoptabs button,.filter button{display:inline-flex;align-items:center;gap:6px;font-weight:600;padding:6px 12px}
+.shoptabs .zahl{background:var(--ui-sel);color:#fff;border-radius:999px;font-size:11px;padding:0 6px;line-height:17px}
+.shoptabs .zahl.warn{background:var(--ui-warn)}
+.shopinhalt{overflow:auto;padding:20px 24px 48px;display:grid;gap:16px;align-content:start;max-width:1280px;width:100%}
+.filter{justify-self:start}
+.antrag{background:var(--ui-panel);border:1px solid var(--ui-line);border-radius:12px;padding:16px 18px;display:grid;gap:12px}
+.antrag>header{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
+.antrag>header b{font-size:16px}
+.spalten{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.spalten dl,.shopinhalt dl{display:grid;grid-template-columns:140px 1fr;gap:4px 12px;margin:0;font-size:13px}
+.spalten dt{color:var(--ui-muted)}.spalten dd{margin:0}
+.tab{width:100%;border-collapse:collapse;font-size:13px;background:var(--ui-panel);border:1px solid var(--ui-line);border-radius:10px;overflow:hidden}
+.tab th{text-align:left;font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--ui-muted);background:var(--ui-soft);padding:8px 10px;border-bottom:1px solid var(--ui-line)}
+.tab td{padding:8px 10px;border-bottom:1px solid var(--ui-line);vertical-align:top}
+.tab tr:last-child td{border-bottom:0}
+.tab .knoepfe{justify-content:flex-end}
+.tab .klein{font-size:11px;max-width:320px}
+.warnzeile td{background:color-mix(in srgb,var(--ui-warn) 7%,transparent)}
+.unterzeile td{background:var(--ui-soft)}
+.unterzeile .inp{min-width:320px;flex:1}
+.zuordnen{border-top:1px solid var(--ui-line);padding-top:12px;display:grid;gap:8px}
+.zuordnen h4{margin:0;font-size:13px}
+.treffer{display:grid;gap:4px;max-height:220px;overflow:auto}
+.treffer .kunde{display:grid;grid-template-columns:auto 110px 1fr auto;gap:10px;align-items:center;padding:7px 10px;border:1px solid var(--ui-line);border-radius:8px;cursor:pointer;background:var(--ui-soft)}
+.treffer .kunde:has(input:checked){border-color:var(--ui-sel);background:var(--ui-sel-soft)}
+.treffer input{accent-color:var(--ui-sel)}
+.ablehnen{display:grid;gap:8px}
+.ok-zeile{margin:0;color:var(--ui-ok);font-size:13px}
+.checks,.warnliste{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.checks li{display:flex;gap:10px;align-items:flex-start;background:var(--ui-panel);border:1px solid var(--ui-line);border-radius:10px;padding:10px 12px}
+.checks .punkt{margin-top:6px}
+.warnliste li{background:color-mix(in srgb,var(--ui-warn) 9%,var(--ui-panel));border:1px solid color-mix(in srgb,var(--ui-warn) 35%,var(--ui-line));border-radius:10px;padding:9px 12px;font-size:13px}
+@media (max-width:900px){.spalten{grid-template-columns:1fr}.shopbereich{left:0}.treffer .kunde{grid-template-columns:auto 90px 1fr}.treffer .kunde .hinweis{display:none}}

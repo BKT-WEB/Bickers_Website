@@ -2286,6 +2286,8 @@ html body #langBtn .lang-flag svg{width:100%;height:100%;fill:initial;stroke:non
     <div class="head-top">
       <a class="logo" href="#start" aria-label="Bickers Startseite"><span class="lg-part lg-g"><img src="img/logo-gluejet.webp" alt="GLUEJET" width="161" height="160"></span><span class="lg-part lg-b"><img src="img/logo-bickers.webp" alt="Bickers – Ihr Klebespezialist" width="438" height="160"></span></a>
       <div class="head-actions">
+        <a class="hdr-shop hdr-konto" id="hdrKonto" href="#shop-anmelden" aria-label="Anmelden"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg><span class="hk-t">Anmelden</span></a>
+        <a class="hdr-shop hdr-korb" id="hdrKorb" href="#shop-warenkorb" aria-label="Warenkorb"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="20" r="1.4"/><circle cx="18" cy="20" r="1.4"/><path d="M2.5 3.5h3l2.6 12.2a1.6 1.6 0 0 0 1.6 1.3h8.6a1.6 1.6 0 0 0 1.6-1.2L22 8H6.2"/></svg><span class="hk-n" id="hdrKorbN" hidden translate="no">0</span></a>
         <button class="icon-btn" type="button" id="langBtn" aria-label="Sprache / Language" translate="no">DE</button>
         <a class="btn btn-primary btn-sm hdr-cta" href="#kontakt">Jetzt anfragen</a>
         <button class="icon-btn menu-toggle" id="menuBtn" type="button" aria-label="Menü">
@@ -3609,7 +3611,7 @@ function setMeta(v){
   let c=document.querySelector('link[rel="canonical"]'); if(!c){ c=document.createElement('link'); c.rel='canonical'; document.head.appendChild(c); }
   c.href=SITE+path;
   let rb=document.querySelector('meta[name="robots"]'); if(!rb){ rb=document.createElement('meta'); rb.name='robots'; document.head.appendChild(rb); }
-  rb.content=v==='livegang-checkliste'?'noindex, nofollow':'index, follow';
+  rb.content=(v==='livegang-checkliste'||(window.__NOINDEX||[]).includes(v))?'noindex, nofollow':'index, follow';
   [['og:title',t],['og:description',m.content],['og:url',SITE+path],['og:type','website']].forEach(([p,val])=>{ let o=document.querySelector(`meta[property="${p}"]`); if(!o){ o=document.createElement('meta'); o.setAttribute('property',p); document.head.appendChild(o); } o.content=val; });
   const db=document.getElementById('dbUrl'); if(db) db.textContent='bickers.de'+path;
 }
@@ -3622,7 +3624,7 @@ function route(){
   else if(/^#?(wirtschaftlichkeitsrechner|lebenszykluskosten|software-bedienung|gluejet-oder-tapejet)$/.test(location.hash)||/\/(wirtschaftlichkeit|lebenszykluskosten|software-bedienung|gluejet-oder-tapejet)\/$/.test(location.pathname)){ v='maschinen'; target=''; if(window.__ADRESSEN) alt=true; else try{ history.replaceState(null,'','#maschinen'); }catch(_){} }
   if(typeof AN_ALT!=='undefined'&&v in AN_ALT){ const z=AN_ZU(AN_ALT[v]||target||''); v=z[0]; target=z[1]; if(window.__ADRESSEN) alt=true; else try{ history.replaceState(null,'','#'+v+(target?'/'+target:'')); }catch(_){} }
   else if(typeof AN_GRUPPEN!=='undefined'&&AN_GRUPPEN[v]&&target&&!AN_GRUPPEN[v].ids.includes(target)){ const z=AN_ZU(target); if(z[0]!==v){ v=z[0]; target=z[1]; if(window.__ADRESSEN) alt=true; else try{ history.replaceState(null,'','#'+v+(target?'/'+target:'')); }catch(_){} } }
-  if(alt&&window.__ADRESSEN) history.replaceState(null,'',pfadFuer(v)+(target?'#'+target:''));
+  if(alt&&window.__ADRESSEN) history.replaceState(null,'',zielPfad(v,target));
   const fn = VIEWS[v]||viewStart;
   ['#modal','#overlay'].forEach(q=>document.querySelector(q)?.classList.remove('open'));
   $('#app').innerHTML = mitSrcset(fn());
@@ -4848,6 +4850,9 @@ function ansichtAusPfad(){ const p=location.pathname.replace(/\/?$/,'/'); for(co
 function aktuelleAnsicht(){
   const h=decodeURIComponent(location.hash.slice(1)), [hv,ht]=h.split('/');
   if(hv&&VIEWS[hv]) return [hv,ht||'',true];
+  /* Artikelseite des Shops: Adresse mit ID, z. B. /de/shop/artikel/42/ */
+  const ap=PATHS['shop-artikel'], am=ap&&location.pathname.startsWith(ap)&&location.pathname.slice(ap.length).match(/^(\d{1,9})\/?$/);
+  if(am) return ['shop-artikel',am[1],false];
   return [ansichtAusPfad()||window.__ANSICHT||'start', h, false];
 }
 document.addEventListener('click',e=>{
@@ -4857,7 +4862,7 @@ document.addEventListener('click',e=>{
   const h=a.getAttribute('href').slice(1), [hv,ht]=h.split('/');
   e.preventDefault();
   if(hv&&VIEWS[hv]){
-    const ziel=pfadFuer(hv)+(ht?'#'+ht:'');
+    const ziel=zielPfad(hv,ht);
     if(ziel!==location.pathname+location.hash) history.pushState(null,'',ziel);
     if(!ht) window.scrollTo(0,0);
     route();
@@ -5265,45 +5270,122 @@ document.head.insertAdjacentHTML('beforeend',`<style>
   .st-act{text-align:left;padding-top:10px!important}}
 </style>`);
 
-/* ---------- Shop: Artikel live aus Odoo (Worker /api/shop), Kasse und Zahlung in Odoo ----------
-   Preise kommen als Listenpreis aus Odoo. SHOP_PREIS_HINWEIS anpassen, falls Bruttopreise gepflegt werden. */
+/* ---------- Online-Shop: Katalog, Artikel, Warenkorb, Kasse/Anfrage, Kundenkonto ----------
+   Odoo ist nur das System im Hintergrund: Die Website spricht ausschließlich mit dem eigenen Worker
+   (/api/shop…, /api/konto…, siehe worker/shop.js und SHOP.md). Preise sieht nur ein angemeldeter,
+   freigeschalteter Kunde; verbindlich rechnet Odoo im Angebot.
+   Speicherorte: Warenkorb (nur Artikel-ID und Menge) im localStorage, Kundendaten nie im Browser-Speicher. */
 const SHOP_PREIS_HINWEIS='zzgl. MwSt. und Versand';
-const SHOP={daten:null,laden:null,kat:'',suche:''};
-function shopPreis(p){ if(typeof p.preis!=='number') return ''; try{ return new Intl.NumberFormat('de-DE',{style:'currency',currency:p.waehrung||'EUR'}).format(p.preis); }catch(_){ return p.preis.toFixed(2).replace('.',',')+' €'; } }
+const SHOP_GAST_PREIS='Preis erhalten Sie mit unserem Angebot';
+const SHOP_MAX_MENGE=9999, SHOP_MIN_PW=10, SHOP_KORB='bk-warenkorb';
+const SHOP={daten:null,laden:null,kat:'',suche:'',konto:null,preise:null,kontoLaden:null,letzte:null,resetToken:null};
+window.__NOINDEX=['shop-warenkorb','shop-kasse','shop-bestaetigung','shop-konto','shop-anmelden','shop-passwort'];
+const SHOP_VIEWS=['shop','shop-artikel','shop-warenkorb','shop-kasse','shop-bestaetigung','shop-konto','shop-anmelden','shop-passwort'];
+const SHOP_LOCALE={de:'de-DE',en:'en-GB',es:'es-ES',fr:'fr-FR'};
+const shopIc=(d,s=18)=>`<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d}</svg>`;
+const IC_KORB='<circle cx="9" cy="20" r="1.4"/><circle cx="18" cy="20" r="1.4"/><path d="M2.5 3.5h3l2.6 12.2a1.6 1.6 0 0 0 1.6 1.3h8.6a1.6 1.6 0 0 0 1.6-1.2L22 8H6.2"/>';
+const IC_PERSON='<circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/>';
+const IC_PFEIL='<path d="M5 12h14M13 6l6 6-6 6"/>';
+const IC_ZURUECK='<path d="M19 12H5M11 6l-6 6 6 6"/>';
+
+/* ---- Navigation ---- */
+function zielPfad(v,t){ return v==='shop-artikel'&&t?pfadFuer(v)+t+'/':pfadFuer(v)+(t?'#'+t:''); }
+function shopGehe(v,t){ if(window.__ADRESSEN){ history.pushState(null,'',zielPfad(v,t)); route(); } else { location.hash='#'+v+(t?'/'+t:''); } window.scrollTo(0,0); }
+const shopLink=(v,t)=>'#'+v+(t?'/'+t:'');
+
+/* ---- Server ---- */
+async function shopApi(pfad,daten){
+  const r=await fetch(pfad,{method:daten===undefined?'GET':'POST',credentials:'same-origin',headers:daten===undefined?{Accept:'application/json'}:{'Content-Type':'application/json',Accept:'application/json'},body:daten===undefined?undefined:JSON.stringify(daten)});
+  const j=await r.json().catch(()=>({fehler:'Keine Verbindung zum Server. Bitte versuchen Sie es erneut.'}));
+  if(!r.ok||j.fehler){ const e=new Error(j.fehler||('Fehler '+r.status)); e.status=r.status; e.daten=j; throw e; }
+  return j;
+}
+function shopDaten(){
+  if(SHOP.daten) return Promise.resolve(SHOP.daten);
+  if(!window.__ADRESSEN&&!/^https?:$/.test(location.protocol)) return Promise.resolve(null);
+  SHOP.laden=SHOP.laden||fetch('/api/shop',{headers:{Accept:'application/json'}}).then(r=>r.ok?r.json():null).then(d=>{ SHOP.daten=d&&Array.isArray(d.produkte)?d:null; return SHOP.daten; }).catch(()=>null).finally(()=>{ SHOP.laden=null; });
+  return SHOP.laden;
+}
+function shopKontoLaden(neu){
+  if(SHOP.konto&&!neu) return Promise.resolve(SHOP.konto);
+  if(!neu&&SHOP.kontoLaden) return SHOP.kontoLaden;
+  SHOP.kontoLaden=fetch('/api/konto',{credentials:'same-origin',headers:{Accept:'application/json'}}).then(r=>r.ok?r.json():{angemeldet:false}).catch(()=>({angemeldet:false}))
+    .then(async k=>{ SHOP.konto=k||{angemeldet:false}; SHOP.preise=null;
+      if(SHOP.konto.angemeldet){ SHOP.preise=await fetch('/api/shop/preise',{credentials:'same-origin'}).then(r=>r.ok?r.json():null).catch(()=>null); }
+      shopKopf(); return SHOP.konto; }).finally(()=>{ SHOP.kontoLaden=null; });
+  return SHOP.kontoLaden;
+}
+const shopAngemeldet=()=>!!(SHOP.konto&&SHOP.konto.angemeldet);
+const shopBestellbar=()=>shopAngemeldet()&&SHOP.konto.bestellbar&&SHOP.preise&&SHOP.preise.bestellbar;
+
+/* ---- Warenkorb (localStorage: nur ID und Menge) ---- */
+function korb(){ try{ const k=JSON.parse(localStorage.getItem(SHOP_KORB)||'[]'); return Array.isArray(k)?k.filter(x=>x&&Number.isInteger(x.id)&&Number.isInteger(x.menge)&&x.menge>0).slice(0,60):[]; }catch(_){ return []; } }
+function korbSpeichern(k){ try{ localStorage.setItem(SHOP_KORB,JSON.stringify(k.map(x=>({id:x.id,menge:Math.min(SHOP_MAX_MENGE,x.menge)})))); }catch(_){} shopKopf(); }
+function korbDazu(id,menge){ const k=korb(), e=k.find(x=>x.id===id); if(e) e.menge=Math.min(SHOP_MAX_MENGE,e.menge+menge); else k.push({id,menge}); korbSpeichern(k); }
+function korbSetzen(id,menge){ korbSpeichern(korb().map(x=>x.id===id?{id,menge}:x).filter(x=>x.menge>0)); }
+const korbLeeren=()=>korbSpeichern([]);
+addEventListener('storage',e=>{ if(e.key===SHOP_KORB) shopKopf(); });
+
+/* ---- Kopfbereich: Warenkorb mit Anzahl, Anmelden / Mein Konto ---- */
+function shopKopf(){
+  const n=korb().length, b=document.getElementById('hdrKorbN'), a=document.getElementById('hdrKorb');
+  if(b){ b.textContent=n>99?'99+':String(n); b.hidden=!n; }
+  if(a) a.setAttribute('aria-label',n?`Warenkorb, ${n} ${n===1?'Artikel':'Artikel'}`:'Warenkorb');
+  const k=document.getElementById('hdrKonto');
+  if(k){ const an=shopAngemeldet(); k.setAttribute('href',an?'#shop-konto':'#shop-anmelden'); const t=k.querySelector('.hk-t'); if(t) t.textContent=an?'Mein Konto':'Anmelden'; k.setAttribute('aria-label',an?'Mein Konto':'Anmelden'); k.classList.toggle('an',an); }
+}
+
+/* ---- Preise ---- */
+function shopGeld(x){ const w=(SHOP.preise&&SHOP.preise.waehrung)||'EUR'; try{ return new Intl.NumberFormat(SHOP_LOCALE[SEITE_SPRACHE]||'de-DE',{style:'currency',currency:w}).format(x); }catch(_){ return x.toFixed(2).replace('.',',')+' €'; } }
+const shopPreisInfo=id=>SHOP.preise&&SHOP.preise.produkte?SHOP.preise.produkte[id]:null;
+function shopPreisBei(id,menge){ const p=shopPreisInfo(id); if(!p||p.preis==null) return null; let preis=p.preis; (p.staffeln||[]).forEach(s=>{ if(menge>=s.ab) preis=s.preis; }); return {preis,unsicher:p.unsicher}; }
+function shopPreisHTML(id,gross){
+  if(!shopBestellbar()) return `<div class="shp-preis gast"><span>${SHOP_GAST_PREIS}</span></div>`;
+  const p=shopPreisInfo(id); if(!p||p.preis==null) return `<div class="shp-preis gast"><span>Preis auf Anfrage</span></div>`;
+  const st=!p.unsicher&&p.staffeln&&p.staffeln.length?(gross
+      ?`<table class="shp-staffel"><caption>Staffelpreise je Stück</caption><tbody><tr><th scope="row">ab <span translate="no">1</span></th><td translate="no">${shopGeld(p.preis)}</td></tr>${p.staffeln.map(s=>`<tr><th scope="row">ab <span translate="no">${s.ab}</span></th><td translate="no">${shopGeld(s.preis)}</td></tr>`).join('')}</tbody></table>`
+      :`<small class="shp-ab">ab <span translate="no">${p.staffeln[p.staffeln.length-1].ab}</span> Stück: <span translate="no">${shopGeld(p.staffeln[p.staffeln.length-1].preis)}</span></small>`):'';
+  return `<div class="shp-preis"><b translate="no">${shopGeld(p.preis)}</b><small>${SHOP_PREIS_HINWEIS}</small>${p.unsicher?`<small class="shp-unsicher">${esc((SHOP.preise&&SHOP.preise.hinweisUnsicher)||'Ihr Preis wird im Angebot bestätigt')}</small>`:''}${st}</div>`;
+}
+const shopMengeHTML=(id,wert=1,klein)=>`<div class="shp-menge${klein?' klein':''}"><button type="button" data-m="-1" aria-label="Weniger">−</button><input type="number" min="1" max="${SHOP_MAX_MENGE}" step="1" value="${wert}" inputmode="numeric" aria-label="Menge" data-menge="${id}"><button type="button" data-m="1" aria-label="Mehr">+</button></div>`;
+const shopProdukt=id=>SHOP.daten&&SHOP.daten.produkte.find(p=>p.id===Number(id));
+const shopBild=(p,cls='')=>`<img class="${cls}" src="${esc(p.bild)}" alt="" loading="lazy" decoding="async" onerror="this.parentNode.classList.add('ohne-bild');this.remove()">`;
+const shopKopfHinweis=()=>shopAngemeldet()?(shopBestellbar()?'':`<div class="shp-note warn"><b>Ihr Kundenkonto ist derzeit nicht für Bestellungen freigeschaltet.</b> Bitte wenden Sie sich an <a href="mailto:sales@bickers.de" translate="no">sales@bickers.de</a>.</div>`)
+  :`<div class="shp-note"><span>${shopIc(IC_PERSON)}<span><b>Bereits Kunde?</b> Melden Sie sich an, um Ihre Preise zu sehen und direkt zu bestellen. Neu bei uns? Legen Sie Artikel in den Warenkorb und senden Sie eine Bestellanfrage. Ihr Kundenkonto beantragen Sie dabei gleich mit.</span></span><a class="btn btn-ghost btn-sm" href="#shop-anmelden">Anmelden</a></div>`;
+const shopKurzKopf=(eye,h,p)=>`<div class="page-head shp-head"><div class="wrap"><span class="eyebrow">${eye}</span><h1 class="shp-h1">${h}</h1>${p?`<p>${p}</p>`:''}</div></div>`;
+
+/* ---- Katalog ---- */
 function shopKarte(p){
-  const arrow='<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>';
-  const lager=p.lager==='ja'?'<span class="shp-lager ok">Auf Lager</span>':p.lager==='nein'?'<span class="shp-lager no">Lieferzeit auf Anfrage</span>':'';
   return `<article class="shp-card">
-    <a class="shp-img" href="${esc(p.url)}" tabindex="-1" aria-hidden="true"><img src="${esc(p.bild)}" alt="" loading="lazy" decoding="async"></a>
+    <a class="shp-img" href="${shopLink('shop-artikel',p.id)}" tabindex="-1" aria-hidden="true">${shopBild(p)}</a>
     <div class="shp-body">
-      ${p.kategorien.length?`<span class="shp-kat">${esc(p.kategorien[0])}</span>`:''}
-      <h3 class="shp-name"><a href="${esc(p.url)}" translate="no">${esc(p.name)}</a></h3>
+      ${p.kategorien.length?`<span class="shp-kat">${esc(p.kategorien[0].name)}</span>`:''}
+      <h3 class="shp-name"><a href="${shopLink('shop-artikel',p.id)}" translate="no">${esc(p.name)}</a></h3>
       ${p.code?`<span class="shp-code">Art.-Nr. <span translate="no">${esc(p.code)}</span></span>`:''}
       ${p.beschreibung?`<p class="shp-desc">${esc(p.beschreibung)}</p>`:''}
-      <div class="shp-foot">
-        <div class="shp-preis">${p.preis!=null?`<b translate="no">${shopPreis(p)}</b><small>${SHOP_PREIS_HINWEIS}</small>`:'<b>Preis auf Anfrage</b>'}</div>
-        ${lager}
-      </div>
-      <a class="btn btn-primary shp-btn" href="${esc(p.url)}">Jetzt kaufen ${arrow}</a>
+      <div class="shp-foot">${shopPreisHTML(p.id)}</div>
+      <div class="shp-kauf">${shopMengeHTML(p.id,1,true)}<button class="btn btn-primary shp-btn" type="button" data-korb-add="${p.id}">${shopIc(IC_KORB,17)}<span>In den Warenkorb</span></button></div>
     </div>
   </article>`;
 }
 function shopFiltern(){
   const d=SHOP.daten; if(!d) return [];
   const q=SHOP.suche.trim().toLowerCase();
-  return d.produkte.filter(p=>(!SHOP.kat||p.kategorien.includes(SHOP.kat))&&(!q||[p.name,p.code,p.beschreibung,...p.kategorien].join(' ').toLowerCase().includes(q)));
+  return d.produkte.filter(p=>(!SHOP.kat||p.kategorien.some(k=>String(k.id)===SHOP.kat))&&(!q||[p.name,p.code,p.beschreibung,...p.kategorien.map(k=>k.name)].join(' ').toLowerCase().includes(q)));
 }
 function shopZeichnen(){
   const grid=document.getElementById('shpGrid'); if(!grid) return;
-  const d=SHOP.daten;
-  if(!d||!d.produkte){ grid.innerHTML=`<div class="shp-leer"><b>Der Online-Shop ist gerade nicht erreichbar.</b><p>Gerne nehmen wir Ihre Bestellung per Anfrage auf. Wir melden uns in der Regel am selben Werktag.</p><a class="btn btn-primary" href="#kontakt">Bestellung anfragen</a></div>`; document.getElementById('shpBar').hidden=true; return; }
+  const d=SHOP.daten, bar=document.getElementById('shpBar');
+  if(!d||!d.produkte.length){ grid.innerHTML=`<div class="shp-leer"><b>${d?'Der Online-Shop wird gerade eingerichtet.':'Der Online-Shop ist gerade nicht erreichbar.'}</b><p>Gerne nehmen wir Ihre Bestellung per Anfrage auf. Wir melden uns in der Regel am selben Werktag.</p><a class="btn btn-primary" href="#kontakt">Bestellung anfragen</a></div>`; if(bar) bar.hidden=true; return; }
+  if(bar) bar.hidden=false;
   const fil=document.getElementById('shpKat');
   if(fil&&!fil.dataset.fertig){ fil.dataset.fertig='1';
-    fil.innerHTML=['',...d.kategorien].map(k=>`<button type="button" data-kat="${esc(k)}"${k===SHOP.kat?' class="on" aria-pressed="true"':' aria-pressed="false"'}>${k?esc(k):'Alle'}</button>`).join(''); }
+    fil.innerHTML=[{id:'',name:''},...d.kategorien].map(k=>`<button type="button" data-kat="${esc(String(k.id))}">${k.name?esc(k.name):'Alle'}</button>`).join(''); }
   if(fil) fil.querySelectorAll('button').forEach(b=>{ const on=b.dataset.kat===SHOP.kat; b.classList.toggle('on',on); b.setAttribute('aria-pressed',on); });
   const L=shopFiltern();
   const n=document.getElementById('shpAnz'); if(n) n.textContent=L.length===1?'1 Artikel':L.length+' Artikel';
   grid.innerHTML=L.length?L.map(shopKarte).join(''):`<div class="shp-leer"><b>Keine passenden Artikel gefunden.</b><p>Ändern Sie die Suche oder fragen Sie uns direkt.</p><a class="btn btn-primary" href="#kontakt">Beratung anfragen</a></div>`;
+  const h=document.getElementById('shpHinweis'); if(h) h.innerHTML=shopKopfHinweis();
 }
 function shopStarten(){
   const grid=document.getElementById('shpGrid'); if(!grid||grid.dataset.an) return; grid.dataset.an='1';
@@ -5311,27 +5393,345 @@ function shopStarten(){
   bar.addEventListener('click',e=>{ const b=e.target.closest('button[data-kat]'); if(!b) return; SHOP.kat=b.dataset.kat; shopZeichnen(); });
   const s=document.getElementById('shpSuche'); s.value=SHOP.suche;
   s.addEventListener('input',()=>{ SHOP.suche=s.value; shopZeichnen(); });
-  if(SHOP.daten){ shopZeichnen(); return; }
-  SHOP.laden=SHOP.laden||fetch('/api/shop',{headers:{Accept:'application/json'}}).then(r=>r.json().catch(()=>({}))).then(d=>{ SHOP.daten=d&&Array.isArray(d.produkte)&&d.produkte.length?d:(d&&d.fehler?null:d); return SHOP.daten; }).catch(()=>null).finally(()=>{ SHOP.laden=null; });
-  SHOP.laden.then(()=>shopZeichnen());
+  Promise.all([shopDaten(),shopKontoLaden()]).then(()=>shopZeichnen());
 }
 function viewShop(){
   const skel=Array.from({length:6},()=>'<div class="shp-card shp-skel" aria-hidden="true"><div class="shp-img"></div><div class="shp-body"><i></i><i></i><i></i></div></div>').join('');
   requestAnimationFrame(shopStarten);
-  return `${headDark('Online-Shop','Klebepistolen, Klebstoffe und Zubehör online bestellen','Preise und Verfügbarkeit kommen direkt aus unserem Warenwirtschaftssystem. Bestellung und Bezahlung laufen sicher über unseren Shop.')}
+  return `${headDark('Online-Shop','Klebepistolen, Klebstoffe und Zubehör online bestellen','Bestellen Sie direkt bei Bickers: auf Rechnung, mit Ihren persönlichen Preisen und Staffeln. Als Neukunde senden Sie eine Bestellanfrage und beantragen Ihr Kundenkonto im selben Schritt.')}
   <section class="block shp"><div class="wrap">
+    <div id="shpHinweis"></div>
     <div class="shp-bar" id="shpBar">
       <div class="shp-kat-l" id="shpKat" role="group" aria-label="Kategorien"></div>
-      <label class="shp-such"><span class="sr-only">Artikel suchen</span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg><input id="shpSuche" type="search" placeholder="Artikel suchen" autocomplete="off"></label>
+      <label class="shp-such"><span class="sr-only">Artikel suchen</span>${shopIc('<circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/>')}<input id="shpSuche" type="search" placeholder="Artikel suchen" autocomplete="off"></label>
       <span class="shp-anz" id="shpAnz" aria-live="polite"></span>
     </div>
-    <div class="shp-grid" id="shpGrid" aria-busy="false">${skel}</div>
-    <div class="st-help shp-help"><div><b>Größere Mengen oder Sonderwünsche?</b><p>Für Staffelpreise, Gebindegrößen und Musterverklebungen beraten wir Sie gerne persönlich.</p></div><a class="btn btn-primary" href="#kontakt">Angebot anfragen</a></div>
+    <div class="shp-grid" id="shpGrid">${skel}</div>
+    <div class="st-help shp-help"><div><b>Größere Mengen oder Sonderwünsche?</b><p>Für Gebindegrößen, Rahmenverträge und Musterverklebungen beraten wir Sie gerne persönlich.</p></div><a class="btn btn-primary" href="#kontakt">Angebot anfragen</a></div>
   </div></section>`;
 }
-VIEWS.shop=viewShop; PATHS.shop='/de/shop/';
-TITLES.shop='Online-Shop: Klebepistolen, Klebstoffe und Zubehör | Bickers';
-DESCS.shop='Klebepistolen, Schmelz- und Kaltklebstoffe und Zubehör direkt bei Bickers Klebetechnik aus Essen online bestellen. Aktuelle Preise und Verfügbarkeit.';
+
+/* ---- Artikelseite ---- */
+function shopArtikelZeichnen(id){
+  const box=document.getElementById('shpArtikel'); if(!box) return;
+  const p=shopProdukt(id);
+  if(!p){ box.innerHTML=`<div class="shp-leer"><b>Dieser Artikel ist nicht (mehr) im Online-Shop.</b><p>Vielleicht finden Sie ihn unter einem anderen Namen, oder wir helfen Ihnen direkt weiter.</p><a class="btn btn-primary" href="#shop">Zum Shop</a></div>`; return; }
+  document.title=p.name+' | Bickers Shop';
+  const c=document.querySelector('link[rel="canonical"]'); if(c) c.href=SITE+zielPfad('shop-artikel',p.id).replace(/^\/[a-z]{2}\//,'/'+SEITE_SPRACHE+'/');
+  const m=document.querySelector('meta[name="description"]'); if(m&&p.beschreibung) m.content=p.beschreibung.replace(/\s+/g,' ').slice(0,160);
+  box.innerHTML=`<div class="shp-art">
+    <div class="shp-art-img shp-img">${shopBild(p)}</div>
+    <div class="shp-art-info">
+      ${p.kategorien.length?`<span class="eyebrow">${p.kategorien.map(k=>esc(k.name)).join(' · ')}</span>`:''}
+      <h1 class="shp-art-name" translate="no">${esc(p.name)}</h1>
+      ${p.code?`<span class="shp-code">Art.-Nr. <span translate="no">${esc(p.code)}</span></span>`:''}
+      <div class="shp-art-preis">${shopPreisHTML(p.id,true)}</div>
+      <div class="shp-kauf gross">${shopMengeHTML(p.id,1)}<button class="btn btn-primary" type="button" data-korb-add="${p.id}">${shopIc(IC_KORB,18)}<span>In den Warenkorb</span></button></div>
+      <ul class="shp-vorteile"><li>Bestellung auf Rechnung</li><li>Angebot mit Ihren Konditionen, bevor wir liefern</li><li>Beratung durch unser Team in Essen</li></ul>
+      ${p.beschreibung?`<div class="shp-art-text"><h2>Beschreibung</h2><p>${esc(p.beschreibung)}</p></div>`:''}
+    </div></div>`;
+}
+function viewShopArtikel(){
+  const id=(aktuelleAnsicht()[1]||'').replace(/\D/g,'');
+  requestAnimationFrame(()=>{ Promise.all([shopDaten(),shopKontoLaden()]).then(()=>shopArtikelZeichnen(id)); });
+  return `<section class="block shp shp-seite"><div class="wrap">
+    <a class="shp-zurueck" href="#shop">${shopIc(IC_ZURUECK,16)}Zurück zum Shop</a>
+    <div id="shpHinweis2"></div>
+    <div id="shpArtikel"><div class="shp-art shp-skel" aria-hidden="true"><div class="shp-img"></div><div class="shp-body"><i></i><i></i><i></i></div></div></div>
+  </div></section>`;
+}
+
+/* ---- Warenkorb ---- */
+function shopKorbZeilen(){
+  const k=korb(); let summe=0, vollst=shopBestellbar(), unsicher=false;
+  const zeilen=k.map(x=>{ const p=shopProdukt(x.id);
+    if(!p) return `<li class="shp-zeile weg"><div class="shp-z-info"><b>Artikel nicht mehr verfügbar</b><small>Bitte entfernen Sie ihn aus dem Warenkorb.</small></div><button class="shp-x" type="button" data-korb-del="${x.id}" aria-label="Entfernen">${shopIc('<path d="M6 6l12 12M18 6 6 18"/>')}</button></li>`;
+    const pr=shopBestellbar()?shopPreisBei(p.id,x.menge):null; if(pr){ summe+=pr.preis*x.menge; if(pr.unsicher) unsicher=true; } else vollst=false;
+    return `<li class="shp-zeile">
+      <a class="shp-z-img shp-img" href="${shopLink('shop-artikel',p.id)}" tabindex="-1" aria-hidden="true">${shopBild(p)}</a>
+      <div class="shp-z-info"><a href="${shopLink('shop-artikel',p.id)}" translate="no"><b>${esc(p.name)}</b></a>${p.code?`<small>Art.-Nr. <span translate="no">${esc(p.code)}</span></small>`:''}
+        ${pr?`<small>Einzelpreis <span translate="no">${shopGeld(pr.preis)}</span></small>`:''}</div>
+      ${shopMengeHTML(p.id,x.menge,true)}
+      <div class="shp-z-summe">${pr?`<b translate="no">${shopGeld(pr.preis*x.menge)}</b>`:''}</div>
+      <button class="shp-x" type="button" data-korb-del="${p.id}" aria-label="Entfernen">${shopIc('<path d="M6 6l12 12M18 6 6 18"/>')}</button>
+    </li>`; });
+  return {k,zeilen,summe,vollst:vollst&&k.length>0&&k.every(x=>shopProdukt(x.id)),unsicher};
+}
+function shopKorbZeichnen(){
+  const box=document.getElementById('shpKorb'); if(!box) return;
+  const {k,zeilen,summe,vollst,unsicher}=shopKorbZeilen();
+  if(!k.length){ box.innerHTML=`<div class="shp-leer"><b>Ihr Warenkorb ist leer.</b><p>Stöbern Sie in unserem Sortiment an Klebepistolen, Klebstoffen und Zubehör.</p><a class="btn btn-primary" href="#shop">Zum Shop</a></div>`; return; }
+  const weiter=shopBestellbar()?'Zur Kasse':'Bestellung anfragen';
+  box.innerHTML=`<div class="shp-korb">
+    <ul class="shp-zeilen">${zeilen.join('')}</ul>
+    <aside class="shp-sum">
+      <h2>Übersicht</h2>
+      <dl><dt>Positionen</dt><dd translate="no">${k.length}</dd>
+      ${vollst?`<dt>Zwischensumme</dt><dd><b translate="no">${shopGeld(summe)}</b></dd>`:''}</dl>
+      <p class="shp-sum-h">${vollst?SHOP_PREIS_HINWEIS+(unsicher?'. Einzelne Preise bestätigen wir im Angebot.':'. Verbindlich ist unser Angebot.'):SHOP_GAST_PREIS+'.'}</p>
+      <a class="btn btn-primary shp-voll" href="#shop-kasse">${weiter}${shopIc(IC_PFEIL,17)}</a>
+      <a class="btn btn-ghost shp-voll" href="#shop">Weiter einkaufen</a>
+      ${shopAngemeldet()?'':'<p class="shp-sum-h">Bereits Kunde? <a href="#shop-anmelden">Anmelden</a> und mit Ihren Preisen bestellen.</p>'}
+    </aside></div>`;
+}
+function viewShopWarenkorb(){
+  requestAnimationFrame(()=>{ Promise.all([shopDaten(),shopKontoLaden()]).then(shopKorbZeichnen); });
+  return `${shopKurzKopf('Online-Shop','Warenkorb')}<section class="block shp shp-seite"><div class="wrap"><div id="shpKorb"><p class="shp-laedt">Warenkorb wird geladen …</p></div></div></section>`;
+}
+
+/* ---- Kasse (Kunde) bzw. Bestellanfrage (Gast) ---- */
+const shopFeld=(id,label,attr='',opt,full,err)=>`<div class="field${full?' full':''}"><label for="${id}">${label}${opt?' <span class="opt">optional</span>':' *'}</label><input id="${id}" ${attr}${opt?'':' required'}>${err?`<span class="err">${err}</span>`:''}</div>`;
+const shopText=(id,label,opt,full=true,ph='',err)=>`<div class="field${full?' full':''}"><label for="${id}">${label}${opt?' <span class="opt">optional</span>':' *'}</label><textarea id="${id}" rows="3"${ph?` placeholder="${ph}"`:''}${opt?'':' required'}></textarea>${err?`<span class="err">${err}</span>`:''}</div>`;
+const SHOP_DS=`Wir verarbeiten Ihre Angaben, um Ihre Bestellung bzw. Anfrage zu bearbeiten und, falls gewünscht, Ihr Kundenkonto anzulegen. Gast-Anfragen speichern wir zunächst auf unserer Website und übergeben die Bestellung erst nach unserer Prüfung an unser Warenwirtschaftssystem. Abgelehnte Anfragen löschen wir nach 30 Tagen. Details in der <a href="#datenschutz">Datenschutzerklärung</a>.`;
+function shopZusammenfassung(){
+  const {k,summe,vollst}=shopKorbZeilen();
+  return `<aside class="shp-sum"><h2>Ihre Bestellung</h2><ul class="shp-sum-l">${k.map(x=>{ const p=shopProdukt(x.id); if(!p) return ''; const pr=shopBestellbar()?shopPreisBei(p.id,x.menge):null;
+      return `<li><span><b translate="no">${x.menge} ×</b> <span translate="no">${esc(p.name)}</span>${p.code?`<small>Art.-Nr. <span translate="no">${esc(p.code)}</span></small>`:''}</span>${pr?`<span translate="no">${shopGeld(pr.preis*x.menge)}</span>`:''}</li>`; }).join('')}</ul>
+    ${vollst?`<dl><dt>Zwischensumme</dt><dd><b translate="no">${shopGeld(summe)}</b></dd></dl><p class="shp-sum-h">${SHOP_PREIS_HINWEIS}. Verbindlich ist unser Angebot.</p>`:`<p class="shp-sum-h">${SHOP_GAST_PREIS}.</p>`}
+    <dl class="shp-zahl"><dt>Zahlungsart</dt><dd>Bestellung auf Rechnung</dd></dl>
+    <a class="shp-aendern" href="#shop-warenkorb">Warenkorb ändern</a></aside>`;
+}
+function shopKasseZeichnen(){
+  const box=document.getElementById('shpKasse'); if(!box) return;
+  const k=korb().filter(x=>shopProdukt(x.id));
+  if(!k.length){ box.innerHTML=`<div class="shp-leer"><b>Ihr Warenkorb ist leer.</b><p>Legen Sie zuerst Artikel in den Warenkorb.</p><a class="btn btn-primary" href="#shop">Zum Shop</a></div>`; return; }
+  if(shopAngemeldet()&&!shopBestellbar()){ box.innerHTML=shopKopfHinweis(); return; }
+  if(shopBestellbar()){
+    box.innerHTML=`<div class="shp-kasse"><form id="shpKundeForm" class="shp-form" novalidate>
+      <div class="shp-fb"><h2>Bestellen als <span translate="no">${esc(SHOP.konto.firma)}</span></h2><p>Kundennummer <b translate="no">${esc(SHOP.konto.kundennummer)}</b>. Rechnung und Lieferung an die bei uns hinterlegten Adressen, falls Sie unten nichts anderes angeben.</p></div>
+      <div class="form-grid">
+        ${shopFeld('sk-bnr','Ihre Bestellnummer','autocomplete="off" maxlength="60"',true,false)}
+        <div class="field"></div>
+        ${shopText('sk-lief','Abweichende Lieferadresse',true,true,'Firma, Straße, PLZ Ort, Land')}
+        ${shopText('sk-bem','Bemerkung',true,true,'z. B. Liefertermin, Anlieferzeiten')}
+      </div>
+      <label class="shp-check"><input type="checkbox" id="sk-agb" required><span>Ich habe die <a href="#agb">AGB</a> gelesen und stimme ihnen zu. *</span></label>
+      <p class="shp-ds">${SHOP_DS}</p>
+      <p class="fehler-box" id="sk-fehler" role="alert" hidden></p>
+      <div class="shp-senden"><button class="btn btn-primary" type="submit">Bestellung absenden${shopIc(IC_PFEIL,17)}</button><span>Sie erhalten eine Eingangsbestätigung per E-Mail. Danach senden wir Ihnen das Angebot bzw. die Auftragsbestätigung.</span></div>
+    </form>${shopZusammenfassung()}</div>`;
+    const f=document.getElementById('shpKundeForm');
+    f.onsubmit=async e=>{ e.preventDefault(); const fb=document.getElementById('sk-fehler'); fb.hidden=true;
+      if(!document.getElementById('sk-agb').checked){ fb.textContent='Bitte stimmen Sie den AGB zu.'; fb.hidden=false; return; }
+      const btn=f.querySelector('button[type=submit]'); btn.disabled=true;
+      const daten={positionen:korb(),lieferadresse:$('#sk-lief').value,bemerkung:$('#sk-bem').value,bestellnummer:$('#sk-bnr').value,agb:true};
+      try{ const r=await shopApi('/api/shop/bestellen',daten);
+        SHOP.letzte={art:'kunde',id:r.id,zeit:Date.now(),firma:SHOP.konto.firma,kundennummer:SHOP.konto.kundennummer,positionen:korb().map(x=>({...x,p:shopProdukt(x.id)})),lieferadresse:daten.lieferadresse,bemerkung:daten.bemerkung,bestellnummer:daten.bestellnummer};
+        korbLeeren(); shopKontoLaden(true); shopGehe('shop-bestaetigung');
+      }catch(x){ fb.textContent=x.message; fb.hidden=false; btn.disabled=false; if(x.status===401){ SHOP.konto=null; shopKontoLaden(true); } } };
+    return;
+  }
+  box.innerHTML=`<div class="shp-kasse"><form id="shpGastForm" class="shp-form" novalidate autocomplete="on">
+    <div class="shp-fb"><h2>Bestellung anfragen</h2><p>Sie erhalten von uns ein Angebot mit Ihren Preisen. Bereits Kunde mit Zugang? <a href="#shop-anmelden">Anmelden</a></p></div>
+    <fieldset><legend>Ihre Firma</legend><div class="form-grid">
+      ${shopFeld('sa-firma','Firma','autocomplete="organization" maxlength="160"',false,false,'Bitte Firma angeben.')}
+      ${shopFeld('sa-name','Ansprechpartner','autocomplete="name" maxlength="120"',false,false,'Bitte Ansprechpartner angeben.')}
+      ${shopFeld('sa-mail','E-Mail','type="email" autocomplete="email" maxlength="254"',false,false,'Bitte gültige E-Mail angeben.')}
+      ${shopFeld('sa-tel','Telefon','type="tel" autocomplete="tel" maxlength="60"',false,false,'Bitte Telefonnummer angeben.')}
+      ${shopText('sa-rech','Rechnungsadresse',false,true,'Straße und Hausnummer, PLZ Ort, Land','Bitte Rechnungsadresse angeben.')}
+      <label class="shp-check full"><input type="checkbox" id="sa-abw"><span>Lieferung an eine abweichende Adresse</span></label>
+      <div class="field full" id="sa-lief-w" hidden><label for="sa-lief">Lieferadresse</label><textarea id="sa-lief" rows="3" placeholder="Firma, Straße, PLZ Ort, Land"></textarea></div>
+      ${shopFeld('sa-ust','USt-IdNr.','autocomplete="off" maxlength="30" placeholder="z. B. DE123456789"',true)}
+      ${shopFeld('sa-kdnr','Kundennummer, falls bereits Bickers-Kunde','autocomplete="off" maxlength="40"',true)}
+    </div></fieldset>
+    <fieldset><legend>Zur Bestellung</legend><div class="form-grid">
+      ${shopFeld('sa-bnr','Ihre Bestellnummer','autocomplete="off" maxlength="60"',true)}
+      <div class="field"></div>
+      ${shopText('sa-bem','Bemerkung',true,true,'z. B. Liefertermin, Fragen zum Produkt')}
+    </div></fieldset>
+    <fieldset class="shp-konto-fs"><legend>Kundenkonto</legend>
+      <label class="shp-check"><input type="checkbox" id="sa-konto" checked><span><b>Kundenkonto für künftige Bestellungen anlegen</b><small>Nach unserer Prüfung schalten wir es frei. Dann sehen Sie Ihre Preise und bestellen direkt.</small></span></label>
+      <div class="form-grid" id="sa-pw-w"><div class="field"><label for="sa-pw">Passwort * <span class="opt">mindestens ${SHOP_MIN_PW} Zeichen</span></label><input id="sa-pw" type="password" autocomplete="new-password" minlength="${SHOP_MIN_PW}" maxlength="200"><span class="err">Bitte ein Passwort mit mindestens ${SHOP_MIN_PW} Zeichen wählen.</span></div></div>
+    </fieldset>
+    <input type="text" name="website" id="sa-website" tabindex="-1" autocomplete="off" class="shp-hp" aria-hidden="true">
+    <label class="shp-check"><input type="checkbox" id="sa-agb"><span>Ich habe die <a href="#agb">AGB</a> gelesen und stimme ihnen zu. *</span></label>
+    <label class="shp-check"><input type="checkbox" id="sa-ds"><span>Ich bin mit der Verarbeitung meiner Angaben zur Bearbeitung der Anfrage einverstanden. *</span></label>
+    <p class="shp-ds">${SHOP_DS}</p>
+    <p class="fehler-box" id="sa-fehler" role="alert" hidden></p>
+    <div class="shp-senden"><button class="btn btn-primary" type="submit">Bestellung anfragen${shopIc(IC_PFEIL,17)}</button><span>Wir melden uns in der Regel am selben Werktag.</span></div>
+  </form>${shopZusammenfassung()}</div>`;
+  const f=document.getElementById('shpGastForm');
+  $('#sa-abw').onchange=e=>{ $('#sa-lief-w').hidden=!e.target.checked; };
+  $('#sa-konto').onchange=e=>{ $('#sa-pw-w').hidden=!e.target.checked; };
+  f.onsubmit=async e=>{ e.preventDefault(); const fb=$('#sa-fehler'); fb.hidden=true;
+    let ok=validate('#shpGastForm');
+    const pw=$('#sa-pw'), pwBad=$('#sa-konto').checked&&pw.value.length<SHOP_MIN_PW; pw.closest('.field').classList.toggle('invalid',pwBad); if(pwBad) ok=false;
+    if(!ok){ fb.textContent='Bitte prüfen Sie die markierten Felder.'; fb.hidden=false; const x=f.querySelector('.invalid input,.invalid textarea'); if(x) x.focus(); return; }
+    if(!$('#sa-agb').checked||!$('#sa-ds').checked){ fb.textContent='Bitte stimmen Sie den AGB und der Verarbeitung Ihrer Angaben zu.'; fb.hidden=false; return; }
+    const d={firma:$('#sa-firma').value,ansprechpartner:$('#sa-name').value,email:$('#sa-mail').value,telefon:$('#sa-tel').value,rechnungsadresse:$('#sa-rech').value,
+      lieferadresse:$('#sa-abw').checked?$('#sa-lief').value:'',ustid:$('#sa-ust').value,kundennummer:$('#sa-kdnr').value,bemerkung:$('#sa-bem').value,bestellnummer:$('#sa-bnr').value,
+      konto:$('#sa-konto').checked,passwort:$('#sa-konto').checked?pw.value:'',agb:true,datenschutz:true,website:$('#sa-website').value,sprache:SEITE_SPRACHE,positionen:korb()};
+    const btn=f.querySelector('button[type=submit]'); btn.disabled=true;
+    try{ const r=await shopApi('/api/shop/anfrage',d);
+      SHOP.letzte={art:'gast',id:r.id,zeit:r.zeit||Date.now(),mail:r.mailGesendet,kontoHinweis:r.kontoHinweis,...d,passwort:undefined,positionen:korb().map(x=>({...x,p:shopProdukt(x.id)}))};
+      korbLeeren(); shopGehe('shop-bestaetigung');
+    }catch(x){ fb.textContent=x.message; fb.hidden=false; btn.disabled=false; } };
+}
+function viewShopKasse(){
+  requestAnimationFrame(()=>{ Promise.all([shopDaten(),shopKontoLaden()]).then(shopKasseZeichnen); });
+  return `${shopKurzKopf('Online-Shop','Kasse','Bestellung auf Rechnung. Ihr Angebot bzw. Ihre Auftragsbestätigung erhalten Sie von unserem Verkaufsteam.')}<section class="block shp shp-seite"><div class="wrap"><div id="shpKasse"><p class="shp-laedt">Wird geladen …</p></div></div></section>`;
+}
+
+/* ---- Bestätigung (Zusammenfassung zum Ausdrucken, nur im Arbeitsspeicher) ---- */
+function viewShopBestaetigung(){
+  const L=SHOP.letzte;
+  if(!L) return `${shopKurzKopf('Online-Shop','Vielen Dank')}<section class="block shp shp-seite"><div class="wrap"><div class="shp-leer"><b>Ihre Bestellung ist bei uns eingegangen.</b><p>Den Stand Ihrer Bestellungen sehen Sie in Ihrem Kundenkonto.</p><a class="btn btn-primary" href="#shop-konto">Mein Konto</a></div></div></section>`;
+  const datum=new Date(L.zeit).toLocaleString(SHOP_LOCALE[SEITE_SPRACHE]||'de-DE',{dateStyle:'medium',timeStyle:'short'});
+  const pos=L.positionen.filter(x=>x.p).map(x=>`<tr><td translate="no">${x.menge}</td><td><span translate="no">${esc(x.p.name)}</span></td><td translate="no">${esc(x.p.code||'')}</td></tr>`).join('');
+  const gast=L.art==='gast';
+  const adr=(t)=>esc(t||'').replace(/\n/g,'<br>');
+  return `${shopKurzKopf('Online-Shop',gast?'Vielen Dank für Ihre Bestellanfrage':'Vielen Dank für Ihre Bestellung',gast?'Wir prüfen Ihre Angaben und senden Ihnen ein Angebot mit Ihren Preisen.':'Ihre Bestellung ist bei unserem Verkaufsteam eingegangen. Sie erhalten eine Eingangsbestätigung per E-Mail.')}
+  <section class="block shp shp-seite"><div class="wrap"><div class="shp-best" id="shpBest">
+    <div class="shp-best-kopf"><div><span class="eyebrow">${gast?'Bestellanfrage':'Bestellung'}</span><h2 translate="no">${esc(L.id)}</h2><p>${datum}</p></div>
+      <button class="btn btn-ghost shp-noprint" type="button" onclick="print()">${shopIc('<path d="M6 9V3h12v6M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><path d="M6 14h12v7H6z"/>')}Drucken</button></div>
+    ${gast?`<p class="shp-note${L.mail?'':' warn'}">${L.mail?'Eine Bestätigung haben wir an Ihre E-Mail-Adresse geschickt.':'<b>Bitte drucken oder speichern Sie diese Seite.</b> Eine Bestätigung per E-Mail erhalten Sie mit unserem Angebot.'}</p>`:''}
+    ${L.kontoHinweis?`<p class="shp-note">${esc(L.kontoHinweis)}</p>`:''}
+    <table class="shp-tab"><thead><tr><th>Menge</th><th>Artikel</th><th>Art.-Nr.</th></tr></thead><tbody>${pos}</tbody></table>
+    <dl class="shp-dl">
+      ${gast?`<dt>Firma</dt><dd translate="no">${esc(L.firma)}</dd><dt>Ansprechpartner</dt><dd translate="no">${esc(L.ansprechpartner)}</dd><dt>E-Mail</dt><dd translate="no">${esc(L.email)}</dd><dt>Telefon</dt><dd translate="no">${esc(L.telefon)}</dd>
+        <dt>Rechnungsadresse</dt><dd translate="no">${adr(L.rechnungsadresse)}</dd><dt>Lieferadresse</dt><dd>${L.lieferadresse?`<span translate="no">${adr(L.lieferadresse)}</span>`:'wie Rechnungsadresse'}</dd>
+        ${L.ustid?`<dt>USt-IdNr.</dt><dd translate="no">${esc(L.ustid)}</dd>`:''}${L.kundennummer?`<dt>Kundennummer</dt><dd translate="no">${esc(L.kundennummer)}</dd>`:''}
+        <dt>Kundenkonto</dt><dd>${L.konto?'beantragt, wird nach Prüfung freigeschaltet':'nicht gewünscht'}</dd>`
+      :`<dt>Firma</dt><dd translate="no">${esc(L.firma)}</dd><dt>Kundennummer</dt><dd translate="no">${esc(L.kundennummer)}</dd><dt>Lieferadresse</dt><dd>${L.lieferadresse?`<span translate="no">${adr(L.lieferadresse)}</span>`:'hinterlegte Lieferadresse'}</dd>`}
+      ${L.bestellnummer?`<dt>Ihre Bestellnummer</dt><dd translate="no">${esc(L.bestellnummer)}</dd>`:''}${L.bemerkung?`<dt>Bemerkung</dt><dd>${adr(L.bemerkung)}</dd>`:''}
+      <dt>Zahlungsart</dt><dd>Bestellung auf Rechnung</dd><dt>Preise</dt><dd>${gast?SHOP_GAST_PREIS:'laut Angebot, '+SHOP_PREIS_HINWEIS}</dd>
+    </dl>
+    <div class="shp-noprint pact"><a class="btn btn-primary" href="#shop">Weiter einkaufen</a>${gast?'':'<a class="btn btn-ghost" href="#shop-konto">Mein Konto</a>'}</div>
+  </div></div></section>`;
+}
+
+/* ---- Anmeldung, Passwort vergessen ---- */
+function viewShopAnmelden(){
+  requestAnimationFrame(()=>{
+    shopKontoLaden().then(k=>{ if(k&&k.angemeldet&&window.__view==='shop-anmelden') shopGehe('shop-konto'); });
+    const f=document.getElementById('shpLogin'); if(!f) return;
+    f.onsubmit=async e=>{ e.preventDefault(); const fb=$('#sl-fehler'); fb.hidden=true; if(!validate('#shpLogin')) return;
+      const btn=f.querySelector('button[type=submit]'); btn.disabled=true;
+      try{ await shopApi('/api/konto/anmelden',{email:$('#sl-mail').value,passwort:$('#sl-pw').value}); $('#sl-pw').value='';
+        await shopKontoLaden(true); shopGehe(korb().length?'shop-warenkorb':'shop-konto'); }
+      catch(x){ fb.textContent=x.message; fb.hidden=false; btn.disabled=false; } };
+    $('#sl-vergessen').onclick=()=>{ const w=$('#shpVergessen'); w.hidden=!w.hidden; if(!w.hidden){ $('#sv-mail').value=$('#sl-mail').value; $('#sv-mail').focus(); } };
+    $('#shpVergessen').onsubmit=async e=>{ e.preventDefault(); if(!validate('#shpVergessen')) return; const m=$('#sv-meldung');
+      try{ const r=await shopApi('/api/konto/passwort-vergessen',{email:$('#sv-mail').value,sprache:SEITE_SPRACHE}); m.textContent=r.meldung; m.className='shp-note ok'; }
+      catch(x){ m.textContent=x.message; m.className='shp-note warn'; } m.hidden=false; };
+  });
+  return `${shopKurzKopf('Kundenkonto','Anmelden','Melden Sie sich an, um Ihre Preise zu sehen, direkt zu bestellen und den Stand Ihrer Bestellungen zu verfolgen.')}
+  <section class="block shp shp-seite"><div class="wrap"><div class="shp-zwei">
+    <div class="shp-karte">
+      <form id="shpLogin" class="shp-form" novalidate>
+        <h2>Mit Ihrem Kundenkonto anmelden</h2>
+        <div class="field"><label for="sl-mail">E-Mail</label><input id="sl-mail" type="email" autocomplete="username" required><span class="err">Bitte E-Mail-Adresse angeben.</span></div>
+        <div class="field"><label for="sl-pw">Passwort</label><input id="sl-pw" type="password" autocomplete="current-password" required><span class="err">Bitte Passwort angeben.</span></div>
+        <p class="fehler-box" id="sl-fehler" role="alert" hidden></p>
+        <button class="btn btn-primary" type="submit">Anmelden</button>
+        <button class="shp-link" type="button" id="sl-vergessen">Passwort vergessen?</button>
+      </form>
+      <form id="shpVergessen" class="shp-form shp-vergessen" novalidate hidden>
+        <h3>Neues Passwort anfordern</h3>
+        <div class="field"><label for="sv-mail">E-Mail Ihres Kundenkontos</label><input id="sv-mail" type="email" autocomplete="email" required><span class="err">Bitte E-Mail-Adresse angeben.</span></div>
+        <button class="btn btn-ghost" type="submit">Link anfordern</button>
+        <p class="shp-note" id="sv-meldung" role="status" hidden></p>
+      </form>
+      <p class="shp-klein">Nach 5 falschen Versuchen ist die Anmeldung 15 Minuten gesperrt.</p>
+    </div>
+    <div class="shp-karte shp-karte-blau">
+      <h2>Noch kein Kundenkonto?</h2>
+      <p>Sie brauchen kein Konto, um zu bestellen. Legen Sie Artikel in den Warenkorb und senden Sie eine <b>Bestellanfrage</b>. Ihr Kundenkonto beantragen Sie dabei im selben Schritt.</p>
+      <ul class="shp-vorteile"><li>Ihre persönlichen Preise und Staffeln</li><li>Bestellung auf Rechnung</li><li>Bestellstatus und „Erneut bestellen“</li></ul>
+      <a class="btn btn-primary" href="#shop">Zum Shop</a>
+    </div>
+  </div></div></section>`;
+}
+function viewShopPasswort(){
+  const m=location.hash.match(/[#&/]t=([A-Za-z0-9_-]{20,})/); if(m){ SHOP.resetToken=m[1]; try{ history.replaceState(null,'',location.pathname); }catch(_){} }
+  requestAnimationFrame(()=>{ const f=document.getElementById('shpReset'); if(!f) return;
+    f.onsubmit=async e=>{ e.preventDefault(); const fb=$('#sr-fehler'); fb.hidden=true;
+      const a=$('#sr-pw').value, b=$('#sr-pw2').value;
+      if(a.length<SHOP_MIN_PW){ fb.textContent=`Das Passwort muss mindestens ${SHOP_MIN_PW} Zeichen lang sein.`; fb.hidden=false; return; }
+      if(a!==b){ fb.textContent='Die Passwörter stimmen nicht überein.'; fb.hidden=false; return; }
+      try{ await shopApi('/api/konto/passwort-setzen',{token:SHOP.resetToken,passwort:a}); SHOP.resetToken=null;
+        f.innerHTML='<h2>Passwort gespeichert</h2><p>Sie können sich jetzt mit Ihrem neuen Passwort anmelden.</p><a class="btn btn-primary" href="#shop-anmelden">Zur Anmeldung</a>'; SHOP.konto=null; shopKopf(); }
+      catch(x){ fb.textContent=x.message; fb.hidden=false; } }; });
+  return `${shopKurzKopf('Kundenkonto','Neues Passwort festlegen')}<section class="block shp shp-seite"><div class="wrap"><div class="shp-karte shp-schmal">
+    ${SHOP.resetToken?`<form id="shpReset" class="shp-form" novalidate>
+      <h2>Neues Passwort</h2>
+      <input type="text" autocomplete="username" hidden readonly value="">
+      <div class="field"><label for="sr-pw">Neues Passwort <span class="opt">mindestens ${SHOP_MIN_PW} Zeichen</span></label><input id="sr-pw" type="password" autocomplete="new-password" required></div>
+      <div class="field"><label for="sr-pw2">Passwort wiederholen</label><input id="sr-pw2" type="password" autocomplete="new-password" required></div>
+      <p class="fehler-box" id="sr-fehler" role="alert" hidden></p>
+      <button class="btn btn-primary" type="submit">Passwort speichern</button></form>`
+    :`<h2>Der Link ist unvollständig</h2><p>Bitte öffnen Sie den Link aus unserer E-Mail vollständig oder fordern Sie einen neuen an.</p><a class="btn btn-primary" href="#shop-anmelden">Zur Anmeldung</a>`}
+  </div></div></section>`;
+}
+
+/* ---- Mein Konto ---- */
+const SHOP_STATUS={eingegangen:['Eingegangen','in'],bestaetigt:['Bestätigt','ok'],storniert:['Storniert','no']};
+function shopKontoZeichnen(){
+  const box=document.getElementById('shpKonto'); if(!box) return;
+  const k=SHOP.konto;
+  if(!k||!k.angemeldet){ shopGehe('shop-anmelden'); return; }
+  const fmt=t=>new Date(t).toLocaleDateString(SHOP_LOCALE[SEITE_SPRACHE]||'de-DE',{dateStyle:'medium'});
+  const best=k.bestellungen.length?`<div class="shp-tab-w"><table class="shp-tab shp-best-tab"><thead><tr><th>Bestellung</th><th>Datum</th><th>Artikel</th><th>Status</th><th><span class="sr-only">Aktion</span></th></tr></thead><tbody>
+    ${k.bestellungen.map(b=>{ const s=SHOP_STATUS[b.status]||SHOP_STATUS.eingegangen; return `<tr>
+      <td data-l="Bestellung"><b translate="no">${esc(b.id)}</b>${b.angebot?`<small>Angebot <span translate="no">${esc(b.angebot)}</span></small>`:''}${b.bestellnummer?`<small>Ihre Nr. <span translate="no">${esc(b.bestellnummer)}</span></small>`:''}</td>
+      <td data-l="Datum" translate="no">${fmt(b.zeit)}</td>
+      <td data-l="Artikel"><ul class="shp-mini">${b.positionen.map(p=>`<li><span translate="no">${p.menge} × ${esc(p.name)}</span></li>`).join('')}</ul></td>
+      <td data-l="Status"><span class="shp-status ${s[1]}">${s[0]}</span></td>
+      <td><button class="btn btn-ghost btn-sm" type="button" data-nochmal="${esc(b.id)}">Erneut bestellen</button></td></tr>`; }).join('')}
+    </tbody></table></div>`:`<div class="shp-leer klein"><b>Noch keine Bestellungen über die Website.</b><a class="btn btn-primary" href="#shop">Zum Shop</a></div>`;
+  box.innerHTML=`${k.bestellbar?'':shopKopfHinweis()}
+    <div class="shp-konto-kopf"><dl><dt>Firma</dt><dd translate="no">${esc(k.firma||'')}</dd><dt>Kundennummer</dt><dd translate="no">${esc(k.kundennummer||'–')}</dd><dt>Angemeldet als</dt><dd translate="no">${esc(k.email)}</dd></dl>
+      <button class="btn btn-ghost" type="button" data-shop-abmelden>Abmelden</button></div>
+    <h2 class="shp-h2">Ihre Bestellungen</h2>${best}
+    <div class="shp-zwei"><form class="shp-karte shp-form" id="shpPw" novalidate><h2>Passwort ändern</h2>
+      <input type="text" autocomplete="username" hidden readonly value="${esc(k.email)}">
+      <div class="field"><label for="sp-alt">Bisheriges Passwort</label><input id="sp-alt" type="password" autocomplete="current-password" required></div>
+      <div class="field"><label for="sp-neu">Neues Passwort <span class="opt">mindestens ${SHOP_MIN_PW} Zeichen</span></label><input id="sp-neu" type="password" autocomplete="new-password" required></div>
+      <p class="fehler-box" id="sp-fehler" role="alert" hidden></p>
+      <button class="btn btn-ghost" type="submit">Passwort ändern</button></form>
+    <div class="shp-karte shp-karte-blau"><h2>Fragen zu einer Bestellung?</h2><p>Unser Verkaufsteam hilft Ihnen gerne weiter: <a href="mailto:sales@bickers.de" translate="no">sales@bickers.de</a></p><p class="shp-klein">Firmendaten, Adressen und Ihre Kundennummer pflegen wir für Sie. Schreiben Sie uns einfach, wenn sich etwas ändert. Ihr Konto löschen wir auf Wunsch.</p></div></div>`;
+  $('#shpPw').onsubmit=async e=>{ e.preventDefault(); const fb=$('#sp-fehler'); fb.hidden=true; if(!validate('#shpPw')) return;
+    try{ await shopApi('/api/konto/passwort',{alt:$('#sp-alt').value,neu:$('#sp-neu').value}); e.target.reset(); toast('Ihr Passwort wurde geändert.'); }
+    catch(x){ fb.textContent=x.message; fb.hidden=false; } };
+}
+function viewShopKonto(){
+  requestAnimationFrame(()=>{ Promise.all([shopDaten(),shopKontoLaden(true)]).then(shopKontoZeichnen); });
+  return `${shopKurzKopf('Kundenkonto','Mein Konto')}<section class="block shp shp-seite"><div class="wrap"><div id="shpKonto"><p class="shp-laedt">Wird geladen …</p></div></div></section>`;
+}
+
+/* ---- Bedienung (Mengen, Warenkorb, Abmelden, Erneut bestellen) ---- */
+document.addEventListener('click',async e=>{
+  const m=e.target.closest('.shp-menge [data-m]');
+  if(m){ const inp=m.parentNode.querySelector('input'); const v=Math.max(1,Math.min(SHOP_MAX_MENGE,(parseInt(inp.value,10)||1)+Number(m.dataset.m))); inp.value=v; inp.dispatchEvent(new Event('change',{bubbles:true})); return; }
+  const add=e.target.closest('[data-korb-add]');
+  if(add){ const id=Number(add.dataset.korbAdd), w=add.closest('.shp-kauf'), inp=w&&w.querySelector('input[data-menge]');
+    const n=Math.max(1,Math.min(SHOP_MAX_MENGE,parseInt(inp&&inp.value,10)||1)); korbDazu(id,n);
+    const p=shopProdukt(id); toast(`${n} × ${p?p.name:'Artikel'} im Warenkorb`);
+    add.classList.add('shp-ok'); setTimeout(()=>add.classList.remove('shp-ok'),900);
+    const hk=document.getElementById('hdrKorb'); if(hk){ hk.classList.remove('puls'); void hk.offsetWidth; hk.classList.add('puls'); }
+    return; }
+  const del=e.target.closest('[data-korb-del]');
+  if(del){ korbSetzen(Number(del.dataset.korbDel),0); shopKorbZeichnen(); return; }
+  if(e.target.closest('[data-shop-abmelden]')){ await shopApi('/api/konto/abmelden',{}).catch(()=>{}); SHOP.konto={angemeldet:false}; SHOP.preise=null; shopKopf(); toast('Sie sind abgemeldet.'); shopGehe('shop'); return; }
+  const n=e.target.closest('[data-nochmal]');
+  if(n&&SHOP.konto){ const b=SHOP.konto.bestellungen.find(x=>x.id===n.dataset.nochmal); if(!b) return; let fehlt=0;
+    b.positionen.forEach(p=>{ if(shopProdukt(p.id)) korbDazu(p.id,p.menge); else fehlt++; });
+    toast(fehlt?`In den Warenkorb gelegt. ${fehlt} Artikel ist nicht mehr verfügbar.`:'Artikel in den Warenkorb gelegt.'); shopGehe('shop-warenkorb'); }
+});
+document.addEventListener('change',e=>{
+  const inp=e.target.closest&&e.target.closest('#shpKorb input[data-menge]');
+  if(!inp) return; const v=Math.max(1,Math.min(SHOP_MAX_MENGE,parseInt(inp.value,10)||1)); korbSetzen(Number(inp.dataset.menge),v); shopKorbZeichnen();
+});
+
+/* ---- Ansichten, Adressen, Titel ---- */
+Object.assign(VIEWS,{shop:viewShop,'shop-artikel':viewShopArtikel,'shop-warenkorb':viewShopWarenkorb,'shop-kasse':viewShopKasse,'shop-bestaetigung':viewShopBestaetigung,'shop-konto':viewShopKonto,'shop-anmelden':viewShopAnmelden,'shop-passwort':viewShopPasswort});
+Object.assign(PATHS,{shop:'/de/shop/','shop-artikel':'/de/shop/artikel/','shop-warenkorb':'/de/shop/warenkorb/','shop-kasse':'/de/shop/kasse/','shop-bestaetigung':'/de/shop/bestaetigung/','shop-konto':'/de/konto/','shop-anmelden':'/de/konto/anmelden/','shop-passwort':'/de/konto/passwort/'});
+if(window.__ADRESSEN) SHOP_VIEWS.forEach(k=>{ const a=window.__ADRESSEN[k]; if(a) PATHS[k]='/'+SEITE_SPRACHE+'/'+(a[SEITE_SPRACHE]?a[SEITE_SPRACHE]+'/':''); });
+SHOP_VIEWS.forEach(k=>{ NAV_GROUP[k]='shop'; });
+Object.assign(TITLES,{shop:'Online-Shop: Klebepistolen, Klebstoffe und Zubehör | Bickers','shop-artikel':'Artikel | Bickers Shop','shop-warenkorb':'Warenkorb | Bickers Shop','shop-kasse':'Kasse | Bickers Shop','shop-bestaetigung':'Bestätigung | Bickers Shop','shop-konto':'Mein Konto | Bickers Shop','shop-anmelden':'Anmelden | Bickers Shop','shop-passwort':'Neues Passwort | Bickers Shop'});
+Object.assign(DESCS,{shop:'Klebepistolen, Schmelz- und Kaltklebstoffe und Zubehör direkt bei Bickers Klebetechnik aus Essen bestellen: auf Rechnung, mit Ihren persönlichen Preisen.','shop-artikel':'Artikel im Online-Shop von Bickers Klebetechnik.'});
+shopKopf();
+if(window.__ADRESSEN) shopKontoLaden();
 document.head.insertAdjacentHTML('beforeend',`<style>
 .shp-bar{display:flex;flex-wrap:wrap;align-items:center;gap:12px 16px;margin-bottom:28px;padding-bottom:18px;border-bottom:1px solid var(--line)}
 .shp-kat-l{display:flex;flex-wrap:wrap;gap:8px;flex:1 1 420px}
@@ -5345,8 +5745,9 @@ document.head.insertAdjacentHTML('beforeend',`<style>
 .shp-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,260px),1fr));gap:24px}
 .shp-card{display:flex;flex-direction:column;background:#fff;border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;transition:border-color .2s,box-shadow .2s,transform .2s}
 .shp-card:hover{border-color:var(--orange);box-shadow:var(--shadow);transform:translateY(-2px)}
-.shp-img{display:block;aspect-ratio:1/1;background:linear-gradient(180deg,#fff,var(--bg));padding:22px}
+.shp-img{display:block;aspect-ratio:1/1;background:linear-gradient(180deg,#fff,var(--bg));padding:22px;position:relative}
 .shp-img img{width:100%;height:100%;object-fit:contain;transition:transform .35s ease}
+.shp-img.ohne-bild::after{content:"";position:absolute;inset:30%;background:no-repeat center/contain url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23B8CCD8' stroke-width='1.4'%3E%3Crect x='3' y='5' width='18' height='14' rx='2'/%3E%3Ccircle cx='9' cy='10' r='1.6'/%3E%3Cpath d='m21 16-5-5-9 8'/%3E%3C/svg%3E")}
 .shp-card:hover .shp-img img{transform:scale(1.04)}
 .shp-body{display:flex;flex-direction:column;gap:6px;padding:16px 18px 18px;flex:1}
 .shp-kat{font-size:12px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--blue)}
@@ -5356,23 +5757,154 @@ document.head.insertAdjacentHTML('beforeend',`<style>
 .shp-code{font-size:13px;color:var(--muted)}
 .shp-desc{font-size:14px;line-height:1.5;color:var(--muted);margin:4px 0 0;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
 .shp-foot{display:flex;flex-direction:column;align-items:flex-start;gap:6px;margin-top:auto;padding-top:12px}
+.shp-preis{display:flex;flex-direction:column;gap:2px}
 .shp-preis b{display:block;font-size:20px;color:var(--ink)}
 .shp-preis small{font-size:12px;color:var(--muted)}
-.shp-lager{font-size:13px;font-weight:600;white-space:nowrap;display:inline-flex;align-items:center;gap:6px}
-.shp-lager::before{content:"";width:8px;height:8px;border-radius:50%;background:currentColor}
-.shp-lager.ok{color:var(--ok)}.shp-lager.no{color:var(--orange-deep)}
-.shp .shp-btn{margin-top:14px;width:100%;min-width:0;align-self:stretch;font-size:15px;padding:11px 16px}
+.shp-preis.gast span{font-size:14px;font-weight:600;color:var(--blue-ink)}
+.shp-preis .shp-unsicher{color:var(--orange-deep);font-weight:600}
+.shp-preis .shp-ab{color:var(--ok);font-weight:600}
+.shp-kauf{display:flex;gap:8px;align-items:stretch;margin-top:14px}
+.shp .shp-btn{flex:1;min-width:0;font-size:15px;padding:10px 12px}
+.shp-btn.shp-ok,.shp-kauf .btn.shp-ok{background:var(--ok)}
+.shp-menge{display:inline-flex;align-items:stretch;border:1.5px solid var(--line);border-radius:8px;background:#fff;overflow:hidden;flex:none}
+.shp-menge:focus-within{border-color:var(--blue)}
+.shp-menge button{border:0;background:none;width:36px;font:700 18px var(--font-body);color:var(--blue-ink);cursor:pointer}
+.shp-menge button:hover{background:var(--bg)}
+.shp-menge input{width:56px;border:0;text-align:center;font:600 16px var(--font-body);color:var(--ink);-moz-appearance:textfield;appearance:textfield;padding:0}
+.shp-menge input::-webkit-outer-spin-button,.shp-menge input::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}
+.shp-menge input:focus{outline:0}
+.shp-menge.klein button{width:30px}.shp-menge.klein input{width:44px;font-size:15px}
 .shp-leer{grid-column:1/-1;text-align:center;padding:48px 20px;background:var(--bg);border-radius:var(--radius)}
-.shp-leer b{font-size:18px;color:var(--blue-ink)}.shp-leer p{margin:8px auto 18px;max-width:36em;color:var(--muted)}
+.shp-leer b{font-size:18px;color:var(--blue-ink);display:block}.shp-leer p{margin:8px auto 18px;max-width:36em;color:var(--muted)}
+.shp-leer.klein{padding:28px 20px;display:flex;flex-direction:column;align-items:center;gap:14px}
 .shp-leer .btn{min-width:0;align-self:center}
 .shp-skel .shp-img{background:var(--bg)}
-.shp-skel i{display:block;height:12px;border-radius:6px;background:var(--bg);animation:shpPuls 1.2s ease-in-out infinite}
+.shp-skel i{display:block;height:12px;border-radius:6px;background:var(--bg);animation:shpPuls 1.2s ease-in-out infinite;margin:6px 0}
 .shp-skel i:nth-child(1){width:40%}.shp-skel i:nth-child(2){width:85%;height:18px}.shp-skel i:nth-child(3){width:60%}
 @keyframes shpPuls{50%{opacity:.45}}
-@media (prefers-reduced-motion:reduce){.shp-card,.shp-img img,.shp-skel i{transition:none;animation:none}}
+@media (prefers-reduced-motion:reduce){.shp-card,.shp-img img,.shp-skel i,.hdr-korb.puls{transition:none;animation:none}}
 .shp-help{margin-top:40px}
 .sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
-@media (max-width:600px){.shp-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.shp-img{padding:12px}.shp-body{padding:12px}.shp-name{font-size:15px}.shp-desc{display:none}.shp-preis b{font-size:17px}.shp .shp-btn{font-size:14px;padding:10px}.shp .shp-btn svg{display:none}.shp-such{flex:1 1 100%}}
+.shp-note{display:flex;gap:16px;align-items:center;justify-content:space-between;flex-wrap:wrap;background:#fff;border:1px solid var(--line);border-left:4px solid var(--blue);border-radius:8px;padding:14px 18px;margin:0 0 24px;font-size:15px;color:var(--ink)}
+.shp-note>span{display:flex;gap:12px;align-items:flex-start;flex:1 1 420px}.shp-note>span>svg{color:var(--blue);margin-top:3px}
+.shp-note.warn{border-left-color:var(--orange)}.shp-note.ok{border-left-color:var(--ok)}
+.shp-note .btn{min-width:0}
+/* Unterseiten */
+.shp-head{padding:34px 0 28px}.shp-h1{font-size:clamp(26px,3vw,34px)}.shp-head p{color:var(--muted);margin:10px 0 0;max-width:46em}
+.shp-seite{padding-top:36px}
+.shp-laedt{color:var(--muted)}
+.shp-zurueck{display:inline-flex;align-items:center;gap:8px;color:var(--blue-ink);font-weight:600;text-decoration:none;margin-bottom:22px;font-size:15px}.shp-zurueck:hover{color:var(--orange)}
+.shp-art{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:48px;align-items:start}
+.shp-art-img{border:1px solid var(--line);border-radius:var(--radius);padding:40px;background:#fff;position:sticky;top:calc(var(--hdr,90px) + 20px)}
+.shp-art-info{display:flex;flex-direction:column;gap:10px}
+.shp-art-name{font-size:clamp(26px,3vw,36px);color:var(--blue-ink)}
+.shp-art-preis{margin-top:12px;padding:18px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.shp-art-preis .shp-preis b{font-size:28px}
+.shp-staffel{margin-top:12px;border-collapse:collapse;font-size:15px;min-width:220px}
+.shp-staffel caption{text-align:left;font-size:13px;font-weight:700;color:var(--blue-ink);padding-bottom:4px}
+.shp-staffel th,.shp-staffel td{padding:5px 14px 5px 0;border-bottom:1px solid var(--line);text-align:left;font-weight:400}.shp-staffel td{font-weight:600}
+.shp-kauf.gross{margin-top:8px;gap:12px}.shp-kauf.gross .btn{min-width:0}
+.shp-kauf.gross .shp-menge button{width:42px}.shp-kauf.gross .shp-menge input{width:64px}
+.shp-vorteile{list-style:none;margin:8px 0 0;padding:0;display:grid;gap:6px;font-size:15px;color:var(--muted)}
+.shp-vorteile li{padding-left:24px;position:relative}.shp-vorteile li::before{content:"";position:absolute;left:2px;top:7px;width:12px;height:7px;border-left:2px solid var(--ok);border-bottom:2px solid var(--ok);transform:rotate(-45deg)}
+.shp-art-text{margin-top:18px}.shp-art-text h2{font-size:20px;margin-bottom:8px}.shp-art-text p{white-space:pre-line;color:var(--ink);margin:0}
+.shp-korb,.shp-kasse{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:32px;align-items:start}
+.shp-zeilen{list-style:none;margin:0;padding:0;background:#fff;border:1px solid var(--line);border-radius:var(--radius)}
+.shp-zeile{display:grid;grid-template-columns:76px minmax(0,1fr) auto 110px 36px;gap:16px;align-items:center;padding:14px 16px;border-bottom:1px solid var(--line)}
+.shp-zeile:last-child{border-bottom:0}
+.shp-zeile.weg{grid-template-columns:minmax(0,1fr) 36px;background:#FFF7F0}
+.shp-z-img{padding:6px;border-radius:6px;aspect-ratio:1}
+.shp-z-info{display:flex;flex-direction:column;gap:2px;min-width:0}.shp-z-info a{color:var(--blue-ink);text-decoration:none}.shp-z-info a:hover{color:var(--orange)}
+.shp-z-info small{font-size:13px;color:var(--muted)}
+.shp-z-summe{text-align:right}
+.shp-x{border:0;background:none;color:var(--muted);cursor:pointer;width:36px;height:36px;border-radius:50%;display:grid;place-items:center}.shp-x:hover{background:var(--bg);color:#B42318}
+.shp-sum{background:#fff;border:1px solid var(--line);border-top:4px solid var(--orange);border-radius:var(--radius);padding:22px;display:flex;flex-direction:column;gap:12px;position:sticky;top:calc(var(--hdr,90px) + 20px)}
+.shp-sum h2{font-size:20px}
+.shp-sum dl{display:grid;grid-template-columns:1fr auto;gap:6px 12px;margin:0;font-size:15px}.shp-sum dt{color:var(--muted)}.shp-sum dd{margin:0;text-align:right}
+.shp-sum dd b{font-size:20px}
+.shp-sum-h{font-size:13px;color:var(--muted);margin:0}
+.shp-voll{width:100%;min-width:0}
+.shp-sum-l{list-style:none;margin:0;padding:0;display:grid;gap:10px;font-size:14px;max-height:340px;overflow:auto}
+.shp-sum-l li{display:flex;justify-content:space-between;gap:10px;border-bottom:1px solid var(--line);padding-bottom:8px}.shp-sum-l small{display:block;color:var(--muted);font-size:12px}
+.shp-zahl{border-top:1px solid var(--line);padding-top:10px}
+.shp-aendern{font-size:14px;color:var(--blue-ink);font-weight:600}
+.shp-form{display:flex;flex-direction:column;gap:18px}
+.shp-form fieldset{border:1px solid var(--line);border-radius:var(--radius);padding:18px 20px 20px;margin:0;background:#fff}
+.shp-form legend{font-weight:700;color:var(--blue-ink);padding:0 6px;font-size:15px}
+.shp-form h2{font-size:22px}.shp-form h3{font-size:18px}
+.shp-fb p{margin:6px 0 0;color:var(--muted)}
+.shp-form .opt{font-weight:400;color:var(--muted);font-size:13px}
+.shp-form textarea{resize:vertical;font:inherit;min-height:84px}
+.field textarea{padding:11px 12px;border:1.5px solid var(--line);border-radius:8px;background:#fff;color:var(--ink);font:inherit}
+.field.invalid textarea{border-color:#B42318}
+.shp-check{display:flex;gap:12px;align-items:flex-start;font-size:15px;cursor:pointer}
+.shp-check.full{grid-column:1/-1}
+.shp-check input{width:20px;height:20px;accent-color:var(--orange);margin:2px 0 0;flex:none}
+.shp-check small{display:block;color:var(--muted);font-size:13px;margin-top:2px}
+.shp-konto-fs .form-grid{margin-top:14px}
+.shp-ds{font-size:13px;color:var(--muted);margin:0;max-width:60em}
+.shp-hp{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}
+.fehler-box{margin:0;padding:12px 14px;border-radius:8px;background:#FDECEA;color:#8A1C12;font-size:15px;border:1px solid #F5C2BC}
+.shp-senden{display:flex;gap:16px;align-items:center;flex-wrap:wrap}.shp-senden span{font-size:14px;color:var(--muted);flex:1 1 240px}
+.shp-senden .btn{min-width:0}
+.shp-zwei{display:grid;grid-template-columns:1fr 1fr;gap:28px;align-items:start;margin-top:28px}
+.shp-seite .shp-zwei:first-child{margin-top:0}
+.shp-karte{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:26px;display:flex;flex-direction:column;gap:14px}
+.shp-karte h2{font-size:22px}.shp-karte p{margin:0;color:var(--muted)}
+.shp-karte-blau{background:var(--surface);border-color:transparent}
+.shp-karte .btn{align-self:flex-start;min-width:0}
+.shp-schmal{max-width:520px}
+.shp-link{border:0;background:none;color:var(--blue-ink);font:600 14px var(--font-body);cursor:pointer;padding:0;align-self:flex-start;text-decoration:underline}
+.shp-vergessen{border-top:1px solid var(--line);padding-top:18px}
+.shp-vergessen .btn{align-self:flex-start;min-width:0}
+.shp-klein{font-size:13px!important;color:var(--muted)}
+.shp-konto-kopf{display:flex;justify-content:space-between;align-items:flex-start;gap:20px;flex-wrap:wrap;background:#fff;border:1px solid var(--line);border-left:4px solid var(--orange);border-radius:var(--radius);padding:20px 24px;margin-bottom:32px}
+.shp-konto-kopf dl{display:grid;grid-template-columns:auto 1fr;gap:6px 18px;margin:0}.shp-konto-kopf dt{color:var(--muted);font-size:14px}.shp-konto-kopf dd{margin:0;font-weight:600;color:var(--blue-ink)}
+.shp-konto-kopf .btn{min-width:0}
+.shp-h2{font-size:24px;margin-bottom:14px}
+.shp-tab-w{background:#fff;border:1px solid var(--line);border-radius:var(--radius);overflow:hidden}
+.shp-tab{width:100%;border-collapse:collapse;font-size:15px;background:#fff}
+.shp-tab th{text-align:left;font-size:13px;color:var(--muted);font-weight:700;padding:12px 16px;border-bottom:1px solid var(--line);background:var(--bg)}
+.shp-tab td{padding:12px 16px;border-bottom:1px solid var(--line);vertical-align:top}
+.shp-tab tbody tr:last-child td{border-bottom:0}
+.shp-tab td small{display:block;color:var(--muted);font-size:13px}
+.shp-tab .btn{min-width:0;white-space:nowrap}
+.shp-mini{list-style:none;margin:0;padding:0;font-size:14px}
+.shp-status{display:inline-block;padding:3px 10px;border-radius:999px;font-size:13px;font-weight:700;white-space:nowrap}
+.shp-status.in{background:#E1F1FA;color:var(--blue-ink)}.shp-status.ok{background:#E4F3E8;color:#23633D}.shp-status.no{background:#F2F4F6;color:#6B7280;text-decoration:line-through}
+.shp-best{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:28px;display:flex;flex-direction:column;gap:20px;max-width:900px}
+.shp-best-kopf{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;flex-wrap:wrap}.shp-best-kopf h2{font-size:28px;color:var(--blue-ink)}.shp-best-kopf p{margin:4px 0 0;color:var(--muted)}
+.shp-best-kopf .btn{min-width:0}
+.shp-best .shp-note{margin:0}
+.shp-best .shp-tab{border:1px solid var(--line)}
+.shp-dl{display:grid;grid-template-columns:200px 1fr;gap:8px 20px;margin:0;font-size:15px}.shp-dl dt{color:var(--muted)}.shp-dl dd{margin:0}
+.shp-best .pact{display:flex;gap:12px;flex-wrap:wrap}.shp-best .pact .btn{min-width:0}
+/* Kopfbereich: Warenkorb und Konto */
+html body header.site .hdr-shop{display:inline-flex;align-items:center;gap:7px;height:40px;padding:0 12px;border-radius:999px;border:1.5px solid var(--line);background:#fff;color:var(--blue-ink);font:700 14px var(--font-body);text-decoration:none;position:relative;white-space:nowrap}
+html body header.site .hdr-shop:hover{border-color:var(--blue)}
+html body header.site .hdr-korb{width:42px;padding:0;justify-content:center}
+.hdr-korb .hk-n{position:absolute;top:-6px;right:-6px;min-width:20px;height:20px;padding:0 5px;border-radius:10px;background:var(--orange);color:#fff;font:700 11.5px/20px var(--font-body);text-align:center;box-shadow:0 0 0 2px #fff}
+.hdr-korb.puls{animation:shpKorbPuls .5s ease}
+@keyframes shpKorbPuls{40%{transform:scale(1.15)}}
+.hdr-konto.an svg{color:var(--ok)}
+/* Desktop: Warenkorb und Konto brauchen Platz im Kopf; bis 1600 px nur Symbole und kompaktere Navigation */
+@media (min-width:961px) and (max-width:1600px){html body header.site .hdr-konto .hk-t{display:none}html body header.site .hdr-konto{width:42px;padding:0;justify-content:center}html body header.site > .wrap .head-actions{gap:8px}}
+@media (min-width:961px) and (max-width:1440px){html body header.site nav.main > a,html body header.site nav.main .dd > a{padding:6px 5px;font-size:14.5px}html body header.site > .wrap{column-gap:14px;padding-left:24px;padding-right:24px}html body header.site .logo{--lh:calc(44px - 6px*var(--hk,0))}}
+@media (min-width:961px) and (max-width:1240px){html body header.site nav.main > a,html body header.site nav.main .dd > a{padding:6px 3px;font-size:13.5px}html body header.site > .wrap{column-gap:10px;padding-left:16px;padding-right:16px}html body header.site .hdr-cta{display:none}html body header.site .hdr-shop,html body header.site .hdr-korb,html body header.site .hdr-konto{height:38px;width:38px}html body header.site .logo{--lh:calc(38px - 4px*var(--hk,0))}}
+@media (min-width:961px) and (max-width:1060px){html body header.site nav.main > a,html body header.site nav.main .dd > a{padding:6px 2px;font-size:13px}html body header.site > .wrap{column-gap:8px;padding-left:12px;padding-right:12px}html body header.site > .wrap .head-actions{gap:6px}}
+@media (min-width:961px) and (max-width:1060px){html:not([lang="de"]) body header.site nav.main > a,html:not([lang="de"]) body header.site nav.main .dd > a{font-size:12.5px}}
+@media (max-width:600px){html body header.site .hdr-konto .hk-t{display:none}html body header.site .hdr-shop{height:36px}html body header.site .hdr-konto,html body header.site .hdr-korb{width:36px;padding:0;justify-content:center}}
+/* Handy: „Jetzt anfragen“ weicht Warenkorb und Konto (Kontakt bleibt im Menü erreichbar) */
+@media (max-width:560px){html body header.site .hdr-cta{display:none}html body header.site > .wrap .head-actions{gap:6px}}
+@media (max-width:360px){html body header.site .logo{--lh:27px}html body header.site .hdr-konto,html body header.site .hdr-korb{width:34px;height:34px}}
+@media (max-width:900px){.shp-korb,.shp-kasse{grid-template-columns:1fr}.shp-sum{position:static}.shp-art{grid-template-columns:1fr;gap:24px}.shp-art-img{position:static;padding:20px;max-width:440px}.shp-zwei{grid-template-columns:1fr}}
+@media (max-width:600px){.shp-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.shp-img{padding:12px}.shp-body{padding:12px}.shp-name{font-size:15px}.shp-desc{display:none}.shp-preis b{font-size:17px}
+  .shp-kauf{flex-direction:column}.shp-kauf .shp-menge{align-self:stretch;justify-content:space-between}.shp-menge.klein input{flex:1}.shp .shp-btn{font-size:14px;padding:10px}.shp .shp-btn svg{display:none}.shp-such{flex:1 1 100%}
+  .shp-zeile{grid-template-columns:56px minmax(0,1fr) 36px;gap:10px 12px}.shp-zeile .shp-menge{grid-column:2}.shp-zeile .shp-z-summe{grid-column:3;grid-row:2;text-align:right;white-space:nowrap}.shp-zeile .shp-x{grid-column:3;grid-row:1}
+  .shp-best-tab thead{display:none}.shp-best-tab,.shp-best-tab tbody,.shp-best-tab tr,.shp-best-tab td{display:block;width:100%}.shp-best-tab tr{padding:12px 16px;border-bottom:1px solid var(--line)}.shp-best-tab td{padding:3px 0;border:0}
+  .shp-best-tab td[data-l]::before{content:attr(data-l);display:block;font-size:12px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.06em}
+  .shp-dl{grid-template-columns:1fr}.shp-dl dt{margin-top:6px}.shp-best,.shp-karte{padding:18px}.shp-form fieldset{padding:14px}}
+@media print{header.site,footer.site,.cta-dock,.cta-fly,.shp-noprint,.announce,#toast{display:none!important}body{background:#fff}.page-head{background:#fff;border:0;padding:0 0 12px}.shp-best{border:0;padding:0}section.block{padding:0}}
 </style>`);
 
 window.addEventListener('popstate',()=>route());

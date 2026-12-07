@@ -12,3 +12,9 @@ UEBERSETZUNG.md
 .gitignore
 BAUKASTEN.md
 SHOP.md
+odoo
+test
+.dev.vars
+.dev.vars.*
+.env
+.env.*

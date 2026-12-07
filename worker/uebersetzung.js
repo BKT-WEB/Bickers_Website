@@ -13,7 +13,7 @@
 //  • Secret DEEPL_API_KEY (DeepL API Free oder Pro)
 
 import { DurableObject } from "cloudflare:workers";
-import { ADRESSEN, ansichtZuAdresse } from "../uebersetzung/adressen.js";
+import { ADRESSEN, ansichtZuAdresse, ansichtUndId, NOINDEX, MIT_ID } from "../uebersetzung/adressen.js";
 import { EINSTELLUNGEN as E } from "./uebersetzung-einstellungen.js";
 import { KORREKTUREN } from "./uebersetzung-korrekturen.js";
 import { woerterbuchBereinigen, bereinigen } from "./uebersetzung-bereinigen.js";
@@ -41,7 +41,7 @@ export async function uebersetzungRoute(request, env, ctx) {
   const pfad = url.pathname;
 
   if (pfad === "/api/uebersetzung") return apiUebersetzung(request, env, url);
-  if (pfad === "/sitemap.xml") return sitemap();
+  if (pfad === "/sitemap.xml") return sitemap(env);
   if (pfad === "/robots.txt") return robots();
 
   if (request.method !== "GET" && request.method !== "HEAD") return null;
@@ -64,23 +64,23 @@ export async function uebersetzungRoute(request, env, ctx) {
 
   // Unterseite mit übersetzter Adresse, z. B. /en/glue-plotters/gluejet/
   const adresse = rest.replace(/^\/+|\/+$/g, "");
-  const ansicht = ansichtZuAdresse(sprache, adresse);
-  if (ansicht) {
+  const treffer = ansichtUndId(sprache, adresse);
+  if (treffer) {
     if (!rest.endsWith("/")) return weiterleiten(`/${sprache}/${adresse}/${url.search}`, 301);
-    return seite(request, env, sprache, ansicht);
+    return seite(request, env, sprache, treffer.ansicht, treffer.id);
   }
   // Adresse einer anderen Sprache (z. B. deutsche Adresse unter /en/) → richtige Adresse dieser Sprache
   for (const andere of SPRACHEN) {
-    const a = ansichtZuAdresse(andere, adresse);
-    if (a) return weiterleiten(`/${sprache}/${ADRESSEN[a][sprache] ? ADRESSEN[a][sprache] + "/" : ""}${url.search}`, 301);
+    const a = ansichtUndId(andere, adresse);
+    if (a) return weiterleiten(`/${sprache}/${ADRESSEN[a.ansicht][sprache] ? ADRESSEN[a.ansicht][sprache] + "/" : ""}${a.id ? a.id + "/" : ""}${url.search}`, 301);
   }
   return weiterleiten(`/${sprache}/`, 302);
 }
 
-/** Vollständige Adresse einer Ansicht in einer Sprache */
-function adresseVon(sprache, ansicht) {
+/** Vollständige Adresse einer Ansicht in einer Sprache (Artikelseiten mit ID) */
+function adresseVon(sprache, ansicht, id) {
   const a = ADRESSEN[ansicht] ? ADRESSEN[ansicht][sprache] : "";
-  return `${E.site}/${sprache}/${a ? a + "/" : ""}`;
+  return `${E.site}/${sprache}/${a ? a + "/" : ""}${id ? id + "/" : ""}`;
 }
 
 // ---------------------------------------------------------------------------
@@ -137,7 +137,7 @@ function gewuenschteSprache(request) {
 // Seite in einer Sprache ausliefern
 // ---------------------------------------------------------------------------
 
-async function seite(request, env, sprache, ansicht = "start") {
+async function seite(request, env, sprache, ansicht = "start", id = null) {
   const original = await env.ASSETS.fetch(new Request(new URL("/", request.url), { method: "GET" }));
   if (!original.ok) return original;
 
@@ -156,9 +156,16 @@ async function seite(request, env, sprache, ansicht = "start") {
     return u ? textAusUebersetzung(u, zahlen, sprache) : text;
   };
 
-  const hreflang =
-    SPRACHEN.map((s) => `<link rel="alternate" hreflang="${s}" href="${adresseVon(s, ansicht)}">`).join("") +
-    `<link rel="alternate" hreflang="x-default" href="${ansicht === "start" ? E.site + "/" : adresseVon(E.quelle, ansicht)}">`;
+  const noindex = NOINDEX.includes(ansicht);
+  const hreflang = noindex ? "" :
+    SPRACHEN.map((s) => `<link rel="alternate" hreflang="${s}" href="${adresseVon(s, ansicht, id)}">`).join("") +
+    `<link rel="alternate" hreflang="x-default" href="${ansicht === "start" ? E.site + "/" : adresseVon(E.quelle, ansicht, id)}">`;
+
+  // Artikelseite: Titel und Beschreibung aus den Shop-Daten (Odoo), damit Suchmaschinen sie ohne JavaScript sehen
+  let artikel = null;
+  if (MIT_ID[ansicht] && id && env.SHOP) {
+    try { artikel = await env.SHOP.get(env.SHOP.idFromName("shop")).artikelKurz(Number(id)); } catch (e) { console.error("Artikel für Titel:", e); }
+  }
 
   let titel = "";
   let headErledigt = false;
@@ -176,7 +183,7 @@ async function seite(request, env, sprache, ansicht = "start") {
         headErledigt = true;
         // Alle Sprachen: Basisadresse (Bilder & Co. relativ zur Wurzel) und die Seitenadressen für die Navigation
         el.append(
-          `<base href="/"><script>window.__ADRESSEN=${jsonImScript(ADRESSEN)};window.__ANSICHT=${jsonImScript(ansicht)}</script>`,
+          `<base href="/"><script>window.__ADRESSEN=${jsonImScript(ADRESSEN)};window.__ANSICHT=${jsonImScript(ansicht)};window.__ANSICHT_ID=${jsonImScript(id || "")}</script>`,
           { html: true }
         );
         // Änderungen aus dem Baukasten (vor dem Übersetzer, damit geänderte Texte gleich mit übersetzt werden)
@@ -212,18 +219,19 @@ async function seite(request, env, sprache, ansicht = "start") {
       text(stueck) {
         titel += stueck.text;
         stueck.remove();
-        if (stueck.lastInTextNode) stueck.after(escXml(t(titel)), { html: true });
+        if (stueck.lastInTextNode) stueck.after(escXml(artikel ? `${artikel.name} | Bickers Shop` : t(titel)), { html: true });
       },
     })
     .on('meta[name="description"]', {
       element(el) {
-        const inhalt = el.getAttribute("content");
+        const inhalt = artikel && artikel.beschreibung ? artikel.beschreibung : el.getAttribute("content");
         if (inhalt) el.setAttribute("content", t(inhalt));
+        if (noindex || (MIT_ID[ansicht] && !artikel)) el.after(`<meta name="robots" content="noindex, nofollow">`, { html: true });
       },
     })
     .on('link[rel="canonical"]', {
       element(el) {
-        el.setAttribute("href", adresseVon(sprache, ansicht));
+        el.setAttribute("href", adresseVon(sprache, ansicht, id));
         el.after(hreflang, { html: true });
       },
     })
@@ -241,7 +249,8 @@ async function seite(request, env, sprache, ansicht = "start") {
   kopf.set("Content-Type", "text/html; charset=utf-8");
   kopf.set("Content-Language", sprache);
   kopf.set("Cache-Control", bearbeiten ? "private, no-store" : "public, max-age=0, must-revalidate");
-  if (bearbeiten) kopf.set("X-Robots-Tag", "noindex");
+  if (bearbeiten || noindex || (MIT_ID[ansicht] && !artikel)) kopf.set("X-Robots-Tag", "noindex");
+  if (noindex) kopf.set("Cache-Control", "private, no-store");
   return rewriter.transform(new Response(original.body, { status: 200, headers: kopf }));
 }
 
@@ -655,18 +664,20 @@ async function glossarSicherstellen(env, sprache) {
 // Sitemap und robots.txt
 // ---------------------------------------------------------------------------
 
-function sitemap() {
-  const seiten = Object.keys(ADRESSEN);
+async function sitemap(env) {
+  const seiten = Object.keys(ADRESSEN).filter((a) => !NOINDEX.includes(a) && !MIT_ID[a]);
+  let artikel = [];
+  try { if (env && env.SHOP) artikel = (await env.SHOP.get(env.SHOP.idFromName("shop")).katalog()).produkte.map((p) => p.id); } catch (e) { console.error("Sitemap: Artikel:", e); }
+  const eintrag = (ansicht, id) => {
+    const alternativen =
+      SPRACHEN.map((s) => `    <xhtml:link rel="alternate" hreflang="${s}" href="${adresseVon(s, ansicht, id)}"/>`).join("\n") +
+      `\n    <xhtml:link rel="alternate" hreflang="x-default" href="${ansicht === "start" ? E.site + "/" : adresseVon(E.quelle, ansicht, id)}"/>`;
+    return SPRACHEN.map((s) => `  <url>\n    <loc>${adresseVon(s, ansicht, id)}</loc>\n${alternativen}\n  </url>`);
+  };
   const xml =
     `<?xml version="1.0" encoding="UTF-8"?>\n` +
     `<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n` +
-    seiten
-      .flatMap((ansicht) => {
-        const alternativen =
-          SPRACHEN.map((s) => `    <xhtml:link rel="alternate" hreflang="${s}" href="${adresseVon(s, ansicht)}"/>`).join("\n") +
-          `\n    <xhtml:link rel="alternate" hreflang="x-default" href="${ansicht === "start" ? E.site + "/" : adresseVon(E.quelle, ansicht)}"/>`;
-        return SPRACHEN.map((s) => `  <url>\n    <loc>${adresseVon(s, ansicht)}</loc>\n${alternativen}\n  </url>`);
-      })
+    [...seiten.flatMap((a) => eintrag(a, null)), ...artikel.flatMap((id) => eintrag("shop-artikel", id))]
       .join("\n") +
     `\n</urlset>\n`;
   return new Response(xml, { headers: { "Content-Type": "application/xml; charset=utf-8", "Cache-Control": "public, max-age=3600" } });

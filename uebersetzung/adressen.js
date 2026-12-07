@@ -61,7 +61,20 @@ const DEUTSCH = {
   "sortiment-ms-polymer": "klebstoffe/kaltklebstoffe/ms-polymer",
   "sortiment-repair-sticks": "klebstoffe/kaltklebstoffe/repair-sticks",
   shop: "shop",
+  // Online-Shop: Artikelseiten haben zusätzlich die Odoo-ID am Ende, z. B. /de/shop/artikel/42/
+  "shop-artikel": "shop/artikel",
+  "shop-warenkorb": "shop/warenkorb",
+  "shop-kasse": "shop/kasse",
+  "shop-bestaetigung": "shop/bestaetigung",
+  "shop-konto": "konto",
+  "shop-anmelden": "konto/anmelden",
+  "shop-passwort": "konto/passwort",
 };
+
+/** Seiten, die Suchmaschinen nicht aufnehmen sollen (noindex, nicht in der Sitemap) */
+export const NOINDEX = ["shop-warenkorb", "shop-kasse", "shop-bestaetigung", "shop-konto", "shop-anmelden", "shop-passwort"];
+/** Ansicht mit angehängter ID (Artikelseiten) */
+export const MIT_ID = { "shop-artikel": true };
 
 // Abschnitt → [Englisch, Spanisch, Französisch]
 const ABSCHNITTE = {
@@ -120,6 +133,13 @@ const ABSCHNITTE = {
   "ms-polymer": ["ms-polymer", "ms-polimero", "ms-polymere"],
   "repair-sticks": ["repair-sticks", "barras-de-reparacion", "batons-de-reparation"],
   shop: ["shop", "tienda", "boutique"],
+  artikel: ["item", "articulo", "article"],
+  warenkorb: ["cart", "carrito", "panier"],
+  kasse: ["checkout", "pedido", "commande"],
+  bestaetigung: ["confirmation", "confirmacion", "confirmation"],
+  konto: ["account", "cuenta", "compte"],
+  anmelden: ["login", "acceso", "connexion"],
+  passwort: ["password", "contrasena", "mot-de-passe"],
 };
 
 const FREMD = ["en", "es", "fr"];
@@ -147,4 +167,14 @@ export const ADRESSEN = Object.fromEntries(
 export function ansichtZuAdresse(sprache, pfad) {
   for (const [ansicht, e] of Object.entries(ADRESSEN)) if (e[sprache] === pfad) return ansicht;
   return null;
+}
+
+/** Wie ansichtZuAdresse, erkennt zusätzlich Adressen mit ID (z. B. shop/artikel/42) → { ansicht, id } */
+export function ansichtUndId(sprache, pfad) {
+  const a = ansichtZuAdresse(sprache, pfad);
+  if (a) return { ansicht: a, id: null };
+  const m = String(pfad).match(/^(.+)\/(\d{1,9})$/);
+  if (!m) return null;
+  const b = ansichtZuAdresse(sprache, m[1]);
+  return b && MIT_ID[b] ? { ansicht: b, id: m[2] } : null;
 }

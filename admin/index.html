@@ -37,6 +37,8 @@
   <symbol id="i-zu" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></symbol>
   <symbol id="i-ab" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
   <symbol id="i-suche" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></symbol>
+  <symbol id="i-shop" viewBox="0 0 24 24"><circle cx="9" cy="20" r="1.4"/><circle cx="18" cy="20" r="1.4"/><path d="M2.5 3.5h3l2.6 12.2a1.6 1.6 0 0 0 1.6 1.3h8.6a1.6 1.6 0 0 0 1.6-1.2L22 8H6.2"/></symbol>
+  <symbol id="i-neu" viewBox="0 0 24 24"><path d="M21 12a9 9 0 1 1-3-6.7L21 8"/><path d="M21 3v5h-5"/></symbol>
   <symbol id="i-bild" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="10" r="1.6"/><path d="m21 16-5-5-9 8"/></symbol>
 </svg>
 
@@ -163,6 +165,7 @@
       <button type="button" data-d="design" aria-pressed="false"><svg class="i"><use href="#i-design"/></svg>Raster</button>
       <button type="button" data-d="sprachen" aria-pressed="false"><svg class="i"><use href="#i-sprache"/></svg>Sprachen</button>
       <button type="button" data-d="verlauf" aria-pressed="false"><svg class="i"><use href="#i-verlauf"/></svg>Verlauf</button>
+      <button type="button" id="railShop" aria-pressed="false" hidden><svg class="i"><use href="#i-shop"/></svg>Shop</button>
       <button type="button" class="unten" data-d="konto" aria-pressed="false"><svg class="i"><use href="#i-person"/></svg>Konto</button>
     </nav>
 
@@ -217,6 +220,13 @@
       </div>
     </aside>
 
+    <!-- Shop-Verwaltung (nur Rolle „admin“), liegt über dem Baukasten -->
+    <section class="shopbereich" id="shopBereich" hidden aria-label="Shop-Verwaltung">
+      <header><h2>Shop</h2><nav class="seg shoptabs" id="shopTabs" aria-label="Shop-Bereiche"></nav>
+        <div class="knoepfe"><button class="btn ghost" type="button" id="shopNeu" title="Neu laden"><svg class="i"><use href="#i-neu"/></svg></button><button class="btn ghost" type="button" id="shopZu" title="Zurück zum Baukasten"><svg class="i"><use href="#i-zu"/></svg></button></div></header>
+      <div class="shopinhalt" id="shopInhalt"></div>
+    </section>
+
     <main class="stage" id="stage">
       <div class="frame" id="frame"><iframe id="seite" title="Website-Vorschau zum Bearbeiten"></iframe><div class="laedt" id="laedt">Seite wird geladen …</div></div>
     </main>
@@ -241,5 +251,6 @@
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 <script src="/admin/qrcode.js"></script>
 <script type="module" src="/admin/admin.js"></script>
+<script type="module" src="/admin/shop.js"></script>
 </body>
 </html>

@@ -37,21 +37,25 @@
     "bindings": [
       { "name": "WOERTERBUCH", "class_name": "WoerterbuchSpeicher" },
       // Verwaltung unter /admin: Zugänge, Anmeldungen, Entwurf und veröffentlichte Baukasten-Änderungen
-      { "name": "ADMIN", "class_name": "AdminSpeicher" }
+      { "name": "ADMIN", "class_name": "AdminSpeicher" },
+      // Online-Shop: Artikel, Preise und Kunden aus Odoo (Webhooks), Kundenkonten, Anträge, Bestellungen
+      { "name": "SHOP", "class_name": "ShopSpeicher" }
     ]
   },
   "migrations": [
     { "tag": "v1", "new_sqlite_classes": ["WoerterbuchSpeicher"] },
-    { "tag": "v2", "new_sqlite_classes": ["AdminSpeicher"] }
+    { "tag": "v2", "new_sqlite_classes": ["AdminSpeicher"] },
+    { "tag": "v3", "new_sqlite_classes": ["ShopSpeicher"] }
   ],
 
   // Zusätzlich nötig (Cloudflare → Workers → bickers-website → Settings → Variables and Secrets):
   //   DEEPL_API_KEY  (Typ "Secret") – Schlüssel von DeepL API Free oder Pro
-  // Für den Shop (Anbindung an Odoo, siehe SHOP.md):
-  //   ODOO_DB        (Typ "Text" oder "Secret") – Name der Odoo-Datenbank
-  //   ODOO_LOGIN     (Typ "Secret") – Anmeldename des Odoo-Benutzers mit dem API-Schlüssel
-  //   ODOO_API_KEY   (Typ "Secret") – API-Schlüssel aus Odoo
-  // ODOO_URL steht unten unter "vars" (nicht im Dashboard doppelt anlegen, sonst überschreibt der Deploy es).
+  // Für den Shop (nur Webhooks, kein Odoo-API-Schlüssel; siehe SHOP.md):
+  //   ODOO_EINGANG_TOKEN  (Secret) – Teil der Adresse /api/odoo/eingang/<Token>, mind. 24 Zeichen
+  //   ODOO_BESTELL_URL    (Secret) – Webhook-Adresse der Odoo-Regel „Bestellung von bickers.de“
+  //   ODOO_BESTELL_SECRET (Secret) – gemeinsames Geheimnis, das der Odoo-Code prüft
+  //   optional MAIL_API_KEY (Secret), MAIL_ANBIETER, MAIL_ABSENDER – E-Mails an Kunden (worker/shop-mail.js)
+  // ODOO_URL steht unten unter "vars" (nur für Produktbilder; nicht im Dashboard doppelt anlegen).
   "vars": {
     "ODOO_URL": "https://axmi-odoo-bickers.odoo.com"
   },

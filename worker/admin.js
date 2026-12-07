@@ -22,17 +22,17 @@ const ABSENDER = "website@formular.bickers.de";
 const ROLLEN = ["admin", "redaktion"];
 
 // ---------------------------------------------------------------------------
-// Krypto-Helfer
+// Krypto-Helfer (auch vom Shop genutzt: Kundenkonten, worker/shop.js)
 // ---------------------------------------------------------------------------
 
 const enc = new TextEncoder();
-const zufall = (n) => crypto.getRandomValues(new Uint8Array(n));
+export const zufall = (n) => crypto.getRandomValues(new Uint8Array(n));
 const hex = (b) => [...new Uint8Array(b)].map((x) => x.toString(16).padStart(2, "0")).join("");
-const b64url = (b) => btoa(String.fromCharCode(...new Uint8Array(b))).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
-async function sha256(text) { return hex(await crypto.subtle.digest("SHA-256", enc.encode(text))); }
-function gleich(a, b) { if (typeof a !== "string" || typeof b !== "string" || a.length !== b.length) return false; let d = 0; for (let i = 0; i < a.length; i++) d |= a.charCodeAt(i) ^ b.charCodeAt(i); return d === 0; }
+export const b64url = (b) => btoa(String.fromCharCode(...new Uint8Array(b))).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
+export async function sha256(text) { return hex(await crypto.subtle.digest("SHA-256", enc.encode(text))); }
+export function gleich(a, b) { if (typeof a !== "string" || typeof b !== "string" || a.length !== b.length) return false; let d = 0; for (let i = 0; i < a.length; i++) d |= a.charCodeAt(i) ^ b.charCodeAt(i); return d === 0; }
 
-async function passwortHash(passwort, salzHex) {
+export async function passwortHash(passwort, salzHex) {
   const salz = salzHex ? Uint8Array.from(salzHex.match(/../g).map((h) => parseInt(h, 16))) : zufall(16);
   const schluessel = await crypto.subtle.importKey("raw", enc.encode(passwort), "PBKDF2", false, ["deriveBits"]);
   const bits = await crypto.subtle.deriveBits({ name: "PBKDF2", salt: salz, iterations: 100000, hash: "SHA-256" }, schluessel, 256);
@@ -265,7 +265,7 @@ export async function adminRoute(request, env, ctx) {
     // ---- ohne Anmeldung
     if (pfad === "status") {
       const s = await ds.sitzung(token);
-      return json({ eingerichtet: await ds.eingerichtet(), sitzung: s ? { name: s.name, phase: s.phase } : null });
+      return json({ eingerichtet: await ds.eingerichtet(), sitzung: s ? { name: s.name, phase: s.phase, rolle: s.rolle } : null });
     }
     if (pfad === "einrichtung/start") {
       const r = await ds.einrichtungStarten(); if (r.fehler) return json(r, 400);
@@ -308,7 +308,7 @@ export async function adminRoute(request, env, ctx) {
     const s = await ds.sitzung(token);
     if (!s || s.phase !== "voll") return json({ fehler: "Bitte anmelden." }, 401);
 
-    if (pfad === "entwurf" && request.method === "GET") return json({ ...(await ds.entwurf()), live: await ds.liveInfo(), ich: { name: s.name, bis: s.bis } });
+    if (pfad === "entwurf" && request.method === "GET") return json({ ...(await ds.entwurf()), live: await ds.liveInfo(), ich: { name: s.name, bis: s.bis, rolle: s.rolle } });
     if (pfad === "verwerfen") return json(await ds.verwerfen(s.name));
     if (pfad === "entwurf" && request.method === "PUT") {
       if (JSON.stringify(daten.daten || {}).length > 900000) return json({ fehler: "Zu viele Änderungen auf einmal." }, 413);

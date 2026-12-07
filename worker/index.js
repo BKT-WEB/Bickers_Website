@@ -2,7 +2,9 @@
 //
 // Verteilt die Anfragen:
 //  • /api/formular            → Formular-Versand (formular.js)
-//  • /api/shop                → Artikel, Preise und Lagerstatus aus Odoo (shop.js)
+//  • /api/shop…, /api/konto…    → Online-Shop: Katalog, Preise, Kundenkonten, Bestellungen (shop.js)
+//  • /api/odoo/eingang/<Token> → Webhooks aus Odoo (Artikel, Preise, Kunden, Auftragsstatus) (shop.js)
+//  • /admin/api/shop/…         → Shop-Verwaltung (nur Rolle „admin“) (shop.js)
 //  • /, /de/, /en/, /es/, /fr/ → Sprachversionen und automatische Übersetzung (uebersetzung.js)
 //  • /api/uebersetzung, /sitemap.xml, /robots.txt → ebenfalls uebersetzung.js
 //  • /admin, /admin/api/…      → Verwaltung mit Zwei-Faktor-Anmeldung und Baukasten (admin.js)
@@ -11,18 +13,21 @@
 // Welche Adressen überhaupt beim Worker ankommen, steht in wrangler.jsonc unter "run_worker_first".
 
 import formular from "./formular.js";
-import shop from "./shop.js";
+import { shopRoute, shopAdminRoute } from "./shop.js";
 import { uebersetzungRoute } from "./uebersetzung.js";
 import { adminRoute } from "./admin.js";
 export { WoerterbuchSpeicher } from "./uebersetzung.js";
 export { AdminSpeicher } from "./admin.js";
+export { ShopSpeicher } from "./shop.js";
 
 export default {
   async fetch(request, env, ctx) {
     const url = new URL(request.url);
 
     if (url.pathname === "/api/formular") return formular.fetch(request, env, ctx);
-    if (url.pathname === "/api/shop") return shop(request, env, ctx);
+    if (url.pathname === "/api/shop" || url.pathname.startsWith("/api/shop/") || url.pathname === "/api/konto" ||
+        url.pathname.startsWith("/api/konto/") || url.pathname.startsWith("/api/odoo/eingang/")) return shopRoute(request, env, ctx);
+    if (url.pathname.startsWith("/admin/api/shop/")) return shopAdminRoute(request, env);
     if (url.pathname === "/admin" || url.pathname.startsWith("/admin/")) return adminRoute(request, env, ctx);
 
     try {
