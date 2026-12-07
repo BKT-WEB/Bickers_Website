@@ -9,6 +9,145 @@
 <link rel="icon" type="image/png" href="img/favicon-de-512.png?v=3" sizes="512x512">
 <link rel="apple-touch-icon" href="img/apple-touch-icon-de.png?v=3">
 <script>document.documentElement.lang='de'</script>
+<script>
+/* ===== Vorschau-Shop (nur im Artefakt): ersetzt den Server (/api/shop…, /api/konto…) durch eine Simulation im Browser.
+   Gleiche Testdaten wie „Shop testen“ in /admin: mechanische Klebepistolen und alle Klebesticks mit TESTPREISEN,
+   Testkunden TEST-1001 (Listenpreise) und TEST-1002 (−10 %, Klebestick 040 gelblich Ø 11,3 mm ab 10 Stück 11,00 €).
+   Alles bleibt im Browser (localStorage), nichts geht an Odoo oder per Mail raus. ===== */
+(function(){
+  if(/(^|\.)bickers\.de$/.test(location.hostname)) return; // auf der echten Website nie aktiv
+  /* Zusätzlich: Seiten, die der Worker ausliefert, setzen window.__ADRESSEN (am Ende von <head>, also nach diesem Skript). Dann wird nichts simuliert, egal unter welcher Adresse. */
+  const PISTOLEN=[
+    ["Bickers Exakt VE-192","VE-192",39.9,"img/mech192.webp","Leichte, handliche Klebepistole für den täglichen Einsatz. Arbeitstemperatur 190 °C mit Überhitzungsschutz, 100 W Heizleistung, für Klebesticks Ø 11,3 mm."],
+    ["Bickers Exakt VE-212","VE-212",59.9,"img/mech212.webp","Klebepistole mit Temperaturregler von 120 bis 220 °C, 220 W Heizleistung, Dosiermengenbegrenzer, für Klebesticks Ø 11,3 mm."],
+    ["Bickers Exakt VE-230","VE-230",79.9,"img/mech230.webp","Leistungsstarke Klebepistole mit Temperaturregler von 130 bis 230 °C, 300 W Heizleistung, großer abnehmbarer Ständer, für Klebesticks Ø 11,3 mm."],
+    ["Bickers Super-306","Super-306",169.0,"img/mech306.webp","Industrieklebepistole mit 600 W und Temperaturregler von 140 bis 230 °C, für Klebesticks Ø 18,3 mm."],
+    ["Bickers MS-250","MS-250",690.0,"img/pn-ms250.webp","Granulatgerät mit mechanisch betätigter Handpumpe, Temperatureinstellung von 20 bis 200 °C, 600 W Heizleistung, 250 g Tankinhalt."]];
+  const S11="Ø 11,3 × 200 mm", S18="Ø 18,3 × 300 mm";
+  const STICKS=[["039-KF","klar",[S11]],["040","gelblich",[S11,S18]],["041-H","transparent",[S11,S18],{[S11]:"10041203"}],
+    ["041-K","klar",[S11,S18],{[S18]:"10041305"}],["042","braun",[S11,S18]],["043","weiß",[S11,S18]],["044","grau",[S11,S18]],
+    ["045","schwarz",[S11,S18]],["046","bernstein",[S11,S18]],["047","grün",[S11]],["048","gelb",[S11]],["049","blau",[S11]],
+    ["050","rot",[S11]],["052-B","transparent",[S11]],["053-A","transparent",[S11,S18]],["054","orange",[S11,S18]],
+    ["061 Polyamid","natur",[S11],{[S11]:"10061090"}]];
+  const KAT={990001:"Mechanische Klebepistolen",990002:"Klebesticks Ø 11,3 mm",990003:"Klebesticks Ø 18,3 mm"};
+  const ART=[...PISTOLEN.map(([name,code,preis,bild,text],i)=>({id:990011+i,name,code,preis,bild,beschreibung:text,kat:990001})),
+    ...STICKS.flatMap(([typ,farbe,gr,ex={}])=>gr.map(g=>({typ,farbe,g,art:ex[g]||"100"+typ.slice(1,3)+(g===S11?"200":"300")})))
+      .map(({typ,farbe,g,art},i)=>({id:990021+i,name:`Klebestick ${typ} ${farbe}, ${g}`,code:art,preis:typ.includes("Polyamid")?34.9:g===S11?14.5:19.9,
+        beschreibung:`Bickers Schmelzklebstoff-Stick, Farbe ${farbe}, ${g}. Passend für ${g===S11?"Bickers Exakt VE-192, VE-212 und VE-230":"Bickers Super-306"}.`,
+        kat:g===S11?990002:990003,bild:"img/sch-sticks.webp"}))];
+  const KUNDEN={"TEST-1001":{name:"Testkunde Listenpreis GmbH",rabatt:0},"TEST-1002":{name:"Testkunde Preisliste GmbH",rabatt:10,staffel:{id:990022,ab:10,preis:11}}};
+  const PW="Test-12345";
+  const START=()=>({konten:[
+      {email:"test1001@beispiel.de",pw:PW,name:"Erika Test",firma:KUNDEN["TEST-1001"].name,kunde:"TEST-1001",status:"aktiv"},
+      {email:"test1002@beispiel.de",pw:PW,name:"Max Test",firma:KUNDEN["TEST-1002"].name,kunde:"TEST-1002",status:"aktiv"}],
+    sitzung:null,bestellungen:[]});
+  const SCHL="bk-vorschau-shop";
+  const lies=()=>{ try{ const s=JSON.parse(localStorage.getItem(SCHL)); if(s&&s.konten) return s; }catch(_){} return START(); };
+  const schreib=s=>{ try{ localStorage.setItem(SCHL,JSON.stringify(s)); }catch(_){} };
+  const rund=x=>Math.round(x*100)/100;
+  const neueId=()=>{ const d=new Date(),z=n=>String(n).padStart(2,"0"),A="ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
+    return `BK${String(d.getFullYear()).slice(2)}${z(d.getMonth()+1)}${z(d.getDate())}-`+Array.from({length:5},()=>A[Math.floor(Math.random()*A.length)]).join(""); };
+  const antw=(j,st=200)=>new Response(JSON.stringify(j),{status:st,headers:{"Content-Type":"application/json"}});
+  const fehler=(t,st=400)=>antw({fehler:t},st);
+  const konto=s=>s.konten.find(k=>k.email===s.sitzung&&k.status==="aktiv")||null;
+  const positionen=liste=>{
+    if(!Array.isArray(liste)||!liste.length) return {fehler:"Der Warenkorb ist leer."};
+    const m=new Map(); for(const x of liste){ const id=Number(x&&x.id),n=Number(x&&x.menge);
+      if(!id||!Number.isInteger(n)||n<1||n>9999) return {fehler:"Bitte gültige Mengen angeben (1 bis 9999)."}; m.set(id,Math.min(9999,(m.get(id)||0)+n)); }
+    const aus=[]; for(const [id,menge] of m){ const p=ART.find(a=>a.id===id); if(!p) return {fehler:"Ein Artikel in Ihrem Warenkorb ist nicht mehr verfügbar. Bitte prüfen Sie den Warenkorb."}; aus.push({id,name:p.name,code:p.code,menge}); }
+    return {positionen:aus};
+  };
+  function api(pfad,methode,d){
+    const s=lies();
+    if(pfad==="/api/shop") return antw({stand:Date.now(),kategorien:Object.entries(KAT).map(([id,name])=>({id:+id,name})),
+      produkte:ART.map(p=>({id:p.id,name:p.name,code:p.code,beschreibung:p.beschreibung,kategorien:[{id:p.kat,name:KAT[p.kat]}],bild:p.bild}))});
+    if(pfad==="/api/shop/preise"){ const k=konto(s); if(!k) return antw({angemeldet:false}); const kd=KUNDEN[k.kunde];
+      const produkte={}; for(const p of ART){ const preis=rund(p.preis-p.preis*kd.rabatt/100);
+        produkte[p.id]={preis,staffeln:kd.staffel&&kd.staffel.id===p.id?[{ab:kd.staffel.ab,preis:kd.staffel.preis}]:[],unsicher:false}; }
+      return antw({angemeldet:true,bestellbar:true,waehrung:"EUR",hinweisUnsicher:"Ihr Preis wird im Angebot bestätigt",produkte}); }
+    if(pfad==="/api/konto"){ const k=konto(s); if(!k) return antw({angemeldet:false,mailDienst:false});
+      return antw({angemeldet:true,firma:KUNDEN[k.kunde].name,kundennummer:k.kunde,name:k.name,email:k.email,bestellbar:true,
+        bestellungen:s.bestellungen.filter(b=>b.konto===k.email).sort((a,b)=>b.zeit-a.zeit)
+          .map(b=>({id:b.id,zeit:b.zeit,status:b.status,angebot:b.angebot,bestellnummer:b.bestellnummer||"",positionen:b.positionen}))}); }
+    if(methode!=="POST") return fehler("Nicht gefunden",404);
+    if(pfad==="/api/konto/anmelden"){ const email=String(d.email||"").trim().toLowerCase(), k=s.konten.find(x=>x.email===email);
+      if(!k||k.pw!==String(d.passwort||"")) return fehler("E-Mail-Adresse oder Passwort ist falsch.",401);
+      if(k.status!=="aktiv") return fehler("Ihr Kundenkonto ist noch nicht freigeschaltet. Wir prüfen Ihren Antrag und melden uns bei Ihnen.",403);
+      s.sitzung=k.email; schreib(s); return antw({ok:true}); }
+    if(pfad==="/api/konto/abmelden"){ s.sitzung=null; schreib(s); return antw({ok:true}); }
+    if(pfad==="/api/konto/passwort-vergessen") return antw({ok:true,meldung:"Vorschau: Hier würde die Website einen Link zum Zurücksetzen per E-Mail senden. Das Testpasswort ist „"+PW+"“."});
+    if(pfad==="/api/konto/passwort-setzen") return fehler("Der Link ist ungültig oder abgelaufen. Bitte fordern Sie einen neuen an.");
+    if(pfad==="/api/konto/passwort"){ const k=konto(s); if(!k) return fehler("Bitte erneut anmelden.",401);
+      if(k.pw!==String(d.alt||"")) return fehler("Das bisherige Passwort stimmt nicht.");
+      if(String(d.neu||"").length<10) return fehler("Das neue Passwort muss mindestens 10 Zeichen lang sein.");
+      k.pw=String(d.neu); schreib(s); return antw({ok:true}); }
+    if(pfad==="/api/shop/bestellen"){ const k=konto(s); if(!k) return fehler("Bitte melden Sie sich erneut an.",401);
+      const pos=positionen(d.positionen); if(pos.fehler) return fehler(pos.fehler);
+      const b={id:neueId(),zeit:Date.now(),konto:k.email,positionen:pos.positionen,bestellnummer:String(d.bestellnummer||"").slice(0,60),status:"eingegangen",angebot:"TEST-"+Math.floor(10000+Math.random()*90000)};
+      s.bestellungen.push(b); schreib(s); return antw({ok:true,id:b.id}); }
+    if(pfad==="/api/shop/anfrage"){
+      if(String(d.website||"").trim()) return antw({ok:true,id:"BK000000-AAAAA"});
+      if(!d.firma||!d.ansprechpartner||!d.telefon||!d.rechnungsadresse) return fehler("Bitte füllen Sie alle Pflichtfelder aus.");
+      const email=String(d.email||"").trim().toLowerCase();
+      if(!/^[^\s@<>"(),;:]+@[^\s@<>"(),;:]+\.[a-z]{2,}$/i.test(email)) return fehler("Bitte geben Sie eine gültige E-Mail-Adresse an.");
+      if(d.agb!==true||d.datenschutz!==true) return fehler("Bitte stimmen Sie den AGB und der Datenverarbeitung zu.");
+      if(d.konto===true&&String(d.passwort||"").length<10) return fehler("Das Passwort muss mindestens 10 Zeichen lang sein.");
+      const pos=positionen(d.positionen); if(pos.fehler) return fehler(pos.fehler);
+      let kontoHinweis="";
+      if(d.konto===true){
+        if(s.konten.some(k=>k.email===email)) kontoHinweis="Für diese E-Mail-Adresse gibt es bereits ein Kundenkonto. Es wurde kein neues angelegt.";
+        else { // In der Vorschau gibt es kein /admin: Das Konto wird sofort dem Testkunden zugeordnet (TEST-1002, wenn angegeben, sonst TEST-1001).
+          const kunde=String(d.kundennummer||"").trim().toUpperCase()==="TEST-1002"?"TEST-1002":"TEST-1001";
+          s.konten.push({email,pw:String(d.passwort),name:String(d.ansprechpartner),firma:String(d.firma),kunde,status:"aktiv"});
+          kontoHinweis=`Vorschau: Das Konto wurde sofort freigegeben und dem Testkunden ${kunde} zugeordnet. Auf der echten Website prüft das Verkaufsteam den Antrag in /admin.`; }
+      }
+      const b={id:neueId(),zeit:Date.now(),konto:d.konto===true&&!kontoHinweis.startsWith("Für")?email:null,positionen:pos.positionen,bestellnummer:String(d.bestellnummer||"").slice(0,60),status:"eingegangen",angebot:null};
+      s.bestellungen.push(b); schreib(s);
+      return antw({ok:true,id:b.id,zeit:b.zeit,mailGesendet:false,kontoHinweis}); }
+    return fehler("Nicht gefunden",404);
+  }
+  const echt=window.fetch.bind(window);
+  window.fetch=function(eingabe,opt){
+    try{ const url=new URL(typeof eingabe==="string"?eingabe:eingabe.url,location.href);
+      if(!window.__ADRESSEN&&url.origin===location.origin&&/^\/api\/(shop|konto)(\/|$)/.test(url.pathname)){
+        let d={}; try{ d=opt&&opt.body?JSON.parse(opt.body):{}; }catch(_){}
+        return new Promise(r=>setTimeout(()=>r(api(url.pathname,(opt&&opt.method)||"GET",d)),120)); }
+    }catch(_){}
+    return echt(eingabe,opt);
+  };
+  /* Hinweisleiste „Vorschau“ auf den Shop-Seiten: Testzugänge, Status nachspielen, zurücksetzen */
+  const css=`#vsBox{position:fixed;left:14px;bottom:14px;z-index:9000;max-width:min(380px,calc(100vw - 28px));font:14px/1.45 var(--font-body,system-ui,sans-serif);color:#123}
+html:not(.im-shop) #vsBox{display:none}
+#vsBox>button{border:0;border-radius:999px;background:#005A88;color:#fff;font:700 13px inherit;font-family:inherit;padding:9px 14px;cursor:pointer;box-shadow:0 4px 16px rgba(0,0,0,.18)}
+#vsBox .vs-p{background:#fff;border:1px solid #d5dde3;border-radius:10px;box-shadow:0 10px 30px rgba(0,0,0,.18);padding:14px 16px;margin-bottom:8px}
+#vsBox h4{margin:0 0 6px;font-size:15px;color:#005A88}#vsBox p{margin:6px 0}#vsBox code{background:#F2F4F6;border-radius:4px;padding:1px 5px;font-size:13px}
+#vsBox .vs-k{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}#vsBox .vs-k button{border:1.5px solid #d5dde3;background:#fff;border-radius:6px;padding:6px 10px;font:600 13px inherit;font-family:inherit;cursor:pointer;color:#005A88}
+#vsBox .vs-k button:hover{border-color:#EC6500}`;
+  function box(){
+    if(window.__ADRESSEN||document.getElementById("vsBox")) return;
+    const st=document.createElement("style"); st.textContent=css; document.head.appendChild(st);
+    const b=document.createElement("div"); b.id="vsBox";
+    b.innerHTML=`<div class="vs-p" hidden><h4>Vorschau: Shop-Testmodus</h4>
+<p>Hier läuft der Shop ohne Server und ohne Odoo. Artikel und Preise sind <b>Testdaten</b>, alles bleibt in Ihrem Browser.</p>
+<p><b>Testzugänge</b> (Passwort <code>${PW}</code>):<br><code>test1001@beispiel.de</code> Listenpreise<br><code>test1002@beispiel.de</code> −10 %, Klebestick 040 gelblich Ø 11,3 mm ab 10 Stück 11,00 €</p>
+<p>Gast-Anfrage mit Kontoantrag: Das Konto wird hier sofort freigegeben (Kundennummer <code>TEST-1002</code> eintragen für die Preisliste).</p>
+<div class="vs-k"><button type="button" data-vs="sale">Letzte Bestellung: bestätigen</button><button type="button" data-vs="cancel">… stornieren</button><button type="button" data-vs="reset">Alles zurücksetzen</button></div></div>
+<button type="button" data-vs="auf" aria-expanded="false">Vorschau · Shop-Testmodus</button>`;
+    document.body.appendChild(b);
+    b.addEventListener("click",e=>{ const t=e.target.closest("[data-vs]"); if(!t) return; const a=t.dataset.vs, p=b.querySelector(".vs-p");
+      if(a==="auf"){ p.hidden=!p.hidden; t.setAttribute("aria-expanded",String(!p.hidden)); return; }
+      const s=lies();
+      if(a==="reset"){ if(!confirm("Testkonten, Anmeldung und Testbestellungen zurücksetzen?")) return; localStorage.removeItem(SCHL); try{ localStorage.removeItem("bk-warenkorb"); }catch(_){} location.hash="#shop"; location.reload(); return; }
+      const best=s.bestellungen.filter(x=>x.konto).sort((x,y)=>y.zeit-x.zeit)[0];
+      if(!best){ alert("Es gibt noch keine Bestellung eines Kundenkontos."); return; }
+      best.status=a==="sale"?"bestaetigt":"storniert"; if(!best.angebot) best.angebot="TEST-"+Math.floor(10000+Math.random()*90000); schreib(s);
+      if(typeof shopKontoLaden==="function"&&/shop-konto/.test(location.hash+location.pathname)){ shopKontoLaden(true).then(()=>{ if(typeof route==="function") route(); }); }
+      alert(`Bestellung ${best.id}: Status „${a==="sale"?"Bestätigt":"Storniert"}“. Unter „Mein Konto“ sichtbar.`); });
+  }
+  if(document.readyState==="loading") document.addEventListener("DOMContentLoaded",box); else box();
+})();
+</script>
+
 <link rel="preload" href="fonts/open-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
 <style>/* Open Sans, lokal eingebunden (keine Verbindung zu Google) */
 /* latin-ext */
