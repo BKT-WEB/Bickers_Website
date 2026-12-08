@@ -259,7 +259,7 @@ html:not(.im-shop) #vsBox{display:none}
   --blue:#00A6EB;
   --blue-ink:#005A88;
   --bg:#F2F4F6;
-  --surface:#E9ECEF;
+  --surface:#F2F4F6;
   --line:#CFE3EF;
   --ink:#212529;
   --muted:#59636B;
@@ -991,6 +991,7 @@ button.pcard-link{font:inherit;text-align:left;border:0;padding:0;cursor:pointer
 .zb-hero img{display:block;width:100%;height:auto}
 .zb-hero figcaption{padding:12px 20px;font-size:14px;color:var(--muted)}
 .partner-logo{display:block;backface-visibility:hidden;height:64px;width:auto;max-width:100%;object-fit:contain}
+.partner-logo[src*="ds-smith"]{height:78px}
 .partners .partner{justify-content:center;min-height:112px}
 
 /* Zubehör */
@@ -1420,6 +1421,32 @@ section.block.ab-band{background:var(--bg)}section.block.ab-white{background:#ff
 .ab-quote{border-left:4px solid var(--orange);padding:6px 0 6px 22px}.ab-quote p{font-family:var(--font-display);font-size:clamp(20px,2vw,26px);color:var(--blue-ink);line-height:1.35}
 .ab-pills{list-style:none;margin:0;padding:0;display:grid;gap:12px}
 .ab-pills li{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.16);border-left:3px solid var(--orange);border-radius:8px;padding:14px 18px;font-weight:700;color:#fff}
+.kx-grid{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:center}
+.kx-split{background:#fff}.kx-copy h2{color:var(--blue-ink)}.kx-img{margin:0;padding:10px;border-radius:12px;display:flex;justify-content:center}
+.kx-img img{max-width:100%;max-height:380px;object-fit:contain;filter:drop-shadow(0 18px 24px rgba(0,0,0,.35))}
+.kx-rev .kx-img{order:2}.kx-rev{padding-top:0!important}.kx-copy h2{margin:6px 0 12px}.kx-copy p{margin:0 0 16px}
+.kx-pts{list-style:none;margin:0 0 24px;padding:0;display:grid;gap:8px}
+.kx-pts li{padding-left:26px;position:relative;font-weight:600}
+.kx-pts li:before{content:"";position:absolute;left:0;top:.45em;width:12px;height:12px;border-radius:50%;background:var(--orange)}
+.start-body[data-start="kleb"] .s-callout{display:none}.kx-btns{display:flex;gap:12px;flex-wrap:wrap}.kx-c{justify-content:center;margin-top:32px}
+.kx-btn-l{background:transparent;color:#fff;border:1.5px solid rgba(255,255,255,.7)}.kx-btn-l:hover{background:#fff;color:var(--blue-ink)}
+.kx-row{list-style:none;margin:32px 0 0;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:28px;position:relative}
+.kx-row li{position:relative;padding-top:26px;border-top:3px solid var(--orange)}
+.kx-row li:not(:last-child):after{content:"";position:absolute;right:-21px;top:-9px;width:14px;height:14px;border-top:3px solid var(--orange);border-right:3px solid var(--orange);transform:rotate(45deg);background:transparent}
+.kx-row h3{margin:0 0 6px;color:var(--blue-ink);font-size:19px}.kx-row p{margin:0;color:var(--muted)}
+@media (max-width:820px){.kx-rev .kx-img{order:0}.kx-grid{grid-template-columns:1fr;gap:28px}.kx-row{grid-template-columns:1fr;gap:22px}.kx-row li:after{display:none}.kx-img img{max-height:260px}}
+.ab-hist{border-top:1px solid var(--line)}
+.ab-tl{list-style:none;margin:28px 0 0;padding:0;position:relative;display:grid;gap:22px}
+.ab-tl:before{content:"";position:absolute;left:62px;top:6px;bottom:6px;width:2px;background:var(--line)}
+.ab-tl li{display:grid;grid-template-columns:52px 1fr;gap:30px;position:relative}
+.ab-tl li:after{content:"";position:absolute;left:56px;top:6px;width:14px;height:14px;border-radius:50%;background:var(--orange);box-shadow:0 0 0 4px #fff}
+.ab-tl-y{color:var(--orange);font-size:17px;text-align:right;line-height:1.5}
+.ab-tl h3{margin:0 0 2px;color:var(--blue-ink);font-size:18px}.ab-tl p{margin:0;color:var(--muted)}
+.st-hist{display:contents;color:inherit;text-decoration:none}
+.pa-jmp{font-size:12.5px;color:var(--muted);margin:10px 0 0}.pa-jmp a{color:inherit}
+.pa-jmp-line{padding-top:14px;padding-bottom:14px;margin:0}
+footer.site .foot-partner{white-space:nowrap}footer.site .foot-partner a{color:inherit}
+.vt-partner{display:inline-block;align-self:flex-start;width:fit-content;font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--blue-ink);background:var(--surface,#E9EEF2);border-radius:4px;padding:2px 7px;margin-bottom:6px}
 .ab-range{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}
 .ab-range a{background:#fff;border-radius:8px;padding:18px 20px;box-shadow:0 2px 4px rgba(0,0,0,.1);border-top:3px solid var(--orange);text-decoration:none;display:grid;gap:4px;transition:transform .2s ease,box-shadow .2s ease}
 .ab-range a:hover{transform:translateY(-3px);box-shadow:0 14px 26px -14px rgba(0,90,136,.4)}.ab-range b{color:var(--blue-ink)}.ab-range span{color:var(--muted);font-size:14px}
@@ -1545,13 +1572,13 @@ section.pl-range{background:linear-gradient(180deg,#fff 0,var(--bg) 100%)}
 .pl-panel.dark .pl-tiles dd{color:#fff}.pl-panel.dark .pl-tiles dt{color:rgba(255,255,255,.72)}
 @media (max-width:860px){.pl-pbody,.pl-panel.rev .pl-pbody{margin:-30px 12px 0}.pl-pimg::before{display:none}}/* Kontakt: Kartenkachel, Google-Karte erst nach Klick (DSGVO); in der Artefakt-Vorschau nur Routen-Link */
 .kt-left{display:grid;gap:18px;align-content:start}
-.kt-map{position:relative;border-radius:8px;overflow:hidden;min-height:400px;border:1px solid var(--line);background:#E9F1F6}
+.kt-map{position:relative;border-radius:8px;overflow:hidden;min-height:400px;border:1px solid var(--line);background:#F2F4F6}
 .kt-map-ph{position:absolute;inset:0;background:
  linear-gradient(90deg,transparent 46%,#fff 46%,#fff 49%,transparent 49%),
  linear-gradient(0deg,transparent 58%,#fff 58%,#fff 61%,transparent 61%),
  linear-gradient(115deg,transparent 30%,rgba(255,255,255,.9) 30%,rgba(255,255,255,.9) 32%,transparent 32%),
  repeating-linear-gradient(0deg,rgba(0,90,136,.05) 0 1px,transparent 1px 34px),
- repeating-linear-gradient(90deg,rgba(0,90,136,.05) 0 1px,transparent 1px 34px),#E9F1F6}
+ repeating-linear-gradient(90deg,rgba(0,90,136,.05) 0 1px,transparent 1px 34px),#F2F4F6}
 .kt-pin{position:absolute;left:47.5%;top:30%;width:26px;height:26px;margin:-26px 0 0 -13px;background:var(--orange);border-radius:50% 50% 50% 0;transform:rotate(-45deg);box-shadow:0 6px 12px rgba(0,0,0,.25)}
 .kt-pin::after{content:"";position:absolute;inset:8px;border-radius:50%;background:#fff}
 .kt-map-card{position:absolute;left:16px;right:16px;bottom:16px;background:#fff;border-radius:8px;padding:16px 18px;box-shadow:0 14px 30px -16px rgba(0,60,100,.45);display:grid;gap:4px}
@@ -2278,6 +2305,9 @@ html body header.site .lang-menu{left:0;right:auto}
 html body #app > section:not(.s-sec-dark):not(.s-plotter):not(.s-cta):not(.vt-hero),html body #app > .k-hero,html body #app > .pl-stage,html body #app > .s-hero{background:var(--bg)}
 html body #app > section.s-sec-tint,html body #app > section.block.alt,html body #app > section.block.eco-band:not(.s-sec-dark),html body #app > section.block.intro-band:not(.s-sec-dark),html body #app > section.lp-white,html body #app > section.lp-band{background:var(--bg)}
 html body #app > section:not(.s-sec-dark){border-top:0;border-bottom:0}
+/* Startseiten-Inhalte (in .start-body) und neue Bereiche ebenfalls im gebrochenen Weiß */
+html body #app .start-body > section:not(.s-sec-dark):not(.s-plotter):not(.s-cta),html body #app section.why-band,html body #app section.kx-split,html body #app section.kx-steps{background:var(--bg);border-top:0;border-bottom:0}
+html body .kt-map,html body .kt-map-ph{background-color:var(--bg)}
 
 /* YouTube-Vorschau: Original-Vorschaubild, ohne Text */
 .vcard-yt .vcard-pic{background:#000;border-bottom:0}
@@ -2442,7 +2472,7 @@ html body #langBtn .lang-flag svg{width:100%;height:100%;fill:initial;stroke:non
       <div class="dd dd-mega dd-mega-2"><a href="#klebstoffe" data-nav="klebstoffe">Pistolen und Klebstoffe</a>
         <div class="dd-menu">
           <div class="mm-col"><span class="mm-h">Geräte</span><a href="#mechanische">Mechanische Klebepistolen</a><a href="#pneumatische">Pneumatische Klebepistolen</a><a href="#tank">Tankschmelzgerät</a><a href="#zubehoer">Zubehör</a></div>
-          <div class="mm-col"><span class="mm-h">Klebstoffe und Reinigung</span><a href="#schmelzklebstoffe">Schmelzklebstoffe</a><a href="#kaltklebstoffe">Kaltklebstoffe</a><a href="#bio-schmelzklebstoffe">Biologisch abbaubare Schmelzklebstoffe</a><a href="#klebstoffentferner">Klebstoffentferner und Reinigungsmittel</a></div>
+          <div class="mm-col"><span class="mm-h">Klebstoffe und Reinigung</span><a href="#schmelzklebstoffe">Schmelzklebstoffe</a><a href="#kaltklebstoffe">Kaltklebstoffe</a><a href="#klebstoffentferner">Klebstoffentferner und Reinigungsmittel</a></div>
         </div></div>
       <div class="dd dd-mega dd-mega-2"><a href="#maschinen" data-nav="maschinen">Klebeplotter</a>
         <div class="dd-menu">
@@ -2475,7 +2505,7 @@ html body #langBtn .lang-flag svg{width:100%;height:100%;fill:initial;stroke:non
         <a href="#shop">Online-Shop</a>
       </div>
       <div><h4>Service</h4>
-        <a href="#musterverklebung" data-sample="Musterverklebung (Footer)">Musterverklebung</a>
+        <a href="#musterverklebung" data-sample="Musterverklebung (Footer)">GLUEJET® Musterverklebung</a>
         <a href="#service">Service und Ersatzteile</a>
         <a href="#vertreter">Vertreter</a>
         <a href="#faq">FAQ</a>
@@ -2494,7 +2524,7 @@ html body #langBtn .lang-flag svg{width:100%;height:100%;fill:initial;stroke:non
 <div class="modal" id="modal" role="dialog" aria-modal="true"><button class="modal-close" id="modalClose" type="button" aria-label="Schließen">×</button><div id="modalBody"></div></div>
 <div class="toast" id="toast" role="status"></div>
 
-<script type="application/json" id="siteContent">{"rev":32,"colors":{"orange":"#EC6500","orangeDeep":"#C85600","blue":"#00A6EB","blueInk":"#005A88","bg":"#F2F4F6"},"announce":{"on":false,"text":"Unsere neue Website ist online."},"intro":{"title":"BICKERS KLEBETECHNIK","sub":"Prozesssicher kleben. Wirtschaftlich produzieren. Gebaut für Jahrzehnte."},"gj":{"t":"Klebeplotter GLUEJET / TAPEJET","x":"Seit Jahrzehnten steht Bickers für Qualität, Erfahrung und konstante Entwicklung. Der führende Anbieter von XY-Klebeplottern. Bewährte Technik. Für anspruchsvolle Prozesse.","btn":"Mehr erfahren"},"kp":{"t":"Klebepistolen & Klebstoffe","x":"Leistung. Präzision. Verlässlichkeit. Heißklebepistolen und Zubehör sind aufeinander abgestimmt. Für sauberes, effizientes und dauerhaftes Verkleben.","btn":"Mehr erfahren"},"order":["materialien","partner","cta"],"hidden":[],"materialien":{"title":"Für viele Materialien","text":"Holz. Papier. Kunststoff. Schaumstoff. Styropor. Displays. Wellpappe. Auch individuelle Substrate. Unsere Klebstoffe verbinden sicher. Auf vielen Oberflächen.","hintTitle":"Sie sind sich nicht sicher, welcher Klebstoff der richtige ist? Kein Problem!","hint":"Einfach das Kontaktformular nutzen. Nennen Sie die Materialien, die Sie verbinden möchten. Auf Wunsch erhalten Sie sofort eine persönliche Produktempfehlung. Passend zum Material. Passend zur Anwendung.","items":["Wellpappe","Papier","Holz","Schaumstoffe","Kunststoffe","Styropor","Displays","Andere"]},"partner":{"title":"Unsere geschätzten Partner","items":[{"n":"JMP","u":"https://www.linkedin.com/company/jmp-gluejet/posts/?feedView=all"},{"n":"Lamina","u":"https://www.linkedin.com/company/lamina-system/"},{"n":"Nordson","u":"https://www.linkedin.com/company/nordson-corporation/"},{"n":"Meler","u":"https://www.linkedin.com/company/fockemeler/"}]},"cta":{"text":"Ihre passende Verbindung beginnt hier.","btn":"Kontakt aufnehmen"},"maschinen":{"eyebrow":"Klebeplotter","title":"Automatisiert kleben mit GLUEJET und TAPEJET","gj":{"t":"XY-Klebeplotter GLUEJET","x":"Automatisierter, reproduzierbarer Klebstoffauftrag, abgestimmt auf Ihr Bauteil und Ihren Klebstoff."},"tj":{"t":"Klebebandapplikator TAPEJET","x":"Klebeband exakt, schnell und ohne Handarbeit aufbringen. Als Einzelgerät oder in der Linie."}},"unternehmen":{"title":"Über uns","intro":"Seit Jahrzehnten steht Bickers für Qualität, Erfahrung und konstante Entwicklung. Wir liefern Klebstoffe, Auftragsgeräte und automatisierte Anlagen für Industrie und Handwerk, mit Produktanpassungen und Sonderlösungen, wenn der Standard nicht passt.","what":"Heißklebepistolen, Schmelz- und Kaltklebstoffe, Dichtstoffe sowie XY-Klebeplotter und Auftragssysteme unter den Namen GLUEJET und TAPEJET. Alles aus einer Hand, vom Klebstoff bis zur Anlage.","jobs":[{"t":"Beispielstelle: Kaufmann/-frau im Vertriebsinnendienst (m/w/d)","ort":"Essen · Vollzeit"},{"t":"Beispielstelle: Servicetechniker Klebeanlagen (m/w/d)","ort":"Essen · Außendienst"}]},"kontakt":{"intro":"Fragen zu Produkten, Ihrem Kundenkonto oder einer Anlage? Wir melden uns in der Regel am selben Werktag.","firma":"Bickers Klebetechnik GmbH","strasse":"Leopoldstraße 15","ort":"45139 Essen","tel":"+49 201 27 25 53","fax":"+49 201 27 49 12","mail":"sales@bickers.de"},"footer":{"claim":"Your gluing expert. Klebepistolen, Klebstoffe und XY-Klebeplotter aus Essen."}}</script>
+<script type="application/json" id="siteContent">{"rev":32,"colors":{"orange":"#EC6500","orangeDeep":"#C85600","blue":"#00A6EB","blueInk":"#005A88","bg":"#F2F4F6"},"announce":{"on":false,"text":"Unsere neue Website ist online."},"intro":{"title":"BICKERS KLEBETECHNIK","sub":"Prozesssicher kleben. Wirtschaftlich produzieren. Gebaut für Jahrzehnte."},"gj":{"t":"Klebeplotter GLUEJET / TAPEJET","x":"Seit Jahrzehnten steht Bickers für Qualität, Erfahrung und konstante Entwicklung. Als führender Anbieter von XY-Klebeplottern liefern wir bewährte Technik für anspruchsvolle Prozesse.","btn":"Mehr erfahren"},"kp":{"t":"Klebepistolen & Klebstoffe","x":"Leistung. Präzision. Verlässlichkeit. Heißklebepistolen und Zubehör sind aufeinander abgestimmt. Für sauberes, effizientes und dauerhaftes Verkleben.","btn":"Mehr erfahren"},"order":["materialien","partner","cta"],"hidden":[],"materialien":{"title":"Für viele Materialien","text":"Holz, Papier, Kunststoff, Schaumstoff, Styropor, Metall und Wellpappe, dazu viele weitere Substrate: Unsere Klebstoffe sorgen auf unterschiedlichsten Oberflächen für sichere Verbindungen.","hintTitle":"Nicht sicher, welcher Klebstoff passt?","hint":"Nennen Sie uns im Kontaktformular die Materialien, die Sie verbinden möchten. Wir empfehlen Ihnen den Klebstoff, der zu Ihrem Material und Ihrer Anwendung passt.","items":["Wellpappe","Papier","Holz","Schaumstoffe","Kunststoffe","Styropor","Metall","Andere"]},"partner":{"title":"Kunden, die uns vertrauen","items":[{"n":"Knappe Lehbrink","u":"","l":"img/logo-knappe-lehbrink.webp"},{"n":"ABEL","u":"","l":"img/logo-abel.webp"},{"n":"DS Smith","u":"","l":"img/logo-ds-smith.webp"}]},"cta":{"text":"Ihre passende Verbindung beginnt hier.","btn":"Kontakt aufnehmen"},"maschinen":{"eyebrow":"Klebeplotter","title":"Automatisiert kleben mit GLUEJET und TAPEJET","gj":{"t":"XY-Klebeplotter GLUEJET","x":"Automatisierter, reproduzierbarer Klebstoffauftrag, abgestimmt auf Ihr Bauteil und Ihren Klebstoff."},"tj":{"t":"Klebebandapplikator TAPEJET","x":"Klebeband exakt, schnell und ohne Handarbeit aufbringen. Als Einzelgerät oder in der Linie."}},"unternehmen":{"title":"Über uns","intro":"Seit Jahrzehnten steht Bickers für Qualität, Erfahrung und konstante Entwicklung. Wir liefern Klebstoffe, Auftragsgeräte und automatisierte Anlagen für Industrie und Handwerk, mit Produktanpassungen und Sonderlösungen, wenn der Standard nicht passt.","what":"Heißklebepistolen, Schmelz- und Kaltklebstoffe, Dichtstoffe sowie XY-Klebeplotter und Auftragssysteme unter den Namen GLUEJET und TAPEJET. Alles aus einer Hand, vom Klebstoff bis zur Anlage.","jobs":[]},"kontakt":{"intro":"Fragen zu Produkten, Ihrem Kundenkonto oder einer Anlage? Wir melden uns in der Regel am selben Werktag.","firma":"Bickers Klebetechnik GmbH","strasse":"Leopoldstraße 15","ort":"45139 Essen","tel":"+49 201 27 25 53","fax":"+49 201 27 49 12","mail":"sales@bickers.de"},"footer":{"claim":"Your gluing expert. Klebepistolen, Klebstoffe und XY-Klebeplotter aus Essen."}}</script>
 <script>
 const CONTENT = JSON.parse(document.getElementById('siteContent').textContent);
 
@@ -2541,6 +2571,7 @@ const MAT_ICONS = {
   styropor:'<rect x="24" y="28" width="52" height="44" fill="#fff" stroke="#C9D3DB" stroke-width="2"/><g fill="#E3E9EE"><circle cx="34" cy="38" r="4"/><circle cx="46" cy="36" r="3"/><circle cx="60" cy="40" r="4"/><circle cx="38" cy="52" r="3"/><circle cx="52" cy="50" r="4"/><circle cx="66" cy="56" r="3"/><circle cx="44" cy="64" r="4"/><circle cx="58" cy="64" r="3"/></g>',
   textilien:'<path d="M24 30h52v40H24z" fill="#E86E6E"/><path d="M24 38h52M24 46h52M24 54h52M24 62h52M32 30v40M40 30v40M48 30v40M56 30v40M64 30v40M72 30v40" stroke="#C94E4E" stroke-width="1.5"/>',
   displays:'<path d="M32 74l4-50h28l4 50z" fill="#E8F3FA" stroke="#005A88" stroke-width="2.5" stroke-linejoin="round"/><path d="M34.5 42h31M33 58h34" stroke="#005A88" stroke-width="2.5"/><rect x="38" y="30" width="24" height="9" rx="1.5" fill="#EC6500"/><rect x="40" y="46" width="8" height="9" rx="1" fill="#9FB3C8"/><rect x="51" y="46" width="8" height="9" rx="1" fill="#9FB3C8"/><rect x="39" y="62" width="9" height="9" rx="1" fill="#9FB3C8"/><rect x="52" y="62" width="9" height="9" rx="1" fill="#9FB3C8"/>',
+  metall:'<defs><linearGradient id="mtg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#E4E9EE"/><stop offset=".5" stop-color="#AEB9C3"/><stop offset="1" stop-color="#D3DAE0"/></linearGradient></defs><rect x="22" y="32" width="56" height="36" rx="3" fill="url(#mtg)" stroke="#8A98A5" stroke-width="2"/><path d="M30 40h14M30 46h22" stroke="#fff" stroke-width="2.5" stroke-linecap="round" opacity=".8"/><circle cx="29" cy="61" r="2.5" fill="#8A98A5"/><circle cx="71" cy="61" r="2.5" fill="#8A98A5"/>',
   andere:'<text x="50" y="64" text-anchor="middle" font-family="Open Sans,Arial" font-size="40" font-weight="700" fill="#E1F4FF">?</text>'
 };
 function matIcon(name){ const k=name.toLowerCase(); const body=MAT_ICONS[k]||MAT_ICONS.andere; return `<svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="48" fill="#fff"/>${body}</svg>`; }
@@ -2549,17 +2580,39 @@ function matIcon(name){ const k=name.toLowerCase(); const body=MAT_ICONS[k]||MAT
 ICONS.maschinenAlt='<img class="ic-img" src="img/ic-tapejet.webp" alt="">'; Object.assign(ICONS,{tank:'<img class="ic-img" src="img/ic-tank.png" alt="">',reiniger:'<img class="ic-img" src="img/ic-reiniger.png" alt="">',maschinen:'<img class="ic-img" src="img/ic-gluejet.webp" alt="">',pistolen:'<img class="ic-img" src="img/ic-mech.webp" alt="">',pneu:'<img class="ic-img" src="img/ic-pneu.webp" alt="">',schmelz:'<img class="ic-img" src="img/ic-sticks.webp" alt="">',kalt:'<img class="ic-img" src="img/ic-kalt.webp" alt="">'});
 const START_KLEB=()=>{ try{ return sessionStorage.getItem('bkStart')==='kleb'; }catch(_){ return false; } };
 /* Startseite Klebepistolen & Klebstoffe: Geräte, Nachhaltigkeit und Industrieklebstoffe aus der Übersichtsseite */
-function startKlebExtra(){ const K=viewKlebstoffe(), a=K.indexOf('<section class="block"><div class="wrap">\n    <span class="eyebrow">Geräte</span>'); return a<0?'':K.slice(a); }
+function startKlebExtra(){ const ar='<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>';
+  return `<section class="block kx-split"><div class="wrap kx-grid">
+    <figure class="kx-img"><img src="${IMG.mech306}" alt="Bickers Exakt® Klebepistole" loading="lazy"></figure>
+    <div class="kx-copy"><span class="eyebrow">Bickers Exakt®</span><h2>Klebepistolen für den Dauereinsatz</h2>
+      <p>Entwickelt für Handwerk und Industrie: Bickers Klebepistolen arbeiten zuverlässig, Tag für Tag und über viele Jahre.</p>
+      <ul class="kx-pts"><li>Temperatur von 120 bis 230 °C</li><li>Tropffreie Düsen mit Silikonschutz</li><li>Robust, leicht und langlebig</li></ul>
+      <div class="kx-btns"><a class="btn btn-primary" href="#mechanische">Mechanische Klebepistolen ${ar}</a><a class="btn s-btn-out" href="#pneumatische">Pneumatische Klebepistolen ${ar}</a></div></div>
+  </div></section>
+  <section class="block kx-split kx-rev"><div class="wrap kx-grid">
+    <figure class="kx-img"><img src="${IMG.indKleb}" alt="Bickers Industrieklebstoffe: Klebesticks, Granulat und Blockware" loading="lazy"></figure>
+    <div class="kx-copy"><span class="eyebrow">Bickers Klebstoffe</span><h2>Die passende Verbindung für Ihre Produktion</h2>
+      <p>Schmelzklebstoffe, Kaltklebstoffe und Spezialkleber, abgestimmt auf Ihr Material und Ihre Auftragstechnik.</p>
+      <ul class="kx-pts"><li>Sticks, Granulate und Blockware</li><li>1- und 2-Komponenten-Systeme</li><li>Auf Wunsch individuelle Formulierungen</li></ul>
+      <div class="kx-btns"><a class="btn btn-primary" href="#schmelzklebstoffe">Schmelzklebstoffe ${ar}</a><a class="btn s-btn-out" href="#kaltklebstoffe">Kaltklebstoffe ${ar}</a></div></div>
+  </div></section>`; }
+function startKlebSteps(){
+  const st=[['Anwendung schildern','Erzählen Sie uns, was Sie verkleben: Material, Stückzahl und Anforderungen.'],['Empfehlung erhalten','Wir empfehlen Ihnen Klebstoff und Gerät, passend zu Material und Verarbeitung.'],['Bestellen und nachkaufen','Sie erhalten die passende Lösung und bestellen sie bei Bedarf einfach nach.']];
+  return `<section class="block kx-steps s-sec-tint"><div class="wrap">
+    <div class="k-sec-head"><span class="eyebrow">Beratung</span><h2>So finden Sie den passenden Klebstoff</h2></div>
+    <ol class="kx-row">${st.map(([t,d])=>`<li><h3>${t}</h3><p>${d}</p></li>`).join('')}</ol>
+    <div class="kx-btns kx-c"><a class="btn btn-primary" href="#kontakt">Beratung anfragen</a></div>
+  </div></section>`; }
 function viewStart(){
   const I=CONTENT.intro, G=CONTENT.gj, K=CONTENT.kp;
-  const secs = CONTENT.order.filter(id=>!CONTENT.hidden.includes(id)).map(id=>sectionHTML(id)).join('');
+  const secs = CONTENT.order.filter(id=>id!=='partner'&&!CONTENT.hidden.includes(id)).map(id=>sectionHTML(id)).join('');
+  const kunden = CONTENT.hidden.includes('partner')?'':sectionHTML('partner',{eye:'Kunden',title:'Kunden, die uns vertrauen'});
   const arrow='<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>';
   const check='<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--orange)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>';
   const cat=(href,icon,t,x)=>`<a class="s-cat" href="${href}"><span class="s-cat-ic">${ICONS[icon]}</span><span class="s-cat-txt"><b>${t}</b><span>${x}</span></span><span class="s-cat-go">${arrow}</span></a>`;
   return `
   <div class="scn${START_KLEB()?' two':''}" id="scn"><nav class="scn-tabs" role="tablist" aria-label="Startseite wählen"><button type="button" role="tab" data-scn="plot" class="${START_KLEB()?'':'on'}" aria-selected="${START_KLEB()?'false':'true'}"><span class="st-ic"><img src="img/ic-gluejet.webp" alt="" aria-hidden="true"></span><span class="st-tx"><b>Klebeplotter</b><small>GLUEJET® &amp; TAPEJET®</small></span></button><button type="button" role="tab" data-scn="kleb" class="${START_KLEB()?'on':''}" aria-selected="${START_KLEB()?'true':'false'}"><span class="st-ic"><img src="img/ic-mech.webp" alt="" aria-hidden="true"></span><span class="st-tx"><b>Klebepistolen &amp; Klebstoffe</b><small>Exakt® Pistolen, Schmelz- und Kaltklebstoffe</small></span></button><span class="st-bar" aria-hidden="true"></span></nav><div class="scn-stage">
   <section class="s-hero" data-logo="g"><div class="s-hero-info"><ul class="s-stats">
-<li><img class="ic-img st-ic" src="img/ic-badge.png" alt="" aria-hidden="true"><div><span class="lbl">Seit</span><b class="num">1980</b></div></li>
+<li><a class="st-hist" href="#unternehmen/geschichte" title="Unsere Geschichte"><img class="ic-img st-ic" src="img/ic-badge.png" alt="" aria-hidden="true"><div><span class="lbl">Seit</span><b class="num">1980</b></div></a></li>
 <li><img class="ic-img st-ic" src="img/ic-globe.png" alt="" aria-hidden="true"><div><span class="lbl">Im Einsatz</span><b>Weltweit</b></div></li>
 <li><img class="ic-img st-ic" src="img/ic-gluejet.webp" alt="" aria-hidden="true"><div><span class="lbl">Installiert</span><b class="num"><span data-count="500">500</span>+</b><span class="sub">Maschinen</span></div></li>
 </ul></div><div class="s-hero-bg" aria-hidden="true"><div class="s-hero-fig"><svg class="s-floor" viewBox="0 0 485 432" aria-hidden="true"><defs><filter id="flb" x="-30%" y="-60%" width="160%" height="220%"><feGaussianBlur stdDeviation="14"/></filter><filter id="flc" x="-30%" y="-60%" width="160%" height="220%"><feGaussianBlur stdDeviation="5"/></filter></defs><polygon points="10,334 360,426 482,318 150,252" fill="#005A88" opacity=".26" filter="url(#flb)"/><polygon points="30,330 355,418 465,314 160,262" fill="#005A88" opacity=".17" filter="url(#flc)"/></svg><img src="${IMG.plotterCut}" alt="" width="485" height="432"></div></div><div class="wrap s-hero-grid">
@@ -2603,9 +2656,10 @@ function viewStart(){
     </div>
     <div class="s-prods">
       <a class="s-prod" href="#gluejet"><span class="s-prod-ic">${ICONS.maschinen}</span><h3>GLUEJET</h3><p>XY-Klebeplotter für den automatisierten, reproduzierbaren Klebstoffauftrag. Für Punkte, Linien und große Flächen.</p><span class="s-prod-go">Mehr erfahren ${arrow}</span></a>
-      <a class="s-prod" href="#tapejet"><span class="s-prod-ic">${ICONS.maschinenAlt}</span><h3>TAPEJET</h3><p>Präzises Aufbringen von Klebebändern, Folien und flüssigen Materialien. Halb- oder vollautomatisch, einfach integrierbar.</p><span class="s-prod-go">Mehr erfahren ${arrow}</span></a>
+      <a class="s-prod" href="#tapejet"><span class="s-prod-ic">${ICONS.maschinenAlt}</span><h3>TAPEJET</h3><p>Präzises Aufbringen von Klebebändern auf Karton, Wellpappe und Druckbögen. Halb- oder vollautomatisch, einfach integrierbar.</p><span class="s-prod-go">Mehr erfahren ${arrow}</span></a>
     </div>
   </div></section>
+  ${kunden}
   ${whyHTML('')}
 
   <section class="s-sec" data-logo="g"><div class="wrap">
@@ -2626,9 +2680,9 @@ ${secs}</div>
       ${cat('#klebstoffentferner','reiniger','Entferner &amp; Reiniger','Für Hände, Flächen und Anlagen')}
     </div>
   </div></section>
-  ${startKlebExtra()}${['partner','cta'].filter(id=>!CONTENT.hidden.includes(id)).map(id=>sectionHTML(id)).join('')}</div>`;
+  ${startKlebExtra()}${CONTENT.hidden.includes('materialien')?'':sectionHTML('materialien')}${startKlebSteps()}${['cta'].filter(id=>!CONTENT.hidden.includes(id)).map(id=>sectionHTML(id)).join('')}</div>`;
 }
-function sectionHTML(id){
+function sectionHTML(id,o={}){
   const arrow='<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>';
   if(id==='materialien'){ const M=CONTENT.materialien; return `
   <section class="s-sec s-sec-dark" data-logo="b"><div class="wrap">
@@ -2637,8 +2691,8 @@ function sectionHTML(id){
     <div class="s-callout"><div><b>${esc(M.hintTitle)}</b><p>${esc(M.hint)}</p></div><a class="btn btn-primary" href="#kontakt">Produktempfehlung anfragen</a></div>
   </div></section>`; }
   if(id==='partner'){ const P=CONTENT.partner; return `
-  <section class="s-sec s-partners" data-logo="both"><div class="wrap"><div class="s-head s-head-c" data-logo-anchor><span class="s-eyebrow">Partner</span><h2>${esc(P.title)}</h2></div>
-    ${(()=>{ const reps=Math.max(1,Math.ceil(8/Math.max(1,P.items.length))); const one=(hid)=>Array.from({length:reps},()=>P.items.map(p=>`<a class="partner" href="${esc(p.u)}" target="_blank" rel="noopener" aria-label="${esc(p.n)} auf LinkedIn"${hid?' tabindex="-1"':''}>${(()=>{ const lg={jmp:'img/logo-jmp.png',lamina:IMG.logoLamina,nordson:'img/logo-nordson.png',meler:'img/logo-meler.png'}[p.n.toLowerCase()]; return lg?`<img class="partner-logo" src="${lg}" alt="${esc(p.n)}">`:`<b>${esc(p.n)}</b>`; })()}</a>`).join('')).join(''); return `<div class="partners"><div class="partners-track"><div class="partners-set">${one(false)}</div><div class="partners-set" aria-hidden="true">${one(true)}</div></div></div>`; })()}
+  <section class="s-sec s-partners" data-logo="both"><div class="wrap"><div class="s-head s-head-c" data-logo-anchor><span class="s-eyebrow">${esc(o.eye||'Kunden')}</span><h2>${esc(o.title||P.title)}</h2></div>
+    ${(()=>{ const reps=Math.max(1,Math.ceil(8/Math.max(1,P.items.length))); const one=(hid)=>Array.from({length:reps},()=>P.items.map(p=>{ const lg=p.l||{jmp:'img/logo-jmp.png',lamina:IMG.logoLamina,nordson:'img/logo-nordson.png',meler:'img/logo-meler.png'}[p.n.toLowerCase()]; const inner=lg?`<img class="partner-logo" src="${lg}" alt="${esc(p.n)}">`:`<b>${esc(p.n)}</b>`; return p.u?`<a class="partner" href="${esc(p.u)}" target="_blank" rel="noopener" aria-label="${esc(p.n)}"${hid?' tabindex="-1"':''}>${inner}</a>`:`<span class="partner">${inner}</span>`; }).join('')).join(''); return `<div class="partners"><div class="partners-track"><div class="partners-set">${one(false)}</div><div class="partners-set" aria-hidden="true">${one(true)}</div></div></div>`; })()}
   </div></section>`; }
   if(id==='cta'){ const C=CONTENT.cta, KT=CONTENT.kontakt; return `
   <section class="s-cta" data-logo="both"><div class="wrap s-cta-in">
@@ -2664,9 +2718,9 @@ function machinesHTML(){
 function viewInfo(kind){
   const pages = {
     service:{t:'Service',i:'Rund um Ihre Geräte und Anlagen.',
-      items:[['Reparatur & Wartung','Instandsetzung von Klebepistolen, Tankschmelzgeräten und Klebeplottern.'],['Ersatzteile','Düsen, Heizelemente und Verschleißteile für Ihre Geräte.'],['Musterverklebung','Wir testen Ihr Material mit passenden Klebstoffen, bevor Sie bestellen.'],['Einweisung','Schulung Ihrer Mitarbeitenden an Gerät und Anlage.']]},
+      items:[['Reparatur & Wartung','Instandsetzung von Klebepistolen, Tankschmelzgeräten und Klebeplottern.'],['Ersatzteile','Düsen, Heizelemente und Verschleißteile für Ihre Geräte.'],['GLUEJET® Musterverklebung','Wir testen Ihr Material am GLUEJET®, bevor Sie investieren.'],['Einweisung','Schulung Ihrer Mitarbeitenden an Gerät und Anlage.']]},
     faq:{t:'Häufige Fragen',i:'Antworten auf häufige Fragen.',
-      items:[['Welcher Klebstoff passt zu meinem Material?','Nutzen Sie das Kontaktformular und nennen Sie die Materialien. Sie erhalten eine persönliche Produktempfehlung.'],['Kann ich Muster testen?','Ja, auf Anfrage führen wir Musterverklebungen mit Ihrem Material durch.'],['Bieten Sie Sonderlösungen an?','Ja, wir passen Produkte an und entwickeln individuelle Lösungen für Ihre Anwendung.'],['Wie erreiche ich den Service?','Telefonisch unter +49 201 27 25 53 oder über das Kontaktformular.']]},
+      items:[['Welcher Klebstoff passt zu meinem Material?','Nutzen Sie das Kontaktformular und nennen Sie die Materialien. Sie erhalten eine persönliche Produktempfehlung.'],['Kann ich den GLUEJET® mit meinem Material testen?','Ja, auf Anfrage führen wir Musterverklebungen am GLUEJET® mit Ihrem Material durch.'],['Bieten Sie Sonderlösungen an?','Ja, wir passen Produkte an und entwickeln individuelle Lösungen für Ihre Anwendung.'],['Wie erreiche ich den Service?','Telefonisch unter +49 201 27 25 53 oder über das Kontaktformular.']]},
     news:{t:'News',i:'Aktuelles, Messen und Termine.',
       items:[['Beispiel: Neue Website','Unsere Website erscheint in neuem Design.'],['Beispiel: Messetermin','Besuchen Sie uns an unserem Stand. Termine finden Sie hier, sobald sie feststehen.']]}
   }[kind];
@@ -2679,6 +2733,8 @@ function viewInfo(kind){
 
 
 /* ---------- Unterseiten Pistolen & Klebstoffe, Industrie, News ---------- */
+/* Biologisch abbaubare Schmelzklebstoffe: Seite, Menüpunkt und Teaser vorerst ausgeblendet. Zum Einblenden auf true setzen. */
+const BIO_AN=false;
 const SUBS=[['mechanische','Mechanische Klebepistolen'],['pneumatische','Pneumatische Klebepistolen'],['tank','Tankschmelzgerät'],['zubehoer','Zubehör'],['schmelzklebstoffe','Schmelzklebstoffe'],['kaltklebstoffe','Kaltklebstoffe'],['klebstoffentferner','Klebstoffentferner und Reinigungsmittel'],['bio-schmelzklebstoffe','Biologisch abbaubare Schmelzklebstoffe']];
 const NAV_GROUP={'bio-schmelzklebstoffe':'klebstoffe',vertreter:'kontakt','vertreter-nordamerika':'kontakt','vertreter-suedamerika':'kontakt','vertreter-europa':'kontakt','vertreter-asien':'kontakt','vertreter-afrika':'kontakt','vertreter-australien':'kontakt',gluejet:'maschinen',tapejet:'maschinen',mechanische:'klebstoffe',pneumatische:'klebstoffe',tank:'klebstoffe',zubehoer:'klebstoffe',schmelzklebstoffe:'klebstoffe',kaltklebstoffe:'klebstoffe',klebstoffentferner:'klebstoffe'};
 function subnav(cur){ return `<nav class="subnav" aria-label="Pistolen und Klebstoffe">${SUBS.map(([id,n])=>`<a href="#${id}"${id===cur?' class="on" aria-current="page"':''}>${n}</a>`).join('')}</nav>`; }
@@ -2767,7 +2823,7 @@ function viewKlebstoffe(){
     </div>
     <div style="margin-top:28px"><a class="btn btn-primary" href="#zubehoer">Zubehör <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
   </div></section>
-  <section class="block eco-band"><div class="wrap">
+  ${BIO_AN?`<section class="block eco-band"><div class="wrap">
     <div class="eco">
       <div class="eco-tx">
         <span class="eco-eye"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 38c0-15 10-26 28-28-1 18-12 28-27 28"/><path d="M10 38c6-9 13-15 21-19"/></svg>Nachhaltig kleben</span>
@@ -2779,12 +2835,12 @@ function viewKlebstoffe(){
       <figure class="eco-img" aria-label="Platzhalter für ein Bild"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 38c0-15 10-26 28-28-1 18-12 28-27 28"/><path d="M10 38c6-9 13-15 21-19"/></svg><figcaption>Platzhalter für ein Bild</figcaption></figure>
     </div>
     <span class="dn">Aussage zur Abbaubarkeit nur mit Zertifikat und dessen Geltungsbereich veröffentlichen (z. B. EN 13432).</span>
-  </div></section>
+  </div></section>`:''}
   <section class="block alt"><div class="wrap">
     <div class="feature" style="padding:0"><div class="feature-img ind-img"><img src="${IMG.indKleb}" alt="Bickers Industrieklebstoffe: Klebesticks, Granulat und Blockware" width="1789" height="765"></div>
       <div class="prose"><span class="eyebrow">Klebstoffe</span><h2>Industrieklebstoffe</h2>
-        <p>Bickers bietet Ihnen ein umfangreiches Sortiment hochwirksamer Klebstoffe, die perfekt auf die verschiedensten Anwendungszwecke abgestimmt sind und stets mit <strong>Zuverlässigkeit, Wirtschaftlichkeit und einfacher Verarbeitung</strong> überzeugen.</p>
-        <p>Ganz gleich, ob Sie auf der Suche nach Schmelzklebstoffen, Kaltklebern, Spezialklebern oder individuellen Formulierungen sind: <strong>Bei Bickers finden Sie die optimale Verbindung für Ihre Produktion.</strong></p></div></div>
+        <p>Bickers bietet Ihnen ein breites Sortiment an Industrieklebstoffen: <strong>Schmelzklebstoffe</strong> als Sticks, Granulat und Blockware, <strong>Kaltklebstoffe</strong> als 1- und 2-Komponenten-Systeme sowie Spezialkleber. Jeder Klebstoff ist auf bestimmte Materialien und Verarbeitungsarten abgestimmt, zuverlässig, wirtschaftlich und einfach zu verarbeiten.</p>
+        <p>Für besondere Anforderungen entwickeln wir auf Wunsch <strong>individuelle Formulierungen</strong>, abgestimmt auf Ihr Material und Ihre Produktion.</p></div></div>
     <div class="pcards" style="margin-top:40px">
       <a class="pcard pcard-link" href="#schmelzklebstoffe"><div class="pimg pphoto"><img src="${IMG.cardSchmelz}" alt="Bickers Schmelzklebstoffe" loading="lazy"></div><div class="pbody"><h3>Schmelzklebstoffe</h3><span class="pgo" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></div></a>
       <a class="pcard pcard-link" href="#kaltklebstoffe"><div class="pimg pphoto"><img src="${IMG.cardKalt}" alt="Bickers Kaltklebstoffe: MS-Polymer, Repair Sticks und Magnolit" loading="lazy"></div><div class="pbody"><h3>Kaltklebstoffe</h3><span class="pgo" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></div></a>
@@ -2993,6 +3049,7 @@ function viewGluejet(){
       <p class="gj-sub2">XY-Klebeplotter für Verpackungen, Wellpappe und POS-Displays.</p>
       <p>Der <strong>GLUEJET® XY-Klebeplotter</strong> steht für präzisen, reproduzierbaren Leimauftrag und zuverlässige Produktionsprozesse. Gebaut für Jahrzehnte im Dauerbetrieb, mit Klebstoff und Auftragstechnik aus einer Hand.</p>
       <p>Dank verschiedener Anlagenformate von <strong>1.300 × 1.800 mm bis 2.000 × 3.000 mm</strong> sowie individuell realisierbarer <strong>Sondergrößen</strong> integriert sich der GLUEJET® nahtlos in bestehende Fertigungsprozesse.</p>
+      <p class="pa-note">In Zusammenarbeit mit unserem Partner JMP.</p>
       <div class="pact"><button class="btn btn-primary" type="button" data-sample="GLUEJET® Musterverklebung">Musterverklebung anfragen</button><button class="btn s-btn-out" type="button" data-inquiry="GLUEJET">Angebot anfragen</button><a class="btn s-btn-out" href="#kontakt" data-showroom>Showroom-Termin</a></div>
       <span class="dn">Installationszahl „500+“ vor Veröffentlichung bestätigen. Technische Leistungswerte sind konfigurationsabhängig.</span></div>
   </div></section>
@@ -3037,7 +3094,8 @@ function viewTapejet(){
     <div class="prose"><p class="mech-claim">Präzision, Automatisierung und höchste Prozesssicherheit.</p>
       <p>Der <strong>TAPEJET® XY-Klebebandplotter</strong> automatisiert das <strong>präzise Aufbringen von Klebebändern</strong> und verbindet <strong>hohe Verarbeitungsgeschwindigkeit</strong> mit <strong>reproduzierbarer Qualität</strong> und zuverlässigen Produktionsprozessen.</p>
       <p>Entwickelt für anspruchsvolle industrielle Anwendungen, verarbeitet der <strong>TAPEJET®</strong> unterschiedlichste Materialien und komplexe Konturen schnell, präzise und wirtschaftlich, auch bei hohen Stückzahlen. <strong>Gebaut für Jahrzehnte, entwickelt für höchste Zuverlässigkeit.</strong></p>
-      <div class="pact"><button class="btn btn-primary" type="button" data-sample="TAPEJET® Musterverklebung">Musterverklebung anfragen</button><button class="btn s-btn-out" type="button" data-inquiry="TAPEJET">Angebot anfragen</button></div></div>
+      <p class="pa-note">In Zusammenarbeit mit unserem Partner JMP.</p>
+      <div class="pact"><button class="btn btn-primary" type="button" data-inquiry="TAPEJET">Angebot anfragen</button></div></div>
   </div></section>
   ${einsatzHTML('tapejet','TAPEJET®',vids,'Fotos und Videos aus dem Einsatz: Klebebänder automatisch, präzise und ohne Ausschuss aufgebracht.')}
   ${fxBand(feat,ic,svg,pros.map(([t,u,im])=>[t,'pdf/'+u,'img/'+im]))}
@@ -3132,12 +3190,12 @@ function viewVertreter(){
 function viewUnternehmen(){
   const U=CONTENT.unternehmen;
   const range=[['Bickers Exakt® Klebepistolen','für Handwerk und Industrie','#mechanische'],['Pneumatische Klebepistolen','und Dosiersysteme','#pneumatische'],['Mikrodosiertechnik','für präzise Anwendungen','#pneumatische'],['Schmelz- und Spezialklebstoffe','für jede Verbindung','#schmelzklebstoffe'],['TAPEJET® Klebebandplotter','automatisierte Klebebandverarbeitung','#tapejet'],['GLUEJET® XY-Klebeplotter','und automatisierte Klebeanlagen','#gluejet'],['Sonderlösungen','für anspruchsvolle Anwendungen','#kontakt']];
-  return `<div class="page-head vt-rhead ab-head"><div class="wrap"><span class="eyebrow">Über uns</span><h2>Ihr Spezialist für innovative Klebetechnologien und maßgeschneiderte Lösungen</h2>
-    <p>Seit 45+ Jahren steht der Name <strong>Bickers</strong> für Qualität, Innovation und zuverlässige Komplettlösungen in der Klebetechnik. Als Hersteller von Klebstoffen und Auftragsanlagen verbinden wir technisches Know-how mit jahrzehntelanger Erfahrung und praxisnaher Entwicklung.</p>
-    <ul class="ab-stats"><li><b>45+ Jahre</b><span>Erfahrung in der Klebetechnik</span></li><li><b>Essen</b><span>Wurzeln im Ruhrgebiet</span></li><li><b>Weltweit</b><span>Kunden und Vertriebspartner</span></li><li><b>500+</b><span>installierte Maschinen</span></li></ul></div></div>
+  return `<div class="page-head vt-rhead ab-head"><div class="wrap"><span class="eyebrow">Über uns</span><h2>Klebstoffe, Klebepistolen und Klebeplotter aus Essen</h2>
+    <p>Seit 1980 steht der Name <strong>Bickers</strong> für Qualität, Innovation und zuverlässige Komplettlösungen in der Klebetechnik. Als Hersteller von Klebstoffen und Auftragsanlagen verbinden wir technisches Know-how mit langjähriger Erfahrung und praxisnaher Entwicklung.</p>
+    <ul class="ab-stats"><li><b>Seit 1980</b><span>Erfahrung in der Klebetechnik</span></li><li><b>Essen</b><span>Wurzeln im Ruhrgebiet</span></li><li><b>Weltweit</b><span>Kunden und Vertriebspartner</span></li><li><b>500+</b><span>installierte Maschinen</span></li></ul></div></div>
   <section class="block ab-band"><div class="wrap ab-two">
     <div class="prose"><span class="eyebrow">Unser Anspruch</span><h2>Klebetechnik, die zuverlässig funktioniert, Tag für Tag und über viele Jahre.</h2>
-      <p>Unsere Produkte entstehen aus jahrzehntelanger Erfahrung, eigener Entwicklung und einem engen Verständnis für die Anforderungen industrieller und handwerklicher Anwender. Von der manuellen Klebepistole bis zur vollautomatisierten GLUEJET®-Klebeanlage sind unsere Lösungen auf <strong>präzise Verarbeitung, hohe Prozesssicherheit und eine lange Lebensdauer</strong> ausgelegt.</p>
+      <p>Unsere Produkte entstehen aus langjähriger Erfahrung, eigener Entwicklung und einem engen Verständnis für die Anforderungen industrieller und handwerklicher Anwender. Von der manuellen Klebepistole bis zur vollautomatisierten GLUEJET®-Klebeanlage sind unsere Lösungen auf <strong>präzise Verarbeitung, hohe Prozesssicherheit und eine lange Lebensdauer</strong> ausgelegt.</p>
       <p>Was uns auszeichnet, ist die <strong>enge Zusammenarbeit mit unseren Kunden</strong>. Die Erfahrungen der Anwender fließen direkt in die Weiterentwicklung unserer Produkte ein. So entstehen Lösungen, die im täglichen Einsatz überzeugen.</p></div>
     <aside class="ab-quote"><p>Für jede Anwendung die optimale Verbindung: technisch, wirtschaftlich und nachhaltig.</p></aside>
   </div></section>
@@ -3145,7 +3203,7 @@ function viewUnternehmen(){
     <div class="prose"><span class="eyebrow">Qualität</span><h2>Qualität, die sich über Jahrzehnte bewährt.</h2>
       <p class="mech-claim">Bickers steht nicht für kurzfristige Lösungen oder Kompromisse bei der Qualität.</p>
       <p>Unsere Maschinen und Geräte werden für den professionellen Einsatz entwickelt und konsequent auf <strong>Zuverlässigkeit, Langlebigkeit und Wartungsarmut</strong> ausgelegt. Denn in der industriellen Produktion entscheidet nicht allein der Anschaffungspreis, sondern die Leistung einer Maschine über ihre gesamte Lebensdauer.</p>
-      <p>Diese Philosophie ist ein wesentlicher Grund dafür, dass Bickers heute weltweit als zuverlässiger Partner der industriellen Klebetechnik eingesetzt wird.</p></div>
+      <p>Diese Haltung ist ein wesentlicher Grund dafür, dass Kunden weltweit Bickers als zuverlässigen Partner der industriellen Klebetechnik schätzen.</p></div>
     <ul class="ab-pills"><li>Weniger Stillstand</li><li>Weniger Wartung</li><li>Geringere Lebenszykluskosten</li><li>Mehr Produktionssicherheit</li></ul>
   </div></section>
   <section class="block ab-band"><div class="wrap">
@@ -3153,8 +3211,13 @@ function viewUnternehmen(){
       <p>Unsere Wurzeln liegen im <strong>Ruhrgebiet</strong>, unser Anspruch und unser Markt sind international. So entstehen keine Lösungen von der Stange, sondern <strong>durchdachte Technik für reale Anwendungen</strong>.</p></div>
     <div class="ab-range">${range.map(([a,b,h])=>`<a href="${h}"><b>${a}</b><span>${b}</span></a>`).join('')}</div>
   </div></section>
+  <section class="block ab-white ab-hist" id="geschichte"><div class="wrap">
+    <div class="k-sec-head"><span class="eyebrow">Unsere Geschichte</span><h2>Seit 1980 in Bewegung</h2>
+      <p>Von der Gründung in Essen bis zur weltweit eingesetzten Klebetechnik: die wichtigsten Stationen.</p></div>
+    <ol class="ab-tl">${[['1980','Gründung in Essen','Platzhalter: Kurzer Satz zur Gründung und zu den Anfängen.'],['19xx','Erste Bickers Exakt® Klebepistole','Platzhalter: Meilenstein mit einem Satz beschreiben.'],['19xx','Platzhalter-Meilenstein','Platzhalter: z. B. neuer Standort, Erweiterung der Produktion.'],['20xx','Erster GLUEJET®','Platzhalter: Start der automatisierten Klebeanlagen.'],['20xx','TAPEJET®','Platzhalter: Einführung des Klebebandplotters.'],['20xx','Partnerschaft mit JMP','Platzhalter: Beginn der Zusammenarbeit mit unserem Partner JMP.'],['Heute','Weltweit im Einsatz','Platzhalter: Kurzer Satz zum heutigen Stand.']].map(([y,t,d])=>`<li><b class="ab-tl-y">${y}</b><div><h3>${t}</h3><p>${d}</p></div></li>`).join('')}</ol>
+  </div></section>
   <section class="block ab-white"><div class="wrap ab-two">
-    <div class="prose"><span class="eyebrow">Partnerschaft</span><h2>Entwickelt für Jahrzehnte. Gebaut für die Praxis.</h2>
+    <div class="prose"><span class="eyebrow">Partnerschaft</span><h2>Partner von der Auswahl bis zum Service.</h2>
       <p>Unser Anspruch endet nicht bei der Lieferung eines Produkts. Wir verstehen uns als <strong>technischer Partner unserer Kunden</strong>: von der Auswahl des richtigen Klebstoffs und der passenden Auftragstechnik über die Integration in bestehende Produktionsprozesse bis zu Service und langfristiger Betreuung.</p>
       <p>Technische Innovation ist für uns kein Selbstzweck. Wir verbinden Innovation mit bewährter <strong>Technik, Präzision mit Robustheit und Automatisierung mit Prozesssicherheit</strong>. Das Ergebnis ist Klebetechnik, auf die sich unsere Kunden verlassen können.</p></div>
     <div class="panel ab-jobs"><h3>Stellenanzeigen</h3>
@@ -3162,7 +3225,7 @@ function viewUnternehmen(){
       ${U.jobs.length?`<div class="job-btns">${U.jobs.map(j=>`<button class="btn s-btn-out btn-sm" type="button" data-job="${esc(j.t)}">Auf „${esc(j.t.replace(/^Beispielstelle:\s*/,''))}“ bewerben</button>`).join('')}</div>`:''}
       <button class="btn btn-primary" type="button" data-job="Initiativbewerbung" style="align-self:flex-start">Initiativ bewerben</button></div>
   </div></section>
-  <section class="block s-sec-dark ab-end"><div class="wrap"><p class="ab-big">45+ Jahre Bickers Klebetechnik.</p><p class="ab-sub">Gebaut für Jahrzehnte. Entwickelt für höchste Zuverlässigkeit.</p></div></section>`;
+  <section class="block s-sec-dark ab-end"><div class="wrap"><p class="ab-big">Über 45 Jahre Bickers Klebetechnik.</p><p class="ab-sub">Gebaut für Jahrzehnte. Entwickelt für höchste Zuverlässigkeit.</p></div></section>`;
 }
 function viewFaq(){
   const G=[['Produkte & Anwendungen',[
@@ -4202,7 +4265,7 @@ function viewReferenzen(){
       <div class="ref-next"><p>Bis dahin finden Sie alle Informationen zu unseren XY-Klebeplottern, ihren Einsatzbereichen und technischen Daten in der Übersicht.</p><a class="btn btn-primary" href="#maschinen">Zu GLUEJET® und TAPEJET® ${ARR}</a></div></div>
     <span class="dn">Vorgesehen sind drei freigegebene Projekte mit Foto und Kennzahlen: eine Anlage mit mehr als zehn Jahren Laufzeit, ein Verpackungshersteller mit Zahlen vorher und nachher, ein Displayhersteller mit mehreren GLUEJET®. Dazu eine Liste der ältesten noch laufenden Anlagen mit Baujahr. Die rund 500 installierten Maschinen sind keine Zahl von Kundenunternehmen.</span></div></section>
   ${sectionHTML('partner')}
-  <section class="s-cta"><div class="wrap s-cta-in"><div><h2>Wird Ihre Anwendung die nächste Referenz?</h2><p>Wir testen Ihre Teile mit passendem Klebstoff und zeigen Ihnen das Ergebnis.</p></div><div class="pact" style="margin:0">${SAMPLE_BTN('Referenzen CTA')}</div></div></section>`;
+  <section class="s-cta"><div class="wrap s-cta-in"><div><h2>Wird Ihre Anwendung die nächste Referenz?</h2><p>Wir testen Ihre Teile am GLUEJET® und zeigen Ihnen das Ergebnis.</p></div><div class="pact" style="margin:0">${SAMPLE_BTN('Referenzen CTA')}</div></div></section>`;
 }
 
 /* ---------- Seite: Service ---------- */
@@ -4269,7 +4332,7 @@ function viewArtikel(id){
   return `<div class="page-head"><div class="wrap"><nav class="lp-crumb" aria-label="Brotkrumen" style="margin-bottom:12px"><a href="#start" style="color:#E1F4FF">Start</a><span aria-hidden="true">›</span><a href="#ratgeber" style="color:#E1F4FF">Ratgeber</a></nav><span class="eyebrow">Ratgeber</span><h2>${a.t}</h2><p>${a.d}</p></div></div>
   <section class="block lp-white"><div class="wrap rg-art"><article class="prose">${a.body}</article>
     <aside class="rg-side"><div class="rg-key"><h3>Das Wichtigste in Kürze</h3><ul>${a.key.map(k=>`<li>${k}</li>`).join('')}</ul></div>
-      <div class="rg-key"><h3>Mit Ihrem Material testen</h3><p style="font-size:15px;color:var(--muted);margin-bottom:12px">Wir verkleben Ihre Teile und zeigen Ihnen das Ergebnis.</p>${SAMPLE_BTN('Ratgeber: '+a.t,'Musterverklebung anfragen')}</div></aside></div></section>
+      <div class="rg-key"><h3>Mit Ihrem Material testen</h3><p style="font-size:15px;color:var(--muted);margin-bottom:12px">Wir verkleben Ihre Teile am GLUEJET® und zeigen Ihnen das Ergebnis.</p>${SAMPLE_BTN('Ratgeber: '+a.t,'Musterverklebung anfragen')}</div></aside></div></section>
   <section class="block lp-band"><div class="wrap">${secH('Weiterlesen','Weitere Artikel')}<div class="rg-cards">${RG.filter(x=>x.id!==id).slice(0,2).map(x=>`<a class="rg-card" href="#ratgeber-${x.id}"><b>${x.t}</b><span>${x.d}</span><em>Artikel lesen →</em></a>`).join('')}</div></div></section>`;
 }
 
@@ -4354,6 +4417,8 @@ function setJsonLd(v){
 
 /* ---------- Registrierung der neuen Seiten ---------- */
 Object.assign(VIEWS,{referenzen:viewReferenzen,service:viewService3,'bio-schmelzklebstoffe':viewBio,'livegang-checkliste':viewCheckliste});
+/* Biologisch abbaubare Schmelzklebstoffe vorerst ausgeblendet: alte Links führen auf die Schmelzklebstoffe */
+if(!BIO_AN){ VIEWS['bio-schmelzklebstoffe']=()=>VIEWS.schmelzklebstoffe(); delete PATHS['bio-schmelzklebstoffe']; const i=SUBS.findIndex(x=>x[0]==='bio-schmelzklebstoffe'); if(i>=0) SUBS.splice(i,1); }
 /* Ratgeber entfernt */
 
 /* ---------- Bedienelemente: Musterverklebung, Entwurfshinweise ---------- */
@@ -4549,6 +4614,8 @@ const AN=[
  ['display-muster','proto','Prototypen und Musterbau','Für die Kundenfreigabe werden erste Muster schnell verklebt. Das Programm aus dem Musterbau übernehmen Sie direkt für die Serie, ohne das Klebebild neu festzulegen.',null],
  ['kleinserien','series','Kleinserien und Prototypen','Muster für die Kundenfreigabe, Nullserien und Nachauflagen: Kleine Auflagen werden oft von Hand geklebt, weil sich das Einrichten einer Maschine nicht zu lohnen scheint. Mit einem gespeicherten Klebebild läuft jede Nachauflage genau wie die erste.',null]];
 const AN_BSP={
+ 'bodendisplays':[['img/anw-display-regal.webp','Regaldisplay mit Fachböden','Mehrere Fachböden und Rückwand, verklebt für eine gleichmäßige Tragkraft.'],['img/anw-display-fachboden.webp','Display mit schrägen Fachböden','Geneigte Böden präsentieren die Ware, mit Kopfteil für die Werbefläche.'],['img/anw-display-faecher.webp','Display mit Einzelfächern','Eingesetzte Fächer halten jedes Produkt an seinem Platz.'],['img/anw-display-saeule.webp','Säulendisplay mit Kopfteil','Schlanke Säule mit großer Werbefläche für wenig Stellfläche.'],['img/anw-display-saeule-auflage.webp','Säulendisplay mit Produktablage','Ablage mit Aussparungen für die Produkte, sauber auf bedruckten Flächen verklebt.'],['img/anw-display-theke.webp','Aktionstheke mit Kopfteil','Promotionstheke mit Aufsatz, stabil genug für den Einsatz im Markt.']],
+ 'schuetten':[['img/anw-display-schuette-kopf.webp','Schütte mit Kopfteil','Offenes Fach für lose Ware, mit großem Kopfteil als Blickfang.'],['img/anw-display-achteck.webp','Mehreckiges Bodendisplay','Rundum bedruckt und von allen Seiten zugänglich, mit Fach und Sockel.']],
  'transportverpackungen':[['img/anw-transport-einlage.webp','Karton mit Einlage','Wellpappe-Einlage mit Aufnahmen, die das Produkt im Versandkarton an seinem Platz hält.'],['img/anw-transport-rahmen.webp','Rahmenpolster','Mehrlagiger Rahmen aus Wellpappe, der das Produkt rundum gegen Stöße schützt.'],['img/anw-transport-rund.webp','Rundpolster mit Aufnahme','Runde Lagen mit Schlitz und Mittelöffnung, zu einem stabilen Polster verklebt.']],
  'industrieverpackungen2':[['img/anw-industrie-ladungstraeger.webp','Ladungsträger mit Profilstegen','Verklebte Stege halten mehrere Bauteile in festen Positionen.'],['img/anw-industrie-gefach.webp','Gefach mit Schlitzen','Viele gleiche Teile stehend und getrennt voneinander verpackt.'],['img/anw-industrie-rundteile.webp','Auflage für Rundteile','Halbrunde Aussparungen für Wellen, Rohre und zylindrische Teile.']],
  'schwerlastverpackungen':[['img/anw-schwerlast-kufen.webp','Platte mit Kufen','Mehrlagige Kufen aus Wellpappe auf einer Trägerplatte, wie bei einer Palette.'],['img/anw-schwerlast-bloecke.webp','Auflageblöcke','Massive Blöcke und Aufnahmen auf der Bodenplatte tragen schwere Teile.'],['img/anw-schwerlast-bruecke.webp','Brücke mit Aufnahme','Dicke Seitenwände aus verklebten Lagen, mit Aussparung für das Bauteil.']],
@@ -4561,13 +4628,13 @@ const AN_MEHR={
  'wellpappe':['Großformatige Bögen lassen sich in einem Durchgang bearbeiten, Stapel werden auf Hubtischen ergonomisch zugeführt. Ob Kaltleim oder Heißleim besser passt, hängt von Fläche, Taktzeit und Belastung ab. Beides lässt sich auf derselben Anlage verarbeiten.','klebeplotter-wellpappe'],
  'pos-displays':['Das Klebebild kommt direkt aus der Displaykonstruktion, als CAD- oder DXF-Datei. Während an einem Arbeitsplatz geklebt wird, legen Sie am nächsten bereits neue Zuschnitte auf. Für doppelseitige Klebebänder an Displays ergänzt der TAPEJET® den Klebstoffauftrag.','klebeplotter-pos-displays'],
  'sonderverpackungen':['Für eine Faltschachtelklebemaschine lohnen sich solche Auflagen kaum, deshalb wird oft noch von Hand geklebt. Mit einem programmierten Klebebild braucht ein neues Format kein Werkzeug, nur ein neues Programm. Der Wechsel zwischen Varianten dauert so lange wie der Programmaufruf.','klebeplotter-sonderverpackungen'],
- 'schwerlastverpackungen':['Kaltleim eignet sich für das flächige Verstärken und Kaschieren, Heißleim für Stege, Polster und Laschen, die sofort belastbar sein müssen. Hubtische halten die Arbeitshöhe auch bei schweren Stapeln konstant.','klebeplotter-schwerlastverpackungen'],
+ 'schwerlastverpackungen':['Große, schwere Zuschnitte brauchen tragfähige Verbindungen an genau definierten Stellen. Hubtische halten die Arbeitshöhe auch bei hohen Stapeln konstant, und das gespeicherte Klebebild sorgt dafür, dass jedes Teil gleich belastbar ist.','klebeplotter-schwerlastverpackungen'],
  'industrieverpackungen':['Weil jedes Klebebild gespeichert bleibt, läuft die nächste Serie genau wie die letzte, unabhängig davon, wer an der Maschine steht. Das macht die Qualität nachvollziehbar, wie es Abnehmer aus Industrie und Automobilbau erwarten.',[['Teileverpackungen','Einlagen und Halterungen für Bauteile an festen Positionen verkleben.'],['Ladungsträger','Wiederkehrende Klebebilder für Mehrwegverpackungen und Trays.'],['Kantenschutz und Verstärkungen','Zusätzliche Lagen dort, wo die Verpackung Last tragen muss.']]],
  'wabenplatten':['Entscheidend ist ein gleichmäßiger, flächiger Auftrag, damit die Platte überall gleich stabil ist. Welcher Klebstoff und welche Auftragsart passen, prüfen wir gern in einer Musterverklebung an Ihrem Material.',[['Leichtbauplatten','Deckschichten flächig auf den Wabenkern kaschieren.'],['Polster und Füllmaterial','Wabenzuschnitte als Polster in Verpackungen fixieren.'],['Paletten und Ladungsträger aus Papier','Mehrlagige Wabenkonstruktionen für leichte, tragfähige Lösungen.']]],
  'schaumstoffeinlagen':['Schaumstoffe reagieren unterschiedlich auf Wärme und Lösemittel. Deshalb wählen wir Klebstoff und Auftragsart passend zum Material und testen die Verbindung an Ihren Teilen.',[['Inlays in Koffern und Boxen','Zugeschnittene Schaumstoffe sicher im Karton oder Koffer fixieren.'],['Polster für empfindliche Produkte','Schutzpolster an der richtigen Stelle, Teil für Teil gleich.'],['Kombinationen aus Karton und Schaumstoff','Verbindungen zwischen unterschiedlichen Materialien, passend verklebt.']]],
  'transportverpackungen':['Das Klebebild wird einmal festgelegt und als Programm gespeichert. So sitzen Raupen, Punkte oder Flächen mit Heiß- oder Kaltleim immer an derselben Stelle und in derselben Menge, auch bei Wiederholaufträgen Monate später. Der Klebstoffverbrauch sinkt, und das Personal muss nicht mehr dauerhaft am Klebetisch stehen.',[['Versandkartons und Faltschachteln','Laschen, Böden und Seitennähte bei wechselnden Formaten.'],['E-Commerce-Verpackungen','Stabile Verbindungen für den Paketversand.'],['Kaschierte Verpackungen','Flächiger Sprühauftrag für das Kaschieren von Bögen und Zuschnitten.'],['Kleinserien und Muster','Neue Verpackungen ohne Werkzeug: Klebebild per DXF übernehmen und sofort produzieren.']]],
  'industrieverpackungen2':['Weil jedes Klebebild gespeichert bleibt, läuft die nächste Serie genau wie die letzte, unabhängig davon, wer an der Maschine steht. Das macht die Qualität nachvollziehbar, wie es Abnehmer aus Industrie und Automobilbau erwarten.',[['Teileverpackungen','Einlagen und Halterungen für Bauteile an festen Positionen verkleben.'],['Ladungsträger und KLT-Einsätze','Wiederkehrende Klebebilder für Mehrwegverpackungen, Trays und Gefache.'],['Ersatzteilverpackungen','Viele Formate in kleinen Stückzahlen, jedes als eigenes Programm.']]],
- 'wellpappepolster':['Saugfähige Deckpapiere und offene Kanten verlangen einen gleichmäßigen, gezielt dosierten Auftrag. Kaltleim eignet sich für flächige Verbindungen, Heißleim für Polster, die sofort weiterverarbeitet werden.',[['Mehrlagige Polster','Lagen aus Wellpappe flächig zu stabilen Polstern verkleben.'],['Stege und Einlagen','Trennstege und Einlagen positionsgenau in der Verpackung fixieren.'],['Eck- und Kantenschutz','Zuschnitte zu Schutzprofilen für empfindliche Kanten verkleben.']]],
+ 'wellpappepolster':['Saugfähige Deckpapiere und offene Kanten verlangen einen gleichmäßigen, gezielt dosierten Auftrag. Werden Lagen flächig verbunden, ist Kaltleim die erste Wahl. Müssen die Polster gleich weiterverarbeitet werden, spielt Heißleim seine Stärke aus.',[['Mehrlagige Polster','Lagen aus Wellpappe flächig zu stabilen Polstern verkleben.'],['Stege und Einlagen','Trennstege und Einlagen positionsgenau in der Verpackung fixieren.'],['Eck- und Kantenschutz','Zuschnitte zu Schutzprofilen für empfindliche Kanten verkleben.']]],
  'spezialverpackungen':['Für eine Faltschachtelklebemaschine lohnen sich solche Auflagen kaum, deshalb wird oft noch von Hand geklebt. Mit einem programmierten Klebebild braucht ein neues Format kein Werkzeug, nur ein neues Programm. Klebstoff und Auftragsart wählen wir passend zum Material, auch für Schaumstoff und Kunststoff.',[['Präsentations- und Geschenkverpackungen','Sichtbare Klebestellen sauber und ohne Überstände, auch auf veredelten Oberflächen.'],['Verpackungen mit Einlagen','Schaumstoff-, Karton- und Wabeneinlagen an der richtigen Stelle fixieren.'],['Formatvarianten einer Serie','Ein Programm je Variante, der Wechsel dauert so lange wie der Programmaufruf.'],['Kombinationen aus Karton und Kunststoff','Klebstoff passend zum Material, die Verbindung testen wir an Ihren Teilen.']]],
  'kaschierte-verpackungen':['Für flächigen Auftrag eignet sich der Sprühauftrag mit Kaltleim besonders gut. Die Fläche wird als Teil des Klebebilds programmiert, so wird jeder Bogen gleich kaschiert, auch bei wechselnden Formaten.',[['Kaschieren auf Wellpappe','Bedruckte Deckbögen auf Wellpappe für stabile, hochwertige Verpackungen.'],['Kaschieren auf Graukarton','Für Schachteln, Mappen und Präsentationsverpackungen.'],['Teilflächiges Kaschieren','Klebstoff nur dort, wo er gebraucht wird, zum Beispiel ohne Rillbereiche.']]],
  'wabenverpackungen':['Entscheidend ist ein gleichmäßiger, flächiger Auftrag, damit die Platte überall gleich stabil ist. Welcher Klebstoff und welche Auftragsart passen, prüfen wir gern in einer Musterverklebung an Ihrem Material.',[['Leichtbauplatten','Deckschichten flächig auf den Wabenkern kaschieren.'],['Polster und Füllmaterial','Wabenzuschnitte als Polster in Verpackungen fixieren.'],['Paletten und Ladungsträger aus Papier','Mehrlagige Wabenkonstruktionen für leichte, tragfähige Lösungen.']]],
@@ -4579,7 +4646,7 @@ const AN_MEHR={
  'bodendisplays':['Das Klebebild kommt direkt aus der Displaykonstruktion, als CAD- oder DXF-Datei. Während an einem Arbeitsplatz geklebt wird, legen Sie am nächsten bereits neue Zuschnitte auf.',[['Fachböden und Rückwände','Tragende Verbindungen, die bei jedem Display der Auflage gleich halten.'],['Sockel und Kopfteile','Sauber verklebt, auch auf bedruckten Flächen.']]],
  'aufsteller-fenster':['Das Fenster wird als Teil des Klebebilds programmiert. So sitzt der Klebstoff bei jedem Zuschnitt an derselben Stelle, auch bei mehreren Fenstern je Teil.',[['Bodenaufsteller mit Fenster','Folie positionsgenau auf große Zuschnitte kleben.'],['Faltschachteln mit Sichtfenster','Produkte sichtbar machen, ohne dass Klebstoff ins Fenster läuft.']]],
  'thekendisplays':['Kleine Formate verlangen feine, genau gesetzte Klebstoffmengen. Ein gespeichertes Programm sorgt dafür, dass jedes Display gleich aussieht.',[]],
- 'schuetten':['Kaltleim eignet sich für großflächige Verbindungen, Heißleim für Laschen und Böden, die sofort belastbar sein müssen. Beides lässt sich auf derselben Anlage verarbeiten.',[]],
+ 'schuetten':['Schütten und Palettendisplays müssen auch voll beladen ihre Form halten. Böden, Laschen und Wände werden deshalb mit gleichmäßigen Raupen verklebt, bei jedem Display der Auflage an derselben Stelle.',[]],
  'display-muster':['Gerade bei Kampagnen mit festen Terminen zählt jeder Tag. Das Muster wird verklebt, freigegeben und die Serie läuft mit demselben Programm.',[]],
  'kleinserien':['Das Klebebild kommt aus der CAD- oder DXF-Datei oder wird per Joystick und Laser direkt am Teil festgelegt. Jedes Programm bleibt gespeichert, und mehrere Kleinserien können auf verschiedenen Arbeitsplätzen parallel laufen.','klebeplotter-kleinserien']};
 const anMehr=id=>{ const m=AN_MEHR[id]; if(!m) return ['',[]]; const L=Array.isArray(m[1])?m[1]:((typeof LP!=='undefined'&&LP[m[1]]&&LP[m[1]].apps&&LP[m[1]].apps.items)||[]); return [m[0],L]; };
@@ -4960,7 +5027,7 @@ function markNav(v,t){ if(typeof closeFly==='function') closeFly(); { const hc=d
     if(h[0]==='#'){ [hv,ht]=h.slice(1).split('/'); ht=ht||''; } else { const pp=h.replace(/#.*$/,'').replace(/\/?$/,'/'); for(const k in PATHS){ if(PATHS[k]===pp){ hv=k; break; } } }
     const grp=a.closest('.dd')&&a.closest('.dd').querySelector(':scope > a[data-nav]'); const on=!a.hasAttribute('data-sample')&&hv===v&&(!ht||ht===t)&&(!grp||grp.dataset.nav===((typeof NAV_GROUP!=='undefined'&&NAV_GROUP[v])||v)); a.classList.toggle('current',on); if(on) a.setAttribute('aria-current','page'); else a.removeAttribute('aria-current'); }); }
 /* Große Bilder: Handys laden die 800-px-Variante (srcset), Desktop die große Datei */
-const SRCSET={'img/anw-muster-formteile.webp':['img/anw-muster-formteile-800.webp',1600],'img/anw-muster-formteil-hoch.webp':['img/anw-muster-formteil-hoch-800.webp',1200],'img/anw-muster-formteil-tray.webp':['img/anw-muster-formteil-tray-800.webp',1200],'img/anw-polster-rund.webp':['img/anw-polster-rund-800.webp',1200],'img/anw-spezial-tray.webp':['img/anw-spezial-tray-800.webp',1200],'img/anw-industrie-rundteile.webp':['img/anw-industrie-rundteile-800.webp',1200],'img/anw-industrie-gefach.webp':['img/anw-industrie-gefach-800.webp',1200],'img/anw-industrie-ladungstraeger.webp':['img/anw-industrie-ladungstraeger-800.webp',1200],'img/anw-transport-rahmen.webp':['img/anw-transport-rahmen-800.webp',1200],'img/anw-transport-rund.webp':['img/anw-transport-rund-800.webp',1200],'img/anw-transport-einlage.webp':['img/anw-transport-einlage-800.webp',1200],'img/anw-schwerlast-kufen.webp':['img/anw-schwerlast-kufen-800.webp',1200],'img/anw-schwerlast-bloecke.webp':['img/anw-schwerlast-bloecke-800.webp',1200],'img/anw-schwerlast-bruecke.webp':['img/anw-schwerlast-bruecke-800.webp',1200],'img/anw-spezial-tube.webp':['img/anw-spezial-tube-800.webp',1200],'img/kleb-combo.webp':['img/kleb-combo-800.webp',1400],'img/plotter-cut.webp':['img/plotter-cut-800.webp',1600],'img/tapejet.webp':['img/tapejet-800.webp',1600],'img/guns-hd.webp':['img/guns-hd-800.webp',1200],'img/ind-kleb-cut.webp':['img/ind-kleb-cut-800.webp',1400],'img/gluejet-halle.jpg':['img/gluejet-halle-800.jpg',1400],'img/tapejet-halle.jpg':['img/tapejet-halle-800.jpg',1400],'img/anw-wellpappe.webp':['img/anw-wellpappe-800.webp',1200],'img/anw-industrie.webp':['img/anw-industrie-800.webp',1600],'img/anw-schwerlast.webp':['img/anw-schwerlast-800.webp',1600],'img/anw-spezial.webp':['img/anw-spezial-800.webp',1600],'img/anw-polster-einlage.webp':['img/anw-polster-einlage-800.webp',1051],'img/anw-polster-auflage.webp':['img/anw-polster-auflage-800.webp',1200],'img/anw-polster-faecher.webp':['img/anw-polster-faecher-800.webp',1200],'img/plotter.webp':['img/plotter-800.webp',1148]};
+const SRCSET={'img/anw-display-regal.webp':['img/anw-display-regal-800.webp',1200],'img/anw-display-fachboden.webp':['img/anw-display-fachboden-800.webp',1200],'img/anw-display-faecher.webp':['img/anw-display-faecher-800.webp',1200],'img/anw-display-saeule.webp':['img/anw-display-saeule-800.webp',1200],'img/anw-display-saeule-auflage.webp':['img/anw-display-saeule-auflage-800.webp',1200],'img/anw-display-theke.webp':['img/anw-display-theke-800.webp',1200],'img/anw-display-schuette-kopf.webp':['img/anw-display-schuette-kopf-800.webp',1200],'img/anw-display-achteck.webp':['img/anw-display-achteck-800.webp',1200],'img/anw-muster-formteile.webp':['img/anw-muster-formteile-800.webp',1600],'img/anw-muster-formteil-hoch.webp':['img/anw-muster-formteil-hoch-800.webp',1200],'img/anw-muster-formteil-tray.webp':['img/anw-muster-formteil-tray-800.webp',1200],'img/anw-polster-rund.webp':['img/anw-polster-rund-800.webp',1200],'img/anw-spezial-tray.webp':['img/anw-spezial-tray-800.webp',1200],'img/anw-industrie-rundteile.webp':['img/anw-industrie-rundteile-800.webp',1200],'img/anw-industrie-gefach.webp':['img/anw-industrie-gefach-800.webp',1200],'img/anw-industrie-ladungstraeger.webp':['img/anw-industrie-ladungstraeger-800.webp',1200],'img/anw-transport-rahmen.webp':['img/anw-transport-rahmen-800.webp',1200],'img/anw-transport-rund.webp':['img/anw-transport-rund-800.webp',1200],'img/anw-transport-einlage.webp':['img/anw-transport-einlage-800.webp',1200],'img/anw-schwerlast-kufen.webp':['img/anw-schwerlast-kufen-800.webp',1200],'img/anw-schwerlast-bloecke.webp':['img/anw-schwerlast-bloecke-800.webp',1200],'img/anw-schwerlast-bruecke.webp':['img/anw-schwerlast-bruecke-800.webp',1200],'img/anw-spezial-tube.webp':['img/anw-spezial-tube-800.webp',1200],'img/kleb-combo.webp':['img/kleb-combo-800.webp',1400],'img/plotter-cut.webp':['img/plotter-cut-800.webp',1600],'img/tapejet.webp':['img/tapejet-800.webp',1600],'img/guns-hd.webp':['img/guns-hd-800.webp',1200],'img/ind-kleb-cut.webp':['img/ind-kleb-cut-800.webp',1400],'img/gluejet-halle.jpg':['img/gluejet-halle-800.jpg',1400],'img/tapejet-halle.jpg':['img/tapejet-halle-800.jpg',1400],'img/anw-wellpappe.webp':['img/anw-wellpappe-800.webp',1200],'img/anw-industrie.webp':['img/anw-industrie-800.webp',1600],'img/anw-schwerlast.webp':['img/anw-schwerlast-800.webp',1600],'img/anw-spezial.webp':['img/anw-spezial-800.webp',1600],'img/anw-polster-einlage.webp':['img/anw-polster-einlage-800.webp',1051],'img/anw-polster-auflage.webp':['img/anw-polster-auflage-800.webp',1200],'img/anw-polster-faecher.webp':['img/anw-polster-faecher-800.webp',1200],'img/plotter.webp':['img/plotter-800.webp',1148]};
 function mitSrcset(h){ h=h.replace(/<b>bis (\d[^<]*)<\/b>(\s*)<span>/g,'<b>$1</b>$2<span>').replace(/<span>Sondergrößen möglich/g,'<span>Arbeitsformat, Sondergrößen möglich'); return h.replace(/<img\b([^>]*?)\ssrc="([^"]+)"([^>]*)>/g,(m,a,src,b)=>{ const v=SRCSET[src]; if(!v||/srcset=/.test(a+b)) return m;
   return `<img${a} src="${src}" srcset="${v[0]} 800w, ${src} ${v[1]}w" sizes="(max-width: 900px) 100vw, 64vw"${b}>`; }); }
 function pfadFuer(v){ return PATHS[v]||('/'+SEITE_SPRACHE+'/'); }
@@ -5115,7 +5182,6 @@ function entfSortiment(){
   return `<section class="block plist-band sp-band" id="st-tab"><div class="wrap">
     <div class="k-sec-head"><span class="eyebrow">Sortiment</span><h2>Unsere Entferner und Reinigungsmittel</h2><p>Produkte für Maschinen, Anlagen, Oberflächen und Hände. Gebindegrößen und Datenblätter erhalten Sie auf Anfrage.</p></div>
     <div class="st-top">${spCards(ENTF_ROWS.map(([ic,...r])=>spItem(cols,r,ic)))}</div>
-    <div class="st-help"><div><b>Welcher Reiniger passt zu Ihrem Klebstoff?</b><p>Nennen Sie uns Klebstoff, Anlage und Verschmutzung. Wir empfehlen Ihnen das passende Produkt.</p></div><a class="btn btn-primary" href="#kontakt">Beratung anfragen</a></div>
   </div></section>`;
 }
 window.SORT_BODY={};
@@ -5132,7 +5198,6 @@ function viewSortiment(id){
     ${s.vars?'':`<div class="k-sec-head"><span class="eyebrow">Sortiment</span><h2>${s.rows.length===1?'Unser Artikel':'Unsere Artikel'}</h2><p>Weitere Ausführungen, Gebindegrößen und Datenblätter erhalten Sie auf Anfrage.</p></div>`}
     <div class="st-top">${spCards(s.rows.map(r=>Object.assign(spItem(s.cols,r,s.ic),{lead:fx[0]||'',claim:true,body,facts:fx[1],specs:s.cols.map((c,i)=>[c,r[i]]).filter((_,i)=>i>0)})))}</div>
     ${s.vars?`<div class="sv-wrap">${svGrid(s)}</div>`:''}
-    <div class="st-help"><div><b>Nicht das Passende dabei?</b><p>Wir beraten Sie zu Werkstoff, Verarbeitung und Gebinde und führen auf Wunsch eine Musterverklebung durch.</p></div><a class="btn btn-primary" href="#kontakt">Beratung anfragen</a></div>
   </div></section>
   ${sib.length?`<section class="block"><div class="wrap"><div class="k-sec-head"><span class="eyebrow">${catN}</span><h2>Weitere Sortimente</h2></div>
     <div class="st-sib">${sib.map(x=>`<a href="#sortiment-${x.id}"><span class="st-sib-img${IMG[x.ic]?'':' pph-ph'}">${IMG[x.ic]?`<img src="${IMG[x.ic]}" alt="" loading="lazy">`:(ICONS[x.ic]||'')}</span><b>${esc(x.t)}</b><span class="st-sib-go">${arrow}</span></a>`).join('')}</div></div></section>`:''}`;
@@ -5271,8 +5336,6 @@ section.block#st-tab{padding-top:28px!important}
   .cd-row:hover b{color:var(--orange)}
   body.cta-fly-on header.site .hdr-cta{visibility:hidden}
 }
-/* Desktop: nur der mitfahrende Button „Beratung anfragen“, ohne Kontaktkasten mit Telefon und E-Mail */
-.cta-dock{display:none!important}
 @media print{.cta-fly,.cta-dock{display:none!important}}
 @media (max-width:960px){.cta-dock{display:none}}
 .sp-claim{font-weight:700;color:var(--blue-ink);font-size:18px;padding-left:14px;border-left:3px solid var(--orange)}
