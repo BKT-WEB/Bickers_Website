@@ -2581,7 +2581,7 @@ function viewStart(){
       </div></div>
       <div class="scn2-info"><ul class="s-stats">
         <li><img class="ic-img st-ic" src="img/ic-mech.webp" alt="" aria-hidden="true"><div><span class="lbl">Temperatur</span><b class="num">120–230 °C</b><span class="sub">Exakt® Klebepistolen</span></div></li>
-        <li><img class="ic-img st-ic" src="img/ic-sticks.webp" alt="" aria-hidden="true"><div><span class="lbl">Klebesticks</span><b class="num">17 Typen</b><span class="sub">Ø 11,3 und 18,3 mm</span></div></li>
+        <li><img class="ic-img st-ic" src="img/ic-sticks.webp" alt="" aria-hidden="true"><div><span class="lbl">Klebesticks</span><b class="num">Große Auswahl</b><span class="sub">Ø 11,3 und 18,3 mm</span></div></li>
         <li><img class="ic-img st-ic" src="img/ic-badge.png" alt="" aria-hidden="true"><div><span class="lbl">Hersteller</span><b class="num">Seit 1980</b><span class="sub">aus Essen</span></div></li>
       </ul></div>
     </section>
@@ -2738,9 +2738,9 @@ function prowx(icon,title,body,actions='',link=''){
   const act=`<button class="btn btn-primary" type="button" data-inquiry="${esc(title)}">Anfragen</button>${actions}`;
   /* v.5: Artikelseiten im Design der Sortimentseiten: große Karte, Bild links, alle Infos direkt sichtbar */
   const facts=fx?fx[1].concat(spl):spl, srt=link&&/^#sortiment-/.test(link);
-  const lead=fx?fx[0]:'', more=fx&&body0?`<details class="pinfo-more pa-more"><summary>Mehr erfahren</summary><div class="pinfo-more-in prose">${body0}</div></details>`:(!fx&&body0?`<div class="prose pa-prose">${body0}</div>`:'');
+  const lead=fx?fx[0]:'', more=fx&&body0&&!/^(sch|kalt)/.test(icon)?`<details class="pinfo-more pa-more"><summary>Mehr erfahren</summary><div class="pinfo-more-in prose">${body0}</div></details>`:(!fx&&body0?`<div class="prose pa-prose">${body0}</div>`:'');
   const call=`<span class="sp-call">Beratung: <a href="tel:${esc(CONTENT.kontakt.tel.replace(/\s/g,''))}">${esc(CONTENT.kontakt.tel)}</a></span>`;
-  return `<article class="sp-card pa-card${IMG[icon]?'':' pa-noimg'}"><div class="sp-img ph-${icon}${IMG[icon]?'':' sp-img-ph'}">${IMG[icon]?media:`<span class="sp-ph">${media}</span>`}<span class="sp-no num pa-no" aria-hidden="true"></span></div>
+  return `<article class="sp-card pa-card${IMG[icon]?'':' pa-noimg'}"><div class="sp-img ph-${icon}${IMG[icon]?'':' sp-img-ph'}">${IMG[icon]?media:`<span class="sp-ph">${media}</span>`}</div>
     <div class="sp-body"><h3>${title}</h3>${lead?`<p class="sp-lead">${lead}</p>`:''}
       ${facts.length?`<ul class="pa-facts">${facts.map(x=>`<li>${x}</li>`).join('')}</ul>`:''}${more}
       <div class="sp-foot">${srt?`<a class="btn btn-primary" href="${link}">Zum Sortiment <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a><button class="btn s-btn-out" type="button" data-inquiry="${esc(title)}">Anfragen</button>${actions}`:act}</div></div></article>`; }
@@ -2805,17 +2805,9 @@ function viewPneumatische(){
   </div></section>
   <section class="block plist-band"><div class="wrap">
     <div class="plist">
-      ${prowx('pnK1','Bickers Exakt K1-LCD',`<p>Das <strong>Exakt K1-LCD Druckluft-Dosiergerät</strong> ermöglicht die Verarbeitung von <strong>hoch- und niedrigviskosen Schmelzklebstoffen</strong> in <strong>Granulat- oder Patronenform</strong>.</p>
-        <p>Die <strong>elektronische Temperaturregelung</strong>, die im Griff integriert ist, sorgt für eine <strong>exakte Temperaturführung zwischen 50 °C und 210 °C</strong> und garantiert damit konstante Verarbeitungsqualität.</p>
-        <p>Die <strong>praktische Ablageplatte</strong> ermöglicht eine noch <strong>präzisere Einstellung</strong> durch das eingebaute <strong>Manometer und die Druckluftregelung</strong>.</p>
-        <p>Das System ist ebenfalls als <strong>PU-Version für Kartuschen</strong> erhältlich und eignet sich ideal für präzise Dosieranwendungen im industriellen Bereich.</p>
-        <p>Erweitern Sie die Einsatzbereiche der <strong>Exakt K1-LCD</strong> mit unserem breiten Sortiment an <a href="#zubehoer">Düsen</a>.</p>`,ask('Bickers Exakt K1-LCD'))}
-      ${prowx('pnHms','Bickers Exakt HMS-LCD',`<p>Das <strong>Exakt HMS Heißsprühsystem</strong> ermöglicht das <strong>schnelle und präzise Auftragen von hoch- und niedrigviskosen Haft- und Schmelzklebstoffen</strong>, völlig ohne Lösungsmittel.</p>
-        <p>Ob <strong>feinster Klebepunkt ab 0,1 g</strong> oder <strong>lange Raupen bis 100 m Länge und 150 mm Breite</strong>: Das System bietet maximale Flexibilität bei gleichbleibend hoher Qualität.</p>
-        <p>Die <strong>Temperatursteuerung von 50 °C bis 210 °C</strong> erlaubt eine optimale Anpassung an verschiedenste Klebstofftypen. Auch hier sind <strong>Druckluftregelung und Manometeranzeige</strong> im <strong>Ablagestativ</strong> integriert; die Feineinstellung im Bereich von <strong>0,15 bis 7 bar</strong> ermöglicht jederzeit einen präzisen Auftrag.</p>`,ask('Bickers Exakt HMS-LCD'))}
-      ${prowx('pnMikro','Bickers Mikrodosiergerät',`<p>Das <strong>Bickers Mikrodosiergerät</strong> erlaubt präzise und reproduzierbare Dosierprozesse. Dank seines universellen Designs eignet es sich für eine breite Palette von Anwendungen, von der <strong>Dosierung feinster Mikrotropfen</strong> bis zum <strong>Füllen und Vergießen von Komponenten</strong>.</p>
-        <p>Das Gerät wird mit allen erforderlichen Anschlussleitungen geliefert und ist <strong>innerhalb weniger Minuten einsatzbereit</strong>. Es verarbeitet Medien unterschiedlichster Viskosität und verfügt über ein <strong>Vakuum-Rückhaltesystem</strong>, das das Nachtropfen flüssiger Stoffe verhindert.</p>
-        <p>Der <strong>Zeitbereich ist zwischen 0,01 und 31 Sekunden</strong> frei einstellbar, was eine exakte Steuerung des Dosierprozesses ermöglicht.</p>`,ask('Bickers Mikrodosiergerät'))}
+      ${prowx('pnK1','Bickers Exakt K1-LCD',``,ask('Bickers Exakt K1-LCD'))}
+      ${prowx('pnHms','Bickers Exakt HMS-LCD',``,ask('Bickers Exakt HMS-LCD'))}
+      ${prowx('pnMikro','Bickers Mikrodosiergerät',``,ask('Bickers Mikrodosiergerät'))}
     </div></div></section>`;
 }
 
@@ -3258,27 +3250,8 @@ function openInquiry(name){
   $('#inqForm').onsubmit=e=>{ e.preventDefault(); if(!validate('#inqForm')||!filesOk('#iq-files')) return; const s=$('#iq-subject').value; closeAll(); toast('Gesendet an '+angebotTo(s)+' (Demo). Betreff: '+s); };
 }
 
-function openShowroom(){
-  openModal(`<form id="srForm" class="sr-form" novalidate>
-    <div class="sr-top"><span class="eyebrow">Showroom</span><h2>Showroom-Besuch anfragen</h2>
-      <p>Erleben Sie GLUEJET® und TAPEJET® live. Bringen Sie gern Ihr Material mit, wir testen es direkt an der Maschine.</p></div>
-    <input type="hidden" id="sr-subject" value="Showroom-Anfrage">
-    <div class="sr-body">
-      <fieldset class="sr-pick"><legend>Worum geht es bei Ihrem Besuch?</legend><label><input type="radio" name="sr-mode" value="Test mit eigenen Mustern" checked><span>Test mit eigenen Mustern</span></label><label><input type="radio" name="sr-mode" value="Vorführung der Anlagen"><span>Vorführung der Anlagen</span></label></fieldset>
-      <div class="form-grid">
-        <div class="field"><label for="sr-name">Name</label><input id="sr-name" autocomplete="name" required><span class="err">Bitte Namen angeben.</span></div>
-        <div class="field"><label for="sr-firma">Firma</label><input id="sr-firma" autocomplete="organization" required><span class="err">Bitte Firma angeben.</span></div>
-        <div class="field"><label for="sr-mail">E-Mail</label><input id="sr-mail" type="email" autocomplete="email" required><span class="err">Bitte gültige E-Mail angeben.</span></div>
-        <div class="field"><label for="sr-pers">Personen</label><select id="sr-pers"><option>1</option><option selected>2</option><option>3</option><option>4 oder mehr</option></select></div>
-        <div class="field full"><label for="sr-msg">Ihre Nachricht <span class="opt">optional</span></label><textarea id="sr-msg" rows="3" placeholder="z. B. Wir möchten Schaumstoff großflächig auf Holzplatten (1.200 × 800 mm) verkleben und den Auftrag am GLUEJET testen."></textarea></div>
-        ${fileField('sr-files','Fotos oder Zeichnungen Ihrer Teile').replace('<div class="field full">','<div class="field full" data-muster>')}
-      </div>
-      <div class="sr-foot"><button class="btn btn-primary" type="submit">Anfrage senden</button><span>Wir melden uns innerhalb eines Werktags mit einem Terminvorschlag.</span></div>
-    </div></form>`);
-  $('#modal').classList.add('modal-sm');
-  bindModeSwitch('#srForm','sr-mode',null,'#sr-msg',['z. B. Wir möchten Schaumstoff großflächig auf Holzplatten (1.200 × 800 mm) verkleben und den Auftrag am GLUEJET testen.','z. B. Wir möchten GLUEJET® und TAPEJET® im Betrieb sehen und die Programmierung kennenlernen.']);
-  $('#srForm').onsubmit=e=>{ e.preventDefault(); const demo=$('#srForm').classList.contains('mode-demo'); if(!validate('#srForm')||(!demo&&!filesOk('#sr-files'))) return; const s=$('#sr-subject').value+' · '+(demo?'Vorführung der Anlagen':'Test mit eigenen Mustern'); closeAll(); toast('Gesendet an '+FORM_TO.showroom+' (Demo). Betreff: '+s); };
-}
+/* Showroom-Termin nutzt überall dasselbe ausführliche Formular wie die Musterverklebung, mit „Live im Showroom“ vorausgewählt */
+function openShowroom(){ openSample('Showroom-Besuch'); }
 /* v.5: Auswahl „eigene Muster“ oder „Vorführung“ blendet nicht benötigte Felder aus */
 function bindModeSwitch(form,modeName,howName,msgSel,ph){
   const f=$(form), msg=$(msgSel);
@@ -4397,7 +4370,7 @@ const GAL_SLOTS=8;
 /* Vorschaubild der Galerie-Leiste (440 px); große Datei lädt erst im Galeriefenster */
 const GAL_TH=src=>/^img\/(plotter-cut|gluejet-halle|gluejet-galerie-\d|gluejet-drupa-\d|tapejet|tapejet-halle|plotter)\.(webp|jpg)$/.test(src)?src.replace(/\.(webp|jpg)$/,'-th.webp'):src;
 const GAL={
-  gluejet:[[IMG.plotterCut,'GLUEJET® XY-Klebeplotter'],['img/gluejet-halle.jpg','GLUEJET® in der Produktion'],['img/gluejet-galerie-0.jpg','GLUEJET® Großformat-Anlage in der Halle'],['img/gluejet-galerie-1.jpg','GLUEJET® Auftragsköpfe'],['img/gluejet-galerie-2.jpg','GLUEJET® Auftragskopf im Detail'],['img/gluejet-galerie-3.jpg','GLUEJET® Portal über dem Arbeitstisch'],['img/gluejet-galerie-4.jpg','GLUEJET® Bedienpult'],['img/gluejet-galerie-5.jpg','GLUEJET® Bedienelemente'],['img/gluejet-drupa-1.webp','Video: Sechseckiges Display','img/gluejet-drupa-1.mp4'],['img/gluejet-drupa-2.webp','Video: Bodenaufsteller mit Fenster','img/gluejet-drupa-2.mp4']],
+  gluejet:[[IMG.plotterCut,'GLUEJET® XY-Klebeplotter'],['img/gluejet-halle.jpg','GLUEJET® in der Produktion'],['img/gluejet-galerie-0.jpg','GLUEJET® Großformat-Anlage in der Halle'],['img/gluejet-galerie-1.jpg','GLUEJET® Auftragsköpfe'],['img/gluejet-galerie-2.jpg','GLUEJET® Auftragskopf im Detail'],['img/gluejet-galerie-3.jpg','GLUEJET® Portal über dem Arbeitstisch'],['img/gluejet-galerie-4.jpg','GLUEJET® Bedienpult'],['img/gluejet-galerie-5.jpg','GLUEJET® Bedienelemente'],['img/gluejet-galerie-6.jpg','GLUEJET® Portal mit Auftragsdüsen'],['img/gluejet-galerie-7.jpg','GLUEJET® beim Klebstoffauftrag auf Displayzuschnitte'],['img/gluejet-drupa-1.webp','Video: Sechseckiges Display','img/gluejet-drupa-1.mp4'],['img/gluejet-drupa-2.webp','Video: Bodenaufsteller mit Fenster','img/gluejet-drupa-2.mp4']],
   tapejet:[['img/tapejet.webp','TAPEJET® XY-Klebebandplotter'],['img/tapejet-halle.jpg','TAPEJET® in der Produktion']]
 };
 const GAL_IC='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="2"/><path d="M21 16l-5-5-9 9"/></svg>';
@@ -4554,19 +4527,19 @@ const AN=[
  ['wellpappe','flute','Wellpappe','Wellpappe wird kaschiert, verstärkt und zu mehrlagigen Konstruktionen verklebt. Saugfähige Deckpapiere, offene Kanten und große Zuschnitte verlangen einen gleichmäßigen, gezielt dosierten Klebstoffauftrag: Kaltleim für Flächen, Heißleim für sofort belastbare Verbindungen.',{img:'img/anw-wellpappe.webp'}],
  ['pos-displays','display','POS-Displays','Theken-, Boden- und Schüttendisplays entstehen in kleinen Auflagen, mit vielen Varianten und unter Termindruck. Fachböden, Rückwände, Sockel und Fenster werden mit wiederholbaren Klebebildern verklebt, vom ersten Muster bis zur Kampagnenauflage.',{video:'img/gluejet-drupa-1.mp4',poster:'img/gluejet-drupa-1.webp'}],
  ['sonderverpackungen','special','Sonderverpackungen','Präsentations- und Geschenkverpackungen, Verpackungen mit Einlagen und Formatvarianten: Sonderverpackungen sind selten gleich. Sichtbare Klebestellen müssen sauber und ohne Überstände sein, und jedes Format braucht sein eigenes Klebebild.',null],
- ['schwerlastverpackungen','heavy','Schwerlastverpackungen','Große Zuschnitte, mehrlagige Konstruktionen und schwere Stapel: Bei Schwerlastverpackungen müssen Verstärkungen, Kantenschutz, Polster und Stege dauerhaft halten. Flächiges Kaschieren und gezielt gesetzte Raupen sorgen für die nötige Festigkeit.',null],
+ ['schwerlastverpackungen','heavy','Schwerlastverpackungen','Große Zuschnitte, mehrlagige Konstruktionen und schwere Stapel: Bei Schwerlastverpackungen müssen Verstärkungen, Kantenschutz, Polster und Stege dauerhaft halten. Flächiges Kaschieren und gezielt gesetzte Raupen sorgen für die nötige Festigkeit.',{img:'img/anw-schwerlast.webp'}],
  ['industrieverpackungen','truck','Industrie- und Automobilverpackungen','Teileverpackungen und Ladungsträger für Industrie und Automobilbau werden in wiederkehrenden Serien gefertigt. Das Klebebild muss in jeder Serie gleich sein, damit Teile sicher sitzen und Verpackungen zuverlässig schützen.',null],
  ['wabenplatten','honey','Wabenplatten','Wabenplatten aus Papier sind leicht und trotzdem stabil, als Bau-, Füll- und Polstermaterial. Deckschichten und Wabenkern werden dafür flächig und gleichmäßig miteinander verklebt.',null],
  ['schaumstoffeinlagen','foam','Schaumstoffeinlagen','Schaumstoffeinlagen schützen empfindliche Produkte in der Verpackung. Sie werden positionsgenau fixiert, mit einem Klebstoff, der zum Schaumstoff und zum Trägermaterial passt.',null],
  ['transportverpackungen','box','Transportverpackungen','Versand- und Transportverpackungen bringen Ware sicher zum Kunden, im E-Commerce ebenso wie im Industrieversand. Laschen, Böden und Seitennähte werden mit Raupen und Punkten verklebt, die auch bei Stößen und Stapellast halten.',{img:'img/gluejet-halle.jpg'}],
- ['industrieverpackungen2','truck','Industrieverpackungen','Industrieverpackungen schützen Bauteile, Komponenten und Ersatzteile auf dem Weg durch Produktion und Logistik, oft für Industrie und Automobilbau. Einlagen, Halterungen und Ladungsträger werden in wiederkehrenden Serien gefertigt, und das Klebebild muss in jeder Serie gleich sein.',null],
- ['wellpappepolster','flute','Wellpapppolster','Wellpapppolster schützen Produkte in der Verpackung vor Stößen und Verrutschen. Mehrere Lagen Wellpappe werden dafür zu Polstern, Stegen und Einlagen verklebt, passgenau zum Produkt.',{img:'img/anw-wellpappe.webp'}],
- ['spezialverpackungen','special','Spezialverpackungen','Präsentations- und Geschenkverpackungen, Verpackungen mit Schaumstoff- oder Kartoneinlagen und Formatvarianten: Spezialverpackungen sind selten gleich. Sichtbare Klebestellen müssen sauber und ohne Überstände sein, und jedes Format braucht sein eigenes Klebebild.',null],
+ ['industrieverpackungen2','truck','Industrieverpackungen','Industrieverpackungen schützen Bauteile, Komponenten und Ersatzteile auf dem Weg durch Produktion und Logistik, oft für Industrie und Automobilbau. Einlagen, Halterungen und Ladungsträger werden in wiederkehrenden Serien gefertigt, und das Klebebild muss in jeder Serie gleich sein.',{img:'img/anw-industrie.webp'}],
+ ['wellpappepolster','flute','Wellpapppolster','Wellpapppolster schützen Produkte in der Verpackung vor Stößen und Verrutschen. Mehrere Lagen Wellpappe werden dafür zu Polstern, Stegen und Einlagen verklebt, passgenau zum Produkt.',{img:'img/anw-polster-einlage.webp'}],
+ ['spezialverpackungen','special','Spezialverpackungen','Präsentations- und Geschenkverpackungen, Verpackungen mit Schaumstoff- oder Kartoneinlagen und Formatvarianten: Spezialverpackungen sind selten gleich. Sichtbare Klebestellen müssen sauber und ohne Überstände sein, und jedes Format braucht sein eigenes Klebebild.',{img:'img/anw-spezial.webp'}],
  ['kaschierte-verpackungen','grid','Kaschierte Verpackungen','Bedruckte Bögen werden flächig auf Wellpappe oder Graukarton kaschiert, damit die Verpackung stabil ist und trotzdem hochwertig aussieht. Der Klebstoff muss gleichmäßig über die ganze Fläche verteilt sein, ohne Blasen, Wellen oder Durchschlagen auf die Druckseite.',null],
  ['wabenverpackungen','honey','Wabenplatten und Wabenverpackungen','Wabenplatten aus Papier sind leicht und trotzdem tragfähig. Sie werden als Polster, als Leichtbauplatte oder als Palette aus Papier eingesetzt. Deckschichten und Wabenkern werden dafür flächig und gleichmäßig miteinander verklebt.',null],
  ['moebelverpackungen','heavy','Möbel- und Großteileverpackungen','Möbel, Platten und andere große Teile brauchen Verpackungen im Großformat, mit Kantenschutz, Polstern und Verstärkungen an den richtigen Stellen. Große Zuschnitte lassen sich dabei in einem Durchgang verkleben, ohne sie umzusetzen.',null],
  ['isolierverpackungen','foam','Isolier- und Thermoverpackungen','Für den Versand von Lebensmitteln, Pharma- und Laborprodukten werden Dämmeinlagen in Versandkartons eingeklebt. Sie halten die Temperatur über Stunden oder Tage und müssen dafür lückenlos und sicher sitzen.',null],
- ['muster-kleinserien','series','Muster und Kleinserien','Verpackungsentwickler und Musterbauer brauchen schnell verklebte Muster für die Kundenfreigabe, danach oft eine Nullserie und später Nachauflagen. Kleine Auflagen werden häufig von Hand geklebt, weil sich das Einrichten einer Maschine nicht zu lohnen scheint.',null],
+ ['muster-kleinserien','series','Muster und Kleinserien','Verpackungsentwickler und Musterbauer brauchen schnell verklebte Muster für die Kundenfreigabe, danach oft eine Nullserie und später Nachauflagen. Kleine Auflagen werden häufig von Hand geklebt, weil sich das Einrichten einer Maschine nicht zu lohnen scheint.',{img:'img/anw-muster-formteile.webp'}],
  ['moebel-innenausbau','grid','Möbel- und Innenausbau','Im Möbel- und Innenausbau werden flache Bauteile in großer Zahl und vielen Formaten verklebt: Rückwände, Schubladenböden, Dekor- und Furnierflächen auf Platten. Der Klebstoff muss gleichmäßig verteilt sein, damit sich nichts wellt oder löst, und auf sichtbaren Flächen darf nichts überstehen.',null],
  ['werbetechnik-messebau','display','Werbetechnik und Messebau','Schilder, Messewände und Werbeträger bestehen oft aus Leichtbauplatten wie Schaumkern- oder Wabenplatten, auf die Drucke, Folien oder Deckschichten kaschiert werden. Gefertigt wird meist in kleinen Auflagen und unter Termindruck, oft im Großformat.',null],
  ['bodendisplays','display','Bodendisplays','Bodendisplays tragen Ware über mehrere Fachböden und stehen oft wochenlang im Markt. Fachböden, Rückwände und Sockel werden deshalb mit wiederholbaren Klebebildern verklebt, damit jedes Display der Auflage gleich stabil ist.',{video:'img/gluejet-drupa-1.mp4',poster:'img/gluejet-drupa-1.webp'}],
@@ -4575,7 +4548,13 @@ const AN=[
  ['schuetten','box','Schütten und Palettendisplays','Schütten und Palettendisplays nehmen viel und oft schwere Ware auf. Große Zuschnitte und stabile Verbindungen sorgen dafür, dass sie auch voll beladen ihre Form behalten.',null],
  ['display-muster','proto','Prototypen und Musterbau','Für die Kundenfreigabe werden erste Muster schnell verklebt. Das Programm aus dem Musterbau übernehmen Sie direkt für die Serie, ohne das Klebebild neu festzulegen.',null],
  ['kleinserien','series','Kleinserien und Prototypen','Muster für die Kundenfreigabe, Nullserien und Nachauflagen: Kleine Auflagen werden oft von Hand geklebt, weil sich das Einrichten einer Maschine nicht zu lohnen scheint. Mit einem gespeicherten Klebebild läuft jede Nachauflage genau wie die erste.',null]];
-const AN_BSP={};
+const AN_BSP={
+ 'transportverpackungen':[['img/anw-transport-einlage.webp','Karton mit Einlage','Wellpappe-Einlage mit Aufnahmen, die das Produkt im Versandkarton an seinem Platz hält.'],['img/anw-transport-rahmen.webp','Rahmenpolster','Mehrlagiger Rahmen aus Wellpappe, der das Produkt rundum gegen Stöße schützt.'],['img/anw-transport-rund.webp','Rundpolster mit Aufnahme','Runde Lagen mit Schlitz und Mittelöffnung, zu einem stabilen Polster verklebt.']],
+ 'industrieverpackungen2':[['img/anw-industrie-ladungstraeger.webp','Ladungsträger mit Profilstegen','Verklebte Stege halten mehrere Bauteile in festen Positionen.'],['img/anw-industrie-gefach.webp','Gefach mit Schlitzen','Viele gleiche Teile stehend und getrennt voneinander verpackt.'],['img/anw-industrie-rundteile.webp','Auflage für Rundteile','Halbrunde Aussparungen für Wellen, Rohre und zylindrische Teile.']],
+ 'schwerlastverpackungen':[['img/anw-schwerlast-kufen.webp','Platte mit Kufen','Mehrlagige Kufen aus Wellpappe auf einer Trägerplatte, wie bei einer Palette.'],['img/anw-schwerlast-bloecke.webp','Auflageblöcke','Massive Blöcke und Aufnahmen auf der Bodenplatte tragen schwere Teile.'],['img/anw-schwerlast-bruecke.webp','Brücke mit Aufnahme','Dicke Seitenwände aus verklebten Lagen, mit Aussparung für das Bauteil.']],
+ 'wellpappepolster':[['img/anw-polster-auflage.webp','Auflage mit Stegen','Mehrlagige Wellpappe mit Aussparung für das Produkt, auf verklebten Stegen.'],['img/anw-polster-faecher.webp','Einlage mit Fächern','Lagen aus Wellpappe zu einer passgenauen Einlage mit mehreren Fächern verklebt.'],['img/anw-polster-rund.webp','Zwischenlage mit Rundaufnahmen','Vier runde Aussparungen halten Dosen, Flaschen oder Rollen sicher in Position.']],
+ 'spezialverpackungen':[['img/anw-spezial-tube.webp','Präsentationseinlage','Aufklappbare Einlage mit passgenauem Fach für das Produkt.'],['img/anw-spezial-tray.webp','Tray mit Formfächern','Acht gleiche Fächer, jedes in der Kontur des Produkts.']],
+ 'muster-kleinserien':[['img/anw-muster-formteil-hoch.webp','Formteil hochkant','Aus vielen Lagen verklebt, mit genau ausgeschnittener Kontur.'],['img/anw-muster-formteil-tray.webp','Muster aus Vollpappe','Einlage mit Absätzen, als Muster für die Kundenfreigabe gefertigt.']]};
 /* Ausführlicher: zweiter Absatz und typische Anwendungen (bei den früheren Einzelseiten aus deren Liste übernommen) */
 const AN_MEHR={
  'verpackungen':['Das Klebebild wird einmal festgelegt und als Programm gespeichert. So entstehen Raupen, Punkte oder Flächen mit Heiß- oder Kaltleim immer an derselben Stelle und in derselben Menge, auch bei Wiederholaufträgen Monate später. Der Klebstoffverbrauch sinkt, und das Personal muss nicht mehr dauerhaft am Klebetisch stehen.','klebeplotter-verpackungen'],
@@ -4629,7 +4608,7 @@ function viewAnw(gk){
   </div></section>
   ${LIST.map(([id,ic,t,x,m],i)=>`<section class="block an-sec ${i%2?'lp-band':'lp-white'}" id="${id}"><div class="wrap">
     <div class="an-grid${i%2?' rev':''}">
-      <div class="an-txt"><span class="eyebrow"><span class="an-n">${String(i+1).padStart(2,'0')}</span> Anwendung</span><h2>${t}</h2><p>${x}</p>${(()=>{ const [p2,L]=anMehr(id); return (p2?`<p>${p2}</p>`:'')+(L.length?`<h3 class="an-lh">Typische Anwendungen</h3><ul class="an-list">${L.map(([lt,lx])=>`<li><b>${lt}</b><span>${lx}</span></li>`).join('')}</ul>`:''); })()}</div>
+      <div class="an-txt"><span class="eyebrow">Anwendung</span><h2>${t}</h2><p>${x}</p>${(()=>{ const [p2,L]=anMehr(id); return (p2?`<p>${p2}</p>`:'')+(L.length?`<h3 class="an-lh">Typische Anwendungen</h3><ul class="an-list">${L.map(([lt,lx])=>`<li><b>${lt}</b><span>${lx}</span></li>`).join('')}</ul>`:''); })()}</div>
       ${media(m)}
     </div>
     ${bsp(id)}
@@ -4884,6 +4863,7 @@ MEASURES.push(
  ['P0','Seiteninhalte direkt als HTML ausliefern (SSR oder statische Generierung)','Hoch','tech','Der Entwurf rendert per JavaScript. Externe Abrufe sehen bisher nur Navigation und Fußzeile. Live jede Seite mit vollständigem Inhalt im HTML ausliefern.'],
  ['P0','Individuelle Seitentitel, H1 und Meta-Descriptions','Gering','ok','Für alle Seiten hinterlegt, je Seite genau eine H1. Längen und Dubletten werden unten automatisch geprüft.'],
  ['P0','Weiterleitungskonzept für bickers.de und gluejet.com','Mittel','part','Zuordnung der Entwurfsadressen unten. Bisherige URLs beider Domains aus der Search Console exportieren und je einer Zielseite zuordnen.'],
+ ['P0','Kurzadresse www.bickers.de/shop auf den Shop leiten','Gering','tech','301-Weiterleitung beim Hoster: /shop und /shop/… auf /de/shop/ bzw. /de/shop/…. Die Website leitet /shop zusätzlich selbst weiter, sobald der Server für unbekannte Pfade die Startseite ausliefert.'],
  ['P0','Produktdomains gluejet.com/.de und tapejet.com/.de auf ihre Seiten leiten','Gering','tech','Je eine 301-Weiterleitung beim Hoster: GLUEJET-Domains auf die GLUEJET-Seite, TAPEJET-Domains auf die TAPEJET-Seite. Im Entwurf als Browser-Weiterleitung vorbereitet.'],
  ['P0','XML-Sitemap, robots.txt und Canonical-Tags','Gering','part','Canonical je Seite im Entwurf gesetzt. Entwürfe für sitemap.xml und robots.txt unten. Im Live-System ausliefern und in der Search Console einreichen.'],
  ['P0','Indexierbarkeit und Google-Rendering prüfen','Gering','tech','Nach dem Livegang je Seitentyp mit der URL-Prüfung der Search Console testen (Live-Test, gerenderter HTML-Code).'],
@@ -4980,11 +4960,14 @@ function markNav(v,t){ if(typeof closeFly==='function') closeFly(); { const hc=d
     if(h[0]==='#'){ [hv,ht]=h.slice(1).split('/'); ht=ht||''; } else { const pp=h.replace(/#.*$/,'').replace(/\/?$/,'/'); for(const k in PATHS){ if(PATHS[k]===pp){ hv=k; break; } } }
     const grp=a.closest('.dd')&&a.closest('.dd').querySelector(':scope > a[data-nav]'); const on=!a.hasAttribute('data-sample')&&hv===v&&(!ht||ht===t)&&(!grp||grp.dataset.nav===((typeof NAV_GROUP!=='undefined'&&NAV_GROUP[v])||v)); a.classList.toggle('current',on); if(on) a.setAttribute('aria-current','page'); else a.removeAttribute('aria-current'); }); }
 /* Große Bilder: Handys laden die 800-px-Variante (srcset), Desktop die große Datei */
-const SRCSET={'img/kleb-combo.webp':['img/kleb-combo-800.webp',1400],'img/plotter-cut.webp':['img/plotter-cut-800.webp',1600],'img/tapejet.webp':['img/tapejet-800.webp',1600],'img/guns-hd.webp':['img/guns-hd-800.webp',1200],'img/ind-kleb-cut.webp':['img/ind-kleb-cut-800.webp',1400],'img/gluejet-halle.jpg':['img/gluejet-halle-800.jpg',1400],'img/tapejet-halle.jpg':['img/tapejet-halle-800.jpg',1400],'img/anw-wellpappe.webp':['img/anw-wellpappe-800.webp',1200],'img/plotter.webp':['img/plotter-800.webp',1148]};
+const SRCSET={'img/anw-muster-formteile.webp':['img/anw-muster-formteile-800.webp',1600],'img/anw-muster-formteil-hoch.webp':['img/anw-muster-formteil-hoch-800.webp',1200],'img/anw-muster-formteil-tray.webp':['img/anw-muster-formteil-tray-800.webp',1200],'img/anw-polster-rund.webp':['img/anw-polster-rund-800.webp',1200],'img/anw-spezial-tray.webp':['img/anw-spezial-tray-800.webp',1200],'img/anw-industrie-rundteile.webp':['img/anw-industrie-rundteile-800.webp',1200],'img/anw-industrie-gefach.webp':['img/anw-industrie-gefach-800.webp',1200],'img/anw-industrie-ladungstraeger.webp':['img/anw-industrie-ladungstraeger-800.webp',1200],'img/anw-transport-rahmen.webp':['img/anw-transport-rahmen-800.webp',1200],'img/anw-transport-rund.webp':['img/anw-transport-rund-800.webp',1200],'img/anw-transport-einlage.webp':['img/anw-transport-einlage-800.webp',1200],'img/anw-schwerlast-kufen.webp':['img/anw-schwerlast-kufen-800.webp',1200],'img/anw-schwerlast-bloecke.webp':['img/anw-schwerlast-bloecke-800.webp',1200],'img/anw-schwerlast-bruecke.webp':['img/anw-schwerlast-bruecke-800.webp',1200],'img/anw-spezial-tube.webp':['img/anw-spezial-tube-800.webp',1200],'img/kleb-combo.webp':['img/kleb-combo-800.webp',1400],'img/plotter-cut.webp':['img/plotter-cut-800.webp',1600],'img/tapejet.webp':['img/tapejet-800.webp',1600],'img/guns-hd.webp':['img/guns-hd-800.webp',1200],'img/ind-kleb-cut.webp':['img/ind-kleb-cut-800.webp',1400],'img/gluejet-halle.jpg':['img/gluejet-halle-800.jpg',1400],'img/tapejet-halle.jpg':['img/tapejet-halle-800.jpg',1400],'img/anw-wellpappe.webp':['img/anw-wellpappe-800.webp',1200],'img/anw-industrie.webp':['img/anw-industrie-800.webp',1600],'img/anw-schwerlast.webp':['img/anw-schwerlast-800.webp',1600],'img/anw-spezial.webp':['img/anw-spezial-800.webp',1600],'img/anw-polster-einlage.webp':['img/anw-polster-einlage-800.webp',1051],'img/anw-polster-auflage.webp':['img/anw-polster-auflage-800.webp',1200],'img/anw-polster-faecher.webp':['img/anw-polster-faecher-800.webp',1200],'img/plotter.webp':['img/plotter-800.webp',1148]};
 function mitSrcset(h){ h=h.replace(/<b>bis (\d[^<]*)<\/b>(\s*)<span>/g,'<b>$1</b>$2<span>').replace(/<span>Sondergrößen möglich/g,'<span>Arbeitsformat, Sondergrößen möglich'); return h.replace(/<img\b([^>]*?)\ssrc="([^"]+)"([^>]*)>/g,(m,a,src,b)=>{ const v=SRCSET[src]; if(!v||/srcset=/.test(a+b)) return m;
   return `<img${a} src="${src}" srcset="${v[0]} 800w, ${src} ${v[1]}w" sizes="(max-width: 900px) 100vw, 64vw"${b}>`; }); }
 function pfadFuer(v){ return PATHS[v]||('/'+SEITE_SPRACHE+'/'); }
-function ansichtAusPfad(){ const p=location.pathname.replace(/\/?$/,'/'); for(const k in PATHS){ if(PATHS[k]===p&&VIEWS[k]) return k; } return null; }
+/* Kurzadressen ohne Sprache: www.bickers.de/shop (auch /shop/warenkorb usw.) führt auf /de/shop/…, die Adresszeile zeigt danach den richtigen Pfad */
+function kurzadresse(){ const m=location.pathname.match(/^\/shop(\/.*)?$/i); if(!m) return; const z='/'+(SEITE_SPRACHE||'de')+'/shop'+(m[1]&&m[1]!=='/'?m[1]:'/');
+  try{ history.replaceState(null,'',z+location.search+location.hash); }catch(_){} }
+function ansichtAusPfad(){ kurzadresse(); const p=location.pathname.replace(/\/?$/,'/'); for(const k in PATHS){ if(PATHS[k]===p&&VIEWS[k]) return k; } return null; }
 /* [Ansicht, Sprungziel, alter #-Link?] */
 function aktuelleAnsicht(){
   const h=decodeURIComponent(location.hash.slice(1)), [hv,ht]=h.split('/');
@@ -5025,7 +5008,7 @@ const stick=(typ,farbe,sz,ex={})=>{ const xx=typ.slice(1,3);
   return {typ,name:'Klebestick '+typ,farbe,f:sz,arts:sz.map(z=>[z,ex[z]||('100'+xx+(z===SZ_S?'200':'300'))])}; };
 const SORT=[
   {id:'klebesticks',cat:'schmelzklebstoffe',t:'Klebesticks',ic:'schSticks',cols:['Artikel','Durchmesser','Eigenschaften','Passend für'],rows:[
-    ['Bickers Klebesticks','Ø 11,3 mm (200 mm lang) und Ø 18,3 mm (300 mm lang)','17 Typen in vielen Farben, transparent, klar und als Polyamid-Stick','Ø 11,3 mm: Bickers Exakt VE-192, VE-212, VE-230 · Ø 18,3 mm: Bickers Super-306']],
+    ['Bickers Klebesticks','Ø 11,3 mm (200 mm lang) und Ø 18,3 mm (300 mm lang)','In vielen Farben, transparent, klar und als Polyamid-Stick','Ø 11,3 mm: Bickers Exakt VE-192, VE-212, VE-230 · Ø 18,3 mm: Bickers Super-306']],
    filter:[SZ_S,SZ_L],vt:'Klebesticks',vars:[
     stick('039-KF','klar',[SZ_S]),stick('040','gelblich',[SZ_S,SZ_L]),Object.assign(stick('041-H','transparent',[SZ_S,SZ_L],{[SZ_S]:'10041203'}),{docs:[
       {t:'Sicherheitsdatenblatt',sub:'Testdatei: Prospekt Exakt VE-212',f:'pdf/Prospekt-Exakt-VE-212.pdf',img:'img/pro-exakt-ve-212.webp'},
@@ -5058,15 +5041,17 @@ const SORT=[
   {id:'repair-sticks',cat:'kaltklebstoffe',t:'Repair Sticks',ic:'kaltRepair',cols:['Artikel','Typ','Eigenschaften','Einsatz'],rows:[
     ['Bickers Repair Sticks','2-K-Reparaturmasse','−50 bis +120 °C, kurzzeitig 150 °C; schrumpffrei, bohr-, fräs- und lackierbar','Reparatur, beständig gegen Öle, Salzwasser, Laugen und verdünnte Säuren']],
    vt:'Repair Sticks',vars:[
-    {nr:'',name:'ST 115 Aluminium',arts:[['Repair Stick','20010147']],farbe:'silber',chips:['Autoindustrie'],txt:'Silberne Farbe und rostfreie Eigenschaften. Wird unter anderem in der Autoindustrie eingesetzt.'},
-    {nr:'',name:'ST 115 Aqua',arts:[['Repair Stick','20010149']],farbe:'blau',chips:['Sanitärbereich'],txt:'Hält auch unter Wasser. Der blau gekennzeichnete ST 115 Aqua ist genau dafür entwickelt und wird im Sanitärbereich eingesetzt.'},
-    {nr:'',name:'ST 56 Holz',arts:[['Repair Stick','20010150']],farbe:'holz',lbl:'Holzoptik',chips:['Modellbau','Holzspielzeug'],txt:'Holzoptik und minimal schrumpfend. Vor allem im Modellbau und beim Bau von Holzspielzeug im Einsatz.'},
-    {nr:'',name:'ST 115 Kupfer',arts:[['Repair Stick','20010148']],farbe:'kupfer',chips:['Trockenzeit 3 Minuten','Rohrarbeiten'],txt:'Ob nass oder trocken: Mit einer Trockenzeit von nur 3 Minuten eignet sich der ST 115 Kupfer besonders für Rohrarbeiten.'},
-    {nr:'',name:'ST 115 Beton',arts:[['Repair Stick','20010145']],farbe:'beton',chips:[],txt:''},
-    {nr:'',name:'ST 115 Stahl',arts:[['Repair Stick','20010144']],farbe:'grau',chips:['Graue Metalloptik'],txt:'Verbesserte Haltbarkeit und Stabilität, mit grauer Metalloptik. Die richtige Wahl, wenn es halten soll.'},
-    {nr:'',name:'Titanium Repair Stick',arts:[['Repair Stick','20010146']],farbe:'titan',chips:['bis 280 °C','Tanks und Pumpen'],txt:'Temperaturbeständig bis 280 °C. Wird deshalb in Tanks und Pumpen eingesetzt.'}]}
+    {nr:'',name:'ST 115 Aluminium',arts:[['Repair Stick','20010147']],farbe:'silber',chips:[],txt:'Silberne Farbe und rostfreie Eigenschaften. Wird unter anderem in der Autoindustrie eingesetzt.'},
+    {nr:'',name:'ST 115 Aqua',arts:[['Repair Stick','20010149']],farbe:'blau',chips:[],txt:'Hält auch unter Wasser. Der blau gekennzeichnete ST 115 Aqua ist genau dafür entwickelt und wird im Sanitärbereich eingesetzt.'},
+    {nr:'',name:'ST 56 Holz',arts:[['Repair Stick','20010150']],farbe:'holz',lbl:'Holzoptik',chips:[],txt:'Holzoptik und minimal schrumpfend. Vor allem im Modellbau und beim Bau von Holzspielzeug im Einsatz.'},
+    {nr:'',name:'ST 115 Kupfer',arts:[['Repair Stick','20010148']],farbe:'kupfer',chips:[],txt:'Ob nass oder trocken: Mit einer Trockenzeit von nur 3 Minuten eignet sich der ST 115 Kupfer besonders für Rohrarbeiten.'},
+    {nr:'',name:'ST 115 Beton',arts:[['Repair Stick','20010145']],farbe:'beton',chips:[],txt:'Betongraue Optik. Ideal zum Ausbessern von Rissen und Löchern in Beton, Stein und Mauerwerk.'},
+    {nr:'',name:'ST 115 Stahl',arts:[['Repair Stick','20010144']],farbe:'grau',chips:[],txt:'Verbesserte Haltbarkeit und Stabilität, mit grauer Metalloptik. Die richtige Wahl, wenn es halten soll.'},
+    {nr:'',name:'Titanium Repair Stick',arts:[['Repair Stick','20010146']],farbe:'titan',chips:[],txt:'Temperaturbeständig bis 280 °C. Wird deshalb in Tanks und Pumpen eingesetzt.'}]}
 ];
 /* Dokumente je Artikel: Pop-up mit Produktbild links und Dokumenten mit Titelseite rechts */
+/* Dokumente-Button an den Artikeln (Sicherheits- und Datenblätter): vorerst ausgeblendet. Zum Einblenden auf true setzen. */
+const DOKUMENTE_AN=false;
 const SV_DOCS={};
 function svDocReg(s,v){ const k=s.id+'|'+v.name; SV_DOCS[k]={s,v}; return k; }
 function openDocs(k){ const o=SV_DOCS[k]; if(!o) return; const {s,v}=o;
@@ -5078,19 +5063,25 @@ function openDocs(k){ const o=SV_DOCS[k]; if(!o) return; const {s,v}=o;
     </div></div>`);
   $('#modal').classList.add('modal-docs');
 }
+/* Artikelkarten einheitlich: Kopf, Text und Merkmale in jeder Übersicht gleich hoch, damit die Tabellen auf einer Linie stehen */
+function svAngleichen(){ document.querySelectorAll('.sv-grid').forEach(g=>{ ['.sv-top','.sv-txt','.sv-chips'].forEach(sel=>{ const L=[...g.querySelectorAll(sel)]; if(L.length<2) return;
+  L.forEach(e=>e.style.minHeight=''); if(innerWidth<600) return; const m=Math.max(...L.map(e=>e.offsetHeight)); L.forEach(e=>e.style.minHeight=m+'px'); }); }); }
+{ let t=0; const plan=()=>{ cancelAnimationFrame(t); t=requestAnimationFrame(svAngleichen); };
+  new MutationObserver(m=>{ if(m.some(r=>[...r.addedNodes].some(n=>n.nodeType===1&&(n.matches('.sv-grid,.sv')||n.querySelector&&n.querySelector('.sv-grid'))))) plan(); }).observe(document.body,{childList:true,subtree:true});
+  addEventListener('resize',plan); addEventListener('load',plan); if(document.fonts) document.fonts.ready.then(plan); }
 document.addEventListener('click',e=>{ const b=e.target.closest&&e.target.closest('[data-docs]'); if(!b) return; e.preventDefault(); openDocs(b.dataset.docs); });
 const svCap=x=>x?x.charAt(0).toUpperCase()+x.slice(1):x;
 function svGroups(V){ const m=[]; V.forEach(v=>{ const g=v.grp||''; let e=m.find(x=>x[0]===g); if(!e){ e=[g,[]]; m.push(e); } e[1].push(v); }); return m; }
 function svSwatch(f){ const v=SVC[f]; const cls=v==='tr'?' sv-tr':v==='kl'?' sv-kl':''; return `<span class="sv-sw${cls}"${v&&v.length>2?` style="--c:${v}"`:''} aria-hidden="true">${!f?'<span>?</span>':''}</span>`; }
 function svGrid(s){
   const V=s.vars; const fl=s.filter||[];
-  return `<div class="sv-head"><div><span class="eyebrow">Artikelübersicht</span><h2>${V.length} ${s.vt}</h2></div>
+  return `<div class="sv-head"><div><span class="eyebrow">Artikelübersicht</span><h2>${s.vt}</h2></div>
     ${fl.length?`<div class="sv-filter" role="group" aria-label="Nach Größe filtern"><button type="button" class="on" data-svf="">Alle</button>${fl.map(f=>`<button type="button" data-svf="${f}">${f}</button>`).join('')}</div>`:''}</div>
-  ${svGroups(V).map(([g,L])=>`${g?`<h3 class="sv-grp">${g}<span>${L.length} Artikel</span></h3>`:''}<div class="sv-grid">${L.map(v=>`<article class="sv" data-svf="${(v.f||[]).join('|')}"><div class="sv-top">${svSwatch(v.farbe)}<div class="sv-id"><h3>${v.name}</h3>${v.farbe||v.mat||v.lbl?`<span class="sv-col">${v.lbl||[v.mat,v.farbe?(v.kenn?'Kennfarbe ':'')+svCap(v.farbe):''].filter(Boolean).join(' · ')}</span>`:''}</div></div>
+  ${svGroups(V).map(([g,L])=>`${g?`<h3 class="sv-grp">${g}</h3>`:''}<div class="sv-grid">${L.map(v=>`<article class="sv" data-svf="${(v.f||[]).join('|')}"><div class="sv-top">${svSwatch(v.farbe)}<div class="sv-id"><h3>${v.name}</h3>${v.farbe||v.mat||v.lbl?`<span class="sv-col">${v.lbl||[v.mat,v.farbe?(v.kenn?'Kennfarbe ':'')+svCap(v.farbe):''].filter(Boolean).join(' · ')}</span>`:''}</div></div>
     ${v.txt?`<p class="sv-txt">${v.txt}</p>`:''}
     ${(v.chips||[]).length?`<div class="sv-chips">${v.chips.map(c=>`<span>${c}</span>`).join('')}</div>`:''}
     ${v.arts?(v.arts[0][0]==='Repair Stick'?`<ul class="sv-arts"><li><span class="sv-arts-l">Art.-Nr.</span><b>${v.arts[0][1]}</b></li></ul>`:`<ul class="sv-arts"><li class="sv-arts-h"><span>Ausführung</span><span>Art.-Nr.</span></li>${v.arts.map(([l,n])=>`<li data-f="${l}"><span>${l}</span><b>${n}</b></li>`).join('')}</ul>`):''}
-    <div class="sv-act"><button class="btn s-btn-out btn-sm" type="button" data-inquiry="${esc(s.t+': '+v.name+(v.arts?' (Art.-Nr. '+v.arts.map(x=>x[1]).join(', ')+')':''))}">Anfragen</button>${v.docs?`<button class="btn btn-sm sv-doc-btn" type="button" data-docs="${esc(svDocReg(s,v))}"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h6"/></svg>Dokumente</button>`:''}</div></article>`).join('')}</div>`).join('')}`;
+    <div class="sv-act"><button class="btn s-btn-out btn-sm" type="button" data-inquiry="${esc(s.t+': '+v.name+(v.arts?' (Art.-Nr. '+v.arts.map(x=>x[1]).join(', ')+')':''))}">Anfragen</button>${v.docs&&DOKUMENTE_AN?`<button class="btn btn-sm sv-doc-btn" type="button" data-docs="${esc(svDocReg(s,v))}"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h6"/></svg>Dokumente</button>`:''}</div></article>`).join('')}</div>`).join('')}`;
 }
 document.addEventListener('click',e=>{ const b=e.target.closest&&e.target.closest('.sv-filter button'); if(!b) return; const f=b.dataset.svf;
   b.parentElement.querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));
@@ -5109,7 +5100,7 @@ const SP_TEL=()=>CONTENT.kontakt.tel;
 function spCards(items){
   return `<div class="sp-list">${items.map((it,n)=>{
     const media=IMG[it.ic]?`<img src="${IMG[it.ic]}" alt="${esc(it.name)}" loading="lazy">`:`<span class="sp-ph">${ICONS[it.ic]||ICONS.reiniger||''}</span>`;
-    return `<article class="sp-card"><div class="sp-img${IMG[it.ic]?'':' sp-img-ph'}">${media}<span class="sp-no num">${String(n+1).padStart(2,'0')}</span></div>
+    return `<article class="sp-card"><div class="sp-img${IMG[it.ic]?'':' sp-img-ph'}">${media}</div>
       <div class="sp-body"><h3>${it.name}</h3>${it.lead?`<p class="sp-lead${it.claim?' sp-claim':''}">${it.lead}</p>`:''}${it.body?`<div class="sp-text prose">${it.body}</div>`:''}${it.facts&&it.facts.length?`<ul class="pa-facts">${it.facts.map(x=>`<li>${x}</li>`).join('')}</ul>`:''}
         <dl class="sp-specs">${it.specs.map(([l,v])=>`<div><dt>${l}</dt><dd>${v}</dd></div>`).join('')}</dl>
         <div class="sp-foot"><button class="btn btn-primary" type="button" data-inquiry="${esc(it.name)}">Anfragen</button>${it.pdf?pdfBtn(it.pdf):''}</div></div></article>`; }).join('')}</div>`;
@@ -5122,8 +5113,8 @@ function spItem(cols,r,ic,pdf){
 function entfSortiment(){
   const cols=['Artikel','Typ / Gebinde','Eigenschaften','Einsatz'];
   return `<section class="block plist-band sp-band" id="st-tab"><div class="wrap">
-    <div class="k-sec-head"><span class="eyebrow">Sortiment</span><h2>Unsere Entferner und Reinigungsmittel</h2><p>${ENTF_ROWS.length} Produkte für Maschinen, Anlagen, Oberflächen und Hände. Gebindegrößen und Datenblätter erhalten Sie auf Anfrage.</p></div>
-    ${spCards(ENTF_ROWS.map(([ic,...r])=>spItem(cols,r,ic)))}
+    <div class="k-sec-head"><span class="eyebrow">Sortiment</span><h2>Unsere Entferner und Reinigungsmittel</h2><p>Produkte für Maschinen, Anlagen, Oberflächen und Hände. Gebindegrößen und Datenblätter erhalten Sie auf Anfrage.</p></div>
+    <div class="st-top">${spCards(ENTF_ROWS.map(([ic,...r])=>spItem(cols,r,ic)))}</div>
     <div class="st-help"><div><b>Welcher Reiniger passt zu Ihrem Klebstoff?</b><p>Nennen Sie uns Klebstoff, Anlage und Verschmutzung. Wir empfehlen Ihnen das passende Produkt.</p></div><a class="btn btn-primary" href="#kontakt">Beratung anfragen</a></div>
   </div></section>`;
 }
@@ -5138,8 +5129,8 @@ function viewSortiment(id){
   const sib=SORT.filter(x=>x.cat===s.cat&&x.id!==s.id);
   return `<div class="page-head st-head"><div class="wrap"><a class="vt-back" href="#${s.cat}">← ${catN}</a><span class="eyebrow">Sortiment · ${catN}</span><h2 class="sr">${esc(s.t)}</h2>${subnav(s.cat)}</div></div>
   <section class="block plist-band sp-band" id="st-tab"><div class="wrap">
-    ${s.vars?'':`<div class="k-sec-head"><span class="eyebrow">Sortiment</span><h2>${s.rows.length===1?'Unser Artikel':'Unsere '+s.rows.length+' Artikel'}</h2><p>Weitere Ausführungen, Gebindegrößen und Datenblätter erhalten Sie auf Anfrage.</p></div>`}
-    ${spCards(s.rows.map(r=>Object.assign(spItem(s.cols,r,s.ic),{lead:fx[0]||'',claim:true,body,facts:fx[1],specs:s.cols.map((c,i)=>[c,r[i]]).filter((_,i)=>i>0)})))}
+    ${s.vars?'':`<div class="k-sec-head"><span class="eyebrow">Sortiment</span><h2>${s.rows.length===1?'Unser Artikel':'Unsere Artikel'}</h2><p>Weitere Ausführungen, Gebindegrößen und Datenblätter erhalten Sie auf Anfrage.</p></div>`}
+    <div class="st-top">${spCards(s.rows.map(r=>Object.assign(spItem(s.cols,r,s.ic),{lead:fx[0]||'',claim:true,body,facts:fx[1],specs:s.cols.map((c,i)=>[c,r[i]]).filter((_,i)=>i>0)})))}</div>
     ${s.vars?`<div class="sv-wrap">${svGrid(s)}</div>`:''}
     <div class="st-help"><div><b>Nicht das Passende dabei?</b><p>Wir beraten Sie zu Werkstoff, Verarbeitung und Gebinde und führen auf Wunsch eine Musterverklebung durch.</p></div><a class="btn btn-primary" href="#kontakt">Beratung anfragen</a></div>
   </div></section>
@@ -5150,6 +5141,24 @@ SORT.forEach(s=>{ const k='sortiment-'+s.id; VIEWS[k]=()=>viewSortiment(s.id); N
   TITLES[k]=s.t+' Sortiment | '+SORT_CATS[s.cat]+' | Bickers';
   DESCS[k]=((FACTS[s.t]||[''])[0]+' Sortiment, Artikelübersicht und Anfrage bei Bickers Klebetechnik aus Essen.').trim(); });
 document.head.insertAdjacentHTML('beforeend',`<style>
+/* Sortimentseiten: Kopfblock kompakt */
+.page-head.st-head{padding:20px 0 16px!important}
+.st-head .vt-back{margin-bottom:4px}
+section.block#st-tab{padding-top:28px!important}
+.st-top .sp-card{grid-template-columns:minmax(180px,22%) minmax(0,1fr)}
+.st-top .sp-img{min-height:0;padding:18px 20px}
+.st-top .sp-img img{max-height:170px}
+.st-top .sp-body{padding:22px 28px;gap:10px}
+.st-top .sp-body h3{font-size:clamp(20px,1.8vw,24px)}
+.st-top .sp-lead{font-size:16px}
+.st-top .sp-text{font-size:15px;line-height:1.55}
+.st-top .sp-text p+p{display:none}
+.st-top .pa-facts{display:none}
+.st-top .sp-specs div{padding:9px 0}
+.st-top .sp-specs dd{font-size:14px}
+.st-top .sp-foot{padding-top:4px}
+@media (max-width:760px){.st-top .sp-card{grid-template-columns:1fr}.st-top .sp-img{min-height:150px}.st-top .sp-img img{max-height:140px}}
+
 .st-head .vt-back{display:inline-block;margin-bottom:10px}
 .st-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:clamp(24px,4vw,56px);align-items:center}
 .st-img{background:linear-gradient(180deg,#fff,var(--bg));border:1px solid var(--line);border-radius:8px;display:grid;place-items:center;padding:28px;min-height:300px}
@@ -5199,7 +5208,7 @@ document.head.insertAdjacentHTML('beforeend',`<style>
 @media (max-width:760px){.sp-card{grid-template-columns:1fr}.sp-img{min-height:220px;border-right:0;border-bottom:1px solid var(--line)}.sp-img img{max-height:200px}.sp-body{padding:24px 20px}}
 .plist{counter-reset:pa}
 .pa-card{counter-increment:pa}
-.pa-no::before{content:counter(pa,decimal-leading-zero)}
+.pa-no{display:none}
 .pa-card .sp-img{min-height:320px}
 .pa-card .sp-img img{max-height:290px}
 .pa-card.pa-noimg .sp-img{min-height:240px}
@@ -5262,6 +5271,8 @@ document.head.insertAdjacentHTML('beforeend',`<style>
   .cd-row:hover b{color:var(--orange)}
   body.cta-fly-on header.site .hdr-cta{visibility:hidden}
 }
+/* Desktop: nur der mitfahrende Button „Beratung anfragen“, ohne Kontaktkasten mit Telefon und E-Mail */
+.cta-dock{display:none!important}
 @media print{.cta-fly,.cta-dock{display:none!important}}
 @media (max-width:960px){.cta-dock{display:none}}
 .sp-claim{font-weight:700;color:var(--blue-ink);font-size:18px;padding-left:14px;border-left:3px solid var(--orange)}
@@ -5845,6 +5856,21 @@ document.addEventListener('change',e=>{
 
 /* ---- Ansichten, Adressen, Titel ---- */
 Object.assign(VIEWS,{shop:viewShop,'shop-artikel':viewShopArtikel,'shop-warenkorb':viewShopWarenkorb,'shop-kasse':viewShopKasse,'shop-bestaetigung':viewShopBestaetigung,'shop-konto':viewShopKonto,'shop-anmelden':viewShopAnmelden,'shop-passwort':viewShopPasswort});
+/* Shop vorerst nicht freigeschaltet: alle Shop-Seiten zeigen „Bald verfügbar“. Zum Freischalten SHOP_BALD auf false setzen. */
+const SHOP_BALD=true;
+function viewShopBald(){
+  const K=CONTENT.kontakt, m=esc(K.mail), tel=esc(K.tel);
+  const betreff=encodeURIComponent('Bestellung / Anfrage');
+  return `${headDark('Online-Shop','Unser Online-Shop ist bald verfügbar','Wir arbeiten gerade an unserem Online-Shop. Bis dahin nehmen wir Ihre Bestellungen und Anfragen gerne per E-Mail entgegen.')}
+  <section class="block lp-white"><div class="wrap"><div class="ref-soon">
+    <span class="eyebrow">Bald verfügbar</span>
+    <h2>Bestellen Sie einfach per E-Mail</h2>
+    <p>Senden Sie uns Ihre Bestellung oder Anfrage an <a href="mailto:${m}?subject=${betreff}"><strong>${m}</strong></a>. Nennen Sie uns dazu Artikel, Menge und Ihre Lieferadresse. Wir melden uns in der Regel am selben Werktag mit einer Auftragsbestätigung oder einem Angebot.</p>
+    <p>Telefonisch erreichen Sie uns unter <a href="tel:${esc(K.tel.replace(/\s/g,''))}">${tel}</a>.</p>
+    <div class="pact"><a class="btn btn-primary" href="#kontakt">Zum Kontaktformular</a></div>
+  </div></div></section>`;
+}
+if(SHOP_BALD){ SHOP_VIEWS.forEach(k=>{ VIEWS[k]=viewShopBald; }); document.documentElement.classList.add('shop-bald'); };
 Object.assign(PATHS,{shop:'/de/shop/','shop-artikel':'/de/shop/artikel/','shop-warenkorb':'/de/shop/warenkorb/','shop-kasse':'/de/shop/kasse/','shop-bestaetigung':'/de/shop/bestaetigung/','shop-konto':'/de/konto/','shop-anmelden':'/de/konto/anmelden/','shop-passwort':'/de/konto/passwort/'});
 if(window.__ADRESSEN) SHOP_VIEWS.forEach(k=>{ const a=window.__ADRESSEN[k]; if(a) PATHS[k]='/'+SEITE_SPRACHE+'/'+(a[SEITE_SPRACHE]?a[SEITE_SPRACHE]+'/':''); });
 SHOP_VIEWS.forEach(k=>{ NAV_GROUP[k]='shop'; });
@@ -6001,6 +6027,7 @@ document.head.insertAdjacentHTML('beforeend',`<style>
 .shp-best .pact{display:flex;gap:12px;flex-wrap:wrap}.shp-best .pact .btn{min-width:0}
 /* Kopfbereich: Warenkorb und Konto (nur auf Shop-Seiten) */
 html:not(.im-shop) body header.site .hdr-shop{display:none!important}
+.shop-bald body header.site .hdr-shop{display:none!important}
 html body header.site .hdr-shop{display:inline-flex;align-items:center;gap:7px;height:40px;padding:0 12px;border-radius:999px;border:1.5px solid var(--line);background:#fff;color:var(--blue-ink);font:700 14px var(--font-body);text-decoration:none;position:relative;white-space:nowrap}
 html body header.site .hdr-shop:hover{border-color:var(--blue)}
 html body header.site .hdr-korb{width:42px;padding:0;justify-content:center}
