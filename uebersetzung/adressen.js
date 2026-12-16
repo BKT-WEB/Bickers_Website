@@ -8,7 +8,7 @@
 
 const DEUTSCH = {
   start: "",
-  klebstoffe: "klebepistolen-klebstoffe",
+  klebstoffe: "klebstoffe",
   klebepistolen: "klebepistolen",
   mechanische: "klebepistolen/mechanisch",
   pneumatische: "klebepistolen/pneumatisch",
@@ -163,6 +163,29 @@ export const ADRESSEN = Object.fromEntries(
     return [ansicht, eintrag];
   })
 );
+
+// Frühere deutsche Adressen → Ansicht. Wer eine alte Adresse (in irgendeiner Sprache) aufruft,
+// wird dauerhaft (301) auf die neue Adresse derselben Sprache weitergeleitet.
+const ALT_DEUTSCH = {
+  "klebepistolen-klebstoffe": "klebstoffe", // bis 16.12.2026: Übersicht Klebstoffe
+};
+const ALT = Object.entries(ALT_DEUTSCH).map(([de, ansicht]) => {
+  const eintrag = { de };
+  FREMD.forEach((sprache, i) => {
+    eintrag[sprache] = de.split("/").filter(Boolean).map((teil) => {
+      const u = ABSCHNITTE[teil];
+      if (!u) throw new Error(`Alte Adresse: Abschnitt „${teil}“ hat keine Übersetzung`);
+      return u[i];
+    }).join("/");
+  });
+  return { ansicht, eintrag };
+});
+
+/** Ansicht zu einer früheren Adresse (irgendeiner Sprache) oder null */
+export function alteAdresse(pfad) {
+  for (const { ansicht, eintrag } of ALT) if (Object.values(eintrag).includes(pfad)) return ansicht;
+  return null;
+}
 
 /** Ansicht zu einer Adresse (ohne Sprache, ohne Schrägstriche am Rand) finden. */
 export function ansichtZuAdresse(sprache, pfad) {

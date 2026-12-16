@@ -13,7 +13,7 @@
 //  • Secret DEEPL_API_KEY (DeepL API Free oder Pro)
 
 import { DurableObject } from "cloudflare:workers";
-import { ADRESSEN, ansichtZuAdresse, ansichtUndId, NOINDEX, MIT_ID } from "../uebersetzung/adressen.js";
+import { ADRESSEN, ansichtZuAdresse, ansichtUndId, alteAdresse, NOINDEX, MIT_ID } from "../uebersetzung/adressen.js";
 import { EINSTELLUNGEN as E } from "./uebersetzung-einstellungen.js";
 import { KORREKTUREN } from "./uebersetzung-korrekturen.js";
 import { woerterbuchBereinigen, bereinigen } from "./uebersetzung-bereinigen.js";
@@ -69,6 +69,9 @@ export async function uebersetzungRoute(request, env, ctx) {
     if (!rest.endsWith("/")) return weiterleiten(`/${sprache}/${adresse}/${url.search}`, 301);
     return seite(request, env, sprache, treffer.ansicht, treffer.id);
   }
+  // Frühere Adresse einer Seite → neue Adresse dieser Sprache
+  const alt = alteAdresse(adresse);
+  if (alt) return weiterleiten(`/${sprache}/${ADRESSEN[alt][sprache] ? ADRESSEN[alt][sprache] + "/" : ""}${url.search}`, 301);
   // Adresse einer anderen Sprache (z. B. deutsche Adresse unter /en/) → richtige Adresse dieser Sprache
   for (const andere of SPRACHEN) {
     const a = ansichtUndId(andere, adresse);
