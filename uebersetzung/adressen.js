@@ -9,6 +9,7 @@
 const DEUTSCH = {
   start: "",
   klebstoffe: "klebepistolen-klebstoffe",
+  klebepistolen: "klebepistolen",
   mechanische: "klebepistolen/mechanisch",
   pneumatische: "klebepistolen/pneumatisch",
   tank: "tankschmelzgeraete",
