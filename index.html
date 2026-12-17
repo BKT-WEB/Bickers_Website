@@ -4,6 +4,10 @@
 @media (max-width:360px){#app .pl-facts b{font-size:18px}}
 @media (max-width:600px){.ck-in,.ck-in>*{min-width:0;max-width:100%}}
 .an-ov-it b{min-width:0;-webkit-hyphens:auto;hyphens:auto;overflow-wrap:break-word}
+.lang-menu.lang-top{position:fixed;right:auto;z-index:2147483000}
+.rt-er24{overflow-wrap:break-word}.rt-er24>h1:first-child{display:none}.rt-er24 h2{margin:32px 0 10px;padding-top:24px;border-top:1px solid var(--line);font-size:clamp(20px,2vw,24px)}.rt-er24 h3{margin:22px 0 8px;font-size:18px}.rt-er24 h4{margin:18px 0 6px;font-size:16px}.rt-er24 p,.rt-er24 li{line-height:1.65}.rt-er24 ul{padding-left:1.2em}.rt-er24 a{color:var(--blue-ink);word-break:break-word}
+/* Kopfleiste schrumpft beim Scrollen: keine automatische Scroll-Verankerung, sonst springt die Seite oben um einige Pixel und kommt nicht ganz zurück */
+html,body{overflow-anchor:none}
 </style></head><body>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -24,11 +28,11 @@
   if(/(^|\.)bickers\.de$/.test(location.hostname)) return; // auf der echten Website nie aktiv
   /* Zusätzlich: Seiten, die der Worker ausliefert, setzen window.__ADRESSEN (am Ende von <head>, also nach diesem Skript). Dann wird nichts simuliert, egal unter welcher Adresse. */
   const PISTOLEN=[
-    ["Bickers Exakt VE-192","VE-192",39.9,"img/mech192.webp","Leichte, handliche Klebepistole für den täglichen Einsatz. Arbeitstemperatur 190 °C mit Überhitzungsschutz, 100 W Heizleistung, für Klebesticks Ø 11,3 mm."],
-    ["Bickers Exakt VE-212","VE-212",59.9,"img/mech212.webp","Klebepistole mit Temperaturregler von 120 bis 220 °C, 220 W Heizleistung, Klebemengen-Einstellung und tropffreier Düse, für Klebesticks Ø 11,3 mm."],
-    ["Bickers Exakt VE-230","VE-230",79.9,"img/mech230.webp","Leistungsstarke Klebepistole mit Temperaturregler von 130 bis 230 °C, 300 W Heizleistung, großer abnehmbarer Ständer, für Klebesticks Ø 11,3 mm."],
-    ["Bickers Super-306","Super-306",169.0,"img/mech306.webp","Industrieklebepistole mit 600 W und Temperaturregler von 140 bis 230 °C, für Klebesticks Ø 18,3 mm."],
-    ["Bickers MS-250","MS-250",690.0,"img/pn-ms250.webp","Granulatgerät mit mechanisch betätigter Handpumpe, Temperatureinstellung von 20 bis 200 °C, 600 W Heizleistung, 250 g Tankinhalt."]];
+    ["Bickers Exakt VE-192","VE-192",39.9,"img/mech192.webp","Leichte, handliche Klebepistole: Arbeitstemperatur 190 °C mit Überhitzungsschutz, 100 W Heizleistung, für Klebesticks Ø 11,3 mm."],
+    ["Bickers Exakt VE-212","VE-212",59.9,"img/mech212.webp","Klebepistole mit Temperaturregler von 120 bis 220 °C und Überhitzungsschutz, 220 W Heizleistung, Dosiermengenbegrenzer, für Klebesticks Ø 11,3 mm."],
+    ["Bickers Exakt VE-230","VE-230",79.9,"img/mech230.webp","Klebepistole mit Temperaturregler von 130 bis 230 °C und Überhitzungsschutz, 300 W Heizleistung, großer abnehmbarer Ständer, für Klebesticks Ø 11,3 mm."],
+    ["Bickers Super-306","Super-306",169.0,"img/mech306.webp","Klebepistole mit Temperaturregler von 140 bis 230 °C und Überhitzungsschutz, 600 W Heizleistung, für Klebesticks Ø 18,3 mm."],
+    ["Bickers MS-250","MS-250",690.0,"img/pn-ms250.webp","Granulatgerät mit mechanisch betätigter Handpumpe, Temperatureinstellung von 20 bis 200 °C, 600 W Heizleistung, 250 g Tankinhalt. Auch als Hochtemperaturgerät möglich."]];
   const S11="Ø 11,3 × 200 mm", S18="Ø 18,3 × 300 mm";
   const STICKS=[["039-KF","klar",[S11]],["040","gelblich",[S11,S18]],["041-H","transparent",[S11,S18],{[S11]:"10041203"}],
     ["041-K","klar",[S11,S18],{[S18]:"10041305"}],["042","braun",[S11,S18]],["043","weiß",[S11,S18]],["044","grau",[S11,S18]],
@@ -2499,7 +2503,7 @@ html body #langBtn .lang-flag svg{width:100%;height:100%;fill:initial;stroke:non
       <div class="dd dd-mega dd-mega-2"><a href="#maschinen" data-nav="maschinen">Klebeplotter</a>
         <div class="dd-menu">
           <div class="mm-col"><span class="mm-h">Maschinen</span><a href="#gluejet">GLUEJET®</a><a href="#tapejet">TAPEJET®</a><a href="#referenzen" data-erf>Erfahrungsberichte</a></div>
-          <div class="mm-col"><span class="mm-h">Anwendungen</span><a href="#klebeplotter-pos-displays">POS-Displays</a><a href="#klebeplotter-verpackungen">Verpackungen</a><a href="#weitere-anwendungen">Weitere Anwendungen</a></div>
+          <div class="mm-col"><span class="mm-h">Anwendungen</span><a href="#klebeplotter-pos-displays">POS-Displays</a><a href="#klebeplotter-verpackungen">Verpackungen</a></div>
         </div></div>
       <a href="#shop" data-nav="shop">Shop</a>
       <a href="#service" data-nav="service">Service</a>
@@ -2551,7 +2555,7 @@ html body #langBtn .lang-flag svg{width:100%;height:100%;fill:initial;stroke:non
 <script>
 const CONTENT = JSON.parse(document.getElementById('siteContent').textContent);
 
-const IMG = {guns:'img/guns.webp', gunsHd:'img/guns-hd.webp',cardMech:'img/card-mech.webp',cardPneu:'img/card-pneu.webp',cardTank:'img/card-tank.webp',indKleb:'img/ind-kleb-cut.webp',ksTitel:'img/klebstoffe-titel.webp',entfMagnolit:'img/entf-magnolit.webp',entfKanister:'img/entf-kanister.webp',entfHm48:'img/entf-hm48.webp',entfMec:'img/entf-mec.webp',entfGranulat:'img/entf-granulat.webp',cardSchmelz:'img/card-schmelz.webp',cardKalt:'img/card-kalt.webp',cardEntf:'img/entf-granulat.webp',schGranulat:'img/sch-granulat.webp',kaltElco:'img/kalt-elcoleit-2.webp',mech192:'img/mech192.webp',mech212:'img/mech212.webp',mech230:'img/mech230.webp',mech306:'img/mech306.webp',pnMs250:'img/pn-ms250.webp',pnK1:'img/pn-k1.webp',pnHms:'img/pn-hms.webp',pnMikro:'img/pn-mikro.webp',duesen:'img/duesen.webp',logoLamina:'img/logo-lamina.webp',plotterCut:'img/plotter-cut.webp',plotter:'img/plotter.webp'};
+const IMG = {guns:'img/guns.webp', gunsHd:'img/guns-hd.webp',cardMech:'img/card-mech.webp',cardPneu:'img/card-pneu.webp',cardTank:'img/card-tank.webp',indKleb:'img/ind-kleb-cut.webp',ksTitel:'img/klebstoffe-titel.webp',entfMagnolit:'img/entf-magnolit.webp',entfKanister:'img/entf-kanister.webp',entfHm48:'img/entf-hm48.webp',entfMec:'img/entf-mec.webp',entfSpray:'img/entf-spray.webp',entfGranulat:'img/entf-granulat.webp',cardSchmelz:'img/card-schmelz.webp',cardKalt:'img/card-kalt.webp',cardEntf:'img/entf-granulat.webp',schGranulat:'img/sch-granulat.webp',kaltElco:'img/kalt-elcoleit-2.webp',mech192:'img/mech192.webp',mech212:'img/mech212.webp',mech230:'img/mech230.webp',mech306:'img/mech306.webp',pnMs250:'img/pn-ms250.webp',pnK1:'img/pn-k1.webp',pnHms:'img/pn-hms.webp',pnMikro:'img/pn-mikro.webp',duesen:'img/duesen.webp',logoLamina:'img/logo-lamina.webp',plotterCut:'img/plotter-cut.webp',plotter:'img/plotter.webp'};
 /* ---------- Grafiken je Kategorie ---------- */
 const ICONS = {
   pistolen:`<svg viewBox="0 0 120 90" fill="none"><path d="M18 30h58l14 8v10H58l-6 30H34l6-30H18z" fill="var(--blue)"/><rect x="76" y="36" width="26" height="6" rx="3" fill="var(--orange)"/><rect x="10" y="33" width="10" height="12" rx="2" fill="#9FB3C8"/><path d="M104 39h8" stroke="var(--orange)" stroke-width="4" stroke-linecap="round"/><circle cx="50" cy="56" r="4" fill="#fff"/></svg>`,
@@ -2600,7 +2604,7 @@ const MAT_ICONS = {
 function matIcon(name){ const k=name.toLowerCase(); const body=MAT_ICONS[k]||MAT_ICONS.andere; return `<svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="48" fill="#fff"/>${body}</svg>`; }
 
 /* Neue Bickers-Symbole (freigestellt) statt der bisherigen Strich-Icons */
-ICONS.maschinenAlt='<img class="ic-img" src="img/ic-tapejet.webp" alt="">'; Object.assign(ICONS,{tank:'<img class="ic-img" src="img/ic-tank.png" alt="">',reiniger:'<img class="ic-img" src="img/ic-reiniger.png" alt="">',maschinen:'<img class="ic-img" src="img/ic-gluejet.webp" alt="">',pistolen:'<img class="ic-img" src="img/ic-mech.webp" alt="">',pneu:'<img class="ic-img" src="img/ic-pneu.webp" alt="">',schmelz:'<img class="ic-img" src="img/ic-sticks.webp" alt="">',kalt:'<img class="ic-img" src="img/ic-kalt.webp" alt="">'});
+ICONS.maschinenAlt='<img class="ic-img" src="img/ic-tapejet.webp" alt="">'; Object.assign(ICONS,{tank:'<img class="ic-img" src="img/ic-tank-v2.webp" alt="">',reiniger:'<img class="ic-img" src="img/ic-reiniger.png" alt="">',maschinen:'<img class="ic-img" src="img/ic-gluejet.webp" alt="">',pistolen:'<img class="ic-img" src="img/ic-mech-v2.webp" alt="">',pneu:'<img class="ic-img" src="img/ic-pneu-v2.webp" alt="">',schmelz:'<img class="ic-img" src="img/ic-sticks-v2.webp" alt="">',zub:'<img class="ic-img" src="img/ic-zub-v2.webp" alt="">',kalt:'<img class="ic-img" src="img/ic-kalt.webp" alt="">'});
 /* Startseite: drei eigene Seiten. plot = Klebeplotter, kleb = Klebepistolen, stoff = Klebstoffe */
 const START_MODI=['plot','kleb','stoff'];
 const START_MODE=()=>{ try{ const m=sessionStorage.getItem('bkStart'); return START_MODI.includes(m)?m:'plot'; }catch(_){ return 'plot'; } };
@@ -2611,14 +2615,14 @@ function startKlebExtra(teil){ const ar='<svg width="16" height="16" viewBox="0 
     <figure class="kx-img"><img src="${IMG.cardPneu}" alt="Bickers pneumatische Klebepistole Exakt K1-LCD" loading="lazy"></figure>
     <div class="kx-copy"><span class="eyebrow">Pneumatische Klebepistolen</span><h2>Präzise dosieren mit Druckluft</h2>
       <p>Druckluft-Dosiergeräte, Heißsprühsysteme und Mikrodosiertechnik für einen reproduzierbaren, prozesssicheren Klebstoffauftrag.</p>
-      <ul class="kx-pts"><li>Temperatur 50 bis 210 °C, digital geregelt</li><li>Für Granulat, Patronen und Kartuschen</li><li>Vom Mikrotropfen bis zur Sprühraupe</li></ul>
+      <ul class="kx-pts"><li>Temperatur 50 bis 210 °C, digital geregelt</li><li>Dosieren ab 0,01 g</li><li>Zum Dosieren, Vergießen und Versprühen</li><li>Hochtemperaturgerät möglich</li></ul>
       <div class="kx-btns"><a class="btn btn-primary" href="#pneumatische">Pneumatische Klebepistolen ${ar}</a><a class="btn s-btn-out" href="#kontakt">Beratung anfragen</a></div></div>
   </div></section>
   <section class="block kx-split kx-rev"><div class="wrap kx-grid">
     <figure class="kx-img"><img src="${IMG.mech306}" alt="Bickers Exakt® Klebepistole" loading="lazy"></figure>
     <div class="kx-copy"><span class="eyebrow">Mechanische Klebepistolen</span><h2>Klebepistolen für den Dauereinsatz</h2>
       <p>Entwickelt für Handwerk und Industrie: Bickers Klebepistolen arbeiten zuverlässig, Tag für Tag und über viele Jahre.</p>
-      <ul class="kx-pts"><li>Temperatur von 120 bis 230 °C</li><li>Tropffreie Düsen mit Silikonschutz</li><li>Robust, leicht und langlebig</li></ul>
+      <ul class="kx-pts"><li>Temperatur von 120 bis 230 °C</li><li>Lange Düsen mit Silikonschutz</li><li>Schlagfestes Gehäuse</li></ul>
       <div class="kx-btns"><a class="btn btn-primary" href="#mechanische">Mechanische Klebepistolen ${ar}</a><a class="btn s-btn-out" href="#zubehoer">Zubehör ${ar}</a></div></div>
   </div></section>`;
   const stoff=`<section class="block kx-split kx-rev"><div class="wrap kx-grid">
@@ -2644,7 +2648,7 @@ function viewStart(){
   const check='<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--orange)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>';
   const cat=(href,icon,t,x)=>`<a class="s-cat" href="${href}"><span class="s-cat-ic">${ICONS[icon]}</span><span class="s-cat-txt"><b>${t}</b><span>${x}</span></span><span class="s-cat-go">${arrow}</span></a>`;
   return `
-  <div class="scn${START_MODE()==='kleb'?' two':START_MODE()==='stoff'?' three':''}" id="scn"><nav class="scn-tabs" role="tablist" aria-label="Startseite wählen"><button type="button" role="tab" data-scn="plot" class="${START_MODE()==='plot'?'on':''}" aria-selected="${START_MODE()==='plot'?'true':'false'}"><span class="st-ic"><img src="img/ic-gluejet.webp" alt="" aria-hidden="true"></span><span class="st-tx"><b>Klebeplotter</b><small>GLUEJET® &amp; TAPEJET®</small></span></button><button type="button" role="tab" data-scn="kleb" class="${START_MODE()==='kleb'?'on':''}" aria-selected="${START_MODE()==='kleb'?'true':'false'}"><span class="st-ic"><img src="img/ic-mech.webp" alt="" aria-hidden="true"></span><span class="st-tx"><b>Klebepistolen</b><small>Mechanisch, pneumatisch, Tankschmelzgerät</small></span></button><button type="button" role="tab" data-scn="stoff" class="${START_MODE()==='stoff'?'on':''}" aria-selected="${START_MODE()==='stoff'?'true':'false'}"><span class="st-ic"><img src="img/ic-sticks.webp" alt="" aria-hidden="true"></span><span class="st-tx"><b>Klebstoffe</b><small>Schmelz- und Kaltklebstoffe, Reiniger</small></span></button><span class="st-bar" aria-hidden="true"></span></nav><div class="scn-stage">
+  <div class="scn${START_MODE()==='kleb'?' two':START_MODE()==='stoff'?' three':''}" id="scn"><nav class="scn-tabs" role="tablist" aria-label="Startseite wählen"><button type="button" role="tab" data-scn="plot" class="${START_MODE()==='plot'?'on':''}" aria-selected="${START_MODE()==='plot'?'true':'false'}"><span class="st-ic"><img src="img/ic-gluejet.webp" alt="" aria-hidden="true"></span><span class="st-tx"><b>Klebeplotter</b><small>GLUEJET® &amp; TAPEJET®</small></span></button><button type="button" role="tab" data-scn="kleb" class="${START_MODE()==='kleb'?'on':''}" aria-selected="${START_MODE()==='kleb'?'true':'false'}"><span class="st-ic"><img src="img/ic-mech-v2.webp" alt="" aria-hidden="true"></span><span class="st-tx"><b>Klebepistolen</b><small>Mechanisch, pneumatisch, Tankschmelzgerät</small></span></button><button type="button" role="tab" data-scn="stoff" class="${START_MODE()==='stoff'?'on':''}" aria-selected="${START_MODE()==='stoff'?'true':'false'}"><span class="st-ic"><img src="img/ic-sticks-v2.webp" alt="" aria-hidden="true"></span><span class="st-tx"><b>Klebstoffe</b><small>Schmelz- und Kaltklebstoffe, Reiniger</small></span></button><span class="st-bar" aria-hidden="true"></span></nav><div class="scn-stage">
   <section class="s-hero" data-logo="g"><div class="s-hero-info"><ul class="s-stats">
 <li><a class="st-hist" href="#unternehmen/geschichte" title="Unsere Geschichte"><img class="ic-img st-ic" src="img/ic-badge.png" alt="" aria-hidden="true"><div><span class="lbl">Seit</span><b class="num">1980</b><span class="sub">aus Essen</span></div></a></li>
 <li><img class="ic-img st-ic" src="img/ic-globe.png" alt="" aria-hidden="true"><div><span class="lbl">Im Einsatz</span><b>Weltweit</b><span class="sub">Vertreter in 68 Ländern</span></div></li>
@@ -2668,8 +2672,8 @@ function viewStart(){
       </div></div>
       <div class="scn2-info"><ul class="s-stats">
         <li><a class="st-hist" href="#unternehmen/geschichte" title="Unsere Geschichte"><img class="ic-img st-ic" src="img/ic-badge.png" alt="" aria-hidden="true"><div><span class="lbl">Seit</span><b class="num">1980</b><span class="sub">aus Essen</span></div></a></li>
-        <li><img class="ic-img st-ic" src="img/ic-mech.webp" alt="" aria-hidden="true"><div><span class="lbl">Temperatur</span><b class="num">120–230 °C</b><span class="sub">Exakt® Klebepistolen</span></div></li>
-        <li><img class="ic-img st-ic" src="img/ic-pneu.webp" alt="" aria-hidden="true"><div><span class="lbl">Dosieren</span><b class="num">ab 0,1 g</b><span class="sub">Pneumatische Klebepistolen</span></div></li>
+        <li><img class="ic-img st-ic" src="img/ic-mech-v2.webp" alt="" aria-hidden="true"><div><span class="lbl">Temperatur</span><b class="num">120–230 °C</b><span class="sub">Exakt® Klebepistolen</span></div></li>
+        <li><img class="ic-img st-ic" src="img/ic-pneu-v2.webp" alt="" aria-hidden="true"><div><span class="lbl">Dosieren</span><b class="num">ab 0,01 g</b><span class="sub">Pneumatische Klebepistolen</span></div></li>
       </ul></div>
     </section>
     <section class="scn2 scn3" data-logo="b" aria-label="Klebstoffe">
@@ -2682,7 +2686,7 @@ function viewStart(){
       </div></div>
       <div class="scn2-info"><ul class="s-stats">
         <li><a class="st-hist" href="#unternehmen/geschichte" title="Unsere Geschichte"><img class="ic-img st-ic" src="img/ic-badge.png" alt="" aria-hidden="true"><div><span class="lbl">Seit</span><b class="num">1980</b><span class="sub">aus Essen</span></div></a></li>
-        <li><img class="ic-img st-ic" src="img/ic-sticks.webp" alt="" aria-hidden="true"><div><span class="lbl">Klebesticks</span><b class="num">Große Auswahl</b><span class="sub">Ø 11,3 und 18,3 mm</span></div></li>
+        <li><img class="ic-img st-ic" src="img/ic-sticks-v2.webp" alt="" aria-hidden="true"><div><span class="lbl">Klebesticks</span><b class="num">Große Auswahl</b><span class="sub">Ø 11,3 und 18,3 mm</span></div></li>
         <li><img class="ic-img st-ic" src="img/ic-kalt.webp" alt="" aria-hidden="true"><div><span class="lbl">Kaltklebstoffe</span><b class="num">1K und 2K</b><span class="sub">MS-Polymer, Epoxid, Cyanacrylat</span></div></li>
       </ul></div>
     </section>
@@ -2723,7 +2727,7 @@ ${secs}</div>
       ${cat('#mechanische','pistolen','Mechanische Klebepistolen','Für Sticks mit 11,3 und 18,3 mm')}
       ${cat('#pneumatische','pneu','Pneumatische Klebepistolen','Präzise dosieren mit Druckluft')}
       ${cat('#tank','tank','Tankschmelzgerät','Für große Mengen Klebstoff')}
-      ${cat('#zubehoer','pistolen','Zubehör','Wechseldüsen und Ersatzteile')}
+      ${cat('#zubehoer','zub','Zubehör','Wechseldüsen und Ersatzteile')}
     </div>
   </div></section>
   ${startKlebExtra('pist')}${['cta'].filter(id=>!CONTENT.hidden.includes(id)).map(id=>sectionHTML(id)).join('')}</div>
@@ -2803,19 +2807,15 @@ function subHead(cur,title,intro){ return `<div class="page-head"><div class="wr
 function pic(icon,cls=''){ return `<div class="pimg ${cls}">${ICONS[icon]}</div>`; }
 function ask(name,label='Anfragen'){ return `<button class="btn btn-ghost btn-sm" type="button" data-inquiry="${esc(name)}">${label}</button>`; }
 function sheet(name){ return ''; }
-const FACTS={"Bickers Exakt K1-LCD": ["Druckluft-Dosiergerät für hoch- und niedrigviskose Schmelzklebstoffe.", ["Temperatur 50–210 °C, digital geregelt mit LCD-Display", "Für Granulat oder Patronen", "Ablageplatte mit Manometer und Druckregelung"]], "Bickers Exakt HMS-LCD": ["Heißsprühsystem für Haft- und Schmelzklebstoffe, ohne Lösungsmittel.", ["Klebepunkte ab 0,1 g, Raupen bis 100 m × 150 mm", "Temperatur 50–210 °C, digital geregelt mit LCD-Display", "Druck fein einstellbar von 0,15 bis 7 bar", "Manometer und Druckregelung im Ablagestativ"]], "Bickers Mikrodosiergerät": ["Reproduzierbares Dosieren vom Mikrotropfen bis zum Vergießen.", ["Dosierzeit 0,01 bis 31 Sekunden", "Vakuum-Rückhaltesystem gegen Nachtropfen", "Für Medien unterschiedlicher Viskosität", "Mit allen Anschlussleitungen, in Minuten einsatzbereit"]], "Klebesticks": ["Schmelzklebstoff-Sticks für nahezu jede Anwendung.", ["Verschiedene Durchmesser und Längen", "Viele Farben und Klebeeigenschaften", "Von universell bis spezialisiert"]], "Klebegranulate": ["Für die industrielle Massenproduktion.", ["Feine Körnung, präzise dosierbar", "Für Aufschmelzeinheiten jeder Bauart", "Effizient, sauber und wirtschaftlich"]], "Haftschmelzklebstoff": ["Klebekraft entsteht erst beim Zusammenfügen.", ["Keine sofortige Verklebung nötig", "Für Pappe, Holz, Leder, Gewebe, Kunststoff, Aluminium und Stahl", "Individuelle Beratung zur Auswahl"]], "Spezialschmelzklebstoffe": ["Individuelle Lösungen für anspruchsvolle Klebeaufgaben.", ["Auf Ihre Anwendung zugeschnitten"]], "Bickers Bicosin 109-UL": ["PVA-Leim für Papier, Pappe und Holz.", ["Polyvinylacetat-Dispersion", "Für Handauftrag und maschinellen Auftrag", "Gebinde: 25-kg-Kanister", "Schnell trocknend und geruchsarm", "Vor Gebrauch umrühren", "Nicht unter +5 °C lagern, vor Frost schützen"]], "Bickers Magnolit": ["Cyanacrylat-Klebstoffe, bekannt als Sekundenkleber.", ["Verklebt in Sekunden", "Varianten für unterschiedliche Werkstoffe und Oberflächen", "Schnell, zuverlässig und dauerhaft"]], "Bickers MS-Polymer": ["Kleb- und Dichtstoff auf MS-Polymer-Basis.", ["Frei von Isocyanat und Silikon", "Dauerelastisch und beständig", "Für Industrie und Handwerk"]], "Elcoleit 342": ["Elektrisch leitfähiges Beschichtungsmittel mit Silberfüllung.", ["Haftet auf Metall, Keramik, Glas, Gummi und Kunststoff", "Auftrag per Pinsel, Dispenser oder Nadeltransfer", "Ideal für Kontaktierungen, z. B. Heckscheibenheizungen", "Vor der Verarbeitung homogenisieren"]], "Repair Sticks": ["Lösemittelfreie 2-K-Reparaturmasse.", ["Temperaturbeständig −50 bis +120 °C, kurzzeitig 150 °C", "Beständig gegen Öle, Salzwasser, Laugen und verdünnte Säuren", "Härtet schrumpffrei, bohr-, fräs- und lackierbar"]], "RK 1300": ["Klarer, schnellhärtender 2-K-Klebstoff auf Acrylbasis.", ["Verbindet Metall, Glas, Stein, Keramik, Holz und viele Kunststoffe"]], "Epoxyd Minutenkleber": ["Transparenter, schnellhärtender 2-K-Epoxidharzklebstoff.", ["Hohe Zug- und Schlagfestigkeit, restelastisch", "Für Metall, Glas, Stein, Keramik, Holz und Kunststoff", "Ideal für Montage, Reparatur und Fertigung"]], "Bickers Magnolit Klebstoffentferner": ["Entfernt Klebstoffreste schonend.", ["Für Hände, Polster, Kunststoffe und viele Materialien", "Greift Oberflächen nicht an", "Bewährt in Elektro-, Automobil- und Möbelindustrie"]], "HM 48": ["Kaltreiniger auf Basis nachwachsender Rohstoffe.", ["Für Maschinen, Auftragsgeräte und Anlagen", "Entfernt unvernetzte und haftklebrige Klebstoffreste"]], "HM BLUE": ["Reinigungsgranulat, zur Kontrolle blau eingefärbt.", ["Sehr gute Reinigungs- und Benetzungswirkung", "Verarbeitung bei Klebstofftemperatur", "Für Tankschmelzanlagen, Schläuche und Auftragsköpfe"]], "HM MEC": ["Heißreiniger für hartnäckige Rückstände.", ["Entfernt gecrackte und angekokelte Klebstoffreste"]]};
+const FACTS={"Bickers Exakt K1-LCD":["Zum Dosieren und Vergießen von Haft- und Schmelzklebstoffen.",["Digitale Temperaturregelung von 50–210 °C mit LCD-Display","Dosieren ab 0,01 g","Hochtemperaturgerät möglich","Optional auf Anfrage: Ablageplatte, Stativ, Sonderdüsen"]], "Bickers Exakt HMS-LCD":["Zum Versprühen und Dosieren von Haft- und Schmelzklebstoffen.",["Digitale Temperaturregelung von 50–210 °C mit LCD-Display","Dosieren ab 0,01 g","Druckluftregelung und Manometeranzeige im Ablagestativ integriert","Hochtemperaturgerät möglich","Optional auf Anfrage: Stativ, Sonderdüsen"]], "Bickers Mikrodosiergerät":["Dosiergerät zur präzisen Steuerung pneumatischer Dosierungen, zum Beispiel aus Kleinkartuschen von 3 bis 80 cc.",["Für flüssige Materialien wie Klebstoff, Paste, Fett, Öl und Silikon","Eingebauter Druckregler mit Manometer","Druckluft am Eingang bis 7 bar, am Ausgang 0,1–7 bar","Betriebsarten: manuell und Timer","Dosierzeit im Timer-Betrieb 0,01 bis 31 Sekunden","Vakuum-Rückhaltung gegen Nachtropfen","Vakuumpinzette für das Aufnehmen und Platzieren sehr kleiner Bauteile","Spannungsversorgung 85–264 V AC, 50/60 Hz","Abmessungen 260 × 75 × 220 mm (B × H × T), Gewicht ca. 1,5 kg","Lieferumfang: Fußschalter, Kartuschenablage, Kartuschenadapter 30 cc, 3 Kartuschen 30 cc mit Stopfen, Dosiernadelsortiment, Vakuumpinzette mit Saugnäpfen"]], "Klebesticks": ["Schmelzklebstoff-Sticks für nahezu jede Anwendung.", ["Verschiedene Durchmesser und Längen", "Viele Farben und Klebeeigenschaften", "Von universell bis spezialisiert"]], "Klebegranulate": ["Für die industrielle Massenproduktion.", ["Feine Körnung, präzise dosierbar", "Für Aufschmelzeinheiten jeder Bauart", "Effizient, sauber und wirtschaftlich"]], "Haftschmelzklebstoff": ["Klebekraft entsteht erst beim Zusammenfügen.", ["Keine sofortige Verklebung nötig", "Für Pappe, Holz, Leder, Gewebe, Kunststoff, Aluminium und Stahl", "Individuelle Beratung zur Auswahl"]], "Spezialschmelzklebstoffe": ["Individuelle Lösungen für anspruchsvolle Klebeaufgaben.", ["Auf Ihre Anwendung zugeschnitten"]], "Bickers Bicosin 109-UL": ["PVA-Leim für Papier, Pappe und Holz.", ["Polyvinylacetat-Dispersion", "Für Handauftrag und maschinellen Auftrag", "Gebinde: 25-kg-Kanister", "Schnell trocknend und geruchsarm", "Vor Gebrauch umrühren", "Nicht unter +5 °C lagern, vor Frost schützen"]], "Bickers Magnolit": ["Cyanacrylat-Klebstoffe, bekannt als Sekundenkleber.", ["Verklebt in Sekunden", "Varianten für unterschiedliche Werkstoffe und Oberflächen", "Schnell, zuverlässig und dauerhaft"]], "Bickers MS-Polymer": ["Kleb- und Dichtstoff auf MS-Polymer-Basis.", ["Frei von Isocyanat und Silikon", "Dauerelastisch und beständig", "Für Industrie und Handwerk"]], "Elcoleit 342": ["Elektrisch leitfähiges Beschichtungsmittel mit Silberfüllung.", ["Haftet auf Metall, Keramik, Glas, Gummi und Kunststoff", "Auftrag per Pinsel, Dispenser oder Nadeltransfer", "Ideal für Kontaktierungen, z. B. Heckscheibenheizungen", "Vor der Verarbeitung homogenisieren"]], "Repair Sticks": ["Lösemittelfreie 2-K-Reparaturmasse.", ["Temperaturbeständig −35 bis +120 °C, kurzzeitig 150 °C", "Beständig gegen Öle, Salzwasser, Laugen und verdünnte Säuren", "Härtet schrumpffrei, bohr-, fräs- und lackierbar"]], "RK 1300": ["Klarer, schnellhärtender 2-K-Klebstoff auf Acrylbasis.", ["Verbindet Metall, Glas, Stein, Keramik, Holz und viele Kunststoffe"]], "Epoxyd Minutenkleber": ["Transparenter, schnellhärtender 2-K-Epoxidharzklebstoff.", ["Hohe Zug- und Schlagfestigkeit, restelastisch", "Für Metall, Glas, Stein, Keramik, Holz und Kunststoff", "Ideal für Montage, Reparatur und Fertigung"]], "Bickers Magnolit Klebstoffentferner": ["Entfernt Klebstoffreste schonend.", ["Für Hände, Polster, Kunststoffe und viele Materialien", "Greift Oberflächen nicht an", "Bewährt in Elektro-, Automobil- und Möbelindustrie"]], "HM 48": ["Kaltreiniger auf Basis nachwachsender Rohstoffe.", ["Für Maschinen, Auftragsgeräte und Anlagen", "Entfernt unvernetzte und haftklebrige Klebstoffreste"]], "HM BLUE": ["Reinigungsgranulat, zur Kontrolle blau eingefärbt.", ["Sehr gute Reinigungs- und Benetzungswirkung", "Verarbeitung bei Klebstofftemperatur", "Für Tankschmelzanlagen, Schläuche und Auftragsköpfe"]], "HM MEC": ["Heißreiniger für hartnäckige Rückstände.", ["Entfernt gecrackte und angekokelte Klebstoffreste"]]};
 Object.assign(FACTS,{
- "Bickers Exakt VE-192":["Leichte, handliche Klebepistole für den täglichen Einsatz.",["Arbeitstemperatur 190 °C, mit Überhitzungsschutz","100 W Heizleistung","Langer Abzug für ermüdungsfreies Arbeiten","Schlagfestes Gehäuse","Lange Düse mit Silikonschutz","Klemmständer","Ein- und Ausschalter mit Kontrollleuchte","Stickdurchmesser 11,3 mm","Leicht und handlich durch sehr geringes Gewicht"]],
- "Bickers Exakt VE-212":["Klebepistole mit Temperaturregler von 120 bis 220 °C.",["Temperatureinstellung von 120–220 °C","220 W Heizleistung","Tropffreie Düse mit Silikonschutz","Klebemengen-Einstellung","Beleuchteter Ein- und Ausschalter","Schlagfestes Gehäuse mit abklappbarem Ständer","Ergonomischer Griff mit langem Abzugshebel","Stickdurchmesser 11,3 mm"]],
- "Bickers Exakt VE-230":["Leistungsstarke Klebepistole mit Temperaturregler von 130 bis 230 °C.",["Temperaturregler von 130–230 °C, mit Überhitzungsschutz","300 W Heizleistung","Schlagfestes Gehäuse","Lange Düse mit Silikonschutz","Dosiermengenbegrenzer","Großer abnehmbarer Ständer und Klemmständer","Ein- und Ausschalter mit Kontrollleuchte","Stickdurchmesser 11,3 mm"]],
- "Bickers Super-306":["Industrieklebepistole mit 600 W für 18,3-mm-Sticks.",["Temperatureinstellung von 140–230 °C","600 W Heizleistung","Tropffreie Düse mit Silikonschutz","Klebemengen-Einstellung","Beleuchteter Ein- und Ausschalter","Schlagfestes Gehäuse mit integriertem Ständer","Ergonomischer Griff mit langem Abzugshebel","Stickdurchmesser 18,3 mm"]],
- "Bickers MS-250":["Granulatgerät mit mechanisch betätigter Handpumpe.",["Mechanisch betätigte Handpumpe","Temperatureinstellung von 20–200 °C","600 W Heizleistung","250 g Tankinhalt","Zusätzlich auch mit LCD-Display verfügbar"]]
+ "Bickers Exakt VE-192":["Leichte, handliche Klebepistole für Klebesticks mit 11,3 mm Durchmesser.",["Arbeitstemperatur 190 °C mit Überhitzungsschutz","100 W Heizleistung","Schlagfestes Gehäuse","Lange Düse mit Silikonschutz","Klemmständer","Ein- und Ausschalter mit Kontrollleuchte","Langer Abzug für ermüdungsfreies Arbeiten","Stickdurchmesser 11,3 mm","Leicht und handlich durch sehr geringes Gewicht"]],
+ "Bickers Exakt VE-212":["Klebepistole mit Temperaturregler und Dosiermengenbegrenzer für Klebesticks mit 11,3 mm Durchmesser.",["Temperaturregler von 120–220 °C mit Überhitzungsschutz","220 W Heizleistung","Schlagfestes Gehäuse","Lange Düse mit Silikonschutz","Dosiermengenbegrenzer","Klemmständer","Ein- und Ausschalter mit Kontrollleuchte","Stickdurchmesser 11,3 mm"]],
+ "Bickers Exakt VE-230":["Klebepistole mit Temperaturregler, 300 W Heizleistung und großem abnehmbarem Ständer für Klebesticks mit 11,3 mm Durchmesser.",["Temperaturregler von 130–230 °C mit Überhitzungsschutz","300 W Heizleistung","Schlagfestes Gehäuse","Lange Düse mit Silikonschutz","Dosiermengenbegrenzer","Großer abnehmbarer Ständer und Klemmständer","Ein- und Ausschalter mit Kontrollleuchte","Stickdurchmesser 11,3 mm"]],
+ "Bickers Super-306":["Klebepistole mit Temperaturregler und 600 W Heizleistung für Klebesticks mit 18,3 mm Durchmesser.",["Temperaturregler von 140–230 °C mit Überhitzungsschutz","600 W Heizleistung","Schlagfestes Gehäuse","Lange Düse mit Silikonschutz","Dosiermengenbegrenzer","Integrierter Ständer","Ein- und Ausschalter mit Kontrollleuchte","Stickdurchmesser 18,3 mm"]],
+ "Bickers MS-250":["Granulatgerät mit mechanisch betätigter Handpumpe.",["Mechanisch betätigte Handpumpe","Temperatureinstellung von 20–200 °C","600 W Heizleistung","250 g Tankinhalt","Zusätzlich auch mit LCD-Display verfügbar","Hochtemperaturgerät möglich"]]
 });
-const SPECS={
- "Bickers Exakt K1-LCD":["Zum Dosieren und Vergießen von Haft- und Schmelzklebstoffen"],
- "Bickers Exakt HMS-LCD":["Zum Versprühen und Dosieren von Schmelzklebstoffen","Druckluftregelung und Manometeranzeige im Ablagestativ integriert"],
- "Bickers Mikrodosiergerät":["Analog mit Timer, bis 7 bar","Mit Vakuumrückhaltung, inkl. Zubehör","Spannung 85–264 V","Dosierzeit 0,01 bis 31 Sekunden","Kartuschenadapter mit 2 m Schlauch"]
-};
+const SPECS={};
 const TANK_BODY=`<p>Die <strong>Bickers DuraBlue™ 4L</strong> ist eine <strong>vollelektrische Schmelzklebstoffanlage</strong> für Montage- und Verpackungsklebstoffe in unterschiedlichsten Gebindeformen. Sie braucht <strong>keine Druckluft</strong>: Für den normalen Betrieb reicht eine Schuko-Steckdose.</p>
 <p>Die <strong>Folientastatur</strong> zeigt Tank, Schlauch und Auftragskopf grafisch an und vereinfacht die Programmierung der <strong>fünf Heizzonen</strong>. Die präzise <strong>PID-Temperaturregelung</strong> hält die eingestellten Werte exakt ein; im Standby schont eine <strong>Temperaturabsenkung</strong> den Klebstoff.</p>
 <p>Der <strong>teflonbeschichtete, zylindrische Tank</strong> hat keine „toten Ecken“ und minimiert Verkokungen und Fremdkörperablagerungen. Für Punkt-, Raupen- oder Spinnsprühauftrag lassen sich <strong>bis zu zwei Hochleistungshandpistolen</strong> oder Auftragsköpfe anschließen, mit großer Auswahl an Standard- und Spezialdüsen.</p>
@@ -2868,7 +2868,7 @@ function viewKlebepistolen(){
     <div class="k-hero-copy">
       <span class="s-eyebrow">Klebepistolen</span>
       <h1>Präzision, Leistung und Zuverlässigkeit</h1>
-      <p class="s-lead s-lead-cube"><span class="sr">Temperatur von 120 bis 230 °C. Tropffreie Düsen mit Silikonschutz. Robust, leicht und langlebig.</span><span class="s-cube-wrap" aria-hidden="true"><span class="s-cube"><span class="s-face"></span><span class="s-face"></span><span class="s-face"></span><span class="s-face"></span></span></span><span class="s-lead-static" aria-hidden="true">Temperatur von 120 bis 230 °C. Tropffreie Düsen mit Silikonschutz. Robust, leicht und langlebig.</span></p>
+      <p class="s-lead s-lead-cube"><span class="sr">Temperatur von 120 bis 230 °C. Lange Düsen mit Silikonschutz. Schlagfestes Gehäuse.</span><span class="s-cube-wrap" aria-hidden="true"><span class="s-cube"><span class="s-face"></span><span class="s-face"></span><span class="s-face"></span><span class="s-face"></span></span></span><span class="s-lead-static" aria-hidden="true">Temperatur von 120 bis 230 °C. Lange Düsen mit Silikonschutz. Schlagfestes Gehäuse.</span></p>
     </div>
     <div class="k-hero-img" aria-hidden="true"><img src="${IMG.gunsHd}" alt="" width="1200" height="591"></div>
     <nav class="k-hero-nav" aria-label="Klebepistolen">
@@ -3009,7 +3009,7 @@ function viewKalt(){
     <div class="k-sec-head"><span class="eyebrow">Klebstoff + Aktivator</span><h2>2-Komponenten-Klebstoffe</h2>
       <p>Für sehr schnelle, hochfeste Verklebungen. Die beiden Komponenten werden direkt vor der Anwendung gemischt und härten meist schon bei Raumtemperatur aus.</p></div>
     <div class="plist">
-      ${prowx('kaltRepair','Repair Sticks',`<p>Bickers Repair Sticks sind temperaturbeständig von −50 °C bis +120 °C, kurzfristig bis +150 °C. Sie sind gegen Alkohol, Ester, Salzwasser, Öle und die meisten Laugen und verdünnten Säuren beständig. Sie enthalten keine Lösemittel und härten praktisch schrumpffrei aus. Das Material lässt sich mechanisch bearbeiten (bohren, feilen, fräsen) und ohne Vorbehandlung überlackieren. Wählen Sie individuell für Ihren Anwendungszweck den passenden Repair Stick aus.</p>`,ask('Bickers Repair Sticks'))}
+      ${prowx('kaltRepair','Repair Sticks',`<p>Bickers Repair Sticks sind temperaturbeständig von −35 °C bis +120 °C, kurzfristig bis +150 °C. Sie sind gegen Alkohol, Ester, Salzwasser, Öle und die meisten Laugen und verdünnten Säuren beständig. Sie enthalten keine Lösemittel und härten praktisch schrumpffrei aus. Das Material lässt sich mechanisch bearbeiten (bohren, feilen, fräsen) und ohne Vorbehandlung überlackieren. Wählen Sie individuell für Ihren Anwendungszweck den passenden Repair Stick aus.</p>`,ask('Bickers Repair Sticks'))}
       ${prowx('kaltRk','RK 1300',`<p>Bickers RK 1300 ist ein klarer, schnellhärtender 2-Komponenten-Klebstoff auf Acrylbasis, der die meisten Materialien wie Metall, Glas, Stein, Keramik, Holz und viele Kunststoffe mit- und untereinander verbindet.</p>`,sheet('Bickers RK 1300'))}
       ${prowx('kaltEpoxy','Epoxyd Minutenkleber',`<p>Bickers Epoxyd Minutenkleber ist ein transparenter und restelastisch aushärtender Epoxidharzklebstoff, ideal für Arbeiten in der Konstruktion und in der Montage. Das Produkt ermöglicht Materialverbindungen mit hoher Zug- und Schlagfestigkeit und ist somit ideal für Montage, Reparatur und Fertigung.</p>
         <p>Bickers Epoxyd Minutenkleber ist ein schnellhärtender 2-Komponenten-Epoxidharzklebstoff, der die meisten Materialien wie Metall, Glas, Stein, Keramik, Holz und viele Kunststoffe mit- und untereinander verbindet.</p>`,sheet('Bickers Epoxyd Minutenkleber'))}
@@ -3035,7 +3035,7 @@ function viewMechanische(){
     <div class="prose lead mech-intro">
       <p>Seit über 45 Jahren entwickelt und fertigt Bickers Klebepistolen für den professionellen Einsatz in Handwerk und Industrie. Unsere Geräte zeichnen sich durch <strong>eine robuste Bauweise, bewährte Technik und eine hohe Lebensdauer</strong> aus und sind auf Anwender ausgelegt, die täglich auf ein verlässliches Werkzeug angewiesen sind.</p>
       <p class="mech-claim">Qualität für den professionellen Dauereinsatz.</p>
-      <p>Das Sortiment der <strong>Bickers Exakt®-Serie</strong> reicht vom kompakten Modell für den täglichen Gebrauch bis zur leistungsstarken Industrieklebepistole für anspruchsvolle Daueranwendungen. So finden Sie für nahezu jede Anforderung die passende Lösung.</p>
+      <p>Das Sortiment der <strong>Bickers Exakt®-Serie</strong> reicht von der leichten, handlichen VE-192 mit 100 W bis zur Super-306 mit 600 W Heizleistung für 18,3-mm-Sticks. So finden Sie für nahezu jede Anforderung die passende Lösung.</p>
       <p class="mech-claim">Für den täglichen Einsatz entwickelt und auf Langlebigkeit ausgelegt.</p>
     </div>
   </div></section>
@@ -3286,7 +3286,7 @@ function viewUnternehmen(){
   <section class="block s-sec-dark ab-dark"><div class="wrap ab-two">
     <div class="prose"><span class="eyebrow">Qualität</span><h2>Qualität, die sich über Jahrzehnte bewährt.</h2>
       <p class="mech-claim">Bickers steht nicht für kurzfristige Lösungen oder Kompromisse bei der Qualität.</p>
-      <p>Unsere Maschinen und Geräte werden für den professionellen Einsatz entwickelt und konsequent auf <strong>Zuverlässigkeit, Langlebigkeit und Wartungsarmut</strong> ausgelegt. Denn in der industriellen Produktion entscheidet nicht allein der Anschaffungspreis, sondern die Leistung einer Maschine über ihre gesamte Lebensdauer.</p>
+      <p>Unsere Maschinen und Geräte werden für den professionellen Einsatz entwickelt und konsequent auf <strong>Zuverlässigkeit, Langlebigkeit und Wartungsarmut</strong> ausgelegt. Denn in der industriellen Produktion entscheidet nicht allein der Anschaffungspreis, sondern die Leistung einer Maschine über ihre gesamte Lebensdauer. Das zahlt sich aus: Unsere Maschinen werden nicht selten <strong>über 20 Jahre alt</strong>.</p>
       <p>Diese Haltung ist ein wesentlicher Grund dafür, dass Kunden weltweit Bickers als zuverlässigen Partner der industriellen Klebetechnik schätzen.</p></div>
     <ul class="ab-pills"><li>Weniger Stillstand</li><li>Weniger Wartung</li><li>Geringere Lebenszykluskosten</li><li>Mehr Produktionssicherheit</li></ul>
   </div></section>
@@ -3345,7 +3345,8 @@ function viewFaq(){
           <div><span>Adresse</span><span translate="no">${esc(K.strasse)}, ${esc(K.ort)}</span></div>
           <div><span>Telefon</span><span>${esc(K.tel)}</span></div>
           <div><span>Fax</span><span>${esc(K.fax)}</span></div>
-          <div><span>E-Mail</span><span>${esc(K.mail)}</span></div>
+          <div><span>E-Mail</span><span translate="no">${esc(K.mail)}</span></div>
+          <div><span>E-Mail Klebeplotter</span><span translate="no">${esc(VT_MAIL)}</span></div>
           <div><span>Vertreter</span><span><a href="#vertreter">Vertretungen im In- und Ausland</a></span></div>
         </div>
       </div>
@@ -3456,12 +3457,13 @@ function applyColors(){
   r.setProperty('--blue',c.blue); r.setProperty('--blue-ink',c.blueInk); if(c.bg) r.setProperty('--bg',c.bg);
 }
 function announceHTML(){ return CONTENT.announce.on && CONTENT.announce.text.trim() ? `<div class="announce">${esc(CONTENT.announce.text)}</div>` : ''; }
+function footMail(v){ const fm=document.querySelector('#footContact .fc-mail'); v=v||window.__view||'start'; if(fm) fm.textContent=(v==='gluejet'||v==='tapejet')?VT_MAIL:CONTENT.kontakt.mail; }
 function renderChrome(){
   applyColors();
   $('#announce').innerHTML = announceHTML();
   $('#footClaim').textContent = CONTENT.footer.claim;
   const K=CONTENT.kontakt;
-  $('#footContact').innerHTML = `<p>${esc(K.firma)}<br>${esc(K.strasse)}<br>${esc(K.ort)}</p><p style="margin-top:10px">Tel. ${esc(K.tel)}<br>${esc(K.mail)}</p>`;
+  $('#footContact').innerHTML = `<p>${esc(K.firma)}<br>${esc(K.strasse)}<br>${esc(K.ort)}</p><p style="margin-top:10px">Tel. ${esc(K.tel)}<br><span class="fc-mail" translate="no">${esc(K.mail)}</span></p>`; footMail();
 }
 
 
@@ -3861,7 +3863,7 @@ const TITLES={start:'Bickers Klebetechnik | Klebeplotter, Klebepistolen und Kleb
 const DESCS={start:'Bickers Klebetechnik aus Essen: XY-Klebeplotter GLUEJET® und TAPEJET®, Klebepistolen, Schmelz- und Kaltklebstoffe. Über 500 installierte Maschinen weltweit.',maschinen:'XY-Klebeplotter für Verpackungen, Wellpappe und POS-Displays: GLUEJET® für Heiß- und Kaltleim, TAPEJET® für Klebeband.',gluejet:'GLUEJET® XY-Klebeplotter: bis 2,0 m/s, mit TRIPLE-Smart-Head bis 6,0 m/s Auftragsleistung, Formate bis 2.000 × 3.000 mm, Heiß- und Kaltleim.',wirtschaftlichkeitsrechner:'Berechnen Sie Arbeitszeitersparnis, Personalkostenpotenzial und Amortisation eines automatisierten Klebstoffauftrags.'};
 /* v.3: eigener Titel und eigene Description für jede Seite (keine Dubletten) */
 Object.assign(TITLES,{tapejet:'TAPEJET® XY-Klebebandplotter für Klebeband | Bickers',mechanische:'Mechanische Klebepistolen Exakt® | Bickers',pneumatische:'Pneumatische Klebepistolen und Dosiergeräte | Bickers',tank:'Tankschmelzgerät DuraBlue™ 4L | Bickers',zubehoer:'Wechseldüsen und Zubehör für Klebepistolen | Bickers',schmelzklebstoffe:'Schmelzklebstoffe: Sticks, Granulat, Spezialkleber | Bickers',kaltklebstoffe:'Kaltklebstoffe und 2K-Klebstoffe | Bickers',klebstoffentferner:'Klebstoffentferner und Reinigungsmittel | Bickers','bio-schmelzklebstoffe':'Biologisch abbaubare Schmelzklebstoffe | Bickers','gluejet-oder-tapejet':'GLUEJET® oder TAPEJET®? Leim oder Klebeband | Bickers','software-bedienung':'Klebeplotter Software und Bedienung | GLUEJET® Bickers',lebenszykluskosten:'Lebenszykluskosten Klebeplotter berechnen | Bickers',musterverklebung:'Musterverklebung und Produktvorführung | GLUEJET® Bickers',referenzen:ERF_T+' | Bickers',service:'Service, Ersatzteile und Fernwartung | Bickers',ratgeber:'Ratgeber Klebetechnik und Klebeplotter | Bickers','livegang-checkliste':'Livegang-Checkliste (intern) | Bickers'});
-Object.assign(DESCS,{tapejet:'TAPEJET® XY-Klebebandplotter: Klebebänder 8–29 mm automatisch aufbringen, bis 1,0 m/s, ±0,5 mm, Kamerakorrektur und Pick & Place.',klebepistolen:'Mechanische und pneumatische Klebepistolen, Tankschmelzgerät und Zubehör von Bickers aus Essen.',klebstoffe:'Schmelzklebstoffe, Kaltklebstoffe sowie Klebstoffentferner und Reinigungsmittel von Bickers aus Essen.',mechanische:'Bickers Exakt® Klebepistolen für 11,3- und 18,3-mm-Sticks: von der handlichen VE-192 bis zur 600-W-Industriepistole Super-306.',pneumatische:'Druckluft-Dosiergeräte, Heißsprühsysteme und Mikrodosiertechnik für reproduzierbaren Klebstoffauftrag von 50 bis 210 °C.',tank:'Vollelektrisches Tankschmelzgerät DuraBlue™ 4L: 4,7 kg/h Schmelzleistung, fünf Heizzonen, ohne Druckluft betreibbar.',zubehoer:'Wechseldüsen Nr. 1 bis 4 für die Bickers Exakt VE und Super sowie Zubehör für Klebepistolen und Tankschmelzgeräte.',schmelzklebstoffe:'Klebesticks, Klebegranulate, Haft- und Spezialschmelzklebstoffe für Handwerk und Industrie, abgestimmt auf Ihre Anwendung.',kaltklebstoffe:'Cyanacrylat, MS-Polymer, leitfähige Kleber und 2K-Klebstoffe von Bickers für Anwendungen jenseits des Standards.',klebstoffentferner:'Klebstoffentferner, Kaltreiniger und Reinigungsgranulat für Hände, Oberflächen, Tankschmelzanlagen und Auftragsköpfe.','bio-schmelzklebstoffe':'Biologisch abbaubare Schmelzklebstoffe für Verpackungen: verarbeitbar mit Klebepistole, Tankschmelzgerät und GLUEJET® Klebeplotter.','gluejet-oder-tapejet':'Leimauftrag oder Klebebandauftrag? GLUEJET® und TAPEJET® im direkten Vergleich: Geschwindigkeit, Formate, Präzision und Anwendungen.','software-bedienung':'So programmieren Sie den GLUEJET®: CAD- und DXF-Import, Joystick, Laser und Kamera, unbegrenzte Programme und Fernwartung.',lebenszykluskosten:'Was kostet ein Klebeplotter über 10 bis 20 Jahre? Vergleichen Sie Anschaffung, Wartung, Ersatzteile, Energie und Stillstand.',musterverklebung:'Testen Sie den GLUEJET® mit Ihrem Material: Musterverklebung per Einsendung, live im Showroom oder als Online-Vorführung.',referenzen:'Kundenanwendungen mit GLUEJET® und TAPEJET®: Branchen, Materialien und messbare Ergebnisse aus der Praxis.',service:'Installation, Einweisung, Fernwartung, Wartung und Ersatzteile für Klebepistolen, Tankschmelzgeräte und Klebeplotter.',faq:'Antworten zu Klebstoffen, Klebepistolen, Klebeplottern, Musterverklebung, Lebenszykluskosten und Service von Bickers.',news:'Messetermine und Neuigkeiten von Bickers: GLUEJET® und TAPEJET® live erleben, auf Messen und im Showroom.',ratgeber:'Fachartikel zu Klebeplottern und Klebstoffen: Wirtschaftlichkeit, Heiß- oder Kaltleim, Klebeband oder Leim.',unternehmen:'Bickers Klebetechnik aus Essen: seit 45+ Jahren Klebstoffe, Klebepistolen und Klebeplotter. Werte, Sortiment und Stellenangebote.',kontakt:'Kontakt zu Bickers Klebetechnik in Essen: Telefon, E-Mail, Anfahrt und Kontaktformular für Klebstoffe und Klebeplotter.',vertreter:'Bickers Vertreter in 68 Ländern und 6 Regionen: Ansprechpartner für Klebepistolen, Klebstoffe und Klebeplotter weltweit.'});
+Object.assign(DESCS,{tapejet:'TAPEJET® XY-Klebebandplotter: Klebebänder 8–29 mm automatisch aufbringen, bis 1,0 m/s, ±0,5 mm, Kamerakorrektur und Pick & Place.',klebepistolen:'Mechanische und pneumatische Klebepistolen, Tankschmelzgerät und Zubehör von Bickers aus Essen.',klebstoffe:'Schmelzklebstoffe, Kaltklebstoffe sowie Klebstoffentferner und Reinigungsmittel von Bickers aus Essen.',mechanische:'Bickers Exakt® Klebepistolen für 11,3- und 18,3-mm-Sticks: von der handlichen VE-192 bis zur Super-306 mit 600 W Heizleistung.',pneumatische:'Druckluft-Dosiergeräte, Heißsprühsysteme und Mikrodosiertechnik für reproduzierbaren Klebstoffauftrag von 50 bis 210 °C.',tank:'Vollelektrisches Tankschmelzgerät DuraBlue™ 4L: 4,7 kg/h Schmelzleistung, fünf Heizzonen, ohne Druckluft betreibbar.',zubehoer:'Wechseldüsen Nr. 1 bis 4 für die Bickers Exakt VE und Super sowie Zubehör für Klebepistolen und Tankschmelzgeräte.',schmelzklebstoffe:'Klebesticks, Klebegranulate, Haft- und Spezialschmelzklebstoffe für Handwerk und Industrie, abgestimmt auf Ihre Anwendung.',kaltklebstoffe:'Cyanacrylat, MS-Polymer, leitfähige Kleber und 2K-Klebstoffe von Bickers für Anwendungen jenseits des Standards.',klebstoffentferner:'Klebstoffentferner, Kaltreiniger und Reinigungsgranulat für Hände, Oberflächen, Tankschmelzanlagen und Auftragsköpfe.','bio-schmelzklebstoffe':'Biologisch abbaubare Schmelzklebstoffe für Verpackungen: verarbeitbar mit Klebepistole, Tankschmelzgerät und GLUEJET® Klebeplotter.','gluejet-oder-tapejet':'Leimauftrag oder Klebebandauftrag? GLUEJET® und TAPEJET® im direkten Vergleich: Geschwindigkeit, Formate, Präzision und Anwendungen.','software-bedienung':'So programmieren Sie den GLUEJET®: CAD- und DXF-Import, Joystick, Laser und Kamera, unbegrenzte Programme und Fernwartung.',lebenszykluskosten:'Was kostet ein Klebeplotter über 10 bis 20 Jahre? Vergleichen Sie Anschaffung, Wartung, Ersatzteile, Energie und Stillstand.',musterverklebung:'Testen Sie den GLUEJET® mit Ihrem Material: Musterverklebung per Einsendung, live im Showroom oder als Online-Vorführung.',referenzen:'Kundenanwendungen mit GLUEJET® und TAPEJET®: Branchen, Materialien und messbare Ergebnisse aus der Praxis.',service:'Installation, Einweisung, Fernwartung, Wartung und Ersatzteile für Klebepistolen, Tankschmelzgeräte und Klebeplotter.',faq:'Antworten zu Klebstoffen, Klebepistolen, Klebeplottern, Musterverklebung, Lebenszykluskosten und Service von Bickers.',news:'Messetermine und Neuigkeiten von Bickers: GLUEJET® und TAPEJET® live erleben, auf Messen und im Showroom.',ratgeber:'Fachartikel zu Klebeplottern und Klebstoffen: Wirtschaftlichkeit, Heiß- oder Kaltleim, Klebeband oder Leim.',unternehmen:'Bickers Klebetechnik aus Essen: seit 45+ Jahren Klebstoffe, Klebepistolen und Klebeplotter. Werte, Sortiment und Stellenangebote.',kontakt:'Kontakt zu Bickers Klebetechnik in Essen: Telefon, E-Mail, Anfahrt und Kontaktformular für Klebstoffe und Klebeplotter.',vertreter:'Bickers Vertreter in 68 Ländern und 6 Regionen: Ansprechpartner für Klebepistolen, Klebstoffe und Klebeplotter weltweit.'});
 function setMeta(v){
   const L=LP[v], sub=SUBS.find(s=>s[0]===v), R=(typeof RG!=='undefined')&&RG.find(a=>'ratgeber-'+a.id===v), reg=v.startsWith('vertreter-')&&VT_R[v.slice(10)];
   const t=(L&&L.title)||(R&&R.t+' | Bickers Ratgeber')||(reg&&'Vertreter '+reg.n+' | Bickers')||TITLES[v]||(sub?sub[1]+' | Bickers':'Bickers Klebetechnik');
@@ -3974,12 +3976,19 @@ const flagHTML=k=>`<span class="lang-flag" aria-hidden="true">${FLAG[k]||''}</sp
   box.innerHTML=`<span class="lang-h">Sprache / Language</span>`+L.map(([k,n])=>`<a href="/${k}/" lang="${k}" hreflang="${k}"${k===cur?' aria-current="true"':''}>${flagHTML(k)}<span class="lang-n">${n}</span></a>`).join('');
   w.append(b,box);
   b.innerHTML=`${flagHTML(cur)}<span class="lang-code">${cur.toUpperCase()}</span><svg class="lang-chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>`; b.title=L.find(x=>x[0]===cur)[1]; b.setAttribute('aria-label','Sprache / Language'); b.setAttribute('aria-haspopup','true'); b.setAttribute('aria-expanded','false'); b.setAttribute('aria-controls','langMenu');
-  const open=o=>{ box.hidden=!o; b.setAttribute('aria-expanded',o); };
+  /* Das Menü liegt beim Öffnen direkt im <body> über allem (auch über Leisten, Buttons und Cookie-Hinweis) */
+  box.setAttribute('translate','no');
+  const place=()=>{ const r=b.getBoundingClientRect(), mw=box.offsetWidth, vw=document.documentElement.clientWidth;
+    let x=(r.left+r.width/2<vw/2)?r.left:r.right-mw; x=Math.max(8,Math.min(x,vw-mw-8));
+    box.style.left=x+'px'; box.style.top=(r.bottom+6)+'px'; };
+  const open=o=>{ if(o){ if(box.parentNode!==document.body) document.body.append(box); box.classList.add('lang-top'); box.hidden=false; place(); } else box.hidden=true; b.setAttribute('aria-expanded',o); };
+  window.addEventListener('resize',()=>{ if(!box.hidden) place(); });
+  window.addEventListener('scroll',()=>{ if(!box.hidden) place(); },{passive:true});
   b.onclick=e=>{ e.stopPropagation(); open(box.hidden); if(!box.hidden) box.querySelector('a').focus(); };
   box.querySelectorAll('a').forEach(a=>a.addEventListener('click',e=>{ const k=a.getAttribute('lang');
     if(!window.__ADRESSEN){ e.preventDefault(); open(false); if(k!=='de') toast('Die Sprachversionen werden auf der Live-Website automatisch übersetzt.'); return; } document.cookie='sprache='+k+';path=/;max-age=31536000;SameSite=Lax';
     const adr=window.__ADRESSEN&&window.__ADRESSEN[window.__view||'start']; a.href='/'+k+'/'+(adr&&adr[k]?adr[k]+'/':'')+location.hash; }));
-  document.addEventListener('click',e=>{ if(!w.contains(e.target)) open(false); });
+  document.addEventListener('click',e=>{ if(!w.contains(e.target)&&!box.contains(e.target)) open(false); });
   document.addEventListener('keydown',e=>{ if(e.key==='Escape'&&!box.hidden){ open(false); b.focus(); } });
 })();
 $('#overlay').onclick=closeAll; $('#modalClose').onclick=closeAll;
@@ -4002,7 +4011,7 @@ Object.keys(VT_R).forEach(k=>{ PATHS['vertreter-'+k]='/de/kontakt/vertreter/'+k+
 Object.assign(NAV_GROUP,{'gluejet-oder-tapejet':'maschinen','software-bedienung':'maschinen',lebenszykluskosten:'maschinen',musterverklebung:'maschinen',referenzen:'maschinen',ratgeber:'news'});
 
 /* ---------- Positionierung: Prozesssicherheit & Wirtschaftlichkeit ---------- */
-const WHY=[['500+ Anlagen','GLUEJET® weltweit installiert, in Verpackung, Display und Industrie.'],['Gebaut für Jahrzehnte','Robuste Mechanik für den Dauerbetrieb. Referenzanlagen mit Baujahr nennen wir Ihnen gern.'],['Geringer Ersatzteilbedarf','Wartungsarme Konstruktion und integrierte Fernwartung halten Stillstände kurz.'],['Klebstoff und Anlage aus einer Hand','Bickers liefert Schmelz- und Kaltklebstoffe selbst und stimmt sie auf Ihr Material und die Anlage ab.'],['Leim und Klebeband','GLUEJET® für Heiß- und Kaltleim<br>TAPEJET® für Klebebänder<br>Mit denselben Konstruktionsdaten'],['Weltweit betreut','Vertreter in 68 Ländern und 6 Regionen, Service und Ersatzteile aus Essen.']];
+const WHY=[['500+ Anlagen','GLUEJET® weltweit installiert, in Verpackung, Display und Industrie.'],['Gebaut für Jahrzehnte','Robuste Mechanik für den Dauerbetrieb: Unsere Maschinen werden nicht selten über 20 Jahre alt.'],['Geringer Ersatzteilbedarf','Wartungsarme Konstruktion und integrierte Fernwartung halten Stillstände kurz.'],['Klebstoff und Anlage aus einer Hand','Bickers liefert Schmelz- und Kaltklebstoffe selbst und stimmt sie auf Ihr Material und die Anlage ab.'],['Leim und Klebeband','GLUEJET® für Heiß- und Kaltleim<br>TAPEJET® für Klebebänder<br>Mit denselben Konstruktionsdaten'],['Weltweit betreut','Vertreter in 68 Ländern und 6 Regionen, Service und Ersatzteile aus Essen.']];
 function whyHTML(cls){ return `<section class="block why-band ${cls}"><div class="wrap">
   <div class="why-head"><div><span class="s-eyebrow">Warum Bickers</span><h2>Prozesssicherheit und Wirtschaftlichkeit über die gesamte Lebensdauer</h2></div>
     <p>Ein Klebeplotter ist eine langfristige Investition. Entscheidend sind ein zuverlässiger Dauerbetrieb, die exakte Abstimmung von Klebstoff und Auftragstechnik sowie ein wirtschaftlicher Betrieb über die gesamte Nutzungsdauer.</p></div>
@@ -4480,8 +4489,24 @@ function ckInit(){
 }
 
 /* ---------- Nach jedem Seitenaufbau: H1 sicherstellen, schwebender Button ---------- */
+/* eRecht24: Impressum und Datenschutzerklärung holt die Live-Website über den Worker (/api/rechtstexte/…, siehe worker/rechtstexte.js).
+   Deutsch auf /de/, sonst die englische Fassung von eRecht24 (wird nicht maschinell übersetzt).
+   Ohne Antwort (Vorschau, noch kein API-Schlüssel, Störung) bleibt der hier hinterlegte Text stehen. */
+const RECHT_ER24={impressum:'impressum',datenschutz:'datenschutz'}, RECHT_CACHE={};
+function rechtstexteLaden(v){
+  if(!RECHT_ER24[v]||!window.__ADRESSEN) return;
+  const sp=SEITE_SPRACHE==='de'?'de':'en', key=v+'-'+sp;
+  const setzen=d=>{ if(window.__view!==v) return; const w=document.querySelector('#app .rt-wrap'); if(!w) return;
+    w.innerHTML=`<div class="rt-er24"${sp==='de'?'':' translate="no" lang="en"'}>${d.html}</div>${d.stand?`<p class="rt-stand"${sp==='de'?'':' translate="no"'}>${sp==='de'?'Stand':'Last updated'}: ${esc(d.stand)}</p>`:''}`; };
+  if(RECHT_CACHE[key]) return setzen(RECHT_CACHE[key]);
+  fetch('/api/rechtstexte/'+RECHT_ER24[v]+'?sprache='+sp,{headers:{Accept:'application/json'}})
+    .then(r=>r.ok?r.json():null).then(d=>{ if(d&&d.ok&&d.html){ RECHT_CACHE[key]=d; setzen(d); } }).catch(()=>{});
+}
 function postRender(v){
   const app=$('#app');
+  /* Fußzeile: auf GLUEJET- und TAPEJET-Seiten die Adresse für Klebeplotter, sonst sales@bickers.de (auf allen Geräten) */
+  footMail(v);
+  rechtstexteLaden(v);
   app.querySelectorAll('.dn').forEach(n=>n.remove()); /* Entwurfshinweise entfernt */
   if(!app.querySelector('h1')){ const h=app.querySelector('.page-head h2, .vt-intro h2'); if(h){ const n=document.createElement('h1'); [...h.attributes].forEach(a=>n.setAttribute(a.name,a.value)); n.innerHTML=h.innerHTML; h.replaceWith(n); } }
   const fab=document.getElementById('fabSample'); if(fab) fab.hidden=!(v==='maschinen'||NAV_GROUP[v]==='maschinen'||v.startsWith('ratgeber-'))||v==='musterverklebung';
@@ -4531,7 +4556,7 @@ function galHTML(key,name){
   const L=GAL[key]||[], ph=0;
   return `<section class="block gal-sec"><div class="wrap">
     <div class="gal-head"><div><span class="eyebrow">Bildergalerie</span><h2>Der ${name} im Detail</h2></div>${L.length?`<button class="btn s-btn-out" type="button" data-gal="${key}" data-gi="0">${GAL_IC}Galerie öffnen <span class="gal-n">${(()=>{ const v=L.filter(x=>x[2]).length, b=L.length-v; return b+' Bilder'+(v?' · '+v+' Videos':''); })()}</span></button>`:''}</div>
-    <ul class="gal-strip">${L.map(([src,alt,vid],i)=>`<li><button class="gal-th${vid?' gal-vid':''}" type="button" data-gal="${key}" data-gi="${i}" aria-label="${vid?'Video':'Bild'} ${i+1} ${vid?'abspielen':'vergrößern'}: ${esc(alt)}"><img src="${GAL_TH(src)}" alt="" loading="lazy" width="440">${vid?'<span class="gal-play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z" fill="currentColor"/></svg></span>':''}</button></li>`).join('')}${Array.from({length:ph},()=>`<li><span class="gal-ph">${GAL_IC}<small>Bild folgt</small></span></li>`).join('')}</ul>
+    <ul class="gal-strip">${L.map(([src,alt,vid],i)=>`<li><button class="gal-th${vid?' gal-vid':''}" type="button" data-gal="${key}" data-gi="${i}" aria-label="${vid?'Video':'Bild'} ${i+1} ${vid?'abspielen':'vergrößern'}: ${esc(alt)}"><img src="${GAL_TH(src)}" data-full="${src}" alt="" loading="lazy" width="440">${vid?'<span class="gal-play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z" fill="currentColor"/></svg></span>':''}</button></li>`).join('')}${Array.from({length:ph},()=>`<li><span class="gal-ph">${GAL_IC}<small>Bild folgt</small></span></li>`).join('')}</ul>
   </div></section>`;
 }
 (function(){
@@ -4747,7 +4772,7 @@ const anMehr=id=>{ const m=AN_MEHR[id]; if(!m) return ['',[]]; const L=Array.isA
 const AN_GRUPPEN={
  'klebeplotter-pos-displays':{h:'POS-Displays',p:'Theken-, Boden- und Schüttendisplays entstehen meist in kleinen Auflagen, mit vielen Varianten und unter Termindruck. Hier finden Sie, welche Displays sich mit dem GLUEJET® automatisiert verkleben lassen. Wählen Sie eine Anwendung, um direkt zum Abschnitt zu springen.',ids:['bodendisplays','aufsteller-fenster','thekendisplays','schuetten','display-muster']},
  'klebeplotter-verpackungen':{h:'Verpackungen',p:'Überall dort, wo Zuschnitte heute noch von Hand verleimt werden, lässt sich der Klebstoffauftrag automatisieren: von der Transport- und Schwerlastverpackung über Polster aus Wellpappe bis zur Spezialverpackung. Wählen Sie eine Anwendung, um direkt zum Abschnitt zu springen.',ids:['transportverpackungen','industrieverpackungen2','schwerlastverpackungen','wellpappepolster','wabenverpackungen','kaschierte-verpackungen','muster-kleinserien','spezialverpackungen']},
- 'weitere-anwendungen':{h:'Weitere Anwendungen',p:'Der GLUEJET® verklebt nicht nur Verpackungen und Displays. Überall dort, wo flache Zuschnitte präzise und wiederholbar verklebt werden, kann ein XY-Klebeplotter den Auftrag von Hand ersetzen. Wählen Sie eine Anwendung, um direkt zum Abschnitt zu springen.',ids:['moebel-innenausbau','werbetechnik-messebau']}};
+ 'weitere-anwendungen':{h:'Weitere Anwendungen',p:'Der GLUEJET® verklebt nicht nur Verpackungen und Displays. Überall dort, wo flache Zuschnitte präzise und wiederholbar verklebt werden, kann ein XY-Klebeplotter den Auftrag von Hand ersetzen. Wählen Sie eine Anwendung, um direkt zum Abschnitt zu springen.',ids:[]}}; /* Möbel und Innenausbau, Werbetechnik und Messebau vorerst ausgeblendet: wieder eintragen, um sie zu zeigen */
 /* Frühere Seiten und Abschnitte führen auf die passende Seite und den passenden Abschnitt */
 const AN_ALIAS={verpackungen:'transportverpackungen',wellpappe:'wellpappepolster',sonderverpackungen:'spezialverpackungen',industrieverpackungen:'industrieverpackungen2',moebelverpackungen:'schwerlastverpackungen',isolierverpackungen:'spezialverpackungen',schaumstoffeinlagen:'spezialverpackungen',wabenplatten:'wabenverpackungen',kleinserien:'muster-kleinserien'};
 const AN_ZU=id=>{ id=AN_ALIAS[id]||id; for(const g in AN_GRUPPEN) if(AN_GRUPPEN[g].ids.includes(id)) return [g,id]; return id==='pos-displays'?['klebeplotter-pos-displays','']:['klebeplotter-verpackungen','']; };
@@ -4928,11 +4953,13 @@ function einsatzHTML(key,name,vids,intro){
     <div class="k-sec-head"><span class="eyebrow">Bilder und Videos</span><h2>Der ${name} im Einsatz</h2><p>${intro}</p></div>
     ${L.length?`<div class="gx">
       <button class="gx-main${main[2]?' is-vid':''}${CUT(main[0])?' is-cut':''}" type="button" data-gal="${key}" data-gi="${m0}" aria-label="Bild vergrößern: ${esc(main[1])}"><img src="${main[0]}" alt="${esc(main[1])}">${play}<span class="gx-cap">${esc(main[1])}</span><span class="gx-zoom" aria-hidden="true">${GAL_IC} Galerie öffnen</span></button>
-      <ul class="gx-thumbs">${L.map(([src,alt,vid],i)=>`<li><button class="gx-th${i===m0?' on':''}${vid?' is-vid':''}${CUT(src)?' is-cut':''}" type="button" data-gx="${i}" data-src="${src}" data-alt="${esc(alt)}" aria-label="${vid?'Video':'Bild'} ${i+1} anzeigen: ${esc(alt)}"><img src="${GAL_TH(src)}" alt="" loading="lazy">${vid?play:''}</button></li>`).join('')}</ul>
+      <ul class="gx-thumbs">${L.map(([src,alt,vid],i)=>`<li><button class="gx-th${i===m0?' on':''}${vid?' is-vid':''}${CUT(src)?' is-cut':''}" type="button" data-gx="${i}" data-src="${src}" data-alt="${esc(alt)}" aria-label="${vid?'Video':'Bild'} ${i+1} anzeigen: ${esc(alt)}"><img src="${GAL_TH(src)}" data-full="${src}" alt="" loading="lazy">${vid?play:''}</button></li>`).join('')}</ul>
     </div>`:''}
     ${vids.length?`<h3 class="gx-vh">Videos</h3><div class="gj-vids">${vids.map((v,i)=>vcard(v,i,name.replace('®',''))).join('')}</div>`:''}
   </div></section>`;
 }
+/* Fehlt ein kleines Vorschaubild (-th), das große Bild nehmen */
+document.addEventListener('error',e=>{ const i=e.target; if(i&&i.tagName==='IMG'&&i.dataset.full&&i.getAttribute('src')!==i.dataset.full){ i.src=i.dataset.full; } },true);
 /* Vorschau anklicken: Hauptbild wechseln; Hauptbild anklicken öffnet die große Galerie */
 document.addEventListener('click',e=>{ const t=e.target.closest&&e.target.closest('.gx-th'); if(!t) return; const gx=t.closest('.gx'), m=gx.querySelector('.gx-main'), im=m.querySelector('img');
   gx.querySelectorAll('.gx-th').forEach(x=>x.classList.toggle('on',x===t)); im.removeAttribute('srcset'); im.removeAttribute('sizes'); im.src=t.dataset.src; im.alt=t.dataset.alt;
@@ -5197,7 +5224,7 @@ const SORT=[
     ['Bickers MS-Polymer','290-ml-Kartusche in grau, schwarz, transparent und weiß','Kleb- und Dichtstoff, frei von Isocyanat und Silikon, dauerelastisch und beständig','Industrie und Handwerk']],
    vt:'Farben',vars:[['grau','30009913'],['schwarz','30009912'],['transparent','30009914'],['weiß','30009911']].map(([c,n])=>({name:'MS-Polymer '+c.charAt(0).toUpperCase()+c.slice(1),farbe:c,arts:[['290-ml-Kartusche',n]]}))},
   {id:'repair-sticks',cat:'kaltklebstoffe',t:'Repair Sticks',ic:'kaltRepair',cols:['Artikel','Typ','Eigenschaften','Einsatz'],rows:[
-    ['Bickers Repair Sticks','2-K-Reparaturmasse','−50 bis +120 °C, kurzzeitig 150 °C; schrumpffrei, bohr-, fräs- und lackierbar','Reparatur, beständig gegen Öle, Salzwasser, Laugen und verdünnte Säuren']],
+    ['Bickers Repair Sticks','2-K-Reparaturmasse','−35 bis +120 °C, kurzzeitig 150 °C; schrumpffrei, bohr-, fräs- und lackierbar','Reparatur, beständig gegen Öle, Salzwasser, Laugen und verdünnte Säuren']],
    vt:'Repair Sticks',vars:[
     {nr:'',name:'ST 115 Aluminium',arts:[['Repair Stick','20010147']],farbe:'silber',chips:[],txt:'Silberne Farbe und rostfreie Eigenschaften. Wird unter anderem in der Autoindustrie eingesetzt.'},
     {nr:'',name:'ST 115 Aqua',arts:[['Repair Stick','20010149']],farbe:'blau',chips:[],txt:'Speziell für Reparaturen unter Wasser entwickelt. Der blau gekennzeichnete ST 115 Aqua wird vor allem im Sanitärbereich eingesetzt.'},
@@ -5248,7 +5275,7 @@ document.addEventListener('click',e=>{ const b=e.target.closest&&e.target.closes
    Weitere Artikel: eine Zeile ergänzen [Bild-Schlüssel, Artikel, Typ / Gebinde, Eigenschaften, Einsatz] */
 const ENTF_ROWS=[
   ['entfMagnolit','Bickers Magnolit Klebstoffentferner','Klebstoffentferner','Entfernt Klebstoffreste schonend, greift Oberflächen nicht an','Hände, Polster, Kunststoffe; Elektro-, Automobil- und Möbelindustrie'],
-  ['','Dicht- und Klebstoffentferner','400-ml-Spraydose','Entfernt Dicht- und Klebstoffreste','Oberflächen, Bauteile und Werkzeuge'],
+  ['entfSpray','Dicht- und Klebstoffentferner','400-ml-Spraydose','Entfernt Dicht- und Klebstoffreste','Oberflächen, Bauteile und Werkzeuge'],
   ['entfHm48','Bickers HM 48','Kaltreiniger','Auf Basis nachwachsender Rohstoffe; entfernt unvernetzte und haftklebrige Klebstoffreste','Maschinenoberflächen, Auftragsgeräte und Anlagen'],
   ['entfGranulat','Bickers Exakt HM BLUE','Reinigungsgranulat','Blau eingefärbt, sehr gute Reinigungs- und Benetzungswirkung; Verarbeitung bei Klebstofftemperatur','Tankschmelzanlagen, Schläuche und Auftragsköpfe'],
   ['entfMec','Bickers HM MEC','Heißreiniger','Löst hartnäckige Rückstände','Gecrackte und angekokelte Klebstoffreste']
@@ -6311,7 +6338,8 @@ document.addEventListener('click',e=>{ const b=e.target.closest&&e.target.closes
   const ic=d=>`<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d}</svg>`;
   const dock=document.createElement('aside'); dock.className='cta-dock'; dock.setAttribute('aria-label','Kontakt');
   dock.innerHTML=`<span class="cd-row">${ic('<path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/>')}<span><small>Telefon</small><b translate="no">${esc(tel)}</b></span></span>
-    <span class="cd-row">${ic('<rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/>')}<span><small>E-Mail</small><b translate="no">${esc(mail)}</b></span></span>`;
+    <span class="cd-row cd-mb">${ic('<rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/>')}<span><small>E-Mail</small><b translate="no">${esc(mail)}</b></span></span>
+    <span class="cd-row cd-mg">${ic('<rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/>')}<span><small>E-Mail</small><b translate="no">${esc(VT_MAIL)}</b></span></span>`;
   document.body.appendChild(dock);
   const fly=document.createElement('a'); fly.className='cta-fly'; fly.href='#kontakt';
   fly.innerHTML='<span class="cf-ic"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.8 7L4 20l1.1-4.6A8 8 0 1 1 21 12z"/></svg></span><span class="cf-w"><span class="cf-j">Jetzt</span><span class="cf-b">Beratung</span></span><span class="cf-r">anfragen</span>';
@@ -6322,7 +6350,8 @@ document.addEventListener('click',e=>{ const b=e.target.closest&&e.target.closes
   function off(){ fly.classList.remove('on','away'); dock.classList.remove('on'); document.body.classList.remove('cta-fly-on'); dock.style.setProperty('--dp','0'); }
   function upd(){ raf=0;
     const src=document.querySelector('header.site .hdr-cta'), hd=document.querySelector('header.site');
-    const v=window.__view||'start', kleb=v==='klebstoffe'||(typeof NAV_GROUP!=='undefined'&&NAV_GROUP[v]==='klebstoffe');
+    const v=window.__view||'start', kleb=v==='klebstoffe'||v==='gluejet'||v==='tapejet'||(typeof NAV_GROUP!=='undefined'&&NAV_GROUP[v]==='klebstoffe');
+    const plot=v==='gluejet'||v==='tapejet'; dock.querySelector('.cd-mb').hidden=plot; dock.querySelector('.cd-mg').hidden=!plot;
     if(!mq.matches||!src||src.hidden||!hd||!kleb) return off();
     const t=cl(window.scrollY/260), e=ease(t);
     if(t<=0) return off();
@@ -6378,8 +6407,9 @@ header.site nav.main.sp-sq > *{margin-left:calc(var(--nsq,0px) * -1);margin-righ
   document.head.appendChild(st);
   const box=document.createElement('div'); box.className='scn-pill'; box.setAttribute('aria-hidden','true'); box.innerHTML='<span class="sp-div"></span><span class="sp-div"></span>';
   const B=document.createElement('div'); B.className='sp-b'; B.setAttribute('role','group'); B.setAttribute('aria-label','Startseite wählen');
-  B.innerHTML=`<button type="button" data-scn="plot" aria-label="Klebeplotter" title="Klebeplotter"><img src="img/ic-gluejet.webp" alt="" aria-hidden="true"><span class="sp-t" aria-hidden="true"><span class="sp-s">Plotter</span><span class="sp-l">Klebeplotter<small>GLUEJET® &amp; TAPEJET®</small></span></span></button><button type="button" data-scn="kleb" aria-label="Klebepistolen" title="Klebepistolen"><img src="img/ic-mech.webp" alt="" aria-hidden="true"><span class="sp-t" aria-hidden="true"><span class="sp-s">Pistolen</span><span class="sp-l">Klebepistolen<small>Mechanisch, pneumatisch, Tankschmelzgerät</small></span></span></button><button type="button" data-scn="stoff" aria-label="Klebstoffe" title="Klebstoffe"><img src="img/ic-sticks.webp" alt="" aria-hidden="true"><span class="sp-t" aria-hidden="true"><span class="sp-s">Klebstoffe</span><span class="sp-l">Klebstoffe<small>Schmelz- und Kaltklebstoffe, Reiniger</small></span></span></button><span class="sp-ind" aria-hidden="true"></span>`;
-  document.body.appendChild(box); document.body.appendChild(B);
+  B.innerHTML=`<button type="button" data-scn="plot" aria-label="Klebeplotter" title="Klebeplotter"><img src="img/ic-gluejet.webp" alt="" aria-hidden="true"><span class="sp-t" aria-hidden="true"><span class="sp-s">Plotter</span><span class="sp-l">Klebeplotter<small>GLUEJET® &amp; TAPEJET®</small></span></span></button><button type="button" data-scn="kleb" aria-label="Klebepistolen" title="Klebepistolen"><img src="img/ic-mech-v2.webp" alt="" aria-hidden="true"><span class="sp-t" aria-hidden="true"><span class="sp-s">Pistolen</span><span class="sp-l">Klebepistolen<small>Mechanisch, pneumatisch, Tankschmelzgerät</small></span></span></button><button type="button" data-scn="stoff" aria-label="Klebstoffe" title="Klebstoffe"><img src="img/ic-sticks-v2.webp" alt="" aria-hidden="true"><span class="sp-t" aria-hidden="true"><span class="sp-s">Klebstoffe</span><span class="sp-l">Klebstoffe<small>Schmelz- und Kaltklebstoffe, Reiniger</small></span></span></button><span class="sp-ind" aria-hidden="true"></span>`;
+  /* In der Kopfleiste (eigene Ebene): aufgeklappte Menüs (z-index 50) liegen so immer über der Wechselleiste, die Leiste selbst über dem Inhalt */
+  const HDR=document.querySelector('header.site')||document.body; HDR.appendChild(box); HDR.appendChild(B);
   const divs=[...box.querySelectorAll('.sp-div')], ind=B.querySelector('.sp-ind'), btns=[...B.querySelectorAll('button')];
   const pc=matchMedia('(min-width:1024px) and (any-hover:hover) and (any-pointer:fine)'), cl=x=>Math.max(0,Math.min(1,x));
   const ease=t=>t*t*t*(t*(6*t-15)+10), lerp=(a,b,e)=>a+(b-a)*e, R=(l,t,w,h)=>({left:l,top:t,width:w,height:h});
@@ -6429,7 +6459,8 @@ header.site nav.main.sp-sq > *{margin-left:calc(var(--nsq,0px) * -1);margin-righ
     const bh=B.offsetHeight;
     return {hd:true, x:n1.right-sh+G, top:cy-bh/2, w:lab?LBL:0}; }
   function upd(){ raf=0; const s=sc(), bar=s&&s.querySelector('.scn-tabs'), hd=document.querySelector('header.site');
-    const t=cl(scrollY/WEG), e=ease(t);
+    const y0=scrollY<2?0:scrollY; /* manche Bildschirme (Skalierung) landen oben bei 0,5 statt 0 */
+    const t=cl(y0/WEG), e=ease(t);
     if(!pc.matches||!bar||!hd||t<=0){ navReset(hd&&hd.querySelector('nav.main')); return off(); }
     const z=ziel(e); if(!z){ navReset(hd.querySelector('nav.main')); return off(); }
     const hb=hd.getBoundingClientRect().bottom, a0=bar.getBoundingClientRect(), dy=Math.max(0,hb-a0.top);
