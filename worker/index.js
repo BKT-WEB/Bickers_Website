@@ -2,6 +2,7 @@
 //
 // Verteilt die Anfragen:
 //  • /api/formular            → Formular-Versand (formular.js)
+//  • /api/rechtstexte/…        → Impressum und Datenschutz von eRecht24 (rechtstexte.js)
 //  • /api/shop…, /api/konto…    → Online-Shop: Katalog, Preise, Kundenkonten, Bestellungen (shop.js)
 //  • /api/odoo/eingang/<Token> → Webhooks aus Odoo (Artikel, Preise, Kunden, Auftragsstatus) (shop.js)
 //  • /admin/api/shop/…         → Shop-Verwaltung (nur Rolle „admin“) (shop.js)
@@ -13,6 +14,7 @@
 // Welche Adressen überhaupt beim Worker ankommen, steht in wrangler.jsonc unter "run_worker_first".
 
 import formular from "./formular.js";
+import { rechtstexteRoute } from "./rechtstexte.js";
 import { shopRoute, shopAdminRoute } from "./shop.js";
 import { uebersetzungRoute } from "./uebersetzung.js";
 import { adminRoute } from "./admin.js";
@@ -25,6 +27,7 @@ export default {
     const url = new URL(request.url);
 
     if (url.pathname === "/api/formular") return formular.fetch(request, env, ctx);
+    if (url.pathname.startsWith("/api/rechtstexte/")) return rechtstexteRoute(request, env, ctx);
     if (url.pathname === "/api/shop" || url.pathname.startsWith("/api/shop/") || url.pathname === "/api/konto" ||
         url.pathname.startsWith("/api/konto/") || url.pathname.startsWith("/api/odoo/eingang/")) return shopRoute(request, env, ctx);
     if (url.pathname.startsWith("/admin/api/shop/")) return shopAdminRoute(request, env);

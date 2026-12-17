@@ -50,6 +50,7 @@
 
   // Zusätzlich nötig (Cloudflare → Workers → bickers-website → Settings → Variables and Secrets):
   //   DEEPL_API_KEY  (Typ "Secret") – Schlüssel von DeepL API Free oder Pro
+  //   ERECHT24_API_KEY (Typ "Secret") – eRecht24-Projektschlüssel für Impressum und Datenschutz (RECHTSTEXTE.md)
   // Für den Shop (nur Webhooks, kein Odoo-API-Schlüssel; siehe SHOP.md):
   //   ODOO_EINGANG_TOKEN  (Secret) – Teil der Adresse /api/odoo/eingang/<Token>, mind. 24 Zeichen
   //   ODOO_BESTELL_URL    (Secret) – Webhook-Adresse der Odoo-Regel „Bestellung von bickers.de“
@@ -68,7 +69,9 @@
       "allowed_destination_addresses": [
         "sales@bickers.de",
         "sales@gluejet.com",
-        "info@bickers.de"
+        "service@gluejet.com",
+        "hr@bickers.de",
+        "info@bickers.de" // Einrichtungslink der Verwaltung (/admin)
       ]
     }
   ],

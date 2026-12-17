@@ -22,8 +22,8 @@ const EMPFAENGER = {
   kontakt: "sales@bickers.de",
   angebot: "sales@bickers.de",
   angebotPlotter: "sales@gluejet.com", // Angebote für GLUEJET / TAPEJET
-  showroom: "sales@gluejet.com",
-  bewerbung: "info@bickers.de",
+  showroom: "service@gluejet.com", // Musterverklebung und Vorführung
+  bewerbung: "hr@bickers.de",
 };
 
 // Kontaktformular: Empfänger je gewähltem Anliegen (Feld "thema").
