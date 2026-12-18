@@ -13,7 +13,8 @@
 //  • Secret DEEPL_API_KEY (DeepL API Free oder Pro)
 
 import { DurableObject } from "cloudflare:workers";
-import { ADRESSEN, ansichtZuAdresse, ansichtUndId, alteAdresse, NOINDEX, MIT_ID } from "../uebersetzung/adressen.js";
+import { ADRESSEN, ansichtZuAdresse, ansichtUndId, alteAdresse, NOINDEX, MIT_ID, WEITER } from "../uebersetzung/adressen.js";
+import { SEITEN_META } from "../uebersetzung/seiten-meta.js";
 import { EINSTELLUNGEN as E } from "./uebersetzung-einstellungen.js";
 import { KORREKTUREN } from "./uebersetzung-korrekturen.js";
 import { woerterbuchBereinigen, bereinigen } from "./uebersetzung-bereinigen.js";
@@ -66,6 +67,12 @@ export async function uebersetzungRoute(request, env, ctx) {
   const adresse = rest.replace(/^\/+|\/+$/g, "");
   const treffer = ansichtUndId(sprache, adresse);
   if (treffer) {
+    // Seite gibt es nicht mehr eigenständig → dauerhaft auf die neue Seite (ggf. Abschnitt) derselben Sprache
+    const w = WEITER[treffer.ansicht];
+    if (w) {
+      const ziel = ADRESSEN[w[0]] && ADRESSEN[w[0]][sprache];
+      return weiterleiten(`/${sprache}/${ziel ? ziel + "/" : ""}${url.search}${w[1] ? "#" + w[1] : ""}`, 301);
+    }
     if (!rest.endsWith("/")) return weiterleiten(`/${sprache}/${adresse}/${url.search}`, 301);
     return seite(request, env, sprache, treffer.ansicht, treffer.id);
   }
@@ -169,6 +176,8 @@ async function seite(request, env, sprache, ansicht = "start", id = null) {
     SPRACHEN.map((s) => `<link rel="alternate" hreflang="${s}" href="${adresseVon(s, ansicht, id)}">`).join("") +
     `<link rel="alternate" hreflang="x-default" href="${ansicht === "start" ? E.site + "/" : adresseVon(E.quelle, ansicht, id)}">`;
 
+  // Titel und Beschreibung dieser Seite schon im HTML (Quelle: uebersetzung/seiten-meta.js), nicht erst per JavaScript
+  const meta = SEITEN_META[ansicht] || null;
   let titel = "";
   let headErledigt = false;
 
@@ -223,12 +232,12 @@ async function seite(request, env, sprache, ansicht = "start", id = null) {
       text(stueck) {
         titel += stueck.text;
         stueck.remove();
-        if (stueck.lastInTextNode) stueck.after(escXml(artikel ? `${artikel.name} | Bickers Shop` : t(titel)), { html: true });
+        if (stueck.lastInTextNode) stueck.after(escXml(artikel ? `${artikel.name} | Bickers Shop` : t(meta ? meta.t : titel)), { html: true });
       },
     })
     .on('meta[name="description"]', {
       element(el) {
-        const inhalt = artikel && artikel.beschreibung ? artikel.beschreibung : el.getAttribute("content");
+        const inhalt = artikel && artikel.beschreibung ? artikel.beschreibung : meta ? meta.d : el.getAttribute("content");
         if (inhalt) el.setAttribute("content", t(inhalt));
         if (noindex || (MIT_ID[ansicht] && !artikel)) el.after(`<meta name="robots" content="noindex, nofollow">`, { html: true });
       },
@@ -669,7 +678,7 @@ async function glossarSicherstellen(env, sprache) {
 // ---------------------------------------------------------------------------
 
 async function sitemap(env) {
-  const seiten = Object.keys(ADRESSEN).filter((a) => !NOINDEX.includes(a) && !MIT_ID[a]);
+  const seiten = Object.keys(ADRESSEN).filter((a) => !NOINDEX.includes(a) && !MIT_ID[a] && !WEITER[a]);
   let artikel = [];
   try { if (env && env.SHOP) artikel = (await env.SHOP.get(env.SHOP.idFromName("shop")).katalog()).produkte.filter((p) => !p.test).map((p) => p.id); } catch (e) { console.error("Sitemap: Artikel:", e); }
   const eintrag = (ansicht, id) => {

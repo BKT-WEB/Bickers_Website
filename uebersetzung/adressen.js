@@ -72,8 +72,30 @@ const DEUTSCH = {
   "shop-passwort": "konto/passwort",
 };
 
-/** Seiten, die Suchmaschinen nicht aufnehmen sollen (noindex, nicht in der Sitemap) */
-export const NOINDEX = ["shop-warenkorb", "shop-kasse", "shop-bestaetigung", "shop-konto", "shop-anmelden", "shop-passwort"];
+/** Seiten, die Suchmaschinen nicht aufnehmen sollen (noindex, nicht in der Sitemap).
+ *  "weitere-anwendungen": zeigt zurzeit nur „folgt in Kürze“ – wieder entfernen, sobald dort Inhalte stehen. */
+export const NOINDEX = ["shop-warenkorb", "shop-kasse", "shop-bestaetigung", "shop-konto", "shop-anmelden", "shop-passwort", "weitere-anwendungen"];
+
+/** Seiten, die es nicht mehr als eigene Seite gibt: Der Server leitet dauerhaft (301) weiter,
+ *  auf [Ziel-Ansicht, Abschnitt]. Die Adressen bleiben oben eingetragen, damit alte Links und Lesezeichen ankommen.
+ *  Nicht in der Sitemap. Muss zu den Weiterleitungen in index.html passen (route(): AN_ALT, ratgeber, musterverklebung …). */
+export const WEITER = {
+  "klebeplotter-wellpappe": ["klebeplotter-verpackungen", "wellpappepolster"],
+  "klebeplotter-sonderverpackungen": ["klebeplotter-verpackungen", "spezialverpackungen"],
+  "klebeplotter-schwerlastverpackungen": ["klebeplotter-verpackungen", "schwerlastverpackungen"],
+  "klebeplotter-kleinserien": ["klebeplotter-verpackungen", "muster-kleinserien"],
+  "bio-schmelzklebstoffe": ["schmelzklebstoffe", ""],
+  "software-bedienung": ["maschinen", ""],
+  wirtschaftlichkeitsrechner: ["maschinen", ""],
+  lebenszykluskosten: ["maschinen", ""],
+  "gluejet-oder-tapejet": ["maschinen", ""],
+  musterverklebung: ["maschinen", ""],
+  ratgeber: ["news", ""],
+  "ratgeber-klebeplotter-lohnt-sich": ["news", ""],
+  "ratgeber-heissleim-oder-kaltleim": ["news", ""],
+  "ratgeber-klebeplotter-oder-faltschachtelklebemaschine": ["news", ""],
+  "ratgeber-klebeband-oder-leim": ["news", ""],
+};
 /** Ansicht mit angehängter ID (Artikelseiten) */
 export const MIT_ID = { "shop-artikel": true };
 
