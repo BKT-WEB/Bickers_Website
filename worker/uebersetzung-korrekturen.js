@@ -6,6 +6,7 @@
 
 export const KORREKTUREN = {
   "en": {
+    "Ihr Klebespezialist. Klebepistolen, Klebstoffe und XY-Klebeplotter aus Essen.": "Your gluing expert. Glue guns, adhesives and XY glue plotters from Essen.",
     "BICKERS KLEBETECHNIK": "BICKERS KLEBETECHNIK",
     "Bickers – Ihr Klebespezialist": "Bickers – Your gluing expert",
     "Die Messetermine <z0/> werden in Kürze veröffentlicht.": "The trade fair dates for <z0/> will be published shortly.",
@@ -216,6 +217,7 @@ export const KORREKTUREN = {
     "Anschaffungspreis laut Angebot <g0>€</g0>": "Purchase price as quoted <g0>€</g0>"
   },
   "es": {
+    "Ihr Klebespezialist. Klebepistolen, Klebstoffe und XY-Klebeplotter aus Essen.": "Your gluing expert. Pistolas de cola, adhesivos y plotters de encolado XY de Essen.",
     "BICKERS KLEBETECHNIK": "BICKERS KLEBETECHNIK",
     "Bickers – Ihr Klebespezialist": "Bickers – Your gluing expert",
     "Die Messetermine <z0/> werden in Kürze veröffentlicht.": "Las fechas de las ferias de <z0/> se publicarán en breve.",
@@ -300,6 +302,7 @@ export const KORREKTUREN = {
     "Verfügbare Maschinenstunden pro Jahr <g0>Stunden je Anlage</g0>": "Horas de máquina disponibles al año <g0>horas por máquina</g0>"
   },
   "fr": {
+    "Ihr Klebespezialist. Klebepistolen, Klebstoffe und XY-Klebeplotter aus Essen.": "Your gluing expert. Pistolets à colle, adhésifs et traceurs d'encollage XY d'Essen.",
     "Seit": "Fondée en",
     "Erfahrung. Zuverlässigkeit. Vertrauen. Gegründet <z0/>.": "Expérience. Fiabilité. Confiance. Fondée en <z0/>.",
     "Über <z0/> Jahre Bickers Klebetechnik.": "Plus de <z0/> ans de Bickers Klebetechnik.",
