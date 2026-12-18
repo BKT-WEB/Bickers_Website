@@ -9,14 +9,14 @@ export const SEITEN_META = {
   },
   "klebstoffe": {
     "t": "Industrieklebstoffe: Schmelz- und Kaltklebstoffe | Bickers",
-    "d": "Schmelzklebstoffe, Kaltklebstoffe sowie Klebstoffentferner und Reinigungsmittel von Bickers aus Essen."
+    "d": "Schmelzklebstoffe als Sticks, Granulat und Kissen, Kaltklebstoffe wie Cyanacrylat und MS-Polymer sowie Klebstoffentferner von Bickers aus Essen."
   },
   "klebepistolen": {
     "t": "Klebepistolen und Tankschmelzgeräte | Bickers",
-    "d": "Mechanische und pneumatische Klebepistolen, Tankschmelzgerät und Zubehör von Bickers aus Essen."
+    "d": "Mechanische und pneumatische Klebepistolen mit tropffreien Düsen, Tankschmelzgerät für den automatisierten Auftrag und Zubehör von Bickers aus Essen."
   },
   "mechanische": {
-    "t": "Mechanische Klebepistolen Exakt® | Bickers",
+    "t": "Heißklebepistolen Exakt® für 11- und 18-mm-Sticks | Bickers",
     "d": "Bickers Exakt® Klebepistolen für 11,3- und 18,3-mm-Sticks: von der handlichen VE-192 bis zur Super-306 mit 600 W Heizleistung."
   },
   "pneumatische": {
@@ -25,7 +25,7 @@ export const SEITEN_META = {
   },
   "tank": {
     "t": "Tankschmelzgerät DuraBlue™ 4L | Bickers",
-    "d": "Vollelektrisches Tankschmelzgerät DuraBlue™ 4L: 4,7 kg/h Schmelzleistung, fünf Heizzonen, ohne Druckluft betreibbar."
+    "d": "Vollelektrisches Tankschmelzgerät DuraBlue™ 4L: 4,7 kg/h Schmelzleistung, fünf Heizzonen, ohne Druckluft, für den automatisierten Klebstoffauftrag."
   },
   "zubehoer": {
     "t": "Wechseldüsen und Zubehör für Klebepistolen | Bickers",
@@ -36,7 +36,7 @@ export const SEITEN_META = {
     "d": "Klebesticks, Klebegranulate, Haft- und Spezialschmelzklebstoffe für Handwerk und Industrie, abgestimmt auf Ihre Anwendung."
   },
   "kaltklebstoffe": {
-    "t": "Kaltklebstoffe und 2K-Klebstoffe | Bickers",
+    "t": "Kaltklebstoffe: Sekundenkleber, MS-Polymer, 2K | Bickers",
     "d": "Cyanacrylat, MS-Polymer, leitfähige Kleber und 2K-Klebstoffe von Bickers für Anwendungen jenseits des Standards."
   },
   "klebstoffentferner": {
@@ -49,7 +49,7 @@ export const SEITEN_META = {
   },
   "gluejet": {
     "t": "GLUEJET® XY-Klebeplotter für Heiß- und Kaltleim | Bickers",
-    "d": "GLUEJET® XY-Klebeplotter: bis 2,0 m/s, mit TRIPLE-Smart-Head bis 6,0 m/s Auftragsleistung, Formate bis 2.000 × 3.000 mm, Heiß- und Kaltleim."
+    "d": "GLUEJET® XY-Klebeplotter für Punkte, Linien und Sprühauftrag mit Heiß- und Kaltleim: bis 2,0 m/s, mit TRIPLE-Smart-Head bis 6,0 m/s."
   },
   "tapejet": {
     "t": "TAPEJET® XY-Klebebandplotter für Klebeband | Bickers",
@@ -57,7 +57,7 @@ export const SEITEN_META = {
   },
   "klebeplotter-verpackungen": {
     "t": "Klebeplotter für Verpackungen | GLUEJET® Bickers",
-    "d": "Automatisieren Sie den Klebstoffauftrag auf Karton und Verpackungszuschnitten. Flexible XY-Klebeplotter für Heiß- und Kaltleim."
+    "d": "Automatisieren Sie den Klebstoffauftrag auf Karton, Wellpappe und Verpackungszuschnitten. Flexible XY-Klebeplotter für Heiß- und Kaltleim."
   },
   "klebeplotter-pos-displays": {
     "t": "Klebeplotter für POS-Displays | GLUEJET® Bickers",
@@ -68,7 +68,7 @@ export const SEITEN_META = {
     "d": "Weitere Anwendungen für den GLUEJET® XY-Klebeplotter jenseits von Verpackungen und Displays."
   },
   "referenzen": {
-    "t": "Erfahrungsberichte | Bickers",
+    "t": "Erfahrungsberichte GLUEJET® und TAPEJET® | Bickers",
     "d": "Kundenanwendungen mit GLUEJET® und TAPEJET®: Branchen, Materialien und messbare Ergebnisse aus der Praxis."
   },
   "service": {
@@ -97,27 +97,27 @@ export const SEITEN_META = {
   },
   "vertreter-nordamerika": {
     "t": "Vertreter Nordamerika | Bickers",
-    "d": "Unsere Vertreter in Nord- und Mittelamerika: Ansprechpartner für 8 Länder, mit Telefon und E-Mail."
+    "d": "Unsere Vertreter in Nord- und Mittelamerika: Ansprechpartner für Klebepistolen, Klebstoffe und Klebeplotter in 8 Ländern, mit Telefon und E-Mail."
   },
   "vertreter-suedamerika": {
     "t": "Vertreter Südamerika | Bickers",
-    "d": "Unsere Vertreter in Südamerika: Ansprechpartner für 8 Länder, mit Telefon und E-Mail."
+    "d": "Unsere Vertreter in Südamerika: Ansprechpartner für Klebepistolen, Klebstoffe und Klebeplotter in 8 Ländern, mit Telefon und E-Mail."
   },
   "vertreter-europa": {
     "t": "Vertreter Europa | Bickers",
-    "d": "Unsere Vertreter in Europa: Ansprechpartner für 33 Länder, mit Telefon und E-Mail."
+    "d": "Unsere Vertreter in Europa: Ansprechpartner für Klebepistolen, Klebstoffe und Klebeplotter in 33 Ländern, mit Telefon und E-Mail."
   },
   "vertreter-asien": {
     "t": "Vertreter Asien | Bickers",
-    "d": "Unsere Vertreter in Asien: Ansprechpartner für 8 Länder, mit Telefon und E-Mail."
+    "d": "Unsere Vertreter in Asien: Ansprechpartner für Klebepistolen, Klebstoffe und Klebeplotter in 8 Ländern, mit Telefon und E-Mail."
   },
   "vertreter-afrika": {
     "t": "Vertreter Afrika | Bickers",
-    "d": "Unsere Vertreter in Afrika: Ansprechpartner für 7 Länder, mit Telefon und E-Mail."
+    "d": "Unsere Vertreter in Afrika: Ansprechpartner für Klebepistolen, Klebstoffe und Klebeplotter in 7 Ländern, mit Telefon und E-Mail."
   },
   "vertreter-australien": {
     "t": "Vertreter Australien | Bickers",
-    "d": "Unsere Vertreter in Australien und Ozeanien: Ansprechpartner für 4 Länder, mit Telefon und E-Mail."
+    "d": "Unsere Vertreter in Australien und Ozeanien: Ansprechpartner für Klebepistolen, Klebstoffe und Klebeplotter in 4 Ländern, mit Telefon und E-Mail."
   },
   "impressum": {
     "t": "Impressum | Bickers Klebetechnik",
@@ -148,7 +148,7 @@ export const SEITEN_META = {
     "d": "Klebekraft entsteht erst beim Zusammenfügen. Sortiment, Artikelübersicht und Anfrage bei Bickers Klebetechnik aus Essen."
   },
   "sortiment-magnolit": {
-    "t": "Bickers Magnolit Sortiment | Kaltklebstoffe | Bickers",
+    "t": "Magnolit Sekundenkleber (Cyanacrylat) | Bickers",
     "d": "Cyanacrylat-Klebstoffe, bekannt als Sekundenkleber. Sortiment, Artikelübersicht und Anfrage bei Bickers Klebetechnik aus Essen."
   },
   "sortiment-ms-polymer": {
