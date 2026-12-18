@@ -14,6 +14,7 @@ html,body{overflow-anchor:none}
 .tk-grp dl{margin:0;display:grid;gap:6px}.tk-grp dl div{display:flex;justify-content:space-between;gap:10px;border-bottom:1px solid rgba(0,90,136,.1);padding-bottom:5px}.tk-grp dl div:last-child{border-bottom:0;padding-bottom:0}
 .tk-grp dt{color:#5b6b7a;font-size:.92rem;white-space:nowrap}.tk-grp dd{margin:0;font-weight:700;color:var(--blue-ink);text-align:right;font-size:.92rem}
 .zb-art{display:block;margin-top:3px;font-size:.8rem;letter-spacing:.02em;opacity:.75;font-variant-numeric:tabular-nums}
+.file-satz{margin:2px 0 8px;font-size:14.5px;line-height:1.5;color:var(--muted)}
 </style></head><body>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -2662,7 +2663,7 @@ function viewStart(){
 </ul></div><div class="s-hero-bg" aria-hidden="true"><div class="s-hero-fig"><svg class="s-floor" viewBox="0 0 485 432" aria-hidden="true"><defs><filter id="flb" x="-30%" y="-60%" width="160%" height="220%"><feGaussianBlur stdDeviation="14"/></filter><filter id="flc" x="-30%" y="-60%" width="160%" height="220%"><feGaussianBlur stdDeviation="5"/></filter></defs><polygon points="10,334 360,426 482,318 150,252" fill="#005A88" opacity=".26" filter="url(#flb)"/><polygon points="30,330 355,418 465,314 160,262" fill="#005A88" opacity=".17" filter="url(#flc)"/></svg><img src="${IMG.plotterCut}" alt="" width="485" height="432"></div></div><div class="wrap s-hero-grid">
     <div class="s-hero-copy">
       <span class="s-eyebrow">Klebeplotter GLUEJET &amp; TAPEJET</span>
-      <h1>${esc(I.title)}</h1>
+      <h1>${esc(I.title)}<span class="sr">: Klebepistolen, Klebstoffe und XY-Klebeplotter aus Essen</span></h1>
       <p class="s-lead s-lead-cube"><span class="sr">${esc(I.sub)}</span><span class="s-cube-wrap" aria-hidden="true"><span class="s-cube"><span class="s-face"></span><span class="s-face"></span><span class="s-face"></span><span class="s-face"></span></span></span><span class="s-lead-static" aria-hidden="true">${esc(I.sub)}</span></p>
       <div class="s-ctas"><a class="btn btn-primary" href="#maschinen">Klebeplotter entdecken ${arrow}</a><a class="btn s-btn-out" href="#referenzen">${PDF_SPRACHE==='en'?'<span translate="no">Customer Testimonials</span>':'Erfahrungsberichte'}</a></div>
     </div>
@@ -3323,17 +3324,15 @@ function viewUnternehmen(){
 function viewFaq(){
   const G=[['Produkte & Anwendungen',[
       ['Welche Klebstoffe bietet Bickers an?','Bickers bietet ein breites Sortiment an Industrieklebstoffen für unterschiedlichste Anwendungen. Dazu gehören Schmelzklebstoffe, Kaltklebstoffe, Epoxidharze, Cyanacrylatkleber, Dichtstoffe sowie spezielle Klebstofflösungen für industrielle Anforderungen.'],
-      ['Für welche Branchen sind die Produkte von Bickers geeignet?','Unsere Lösungen kommen unter anderem in der Verpackungsindustrie, Möbelindustrie, Automobilindustrie, Druckindustrie, Elektronikfertigung sowie im Handwerk zum Einsatz. Gemeinsam mit unseren Kunden entwickeln wir passgenaue Klebelösungen für individuelle Anforderungen.'],
+      ['Für welche Branchen sind die Produkte von Bickers geeignet?','Unsere Lösungen kommen unter anderem in der Verpackungsindustrie, im Displaybau, in der Möbelindustrie, Automobilindustrie, Druckindustrie und Elektronikfertigung zum Einsatz. Ebenso arbeiten viele Handwerksbetriebe und Werkstätten mit unseren Produkten: Raumausstatter und Polsterer, Floristen, Dekorateure, Messe- und Ladenbauer sowie Theater- und Kulissenwerkstätten.'],
       ['Welche Klebepistole ist die richtige für meine Anwendung?','Die Wahl der passenden Klebepistole hängt von verschiedenen Faktoren ab, beispielsweise dem verwendeten Klebstoff, der Auftragsmenge und den Anforderungen an die Verarbeitung. Unsere Experten beraten Sie gerne und empfehlen die optimale Lösung für Ihren Einsatzbereich.']]],
     ['Lösungen & Service',[
-      ['Kann Bickers individuelle Klebelösungen entwickeln?','Ja. Neben unserem Standardsortiment entwickeln und modifizieren wir gemeinsam mit unseren technischen Partnern individuelle Produkte und Systeme, die exakt auf die Anforderungen unserer Kunden zugeschnitten sind.'],
-      ['Was ist ein GLUEJET®-Klebeplotter?','GLUEJET®-Systeme sind automatisierte XY-Klebeplotter, die Klebstoff präzise und reproduzierbar auftragen. Sie eignen sich besonders für industrielle Anwendungen mit hohen Anforderungen an Genauigkeit, Geschwindigkeit und Prozesssicherheit. <a href="#gluejet">Zum GLUEJET®</a>'],
-      ['Lohnt sich ein Klebeplotter für meine Verpackungsproduktion?','Das hängt vor allem von Stückzahl, heutigem Handaufwand und Personalkosten ab. Gern rechnen wir das mit Ihren Werten gemeinsam mit Ihnen durch. Typische Anwendungen zeigen wir auf den Seiten <a href="#klebeplotter-verpackungen">Klebeplotter für Verpackungen</a>, <a href="#klebeplotter-wellpappe">Wellpappe</a> und <a href="#klebeplotter-pos-displays">POS-Displays</a>.'],
+      ['Was ist ein GLUEJET®-Klebeplotter?','GLUEJET®-Systeme sind automatisierte XY-Klebeplotter, die Klebstoff präzise und reproduzierbar auftragen. Sie eignen sich besonders für industrielle Anwendungen mit hohen Anforderungen an Genauigkeit, Geschwindigkeit und Prozesssicherheit, zum Beispiel für <a href="#klebeplotter-pos-displays">POS-Displays</a> und Aufsteller, <a href="#klebeplotter-verpackungen">Verpackungen</a> und Faltschachteln, <a href="#klebeplotter-wellpappe">Wellpappe</a> sowie Sonder- und Schutzverpackungen. <a href="#gluejet">Zum GLUEJET®</a>'],
+      ['Wie erhalte ich Service und Ersatzteile?','Den Großteil von Service und Ersatzteilberatung wickeln wir per E-Mail ab: Schreiben Sie uns, um welches Gerät es geht und was Sie benötigen. Service und Ersatzteile koordinieren wir aus Essen und über unsere Vertreter in 68 Ländern. Bei Klebeplottern ist bei Bedarf zusätzlich eine Diagnose per Fernwartung möglich. <a href="#service">Zum Service</a>'],
       ['Liefert Bickers auch international?','Ja. Neben dem deutschen Markt beliefert Bickers Kunden weltweit und arbeitet mit internationalen Partnern und Vertriebspartnern zusammen. <a href="#vertreter">Zu unseren Vertretern</a>']]],
     ['Musterverklebung und Bedienung',[
       ['Kann ich den GLUEJET® mit meinem eigenen Material testen?','Ja. Schicken Sie uns Musterteile, bringen Sie sie zu einem Termin im Showroom mit oder vereinbaren Sie eine Online-Vorführung. <a href="#musterverklebung">Zur Musterverklebung</a>'],
-      ['Wie wird der GLUEJET® programmiert?','Über Joystick, Laser und Kamerasystem oder direkt per CAD- und DXF-Import. Es lassen sich unbegrenzt viele Programme speichern.'],
-      ['Wie erhalte ich Service und Ersatzteile?','Die integrierte Fernwartung ermöglicht eine schnelle Diagnose. Service und Ersatzteile koordinieren wir aus Essen und über unsere Vertreter in 68 Ländern. <a href="#service">Zum Service</a>']]],
+      ['Wie wird der GLUEJET® programmiert?','Über Joystick, Laser und Kamerasystem oder direkt per CAD- und DXF-Import. Es lassen sich unbegrenzt viele Programme speichern.']]],
     ['Materialien',[
       ['Welcher Industrieklebstoff eignet sich für Kunststoff?','Die Wahl des richtigen Kunststoffklebstoffs hängt von den zu verklebenden Materialien und den Anforderungen der Anwendung ab. Für viele industrielle Kunststoffverklebungen hat sich der <strong>Magnolit-Kleber</strong> bewährt. Er bietet eine hohe Haftfestigkeit auf zahlreichen Kunststoffen und eignet sich für dauerhafte Verbindungen ebenso wie für anspruchsvolle Anwendungen im industriellen Umfeld. <a href="#kaltklebstoffe">Zu den Kaltklebstoffen</a>'],
       ['Welcher Klebstoff hält auf Metall?','Welches Produkt am besten geeignet ist, hängt unter anderem von Belastungen, Temperaturen und Umgebungsbedingungen ab. Für hochfeste und dauerhafte Metallverklebungen empfehlen wir zum Beispiel den <strong>RK-1300</strong>, der eine ausgezeichnete Haftung auf vielen Metalloberflächen bietet. Unser Team unterstützt Sie gerne bei der Auswahl.']]]];
@@ -3378,7 +3377,7 @@ function viewFaq(){
           <div class="field"><label for="cf-topic">Worum geht es? *</label><select id="cf-topic" required><option value="" selected disabled>Bitte Anliegen wählen</option><option>Klebstoffberatung</option><option>Klebepistolen und Zubehör</option><option>Industriemaschinen (GLUEJET / TAPEJET)</option><option>Ersatzteile und Reparaturen</option><option>Bestellung und Lieferung</option><option>Allgemeine Anfrage</option></select><span class="err">Bitte Anliegen wählen.</span></div>
           <div class="field full"><label for="cf-subject">Betreff *</label><input id="cf-subject" required placeholder="Wird nach Wahl des Anliegens vorausgefüllt"><span class="err">Bitte Betreff angeben.</span></div>
           <div class="field full"><label for="cf-msg">Ihre Nachricht *</label><textarea id="cf-msg" rows="6" required></textarea><span class="err">Bitte Nachricht eingeben.</span></div>
-          ${fileField('cf-files','Dokumente anhängen')}
+          ${fileField('cf-files','Dokumente anhängen',false,'Über Bilder, Zeichnungen oder Datenblätter zu Ihrem Anliegen würden wir uns freuen.')}
         </div>
         <button class="btn btn-primary" type="submit" style="align-self:flex-start">Nachricht senden</button>
       </form>
@@ -3392,14 +3391,13 @@ function closeAll(){ $('#modal').classList.remove('open'); $('#overlay').classLi
 function openInquiry(name){
   openModal(`<form id="inqForm" novalidate style="padding:32px;display:flex;flex-direction:column;gap:16px">
     <span class="eyebrow" style="margin:0">Angebot anfordern</span><h2 style="font-size:28px">${esc(name)}</h2><input type="hidden" id="iq-subject" value="Angebotsanfrage: ${esc(name)}">
-    <p style="color:var(--muted)">Beschreiben Sie kurz Ihre Anwendung. Wir melden uns mit einem Terminvorschlag für einen Versuch.</p>
+    <p style="color:var(--muted)">Beschreiben Sie kurz Ihre Anfrage. Wir melden uns so schnell wie möglich.</p>
     <div class="form-grid">
-      <div class="field"><label for="iq-firma">Firma</label><input id="iq-firma" required><span class="err">Bitte Firma angeben.</span></div>
-      <div class="field"><label for="iq-mail">E-Mail</label><input id="iq-mail" type="email" required><span class="err">Bitte gültige E-Mail angeben.</span></div>
-      <div class="field"><label for="iq-teil">Bauteil / Material</label><input id="iq-teil" placeholder="z. B. Faltschachtel, Karton 400 g/m²"></div>
-      <div class="field"><label for="iq-menge">Stückzahl pro Tag</label><input id="iq-menge" inputmode="numeric" placeholder="z. B. 2.000"></div>
-      <div class="field full"><label for="iq-msg">Ihre Anwendung</label><textarea id="iq-msg" rows="3" required></textarea><span class="err">Bitte beschreiben Sie kurz Ihre Anwendung.</span></div>
-      ${fileField('iq-files','Zeichnungen, Fotos oder DXF anhängen')}
+      <div class="field"><label for="iq-firma">Firma *</label><input id="iq-firma" autocomplete="organization" required><span class="err">Bitte Firma angeben.</span></div>
+      <div class="field"><label for="iq-mail">E-Mail *</label><input id="iq-mail" type="email" autocomplete="email" required><span class="err">Bitte gültige E-Mail angeben.</span></div>
+      <div class="field"><label for="iq-tel">Telefon <span class="opt">optional</span></label><input id="iq-tel" type="tel" autocomplete="tel"></div>
+      <div class="field full"><label for="iq-msg">Ihre Anfrage *</label><textarea id="iq-msg" rows="3" required></textarea><span class="err">Bitte beschreiben Sie kurz Ihre Anfrage.</span></div>
+      ${fileField('iq-files','Zeichnungen, Fotos oder DXF anhängen',false,'Über Bilder, Zeichnungen oder Datenblätter zu Ihrer Anfrage würden wir uns freuen.')}
     </div>
     <button class="btn btn-primary" type="submit" style="align-self:flex-start">Anfrage senden</button>
   </form>`);
@@ -3421,7 +3419,7 @@ function bindModeSwitch(form,modeName,howName,msgSel,ph){
 const FORM_TO={kontakt:'sales@bickers.de',angebot:'sales@bickers.de',angebotPlotter:'sales@gluejet.com',showroom:'service@gluejet.com',bewerbung:'hr@bickers.de'};
 const KONTAKT_TO={'Klebstoffberatung':'sales@bickers.de','Klebepistolen und Zubehör':'sales@bickers.de','Industriemaschinen (GLUEJET / TAPEJET)':'sales@gluejet.com','Ersatzteile und Reparaturen':'sales@bickers.de','Bestellung und Lieferung':'sales@bickers.de','Allgemeine Anfrage':'sales@bickers.de'};
 const angebotTo=name=>/GLUEJET|TAPEJET/i.test(name)?FORM_TO.angebotPlotter:FORM_TO.angebot;
-function fileField(id,label,req){ return `<div class="field full"><label for="${id}">${label} ${req?'*':'<span class="opt">optional</span>'}</label><div class="file-pick"><input id="${id}" type="file" multiple ${req?'required':''} accept=".pdf,.jpg,.jpeg,.png,.webp,.dxf,.dwg,.doc,.docx,.xls,.xlsx,.zip"><span class="file-btn" aria-hidden="true">Dateien auswählen</span><span class="file-name" aria-hidden="true"><span class="file-none">Keine Datei ausgewählt</span><span class="file-list" translate="no"></span></span></div><span class="hint">PDF, Bilder, DXF/DWG, Word, Excel oder ZIP · max. 10 MB je Datei</span>${req?'<span class="err">Bitte Unterlagen anhängen.</span>':''}</div>`; }
+function fileField(id,label,req,satz){ return `<div class="field full">${satz?`<p class="file-satz">${satz}</p>`:''}<label for="${id}">${label} ${req?'*':'<span class="opt">optional</span>'}</label><div class="file-pick"><input id="${id}" type="file" multiple ${req?'required':''} accept=".pdf,.jpg,.jpeg,.png,.webp,.dxf,.dwg,.doc,.docx,.xls,.xlsx,.zip"><span class="file-btn" aria-hidden="true">Dateien auswählen</span><span class="file-name" aria-hidden="true"><span class="file-none">Keine Datei ausgewählt</span><span class="file-list" translate="no"></span></span></div><span class="hint">PDF, Bilder, DXF/DWG, Word, Excel oder ZIP · max. 10 MB je Datei</span>${req?'<span class="err">Bitte Unterlagen anhängen.</span>':''}</div>`; }
 /* Gewählte Dateinamen anzeigen (Namen werden nicht übersetzt) */
 const fileNames=i=>{ const w=i.closest('.file-pick'); if(!w) return; const n=[...(i.files||[])].map(f=>f.name); w.classList.toggle('has',n.length>0); w.querySelector('.file-none').hidden=n.length>0; w.querySelector('.file-list').textContent=n.join(', '); };
 document.addEventListener('change',e=>{ if(e.target.matches&&e.target.matches('.file-pick input[type=file]')) fileNames(e.target); });
@@ -3774,7 +3772,7 @@ function calcUpdate(){
 function calcInquiry(){
   openInquiry('GLUEJET® Wirtschaftlichkeit');
   const r=window.__rc; if(!r) return; const f=r.f;
-  $('#iq-menge').value=f(r.n,0,0);
+  
   $('#iq-msg').value=`Rechenbeispiel aus dem Wirtschaftlichkeitsrechner:\n${f(r.n,0,0)} Zuschnitte/Tag, manuell ${r.tm} s, mit GLUEJET ${r.tg} s je Stück, ${r.l} €/h, ${r.d} Produktionstage.\nErgebnis: ${f(Math.round(r.y),0,0)} € Personalkostenpotenzial pro Jahr, ${f(r.h,2,2)} h Arbeitszeitersparnis pro Tag.\nBitte melden Sie sich zur Prüfung unserer Anwendung.`;
 }
 
@@ -3963,7 +3961,7 @@ document.querySelectorAll('nav.main .dd').forEach((dd,i)=>{ const a=dd.querySele
   const setOpen=o=>{ document.querySelectorAll('nav.main .dd.open').forEach(x=>{ if(x!==dd){ x.classList.remove('open'); x.querySelector('.dd-tog').setAttribute('aria-expanded','false'); } }); dd.classList.toggle('open',o); dd.classList.remove('dd-closed'); b.setAttribute('aria-expanded',o); };
   b.onclick=()=>setOpen(!dd.classList.contains('open'));
   /* Erster Eintrag im Klapp-Menü: die Übersichtsseite, weil ein Klick auf den Menüpunkt dort das Untermenü öffnet */
-  const ov=document.createElement('a'); ov.href=a.getAttribute('href'); ov.className='dd-over'; ov.textContent='Übersicht: '+a.textContent.trim(); m.prepend(ov);
+  const ov=document.createElement('a'); ov.setAttribute('href',a.getAttribute('href')); if(a.dataset.h) ov.dataset.h=a.dataset.h; ov.className='dd-over'; ov.textContent='Übersicht: '+a.textContent.trim(); m.prepend(ov);
   /* Klapp-Menü (bis 960 px): Klick auf den Menüpunkt klappt auf statt die Übersicht zu laden; mit Maus öffnet schon das Drüberfahren */
   a.addEventListener('click',e=>{ if(NARROW.matches){ e.preventDefault(); setOpen(!dd.classList.contains('open')); } });
   let ht=null;
@@ -4060,7 +4058,7 @@ function openSample(ctx){
         <div class="field" data-muster><label for="sm-mat">Material</label><input id="sm-mat" placeholder="z. B. Wellpappe, B-Welle, bedruckt"></div>
         <div class="field" data-muster><label for="sm-menge">Stückzahl pro Tag</label><input id="sm-menge" inputmode="numeric" placeholder="z. B. 2.000"></div>
         <div class="field full"><label for="sm-msg"><span data-muster>Ihre Anwendung</span><span data-demo>Was möchten Sie sehen?</span> <span class="opt">optional</span></label><textarea id="sm-msg" rows="3" placeholder="z. B. Laschen von Versandkartons, heute von Hand mit der Klebepistole"></textarea></div>
-        ${fileField('sm-files','Fotos, Zeichnungen oder DXF').replace('<div class="field full">','<div class="field full" data-muster>')}
+        ${fileField('sm-files','Fotos, Zeichnungen oder DXF',false,'Über Bilder, Zeichnungen oder DXF-Dateien Ihrer Muster würden wir uns freuen.').replace('<div class="field full">','<div class="field full" data-muster>')}
       </div>
       <div class="sr-foot"><button class="btn btn-primary" type="submit">Musterverklebung anfragen</button><span>Wir melden uns so schnell wie möglich.</span></div>
     </div></form>`);
@@ -4973,7 +4971,7 @@ document.addEventListener('click',e=>{ const t=e.target.closest&&e.target.closes
   gx.querySelectorAll('.gx-th').forEach(x=>x.classList.toggle('on',x===t)); im.removeAttribute('srcset'); im.removeAttribute('sizes'); im.src=t.dataset.src; im.alt=t.dataset.alt;
   m.dataset.gi=t.dataset.gx; m.classList.toggle('is-vid',t.classList.contains('is-vid')); m.classList.toggle('is-cut',t.classList.contains('is-cut')); m.querySelector('.gx-cap').textContent=t.dataset.alt; m.setAttribute('aria-label',(t.classList.contains('is-vid')?'Video abspielen: ':'Bild vergrößern: ')+t.dataset.alt); });
 /* Musterverklebung hat keine eigene Seite mehr: jeder Link darauf öffnet das Formular */
-document.addEventListener('click',e=>{ const a=e.target.closest&&e.target.closest('a[href="#musterverklebung"]'); if(!a||a.hasAttribute('data-sample')) return; e.preventDefault(); e.stopImmediatePropagation(); openSample('Musterverklebung'); },true);
+document.addEventListener('click',e=>{ const a=e.target.closest&&e.target.closest('a[href="#musterverklebung"],a[data-h="musterverklebung"]'); if(!a||a.hasAttribute('data-sample')) return; e.preventDefault(); e.stopImmediatePropagation(); openSample('Musterverklebung'); },true);
 /* Mega-Menü unter dem jeweiligen Menüpunkt zentrieren (am Bildschirmrand begrenzt) */
 function megaPos(){ if(window.innerWidth<=960) return; document.querySelectorAll('nav.main .dd-mega').forEach(dd=>{ const a=dd.querySelector(':scope > a'), m=dd.querySelector(':scope > .dd-menu'); if(!a||!m) return;
   const op=(m.offsetParent||document.body).getBoundingClientRect(), ar=a.getBoundingClientRect(), w=m.offsetWidth, c=ar.left+ar.width/2, l=Math.max(16,Math.min(window.innerWidth-16-w,c-w/2));
@@ -5024,7 +5022,7 @@ function consentSave(media){ try{ localStorage.setItem(CONSENT_KEY,JSON.stringif
 function closeFly(){ document.querySelectorAll('nav.main .mm-sub.open').forEach(x=>{ x.classList.remove('open'); x.querySelector(':scope > a').setAttribute('aria-expanded','false'); }); document.querySelectorAll('nav.main .dd.fly-pin').forEach(d=>d.classList.remove('fly-pin')); }
 (function(){
   ['klebeplotter-pos-displays','klebeplotter-verpackungen'].forEach(gk=>{
-    const a=document.querySelector(`nav.main .mm-col a[href="#${gk}"]`), G=AN_GRUPPEN[gk]; if(!a||!G||!G.ids.length) return;
+    const a=document.querySelector(`nav.main .mm-col a[href="#${gk}"],nav.main .mm-col a[data-h="${gk}"]`), G=AN_GRUPPEN[gk]; if(!a||!G||!G.ids.length) return;
     const w=document.createElement('div'); w.className='mm-sub'; a.before(w); w.appendChild(a);
     a.setAttribute('aria-haspopup','true'); a.setAttribute('aria-expanded','false');
     const f=document.createElement('div'); f.className='mm-fly'; f.id='fly-'+gk;
@@ -5151,7 +5149,7 @@ function markeSetzen(k){
 }
 function markeFuerSeite(v){ const plot=v==='maschinen'||(typeof NAV_GROUP!=='undefined'&&NAV_GROUP[v]==='maschinen'); markeSetzen(v==='tapejet'?'tj':plot?'gj':'bk'); }
 /* Menü: Unterpunkt der aktuellen Seite in Bickers-Blau markieren (Haupt- und Klappmenü) */
-function markNav(v,t){ if(typeof closeFly==='function') closeFly(); { const hc=document.querySelector('.hdr-cta'); if(hc) hc.hidden=v==='kontakt'; } markeFuerSeite(v); document.querySelectorAll('nav.main .dd-menu a').forEach(a=>{ const h=a.getAttribute('href')||''; let hv='',ht='';
+function markNav(v,t){ if(typeof closeFly==='function') closeFly(); { const hc=document.querySelector('.hdr-cta'); if(hc) hc.hidden=v==='kontakt'; } markeFuerSeite(v); document.querySelectorAll('nav.main .dd-menu a').forEach(a=>{ const h=a.dataset.h!=null?'#'+a.dataset.h:(a.getAttribute('href')||''); let hv='',ht='';
     if(h[0]==='#'){ [hv,ht]=h.slice(1).split('/'); ht=ht||''; } else { const pp=h.replace(/#.*$/,'').replace(/\/?$/,'/'); for(const k in PATHS){ if(PATHS[k]===pp){ hv=k; break; } } }
     const grp=a.closest('.dd')&&a.closest('.dd').querySelector(':scope > a[data-nav]'); const on=!a.hasAttribute('data-sample')&&hv===v&&(!ht||ht===t)&&(!grp||grp.dataset.nav===navTop(v)); a.classList.toggle('current',on); if(on) a.setAttribute('aria-current','page'); else a.removeAttribute('aria-current'); }); }
 /* Große Bilder: Handys laden die 800-px-Variante (srcset), Desktop die große Datei */
@@ -5175,8 +5173,8 @@ function aktuelleAnsicht(){
 document.addEventListener('click',e=>{
   if(!window.__ADRESSEN) return; /* Vorschau ohne Server (Artefakt): bisherige #-Navigation */
   if(e.defaultPrevented||e.button!==0||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey) return;
-  const a=e.target.closest&&e.target.closest('a[href^="#"]'); if(!a) return;
-  const h=a.getAttribute('href').slice(1), [hv,ht]=h.split('/');
+  const a=e.target.closest&&e.target.closest('a[href^="#"],a[data-h]'); if(!a) return;
+  const h=a.dataset.h!=null?a.dataset.h:a.getAttribute('href').slice(1), [hv,ht]=h.split('/');
   e.preventDefault();
   if(hv&&VIEWS[hv]){
     const ziel=zielPfad(hv,ht);
@@ -5647,6 +5645,14 @@ const IC_PFEIL='<path d="M5 12h14M13 6l6 6-6 6"/>';
 const IC_ZURUECK='<path d="M19 12H5M11 6l-6 6 6 6"/>';
 
 /* ---- Navigation ---- */
+/* SEO: Auf der Live-Website stehen in den Links echte Adressen (/de/klebeplotter/gluejet/) statt "#gluejet",
+   damit Suchmaschinen den Links folgen. Die ursprüngliche Ansicht bleibt in data-h, die Navigation bleibt gleich. */
+function linksEcht(){ if(!window.__ADRESSEN) return;
+  document.querySelectorAll('a[href^="#"]').forEach(a=>{ const h=a.getAttribute('href').slice(1), [hv,ht]=h.split('/');
+    if(!hv||!VIEWS[hv]) return; a.dataset.h=h; a.setAttribute('href',zielPfad(hv,ht)); }); }
+if(window.__ADRESSEN){ let lw=0; const lauf=()=>{ lw=0; linksEcht(); };
+  new MutationObserver(()=>{ if(!lw){ lw=1; requestAnimationFrame(lauf); } }).observe(document.documentElement,{childList:true,subtree:true});
+  document.addEventListener('DOMContentLoaded',linksEcht); }
 function zielPfad(v,t){ return v==='shop-artikel'&&t?pfadFuer(v)+t+'/':pfadFuer(v)+(t?'#'+t:''); }
 function shopGehe(v,t){ if(window.__ADRESSEN){ history.pushState(null,'',zielPfad(v,t)); route(); } else { location.hash='#'+v+(t?'/'+t:''); } window.scrollTo(0,0); }
 const shopLink=(v,t)=>'#'+v+(t?'/'+t:'');
